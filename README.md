@@ -39,3 +39,8 @@ This builds and runs the application, the frontend runs on port 3000 while the b
 
 ### Explore the frontend
 Once your docker is running, you can access the frontend of the application at http://localhost:3000
+
+Initial login details
+
+Username: admin@repository.com
+Password: securepassword
