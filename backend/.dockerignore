@@ -1,0 +1,56 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+*.log
+*.swp
+*.bak
+*.tmp
+*.md
+*.yml
+*.yaml
+*.ini
+*.cfg
+*.toml
+*.zip
+*.tar
+*.gz
+*.tgz
+*.rar
+*.7z
+*.xls
+*.xlsx
+*.csv
+*.ipynb
+app/images/chart_thumbnails/
+app/images/dashboard_thumbnails/
+app/uploads/*
+!app/uploads/bauchi_organisation_hierarchy.csv
+
+app/vaults/default/*
+!app/vaults/default/nhmis_dhis2_matched_facility_list.parquet
+!app/vaults/default/nhdars_hiv_matched_facility_list.parquet
+# Virtual environments
+venv/
+.venv/
+
+
+# Logs
+*.log
+
+# IDE/editor files
+.vscode/
+.idea/
+*.swp
+
+# Git & other VCS
+.git
+.gitignore
+
+# Docker-related
+# docker-compose*.yml

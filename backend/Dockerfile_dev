@@ -1,0 +1,40 @@
+# Debug Dockerfile for a Flask application
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+
+
+# Copy and install dependencies
+COPY requirements.txt /app/requirements.txt
+RUN pip install --upgrade pip \
+    && pip install --no-cache-dir -r /app/requirements.txt \
+    && pip install --no-cache-dir debugpy
+
+WORKDIR /app
+
+# Copy application code
+# COPY . /app
+
+COPY . .
+
+# Copy the init script and ensure it's executable
+COPY init.sh /app/
+RUN chmod +x init.sh
+
+# COPY wait-for-it.sh /wait-for-it.sh
+# RUN chmod +x /wait-for-it.sh
+
+# Set the entrypoint to the initialization script
+ENTRYPOINT ["./init.sh"]
+
+# Expose Flask port and debugpy port
+EXPOSE 5080 5678
+
+ENV FLASK_APP=run.py
+
+# use run.py to start the app
+CMD ["python", "run.py"]
+
+# Start Flask under debugpy. --no-reload avoids the Flask reloader spawning child processes
+# that can complicate debugger attachment. Attach your debugger to port 5678.
+# CMD ["python", "-m", "debugpy", "--listen", "0.0.0.0:5678", "--wait-for-client", "-m", "flask", "run", "--host=0.0.0.0", "--port=5080", "--no-reload"]

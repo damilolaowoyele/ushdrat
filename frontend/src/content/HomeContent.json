@@ -1,0 +1,13 @@
+{
+  "title": "Empowering Data Access, Analytics, and Intelligence",
+  "text": "Our all-in-one data platform lets you connect, analyze, interact and visualize data effortlessly. Explore datasets through intuitive APIs, run advanced SQL queries, build dashboards in seconds, and leverage AI to uncover insights no technical barriers, just smart decisions faster.",
+  "button": [
+    {
+      "title": "Explore"
+    },
+    {
+      "title": "Learn more",
+      "color": "#fff"
+    }
+  ]
+}
