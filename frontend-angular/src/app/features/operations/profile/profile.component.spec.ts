@@ -1,29 +1,75 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { of } from 'rxjs';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { provideNzIcons } from 'ng-zorro-antd/icon';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { signal } from '@angular/core';
+
 import { ProfileComponent } from './profile.component';
 import { AuthService } from '../../../core/auth/auth-service/auth.service';
 import { APP_ICONS } from '../../../core/icons';
+import { User, UserToken } from '../../../core/auth/auth.models';
 
 describe('ProfileComponent', () => {
   let component: ProfileComponent;
   let fixture: ComponentFixture<ProfileComponent>;
+  let mockAuthService: {
+    currentUser: ReturnType<typeof signal<User | null>>;
+    updateProfile: ReturnType<typeof vi.fn>;
+    changePassword: ReturnType<typeof vi.fn>;
+    getUserTokens: ReturnType<typeof vi.fn>;
+    createUserToken: ReturnType<typeof vi.fn>;
+    deleteUserToken: ReturnType<typeof vi.fn>;
+  };
+  let mockMessageService: {
+    success: ReturnType<typeof vi.fn>;
+    error: ReturnType<typeof vi.fn>;
+    warning: ReturnType<typeof vi.fn>;
+  };
+
+  const mockUser: User = {
+    id: 1,
+    username: 'admin@health.gov.ng',
+    email: 'admin@health.gov.ng',
+    firstName: 'System',
+    lastName: 'Admin',
+    roles: [{ id: 1, name: 'admin' }],
+    locked: false,
+  };
+
+  const mockTokens: UserToken[] = [
+    {
+      id: 10,
+      token: 'tok-abc-123',
+      name: 'CI/CD Pipeline',
+      created_at: '2026-10-22T10:00:00Z',
+    },
+  ];
 
   beforeEach(async () => {
+    mockAuthService = {
+      currentUser: signal<User | null>(mockUser),
+      updateProfile: vi.fn().mockReturnValue(of({ message: 'Profile updated' })),
+      changePassword: vi.fn().mockReturnValue(of({ message: 'Password changed' })),
+      getUserTokens: vi.fn().mockReturnValue(of(mockTokens)),
+      createUserToken: vi.fn().mockReturnValue(of({ token: 'new-tok-456' })),
+      deleteUserToken: vi.fn().mockReturnValue(of(undefined)),
+    };
+
+    mockMessageService = {
+      success: vi.fn(),
+      error: vi.fn(),
+      warning: vi.fn(),
+    };
+
     await TestBed.configureTestingModule({
       imports: [ProfileComponent],
       providers: [
-        provideRouter([]),
-        provideHttpClient(),
-        provideHttpClientTesting(),
         provideNoopAnimations(),
         provideNzIcons(APP_ICONS),
-        AuthService,
-        NzMessageService,
+        { provide: AuthService, useValue: mockAuthService },
+        { provide: NzMessageService, useValue: mockMessageService },
       ],
     }).compileComponents();
 
@@ -32,7 +78,56 @@ describe('ProfileComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('should create and initialize profile form with current user data', () => {
     expect(component).toBeTruthy();
+    expect(component.profileForm.get('first_name')?.value).toBe('System');
+    expect(component.profileForm.get('last_name')?.value).toBe('Admin');
+    expect(component.profileForm.get('email')?.value).toBe('admin@health.gov.ng');
+    expect(mockAuthService.getUserTokens).toHaveBeenCalled();
+    expect(component.tokens().length).toBe(1);
+  });
+
+  it('should submit profile updates via authService.updateProfile', () => {
+    component.profileForm.patchValue({
+      first_name: 'Lead',
+      last_name: 'Architect',
+      email: 'lead@health.gov.ng',
+    });
+
+    component.onSaveProfile();
+
+    expect(mockAuthService.updateProfile).toHaveBeenCalledWith({
+      first_name: 'Lead',
+      last_name: 'Architect',
+      email: 'lead@health.gov.ng',
+    });
+    expect(component.profileSuccessMessage()).toBe('Profile updated');
+  });
+
+  it('should submit password change via authService.changePassword', () => {
+    component.passwordForm.setValue({
+      newPassword: 'newSecretPassword123',
+      confirmPassword: 'newSecretPassword123',
+    });
+
+    component.onChangePassword();
+
+    expect(mockAuthService.changePassword).toHaveBeenCalledWith({
+      newPassword: 'newSecretPassword123',
+      confirmPassword: 'newSecretPassword123',
+    });
+    expect(component.passwordSuccessMessage()).toBe('Password changed');
+  });
+
+  it('should create and revoke user API tokens', () => {
+    component.newTokenName.set('Grafana Exporter');
+    component.onCreateToken();
+
+    expect(mockAuthService.createUserToken).toHaveBeenCalledWith({ name: 'Grafana Exporter' });
+    expect(mockMessageService.success).toHaveBeenCalledWith('API Token created successfully.');
+
+    component.onDeleteToken(10);
+    expect(mockAuthService.deleteUserToken).toHaveBeenCalledWith(10);
+    expect(mockMessageService.success).toHaveBeenCalledWith('Token revoked.');
   });
 });
