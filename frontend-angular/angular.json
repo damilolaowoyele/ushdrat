@@ -9,7 +9,27 @@
   "projects": {
     "frontend-angular": {
       "projectType": "application",
-      "schematics": {},
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "css",
+          "inlineTemplate": false,
+          "inlineStyle": false,
+          "skipTests": false,
+          "flat": false
+        },
+        "@schematics/angular:service": {
+          "skipTests": false,
+          "flat": false
+        },
+        "@schematics/angular:guard": {
+          "skipTests": false,
+          "flat": false
+        },
+        "@schematics/angular:interceptor": {
+          "skipTests": false,
+          "flat": false
+        }
+      },
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
@@ -35,8 +55,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "1MB",
-                  "maximumError": "2MB"
+                  "maximumWarning": "1.5MB",
+                  "maximumError": "2.5MB"
                 },
                 {
                   "type": "anyComponentStyle",

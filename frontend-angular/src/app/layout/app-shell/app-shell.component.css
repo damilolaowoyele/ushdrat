@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+::ng-deep .ant-menu-dark.ant-menu-inline {
+  background: transparent;
+}
+
+::ng-deep .ant-menu-dark .ant-menu-item-selected {
+  background-color: rgb(79 70 229 / 0.25) !important;
+  color: #818cf8 !important;
+  border-right: 3px solid #6366f1;
+}
+
+::ng-deep .ant-menu-dark .ant-menu-sub {
+  background: rgba(15, 23, 42, 0.6) !important;
+}

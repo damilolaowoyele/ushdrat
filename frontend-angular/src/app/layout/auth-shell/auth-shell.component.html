@@ -1,0 +1,77 @@
+<div class="min-h-screen flex flex-col md:flex-row bg-slate-950 text-slate-100">
+  <!-- Left Branding Showcase Panel -->
+  <div class="hidden md:flex md:w-1/2 lg:w-5/12 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 p-12 flex-col justify-between border-r border-slate-800/80 relative overflow-hidden">
+    <div class="absolute -top-32 -left-32 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -right-32 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div>
+      <!-- Logo & Brand Header -->
+      <div class="flex items-center gap-3 mb-10">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-blue-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 text-white text-xl">
+          <span nz-icon nzType="database"></span>
+        </div>
+        <div>
+          <div class="font-bold text-lg tracking-tight text-white">USHDRAT Platform</div>
+          <div class="text-xs text-slate-400 font-medium">Unified Data Repository</div>
+        </div>
+      </div>
+
+      <!-- Hero Headline -->
+      <h1 class="text-3xl lg:text-4xl font-extrabold text-white leading-tight tracking-tight mb-4">
+        Health & Enterprise Data Harmonization & Analytics
+      </h1>
+      <p class="text-slate-400 text-sm leading-relaxed mb-8">
+        Centralized data ingestion, DHIS2 synchronization, indicator aggregation, and high-performance business intelligence for public health decision systems.
+      </p>
+
+      <!-- Key Platform Highlights -->
+      <div class="space-y-4">
+        <div class="flex items-start gap-3 bg-slate-800/40 border border-slate-700/40 rounded-xl p-3.5 backdrop-blur-sm">
+          <div class="p-2 rounded-lg bg-indigo-500/10 text-indigo-400 text-base mt-0.5">
+            <span nz-icon nzType="sync"></span>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-slate-200">DHIS2 & Multi-source Sync</h4>
+            <p class="text-xs text-slate-400">Automated synchronization and schema normalization across facility reporting systems.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 bg-slate-800/40 border border-slate-700/40 rounded-xl p-3.5 backdrop-blur-sm">
+          <div class="p-2 rounded-lg bg-blue-500/10 text-blue-400 text-base mt-0.5">
+            <span nz-icon nzType="bar-chart"></span>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-slate-200">Interactive ECharts BI</h4>
+            <p class="text-xs text-slate-400">Low-latency aggregation, composable dashboards, and granular dimension filters.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 bg-slate-800/40 border border-slate-700/40 rounded-xl p-3.5 backdrop-blur-sm">
+          <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 text-base mt-0.5">
+            <span nz-icon nzType="lock"></span>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-slate-200">Secure Token & Role Governance</h4>
+            <p class="text-xs text-slate-400">Scoped API token authentication, team workspace sharing, and audited data access.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Note -->
+    <div class="pt-8 border-t border-slate-800/60 flex items-center justify-between text-xs text-slate-400">
+      <span>Enterprise Health Data Architecture</span>
+      <span class="inline-flex items-center gap-1 text-emerald-400">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        System Online
+      </span>
+    </div>
+  </div>
+
+  <!-- Right Auth Form Container -->
+  <div class="flex-1 flex items-center justify-center p-6 md:p-12 bg-slate-900/60">
+    <div class="w-full max-w-md">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>
