@@ -34,6 +34,17 @@ import {
   CloseOutline,
   DownOutline,
   MailOutline,
+  InboxOutline,
+  UploadOutline,
+  ShareAltOutline,
+  FilterOutline,
+  ReloadOutline,
+  RightOutline,
+  ArrowRightOutline,
+  ArrowLeftOutline,
+  PlayCircleOutline,
+  HistoryOutline,
+  InfoCircleOutline,
 } from '@ant-design/icons-angular/icons';
 
 export const APP_ICONS = [
@@ -72,4 +83,15 @@ export const APP_ICONS = [
   CloseOutline,
   DownOutline,
   MailOutline,
+  InboxOutline,
+  UploadOutline,
+  ShareAltOutline,
+  FilterOutline,
+  ReloadOutline,
+  RightOutline,
+  ArrowRightOutline,
+  ArrowLeftOutline,
+  PlayCircleOutline,
+  HistoryOutline,
+  InfoCircleOutline,
 ];

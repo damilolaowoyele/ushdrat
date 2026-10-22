@@ -1,61 +1,296 @@
-<div class="space-y-6">
-  <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+<div class="space-y-8">
+  <!-- Header with App Info -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
     <div>
-      <h1 class="text-2xl font-bold text-white tracking-tight">Workspace Overview</h1>
-      <p class="text-xs text-slate-400 mt-1">Platform operational status, recent datasets, and active dashboards.</p>
-    </div>
-    <nz-tag class="!bg-indigo-950/60 !border-indigo-800/60 !text-indigo-300 text-xs py-1 px-3 rounded-lg">
-      Phase 2.5 Verified
-    </nz-tag>
-  </div>
-
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-    <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl">
-      <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl">
-          <span nz-icon nzType="database"></span>
-        </div>
-        <div>
-          <div class="text-xs text-slate-400 font-medium">Harmonized Datasets</div>
-          <div class="text-2xl font-bold text-white mt-0.5">Connected</div>
-        </div>
+      <div class="flex items-center gap-3">
+        <h1 class="text-3xl font-extrabold text-white tracking-tight">
+          {{ appInfo()?.name || 'Workspace Overview' }}
+        </h1>
+        @if (appInfo()?.version) {
+          <nz-tag class="!bg-indigo-950/80 !border-indigo-800/80 !text-indigo-300 text-xs py-0.5 px-2.5 rounded-full font-mono">
+            v{{ appInfo()?.version }}
+          </nz-tag>
+        }
       </div>
-    </nz-card>
-
-    <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl">
-      <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl">
-          <span nz-icon nzType="bar-chart"></span>
-        </div>
-        <div>
-          <div class="text-xs text-slate-400 font-medium">ECharts BI Studio</div>
-          <div class="text-2xl font-bold text-white mt-0.5">Ready</div>
-        </div>
-      </div>
-    </nz-card>
-
-    <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl">
-      <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl">
-          <span nz-icon nzType="schedule"></span>
-        </div>
-        <div>
-          <div class="text-xs text-slate-400 font-medium">APScheduler Sync</div>
-          <div class="text-2xl font-bold text-white mt-0.5">Active</div>
-        </div>
-      </div>
-    </nz-card>
-  </div>
-
-  <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl p-6">
-    <div class="text-center py-10 space-y-3">
-      <div class="w-16 h-16 rounded-2xl bg-indigo-600/10 text-indigo-400 flex items-center justify-center text-2xl mx-auto">
-        <span nz-icon nzType="dashboard"></span>
-      </div>
-      <h3 class="text-base font-bold text-white">Central Operational Workspace</h3>
-      <p class="text-xs text-slate-400 max-w-md mx-auto">
-        Your Angular 22 application shell and authentication workflow are operational. Dataset viewer and dashboard components will migrate in subsequent phases.
+      <p class="text-sm text-slate-400 mt-1 max-w-2xl">
+        {{ appInfo()?.description || 'Unified operational data repository, ETL ingestion pipelines, and interactive analytics dashboard.' }}
       </p>
     </div>
-  </nz-card>
+
+    <div class="flex items-center gap-3">
+      <button
+        nz-button
+        (click)="loadWorkspaceData()"
+        [disabled]="loading()"
+        class="!bg-slate-800/80 hover:!bg-slate-700/80 !border-slate-700 !text-slate-200 !rounded-xl !h-10 !px-4 flex items-center gap-2 transition-all">
+        <span nz-icon nzType="reload" [nzSpin]="loading()"></span>
+        <span>Refresh</span>
+      </button>
+
+      <a
+        nz-button
+        routerLink="/ingestion/file-upload"
+        class="!bg-indigo-600 hover:!bg-indigo-500 !border-none !text-white !font-semibold !rounded-xl !h-10 !px-5 shadow-lg shadow-indigo-600/30 flex items-center gap-2 transition-all">
+        <span nz-icon nzType="cloud-upload"></span>
+        <span>Import Data</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Error Alert -->
+  @if (error()) {
+    <nz-alert
+      nzType="error"
+      nzCloseable
+      (nzOnClose)="error.set(null)"
+      [nzMessage]="error()!"
+      nzShowIcon
+      class="!bg-rose-950/40 !border-rose-800/60 !rounded-xl">
+    </nz-alert>
+  }
+
+  <!-- Loading Skeletons -->
+  @if (loading()) {
+    <div class="space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl p-6">
+          <nz-skeleton [nzActive]="true" [nzParagraph]="{ rows: 2 }"></nz-skeleton>
+        </nz-card>
+        <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl p-6">
+          <nz-skeleton [nzActive]="true" [nzParagraph]="{ rows: 2 }"></nz-skeleton>
+        </nz-card>
+        <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl p-6">
+          <nz-skeleton [nzActive]="true" [nzParagraph]="{ rows: 2 }"></nz-skeleton>
+        </nz-card>
+      </div>
+      <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl p-8">
+        <nz-skeleton [nzActive]="true" [nzParagraph]="{ rows: 4 }"></nz-skeleton>
+      </nz-card>
+    </div>
+  } @else {
+    <!-- Metric KPI Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+      <!-- Datasets Card -->
+      <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl hover:!border-indigo-500/40 transition-all duration-300 group">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-xs uppercase tracking-wider font-semibold text-slate-400">Harmonized Datasets</div>
+            <div class="text-3xl font-extrabold text-white mt-2">{{ summary()?.datasets?.length ?? 0 }}</div>
+            <div class="text-xs text-indigo-400 mt-1 flex items-center gap-1 font-medium">
+              <span>Managed in Parquet</span>
+              <span nz-icon nzType="arrow-right" class="text-[10px]"></span>
+            </div>
+          </div>
+          <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+            <span nz-icon nzType="database"></span>
+          </div>
+        </div>
+      </nz-card>
+
+      <!-- Charts Card -->
+      <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl hover:!border-blue-500/40 transition-all duration-300 group">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-xs uppercase tracking-wider font-semibold text-slate-400">Saved Visualizations</div>
+            <div class="text-3xl font-extrabold text-white mt-2">{{ summary()?.charts?.length ?? 0 }}</div>
+            <div class="text-xs text-blue-400 mt-1 flex items-center gap-1 font-medium">
+              <span>ECharts Analytics</span>
+              <span nz-icon nzType="arrow-right" class="text-[10px]"></span>
+            </div>
+          </div>
+          <div class="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+            <span nz-icon nzType="bar-chart"></span>
+          </div>
+        </div>
+      </nz-card>
+
+      <!-- Dashboards Card -->
+      <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl hover:!border-emerald-500/40 transition-all duration-300 group">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-xs uppercase tracking-wider font-semibold text-slate-400">Active Dashboards</div>
+            <div class="text-3xl font-extrabold text-white mt-2">{{ summary()?.dashboards?.length ?? 0 }}</div>
+            <div class="text-xs text-emerald-400 mt-1 flex items-center gap-1 font-medium">
+              <span>Executive Reporting</span>
+              <span nz-icon nzType="arrow-right" class="text-[10px]"></span>
+            </div>
+          </div>
+          <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+            <span nz-icon nzType="dashboard"></span>
+          </div>
+        </div>
+      </nz-card>
+    </div>
+
+    <!-- Quick Ingestion Launchpad -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+          <span nz-icon nzType="cloud-upload" class="text-indigo-400"></span>
+          <span>Data Ingestion & Harmonization Workflows</span>
+        </h2>
+        <span class="text-xs text-slate-500 font-mono">Supported Formats: Parquet, CSV, Excel, SQL, DHIS2</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- 1. File Upload Wizard -->
+        <a routerLink="/ingestion/file-upload" class="block group">
+          <nz-card class="!bg-slate-900/80 !border-slate-800/80 hover:!border-indigo-500/60 !rounded-2xl transition-all duration-200 h-full hover:shadow-lg hover:shadow-indigo-500/10">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                <span nz-icon nzType="upload"></span>
+              </div>
+              <h3 class="text-sm font-bold text-white group-hover:text-indigo-400 transition-colors">File Upload Wizard</h3>
+              <p class="text-xs text-slate-400 line-clamp-2">
+                Staged multi-step schema detection, type coercion, and Parquet vault conversion.
+              </p>
+            </div>
+          </nz-card>
+        </a>
+
+        <!-- 2. Database Connection -->
+        <a routerLink="/ingestion/database" class="block group">
+          <nz-card class="!bg-slate-900/80 !border-slate-800/80 hover:!border-blue-500/60 !rounded-2xl transition-all duration-200 h-full hover:shadow-lg hover:shadow-blue-500/10">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-lg group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                <span nz-icon nzType="database"></span>
+              </div>
+              <h3 class="text-sm font-bold text-white group-hover:text-blue-400 transition-colors">External Database</h3>
+              <p class="text-xs text-slate-400 line-clamp-2">
+                Introspect PostgreSQL, MySQL, and SQLite tables to extract datasets directly into the vault.
+              </p>
+            </div>
+          </nz-card>
+        </a>
+
+        <!-- 3. DHIS2 Sync Studio -->
+        <a routerLink="/ingestion/dhis2" class="block group">
+          <nz-card class="!bg-slate-900/80 !border-slate-800/80 hover:!border-emerald-500/60 !rounded-2xl transition-all duration-200 h-full hover:shadow-lg hover:shadow-emerald-500/10">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                <span nz-icon nzType="sync"></span>
+              </div>
+              <h3 class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">DHIS2 Sync Studio</h3>
+              <p class="text-xs text-slate-400 line-clamp-2">
+                Live DHIS2 API connectivity, automated data element mapping, and scheduler sync.
+              </p>
+            </div>
+          </nz-card>
+        </a>
+
+        <!-- 4. Facility Harmonization -->
+        <a routerLink="/ingestion/facility-mapping" class="block group">
+          <nz-card class="!bg-slate-900/80 !border-slate-800/80 hover:!border-amber-500/60 !rounded-2xl transition-all duration-200 h-full hover:shadow-lg hover:shadow-amber-500/10">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                <span nz-icon nzType="apartment"></span>
+              </div>
+              <h3 class="text-sm font-bold text-white group-hover:text-amber-400 transition-colors">Master Facility Mapping</h3>
+              <p class="text-xs text-slate-400 line-clamp-2">
+                Cross-reference facility health records with national master list code dictionaries.
+              </p>
+            </div>
+          </nz-card>
+        </a>
+      </div>
+    </div>
+
+    <!-- Recent Datasets Section -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+          <span nz-icon nzType="table" class="text-indigo-400"></span>
+          <span>Recent Datasets</span>
+        </h2>
+        <a routerLink="/datasets" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1 transition-colors">
+          <span>View All in Catalog</span>
+          <span nz-icon nzType="arrow-right"></span>
+        </a>
+      </div>
+
+      @if (summary()?.datasets && summary()!.datasets.length > 0) {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          @for (dataset of summary()!.datasets; track dataset.id) {
+            <a [routerLink]="['/datasets', dataset.slug]" class="block group">
+              <nz-card class="!bg-slate-900/80 !border-slate-800/80 hover:!border-indigo-500/50 !rounded-2xl transition-all duration-200 h-full">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2">
+                      <h3 class="text-sm font-bold text-white group-hover:text-indigo-400 transition-colors truncate">
+                        {{ dataset.name }}
+                      </h3>
+                    </div>
+                    <p class="text-xs text-slate-400 line-clamp-2 mt-1">
+                      {{ dataset.description || 'No description provided.' }}
+                    </p>
+                  </div>
+
+                  <nz-tag [class]="dataset.is_public ? '!bg-emerald-950/60 !border-emerald-800/60 !text-emerald-300' : '!bg-slate-800 !border-slate-700 !text-slate-400'" class="text-[10px] py-0.5 px-2 rounded-full shrink-0">
+                    {{ dataset.is_public ? 'Public' : 'Private' }}
+                  </nz-tag>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-500">
+                  <span>{{ dataset.category || 'General' }}</span>
+                  <span>{{ dataset.created_at | date: 'mediumDate' }}</span>
+                </div>
+              </nz-card>
+            </a>
+          }
+        </div>
+      } @else {
+        <nz-card class="!bg-slate-900/60 !border-slate-800/80 !rounded-2xl p-8">
+          <nz-empty
+            nzNotFoundImage="simple"
+            nzNotFoundContent="No datasets have been ingested yet.">
+          </nz-empty>
+        </nz-card>
+      }
+    </div>
+
+    <!-- Recent Charts & Visualizations -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+          <span nz-icon nzType="bar-chart" class="text-blue-400"></span>
+          <span>Recent Visualizations & Charts</span>
+        </h2>
+        <a routerLink="/analytics/charts" class="text-xs font-semibold text-blue-400 hover:text-blue-300 flex items-center gap-1 transition-colors">
+          <span>Open Chart Studio</span>
+          <span nz-icon nzType="arrow-right"></span>
+        </a>
+      </div>
+
+      @if (summary()?.charts && summary()!.charts.length > 0) {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          @for (chart of summary()!.charts; track chart.id) {
+            <a routerLink="/analytics/charts" class="block group">
+              <nz-card class="!bg-slate-900/80 !border-slate-800/80 hover:!border-blue-500/50 !rounded-2xl transition-all duration-200 h-full">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl shrink-0">
+                    <span nz-icon [nzType]="chart.chart_type === 'line' ? 'line-chart' : (chart.chart_type === 'pie' ? 'pie-chart' : 'bar-chart')"></span>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <h3 class="text-sm font-bold text-white group-hover:text-blue-400 transition-colors truncate">
+                      {{ chart.name }}
+                    </h3>
+                    <div class="text-xs text-slate-400 mt-0.5">
+                      Type: <span class="text-slate-300 capitalize font-medium">{{ chart.chart_type || 'bar' }}</span>
+                    </div>
+                  </div>
+                </div>
+              </nz-card>
+            </a>
+          }
+        </div>
+      } @else {
+        <nz-card class="!bg-slate-900/60 !border-slate-800/80 !rounded-2xl p-8">
+          <nz-empty
+            nzNotFoundImage="simple"
+            nzNotFoundContent="No saved charts yet. Create custom ECharts charts in Chart Studio.">
+          </nz-empty>
+        </nz-card>
+      }
+    </div>
+  }
 </div>

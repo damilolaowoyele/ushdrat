@@ -1,18 +1,422 @@
-<div class="space-y-6">
-  <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+<div class="space-y-6 max-w-6xl mx-auto">
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
     <div>
-      <h1 class="text-2xl font-bold text-white tracking-tight">Database Import</h1>
-      <p class="text-xs text-slate-400 mt-1">Connect to PostgreSQL, MySQL, and SQLite instances.</p>
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2">
+        <nz-icon nzType="database" class="text-purple-600" />
+        External Database Import
+      </h1>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+        Connect to external relational databases (PostgreSQL, MySQL, SQLite), inspect tables, and extract Parquet snapshots.
+      </p>
     </div>
-    <nz-tag class="!bg-indigo-950/60 !border-indigo-800/60 !text-indigo-300 text-xs py-1 px-3 rounded-lg">POST /hub_api/post_db</nz-tag>
+    <button
+      nz-button
+      nzType="primary"
+      (click)="openNewConnectionModal()"
+      class="rounded-lg bg-purple-600 hover:bg-purple-500 border-none"
+    >
+      <nz-icon nzType="plus" /> New Connection
+    </button>
   </div>
-  <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl p-8 text-center">
-    <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl mx-auto mb-3">
-      <span nz-icon nzType="database"></span>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Left Column: Connection & Table Selection -->
+    <div class="space-y-6">
+      <!-- Select Connection Card -->
+      <nz-card nzTitle="1. Select Database Connection" [nzExtra]="connExtra" nzBordered="false" class="shadow-sm rounded-xl">
+        <ng-template #connExtra>
+          <span class="text-xs text-gray-400">{{ connections().length }} saved</span>
+        </ng-template>
+
+        @if (loadingConnections()) {
+          <div class="py-8 text-center"><nz-spin></nz-spin></div>
+        } @else if (connections().length === 0) {
+          <nz-empty
+            nzNotFoundImage="simple"
+            nzNotFoundContent="No saved connections yet."
+          >
+            <button
+              nz-button
+              nzType="primary"
+              nzSize="small"
+              (click)="openNewConnectionModal()"
+              class="mt-2 rounded"
+            >
+              Add Connection
+            </button>
+          </nz-empty>
+        } @else {
+          <div class="space-y-2">
+            @for (conn of connections(); track conn.id) {
+              <div
+                (click)="onSelectConnection(conn.id)"
+                class="p-3 border rounded-xl cursor-pointer transition-all flex items-center justify-between"
+                [class.border-purple-600]="selectedConnectionId() === conn.id"
+                [class.bg-purple-50]="selectedConnectionId() === conn.id"
+                [class.dark:bg-purple-950/30]="selectedConnectionId() === conn.id"
+                [class.border-gray-200]="selectedConnectionId() !== conn.id"
+                [class.dark:border-gray-800]="selectedConnectionId() !== conn.id"
+              >
+                <div>
+                  <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-0">
+                    {{ conn.name }}
+                  </h4>
+                  <p class="text-xs text-gray-500 mb-0">
+                    {{ conn.host }}:{{ conn.port }}/{{ conn.database }}
+                  </p>
+                </div>
+                <nz-tag nzColor="purple">{{ getDbTypeName(conn.db_type) }}</nz-tag>
+              </div>
+            }
+          </div>
+        }
+      </nz-card>
+
+      <!-- Tables List Card -->
+      @if (selectedConnectionId()) {
+        <nz-card nzTitle="2. Select Table" nzBordered="false" class="shadow-sm rounded-xl">
+          @if (loadingTables()) {
+            <div class="py-8 text-center"><nz-spin></nz-spin></div>
+          } @else if (tables().length === 0) {
+            <nz-empty nzNotFoundImage="simple" nzNotFoundContent="No tables found in database."></nz-empty>
+          } @else {
+            <div class="space-y-1 max-h-72 overflow-y-auto pr-1">
+              @for (tbl of tables(); track tbl) {
+                <div
+                  (click)="onSelectTable(tbl)"
+                  class="px-3 py-2 rounded-lg cursor-pointer text-sm font-mono transition-colors flex items-center justify-between"
+                  [class.bg-purple-600]="selectedTable() === tbl"
+                  [class.text-white]="selectedTable() === tbl"
+                  [class.hover:bg-gray-100]="selectedTable() !== tbl"
+                  [class.dark:hover:bg-gray-800]="selectedTable() !== tbl"
+                  [class.text-gray-800]="selectedTable() !== tbl"
+                  [class.dark:text-gray-200]="selectedTable() !== tbl"
+                >
+                  <span>{{ tbl }}</span>
+                  <nz-icon nzType="right" class="text-xs opacity-60" />
+                </div>
+              }
+            </div>
+          }
+        </nz-card>
+      }
     </div>
-    <h3 class="text-base font-bold text-white">Relational Database Ingestion</h3>
-    <p class="text-xs text-slate-400 max-w-md mx-auto mt-1">
-      Direct table extract and transformation into harmonized datasets.
-    </p>
-  </nz-card>
+
+    <!-- Right Column: Schema Introspection & Publish Form -->
+    <div class="lg:col-span-2 space-y-6">
+      @if (!selectedConnectionId()) {
+        <nz-card nzBordered="false" class="shadow-sm rounded-xl py-12 text-center">
+          <nz-icon nzType="database" class="text-5xl text-gray-300 dark:text-gray-700 mb-3" />
+          <h3 class="text-base font-semibold text-gray-700 dark:text-gray-300">
+            Select a Database Connection to begin
+          </h3>
+          <p class="text-sm text-gray-500 max-w-md mx-auto mt-1">
+            Choose an existing connection from the left panel or create a new PostgreSQL, MySQL, or SQLite connection.
+          </p>
+        </nz-card>
+      } @else if (!selectedTable()) {
+        <nz-card nzBordered="false" class="shadow-sm rounded-xl py-12 text-center">
+          <nz-icon nzType="table" class="text-5xl text-purple-300 dark:text-purple-700 mb-3" />
+          <h3 class="text-base font-semibold text-gray-700 dark:text-gray-300">
+            Choose a Table
+          </h3>
+          <p class="text-sm text-gray-500 max-w-md mx-auto mt-1">
+            Select one of the tables discovered in your database to inspect its schema and configure the dataset snapshot.
+          </p>
+        </nz-card>
+      } @else {
+        <!-- Schema Preview Card -->
+        <nz-card nzTitle="3. Introspected Schema" [nzExtra]="schemaExtra" nzBordered="false" class="shadow-sm rounded-xl">
+          <ng-template #schemaExtra>
+            <nz-tag nzColor="blue">{{ tableColumns().length }} Columns</nz-tag>
+          </ng-template>
+
+          @if (loadingColumns()) {
+            <div class="py-6 text-center"><nz-spin></nz-spin></div>
+          } @else {
+            <nz-table
+              #colsTable
+              [nzData]="tableColumns()"
+              [nzFrontPagination]="false"
+              [nzShowPagination]="false"
+              nzSize="small"
+              class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden max-h-60 overflow-y-auto"
+            >
+              <thead>
+                <tr>
+                  <th>Column Name</th>
+                  <th>SQL Data Type</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (col of colsTable.data; track col.name) {
+                  <tr>
+                    <td class="font-mono text-xs font-semibold text-gray-800 dark:text-gray-200">
+                      {{ col.name }}
+                    </td>
+                    <td>
+                      <nz-tag nzColor="geekblue">{{ col.type }}</nz-tag>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </nz-table>
+          }
+        </nz-card>
+
+        <!-- Publish Dataset Form Card -->
+        <nz-card nzTitle="4. Dataset Metadata & Snapshot" nzBordered="false" class="shadow-sm rounded-xl">
+          @if (submitError()) {
+            <nz-alert
+              nzType="error"
+              nzShowIcon
+              [nzMessage]="submitError()!"
+              class="rounded-lg mb-4"
+            ></nz-alert>
+          }
+
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Name -->
+              <div class="space-y-1">
+                <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+                  Dataset Name <span class="text-red-500">*</span>
+                </label>
+                <input
+                  nz-input
+                  placeholder="Dataset Name"
+                  [(ngModel)]="datasetName"
+                  class="rounded-lg"
+                />
+              </div>
+
+              <!-- Category -->
+              <div class="space-y-1">
+                <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+                  Category <span class="text-red-500">*</span>
+                </label>
+                <nz-select
+                  [(ngModel)]="selectedCategoryId"
+                  nzPlaceHolder="Select category"
+                  class="w-full"
+                >
+                  @for (cat of categories(); track cat.id) {
+                    <nz-option [nzValue]="cat.id" [nzLabel]="cat.name"></nz-option>
+                  }
+                </nz-select>
+              </div>
+
+              <!-- Folder -->
+              <div class="space-y-1">
+                <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+                  Folder Category
+                </label>
+                <nz-select
+                  [(ngModel)]="selectedFolderId"
+                  nzPlaceHolder="Select folder category"
+                  nzAllowClear
+                  class="w-full"
+                >
+                  @for (fc of folderCategories(); track fc.id) {
+                    <nz-option [nzValue]="fc.id" [nzLabel]="fc.name"></nz-option>
+                  }
+                </nz-select>
+              </div>
+
+              <!-- Public Toggle -->
+              <div class="space-y-1">
+                <label class="text-xs font-semibold text-gray-700 dark:text-gray-300 block">
+                  Visibility
+                </label>
+                <div class="flex items-center gap-3 pt-2">
+                  <nz-switch [(ngModel)]="isPublic"></nz-switch>
+                  <span class="text-xs text-gray-600 dark:text-gray-400">
+                    {{ isPublic ? 'Public Repository' : 'Private Workspace' }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div class="space-y-1 sm:col-span-2">
+                <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+                  Description
+                </label>
+                <textarea
+                  nz-input
+                  rows="2"
+                  placeholder="Context and details regarding this database table snapshot..."
+                  [(ngModel)]="datasetDescription"
+                  class="rounded-lg"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-gray-100 dark:border-gray-800 flex justify-end">
+              <button
+                nz-button
+                nzType="primary"
+                [nzLoading]="isSubmitting()"
+                (click)="publishDataset()"
+                class="rounded-lg bg-purple-600 hover:bg-purple-500 border-none px-6"
+              >
+                <nz-icon nzType="cloud-upload" /> Import Table Snapshot
+              </button>
+            </div>
+          </div>
+        </nz-card>
+      }
+    </div>
+  </div>
+
+  <!-- New Database Connection Modal -->
+  <nz-modal
+    [nzVisible]="isNewConnModalVisible()"
+    nzTitle="Create New Database Connection"
+    (nzOnCancel)="closeNewConnectionModal()"
+    [nzFooter]="modalFooter"
+    [nzWidth]="640"
+  >
+    <ng-container *nzModalContent>
+      <div class="space-y-4">
+        @if (testConnectionResult()) {
+          @if (testConnectionResult()!.connected) {
+            <nz-alert
+              nzType="success"
+              nzShowIcon
+              nzMessage="Connection Succeeded! Successfully contacted database server."
+              class="rounded-lg"
+            ></nz-alert>
+          } @else {
+            <nz-alert
+              nzType="error"
+              nzShowIcon
+              [nzMessage]="testConnectionResult()!.message || 'Connection test failed. Check host and credentials.'"
+              class="rounded-lg"
+            ></nz-alert>
+          }
+        }
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Connection Name -->
+          <div class="space-y-1 sm:col-span-2">
+            <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+              Connection Name <span class="text-red-500">*</span>
+            </label>
+            <input
+              nz-input
+              placeholder="e.g. Production PostgreSQL DB"
+              [(ngModel)]="newConnName"
+              class="rounded-lg"
+            />
+          </div>
+
+          <!-- DB Type -->
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+              Database Engine
+            </label>
+            <nz-select
+              [ngModel]="newConnDbType"
+              (ngModelChange)="onDbTypeChange($event)"
+              class="w-full"
+            >
+              <nz-option [nzValue]="3" nzLabel="PostgreSQL"></nz-option>
+              <nz-option [nzValue]="4" nzLabel="MySQL"></nz-option>
+              <nz-option [nzValue]="5" nzLabel="SQLite"></nz-option>
+            </nz-select>
+          </div>
+
+          <!-- Database Name -->
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+              Database Name <span class="text-red-500">*</span>
+            </label>
+            <input
+              nz-input
+              placeholder="e.g. health_registry"
+              [(ngModel)]="newConnDatabase"
+              class="rounded-lg"
+            />
+          </div>
+
+          @if (newConnDbType !== 5) {
+            <!-- Host -->
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">Host</label>
+              <input
+                nz-input
+                placeholder="localhost"
+                [(ngModel)]="newConnHost"
+                class="rounded-lg"
+              />
+            </div>
+
+            <!-- Port -->
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">Port</label>
+              <nz-input-number
+                [(ngModel)]="newConnPort"
+                [nzMin]="1"
+                [nzMax]="65535"
+                class="w-full"
+              ></nz-input-number>
+            </div>
+
+            <!-- Username -->
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">Username</label>
+              <input
+                nz-input
+                placeholder="postgres"
+                [(ngModel)]="newConnUsername"
+                class="rounded-lg"
+              />
+            </div>
+
+            <!-- Password -->
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">Password</label>
+              <input
+                nz-input
+                type="password"
+                placeholder="••••••••"
+                [(ngModel)]="newConnPassword"
+                class="rounded-lg"
+              />
+            </div>
+          }
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-template #modalFooter>
+      <div class="flex items-center justify-between w-full">
+        <button
+          nz-button
+          nzType="default"
+          [nzLoading]="isTestingConnection()"
+          (click)="testConnection()"
+          class="rounded-lg"
+        >
+          <nz-icon nzType="sync" /> Test Connection
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button nz-button nzType="default" (click)="closeNewConnectionModal()" class="rounded-lg">
+            Cancel
+          </button>
+          <button
+            nz-button
+            nzType="primary"
+            [nzLoading]="isSavingConnection()"
+            (click)="saveConnection()"
+            class="rounded-lg bg-purple-600 hover:bg-purple-500 border-none"
+          >
+            Save Connection
+          </button>
+        </div>
+      </div>
+    </ng-template>
+  </nz-modal>
 </div>

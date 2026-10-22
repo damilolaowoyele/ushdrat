@@ -1,18 +1,290 @@
-<div class="space-y-6">
-  <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+<div class="space-y-6 max-w-5xl mx-auto">
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
     <div>
-      <h1 class="text-2xl font-bold text-white tracking-tight">File Ingest Wizard</h1>
-      <p class="text-xs text-slate-400 mt-1">Upload CSV, Excel, Parquet, SAS, SPSS, or Stata dataset files.</p>
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2">
+        <nz-icon nzType="cloud-upload" class="text-blue-600" />
+        File Upload Ingestion Wizard
+      </h1>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+        Upload flat files, extract schemas, configure metadata, and publish high-performance Parquet datasets.
+      </p>
     </div>
-    <nz-tag class="!bg-indigo-950/60 !border-indigo-800/60 !text-indigo-300 text-xs py-1 px-3 rounded-lg">POST /hub_api/upload</nz-tag>
   </div>
-  <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl p-8 text-center">
-    <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl mx-auto mb-3">
-      <span nz-icon nzType="cloud-upload"></span>
-    </div>
-    <h3 class="text-base font-bold text-white">Multi-format File Pipeline</h3>
-    <p class="text-xs text-slate-400 max-w-md mx-auto mt-1">
-      Supports schema auto-detection and asynchronous chunk parsing.
-    </p>
+
+  <!-- Steps Header -->
+  <nz-card nzBordered="false" class="shadow-sm rounded-xl">
+    <nz-steps [nzCurrent]="currentStep()">
+      <nz-step nzTitle="Select & Stage File" nzDescription="Upload & inspect file"></nz-step>
+      <nz-step nzTitle="Inspect & Refine Schema" nzDescription="Review columns & data types"></nz-step>
+      <nz-step nzTitle="Metadata & Publish" nzDescription="Configure & finalize dataset"></nz-step>
+    </nz-steps>
   </nz-card>
+
+  <!-- Step 0: Upload & Stage -->
+  @if (currentStep() === 0) {
+    <nz-card nzBordered="false" class="shadow-sm rounded-xl">
+      <div class="space-y-6">
+        @if (stagingError()) {
+          <nz-alert
+            nzType="error"
+            nzShowIcon
+            [nzMessage]="stagingError()!"
+            class="rounded-lg mb-4"
+          ></nz-alert>
+        }
+
+        <div class="border-2 border-dashed border-gray-300 dark:border-gray-700 hover:border-blue-500 rounded-xl p-8 text-center bg-gray-50 dark:bg-gray-800/40 transition-colors">
+          <nz-icon nzType="inbox" class="text-5xl text-blue-500 mb-3" />
+          <h3 class="text-base font-semibold text-gray-800 dark:text-gray-200">
+            Click or drag file to this area to stage
+          </h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+            Supported formats: CSV, Excel (.xls, .xlsx), JSON, Parquet, SAS (.sas7bdat), Stata (.dta), SPSS (.sav), TSV
+          </p>
+
+          <div class="mt-6">
+            <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 border border-blue-600 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 font-medium rounded-lg text-sm transition-colors">
+              <nz-icon nzType="upload" />
+              Browse Computer
+              <input
+                type="file"
+                class="hidden"
+                [attr.accept]="acceptedExtensions"
+                (change)="onFileSelected($event)"
+              />
+            </label>
+          </div>
+        </div>
+
+        @if (selectedFile()) {
+          <div class="flex items-center justify-between p-4 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/50 rounded-xl">
+            <div class="flex items-center gap-3">
+              <nz-icon nzType="file-text" class="text-2xl text-blue-600" />
+              <div>
+                <p class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-0">
+                  {{ selectedFile()!.name }}
+                </p>
+                <p class="text-xs text-gray-500 mb-0">
+                  {{ (selectedFile()!.size / 1024).toFixed(1) }} KB
+                </p>
+              </div>
+            </div>
+            <button
+              nz-button
+              nzType="primary"
+              [nzLoading]="isStaging()"
+              (click)="stageSelectedFile()"
+              class="rounded-lg"
+            >
+              Stage & Inspect Schema
+              <nz-icon nzType="arrow-right" />
+            </button>
+          </div>
+        }
+      </div>
+    </nz-card>
+  }
+
+  <!-- Step 1: Inspect & Refine Schema -->
+  @if (currentStep() === 1) {
+    <nz-card nzBordered="false" class="shadow-sm rounded-xl">
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 bg-gray-50 dark:bg-gray-800/40 rounded-xl">
+          <div>
+            <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100 mb-1">
+              Inferred Column Schema
+            </h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mb-0">
+              DuckDB detected <strong>{{ columns().length }}</strong> columns and <strong>{{ rowCount() }}</strong> rows.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <nz-tag nzColor="blue">{{ columns().length }} Columns</nz-tag>
+            <nz-tag nzColor="green">{{ rowCount() }} Rows</nz-tag>
+          </div>
+        </div>
+
+        <nz-table
+          #colTable
+          [nzData]="columns()"
+          [nzFrontPagination]="false"
+          [nzShowPagination]="false"
+          nzSize="small"
+          class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden"
+        >
+          <thead>
+            <tr>
+              <th nzWidth="30%">Column Name</th>
+              <th nzWidth="25%">Inferred Data Type</th>
+              <th nzWidth="45%">Description (Editable)</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (col of colTable.data; track col.name; let i = $index) {
+              <tr>
+                <td class="font-mono text-xs font-semibold text-gray-800 dark:text-gray-200">
+                  {{ col.name }}
+                </td>
+                <td>
+                  <nz-tag nzColor="geekblue">{{ col.data_type }}</nz-tag>
+                </td>
+                <td>
+                  <input
+                    nz-input
+                    placeholder="Enter description..."
+                    [ngModel]="col.description"
+                    (ngModelChange)="updateColumnDescription(i, $event)"
+                    class="text-xs rounded"
+                  />
+                </td>
+              </tr>
+            }
+          </tbody>
+        </nz-table>
+
+        <div class="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-800">
+          <button nz-button nzType="default" (click)="goToStep(0)" class="rounded-lg">
+            <nz-icon nzType="arrow-left" /> Back to File Selection
+          </button>
+          <button nz-button nzType="primary" (click)="goToStep(2)" class="rounded-lg">
+            Configure Metadata & Publish <nz-icon nzType="arrow-right" />
+          </button>
+        </div>
+      </div>
+    </nz-card>
+  }
+
+  <!-- Step 2: Metadata & Publish -->
+  @if (currentStep() === 2) {
+    <nz-card nzBordered="false" class="shadow-sm rounded-xl">
+      <div class="space-y-6">
+        @if (submitError()) {
+          <nz-alert
+            nzType="error"
+            nzShowIcon
+            [nzMessage]="submitError()!"
+            class="rounded-lg mb-4"
+          ></nz-alert>
+        }
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Name -->
+          <div class="space-y-1">
+            <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">
+              Dataset Name <span class="text-red-500">*</span>
+            </label>
+            <input
+              nz-input
+              placeholder="e.g. Health Facility Monthly Survey"
+              [(ngModel)]="datasetName"
+              class="rounded-lg"
+            />
+          </div>
+
+          <!-- Category -->
+          <div class="space-y-1">
+            <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">
+              Category <span class="text-red-500">*</span>
+            </label>
+            <nz-select
+              [(ngModel)]="selectedCategoryId"
+              nzPlaceHolder="Select dataset category"
+              class="w-full"
+            >
+              @for (cat of categories(); track cat.id) {
+                <nz-option [nzValue]="cat.id" [nzLabel]="cat.name"></nz-option>
+              }
+            </nz-select>
+          </div>
+
+          <!-- Folder Category -->
+          <div class="space-y-1">
+            <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">
+              Folder Group
+            </label>
+            <nz-select
+              [(ngModel)]="selectedFolderId"
+              nzPlaceHolder="Select optional folder category"
+              nzAllowClear
+              class="w-full"
+            >
+              @for (fc of folderCategories(); track fc.id) {
+                <nz-option [nzValue]="fc.id" [nzLabel]="fc.name"></nz-option>
+              }
+            </nz-select>
+          </div>
+
+          <!-- Version Code -->
+          <div class="space-y-1">
+            <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">
+              Initial Version Code
+            </label>
+            <input
+              nz-input
+              placeholder="v1"
+              [(ngModel)]="versionCode"
+              class="rounded-lg"
+            />
+          </div>
+
+          <!-- Source -->
+          <div class="space-y-1">
+            <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">
+              Data Source / Attribution
+            </label>
+            <input
+              nz-input
+              placeholder="e.g. National HMIS Survey 2024"
+              [(ngModel)]="source"
+              class="rounded-lg"
+            />
+          </div>
+
+          <!-- Visibility Toggle -->
+          <div class="space-y-1">
+            <label class="text-sm font-semibold text-gray-700 dark:text-gray-300 block">
+              Visibility
+            </label>
+            <div class="flex items-center gap-3 pt-2">
+              <nz-switch [(ngModel)]="isPublic"></nz-switch>
+              <span class="text-sm text-gray-600 dark:text-gray-400">
+                {{ isPublic ? 'Public (Visible in public repository)' : 'Private (Restricted to workspace members)' }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="space-y-1 md:col-span-2">
+            <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">
+              Description
+            </label>
+            <textarea
+              nz-input
+              rows="3"
+              placeholder="Brief context and metadata regarding this dataset..."
+              [(ngModel)]="datasetDescription"
+              class="rounded-lg"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center justify-between pt-6 border-t border-gray-100 dark:border-gray-800">
+          <button nz-button nzType="default" (click)="goToStep(1)" class="rounded-lg">
+            <nz-icon nzType="arrow-left" /> Back to Schema Refinement
+          </button>
+          <button
+            nz-button
+            nzType="primary"
+            [nzLoading]="isSubmitting()"
+            (click)="submitDataset()"
+            class="rounded-lg bg-emerald-600 hover:bg-emerald-500 border-none px-6"
+          >
+            <nz-icon nzType="check-circle" /> Publish Dataset
+          </button>
+        </div>
+      </div>
+    </nz-card>
+  }
 </div>

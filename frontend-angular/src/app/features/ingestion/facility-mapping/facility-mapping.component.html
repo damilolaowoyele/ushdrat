@@ -1,18 +1,235 @@
-<div class="space-y-6">
-  <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+<div class="space-y-6 max-w-6xl mx-auto">
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
     <div>
-      <h1 class="text-2xl font-bold text-white tracking-tight">Facility Mapping</h1>
-      <p class="text-xs text-slate-400 mt-1">Excel and CSV organisation unit code cross-referencing and mapping.</p>
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2">
+        <nz-icon nzType="apartment" class="text-emerald-600" />
+        Master Facility Mappings
+      </h1>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+        Maintain national and regional Master Facility Lists (MFL) used to standardize facility hierarchies across reporting files.
+      </p>
     </div>
-    <nz-tag class="!bg-indigo-950/60 !border-indigo-800/60 !text-indigo-300 text-xs py-1 px-3 rounded-lg">/metadata/mappings</nz-tag>
+    <button
+      nz-button
+      nzType="primary"
+      (click)="openUploadModal()"
+      class="rounded-lg bg-emerald-600 hover:bg-emerald-500 border-none"
+    >
+      <nz-icon nzType="cloud-upload" /> Upload New Mapping
+    </button>
   </div>
-  <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl p-8 text-center">
-    <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl mx-auto mb-3">
-      <span nz-icon nzType="apartment"></span>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Left Column: Mappings List -->
+    <div class="lg:col-span-2 space-y-4">
+      <nz-card nzTitle="Available Facility Mappings" [nzExtra]="countExtra" nzBordered="false" class="shadow-sm rounded-xl">
+        <ng-template #countExtra>
+          <span class="text-xs text-gray-400">{{ mappings().length }} registries</span>
+        </ng-template>
+
+        @if (loading()) {
+          <div class="py-12 text-center"><nz-spin></nz-spin></div>
+        } @else if (mappings().length === 0) {
+          <nz-empty
+            nzNotFoundImage="simple"
+            nzNotFoundContent="No Master Facility Mappings found."
+          >
+            <button
+              nz-button
+              nzType="primary"
+              nzSize="small"
+              (click)="openUploadModal()"
+              class="mt-2 rounded"
+            >
+              Upload Mapping
+            </button>
+          </nz-empty>
+        } @else {
+          <nz-table
+            #mapTable
+            [nzData]="mappings()"
+            [nzFrontPagination]="true"
+            [nzPageSize]="10"
+            nzSize="middle"
+            class="rounded-lg overflow-hidden"
+          >
+            <thead>
+              <tr>
+                <th>Registry Name</th>
+                <th>File Reference</th>
+                <th>Columns</th>
+                <th>Uploaded</th>
+                <th class="text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of mapTable.data; track item.id) {
+                <tr
+                  class="cursor-pointer transition-colors"
+                  [class.bg-emerald-50]="selectedMapping()?.id === item.id"
+                  [class.dark:bg-emerald-950/20]="selectedMapping()?.id === item.id"
+                  (click)="selectMapping(item)"
+                >
+                  <td class="font-semibold text-gray-900 dark:text-gray-100">
+                    {{ item.name }}
+                  </td>
+                  <td class="text-xs font-mono text-gray-500">
+                    {{ item.file_name || '—' }}
+                  </td>
+                  <td>
+                    <nz-tag nzColor="blue">
+                      {{ item.column_definitions?.length || 0 }} cols
+                    </nz-tag>
+                  </td>
+                  <td class="text-xs text-gray-400">
+                    {{ item.created_at || '—' }}
+                  </td>
+                  <td class="text-right">
+                    <button
+                      nz-button
+                      nzType="link"
+                      nzSize="small"
+                      (click)="selectMapping(item); $event.stopPropagation()"
+                    >
+                      View Schema
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </nz-table>
+        }
+      </nz-card>
     </div>
-    <h3 class="text-base font-bold text-white">Facility Hierarchy Mapping</h3>
-    <p class="text-xs text-slate-400 max-w-md mx-auto mt-1">
-      Harmonize facility names, master facility list (MFL) IDs, and geographic administrative levels.
-    </p>
-  </nz-card>
+
+    <!-- Right Column: Selected Mapping Column Definitions -->
+    <div class="space-y-4">
+      <nz-card nzTitle="Mapping Column Definitions" [nzExtra]="schemaBadge" nzBordered="false" class="shadow-sm rounded-xl">
+        <ng-template #schemaBadge>
+          @if (selectedMapping()?.column_definitions) {
+            <nz-tag nzColor="emerald">{{ selectedMapping()!.column_definitions!.length }} Definitions</nz-tag>
+          }
+        </ng-template>
+
+        @if (!selectedMapping()) {
+          <div class="py-12 text-center text-gray-400 text-sm">
+            Select a mapping to inspect column definitions.
+          </div>
+        } @else {
+          <div class="space-y-4">
+            <div>
+              <h4 class="text-sm font-bold text-gray-900 dark:text-gray-100 mb-0">
+                {{ selectedMapping()!.name }}
+              </h4>
+              <p class="text-xs text-gray-500 mb-0">
+                File: {{ selectedMapping()!.file_name || 'Uploaded File' }}
+              </p>
+            </div>
+
+            @if (!selectedMapping()!.column_definitions || selectedMapping()!.column_definitions!.length === 0) {
+              <p class="text-xs text-gray-400 italic">No column definitions recorded.</p>
+            } @else {
+              <div class="border border-gray-100 dark:border-gray-800 rounded-lg overflow-hidden max-h-96 overflow-y-auto">
+                <table class="w-full text-xs text-left">
+                  <thead class="bg-gray-50 dark:bg-gray-800 text-gray-500">
+                    <tr>
+                      <th class="p-2">Column</th>
+                      <th class="p-2">Type</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                    @for (col of selectedMapping()!.column_definitions; track col.name) {
+                      <tr>
+                        <td class="p-2 font-mono font-medium text-gray-800 dark:text-gray-200">
+                          {{ col.name }}
+                        </td>
+                        <td class="p-2">
+                          <nz-tag nzColor="default">{{ col.data_type }}</nz-tag>
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            }
+          </div>
+        }
+      </nz-card>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <nz-modal
+    [nzVisible]="isUploadModalVisible()"
+    nzTitle="Upload Master Facility Mapping"
+    (nzOnCancel)="closeUploadModal()"
+    [nzFooter]="uploadFooter"
+  >
+    <ng-container *nzModalContent>
+      <div class="space-y-4">
+        @if (uploadError()) {
+          <nz-alert
+            nzType="error"
+            nzShowIcon
+            [nzMessage]="uploadError()!"
+            class="rounded-lg"
+          ></nz-alert>
+        }
+
+        <div class="space-y-1">
+          <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+            Mapping Name <span class="text-red-500">*</span>
+          </label>
+          <input
+            nz-input
+            placeholder="e.g. National Master Facility Registry 2024"
+            [(ngModel)]="mappingName"
+            class="rounded-lg"
+          />
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+            Excel Sheet Name (Optional)
+          </label>
+          <input
+            nz-input
+            placeholder="e.g. Facilities or Sheet1"
+            [(ngModel)]="sheetName"
+            class="rounded-lg"
+          />
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+            Mapping File (.xlsx, .xls, .csv) <span class="text-red-500">*</span>
+          </label>
+          <input
+            type="file"
+            accept=".xlsx,.xls,.csv"
+            (change)="onFileChange($event)"
+            class="block w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 dark:file:bg-emerald-950/40 dark:file:text-emerald-400 cursor-pointer"
+          />
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-template #uploadFooter>
+      <div class="flex items-center justify-end gap-2">
+        <button nz-button nzType="default" (click)="closeUploadModal()" class="rounded-lg">
+          Cancel
+        </button>
+        <button
+          nz-button
+          nzType="primary"
+          [nzLoading]="isUploading()"
+          (click)="submitMappingUpload()"
+          class="rounded-lg bg-emerald-600 hover:bg-emerald-500 border-none"
+        >
+          Upload Mapping
+        </button>
+      </div>
+    </ng-template>
+  </nz-modal>
 </div>

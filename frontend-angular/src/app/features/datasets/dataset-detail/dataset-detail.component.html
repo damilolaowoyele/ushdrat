@@ -1,0 +1,437 @@
+<div class="space-y-6">
+  <!-- Back Button & Breadcrumb -->
+  <div class="flex items-center gap-2 text-xs text-slate-400">
+    <a routerLink="/datasets" class="hover:text-indigo-400 transition-colors flex items-center gap-1">
+      <span nz-icon nzType="arrow-left"></span>
+      <span>Catalog</span>
+    </a>
+    <span>/</span>
+    <span class="text-slate-300 font-mono">{{ slug() }}</span>
+  </div>
+
+  <!-- Loading State -->
+  @if (loading()) {
+    <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl p-8">
+      <nz-skeleton [nzActive]="true" [nzParagraph]="{ rows: 4 }"></nz-skeleton>
+    </nz-card>
+  } @else if (error()) {
+    <nz-alert
+      nzType="error"
+      nzCloseable
+      (nzOnClose)="error.set(null)"
+      [nzMessage]="error()!"
+      nzShowIcon
+      class="!bg-rose-950/40 !border-rose-800/60 !rounded-xl">
+    </nz-alert>
+  } @else if (dataset()) {
+    <!-- Dataset Header Banner -->
+    <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-3 flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-3">
+            <h1 class="text-2xl font-extrabold text-white tracking-tight truncate">
+              {{ dataset()!.name }}
+            </h1>
+            <nz-tag
+              [class]="dataset()!.is_public ? '!bg-emerald-950/80 !border-emerald-800/80 !text-emerald-300' : '!bg-slate-800 !border-slate-700 !text-slate-400'"
+              class="text-xs py-0.5 px-2.5 rounded-full font-medium">
+              {{ dataset()!.is_public ? 'Public' : 'Private' }}
+            </nz-tag>
+            @if (dataset()!.category) {
+              <nz-tag class="!bg-indigo-950/60 !border-indigo-800/60 !text-indigo-300 text-xs py-0.5 px-2.5 rounded-full">
+                {{ dataset()!.category }}
+              </nz-tag>
+            }
+          </div>
+
+          <p class="text-xs text-slate-400 max-w-3xl leading-relaxed">
+            {{ dataset()!.description || 'No description entered for this dataset.' }}
+          </p>
+
+          <!-- Tags & Metadata Footer -->
+          <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 pt-1">
+            <span class="flex items-center gap-1.5">
+              <span nz-icon nzType="user" class="text-slate-400"></span>
+              <span class="text-slate-300 font-medium">
+                {{ dataset()!.user.firstName || dataset()!.user.username || 'Repository User' }}
+              </span>
+            </span>
+            <span>•</span>
+            <span>Created {{ dataset()!.created_at | date: 'mediumDate' }}</span>
+            <span>•</span>
+            <span class="font-mono text-slate-400">{{ dataset()!.columns.length }} Columns</span>
+            @if (dataset()!.tags && dataset()!.tags.length > 0) {
+              <span>•</span>
+              <div class="flex flex-wrap items-center gap-1">
+                @for (tag of dataset()!.tags; track tag) {
+                  <span class="bg-slate-800/60 border border-slate-700/60 text-slate-300 text-[10px] py-0.5 px-2 rounded-md">
+                    #{{ tag }}
+                  </span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <!-- Version Selector Dropdown -->
+          <div class="flex items-center gap-2 bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-1.5">
+            <span class="text-xs text-slate-400 font-medium">Version:</span>
+            <nz-select
+              [ngModel]="selectedVersion()"
+              (ngModelChange)="onVersionChange($event)"
+              class="min-w-[90px] custom-dark-select">
+              @for (ver of dataset()!.versions; track ver.id) {
+                <nz-option [nzValue]="ver.version_code" [nzLabel]="ver.version_code"></nz-option>
+              }
+            </nz-select>
+          </div>
+
+          <!-- Upload New Version Button -->
+          <button
+            nz-button
+            (click)="openUploadVersionModal()"
+            class="!bg-slate-800 hover:!bg-slate-700 !border-slate-700 !text-slate-200 !rounded-xl !h-10 !px-3.5 text-xs flex items-center gap-1.5">
+            <span nz-icon nzType="upload"></span>
+            <span>New Version</span>
+          </button>
+
+          <!-- Share Button -->
+          <button
+            nz-button
+            (click)="openShareModal()"
+            class="!bg-slate-800 hover:!bg-slate-700 !border-slate-700 !text-slate-200 !rounded-xl !h-10 !px-3.5 text-xs flex items-center gap-1.5">
+            <span nz-icon nzType="share-alt"></span>
+            <span>Share</span>
+          </button>
+
+          <!-- Visualize Button -->
+          <a
+            nz-button
+            routerLink="/analytics/charts"
+            class="!bg-indigo-600 hover:!bg-indigo-500 !border-none !text-white !font-semibold !rounded-xl !h-10 !px-4 shadow-lg shadow-indigo-600/30 text-xs flex items-center gap-2">
+            <span nz-icon nzType="bar-chart"></span>
+            <span>Visualize</span>
+          </a>
+        </div>
+      </div>
+    </nz-card>
+
+    <!-- Tabbed Explorer Canvas -->
+    <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl overflow-hidden">
+      <nz-tabs class="custom-dark-tabs" [nzAnimated]="false">
+        <!-- TAB 1: Data Explorer Grid -->
+        <nz-tab nzTitle="Data Explorer Grid">
+          <div class="p-4 space-y-4">
+            <!-- Filter Bar & Options Toolbar -->
+            <div class="bg-slate-950/80 border border-slate-800/80 rounded-2xl p-4 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <span nz-icon nzType="filter" class="text-indigo-400"></span>
+                  <span class="text-xs font-bold text-white uppercase tracking-wider">Dynamic Filters</span>
+                  @if (activeFilters.length > 0) {
+                    <nz-tag class="!bg-indigo-950 !border-indigo-800 !text-indigo-300 text-[10px] py-0 px-2 rounded-full font-mono">
+                      {{ activeFilters.length }} Active
+                    </nz-tag>
+                  }
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <!-- Shuffle Toggle -->
+                  <div class="flex items-center gap-2 text-xs text-slate-300">
+                    <span>Shuffle</span>
+                    <nz-switch [(ngModel)]="shuffle" (ngModelChange)="applyFilters()" nzSize="small"></nz-switch>
+                  </div>
+
+                  <!-- Page Size Selector -->
+                  <div class="flex items-center gap-2 text-xs text-slate-400 font-medium">
+                    <span>Page Size:</span>
+                    <nz-select
+                      [(ngModel)]="pageSize"
+                      (ngModelChange)="onPageSizeChange($event)"
+                      class="w-20 custom-dark-select">
+                      <nz-option [nzValue]="10" nzLabel="10"></nz-option>
+                      <nz-option [nzValue]="20" nzLabel="20"></nz-option>
+                      <nz-option [nzValue]="50" nzLabel="50"></nz-option>
+                      <nz-option [nzValue]="100" nzLabel="100"></nz-option>
+                    </nz-select>
+                  </div>
+
+                  <button
+                    nz-button
+                    nzSize="small"
+                    (click)="addFilterRow()"
+                    class="!bg-indigo-600/20 hover:!bg-indigo-600/30 !border-indigo-500/30 !text-indigo-300 !rounded-lg text-xs flex items-center gap-1">
+                    <span nz-icon nzType="plus"></span>
+                    <span>Add Filter</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Active Filter Rows -->
+              @if (activeFilters.length > 0) {
+                <div class="space-y-2 pt-2 border-t border-slate-800">
+                  @for (row of activeFilters; track $index) {
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-slate-900/80 p-2 rounded-xl border border-slate-800">
+                      <!-- Column Field -->
+                      <div class="sm:col-span-4">
+                        <nz-select
+                          [(ngModel)]="row.field"
+                          [nzPlaceHolder]="'Select Column'"
+                          class="w-full custom-dark-select">
+                          @for (col of dataset()!.columns; track col.name) {
+                            <nz-option [nzValue]="col.name" [nzLabel]="col.name"></nz-option>
+                          }
+                        </nz-select>
+                      </div>
+
+                      <!-- Operator -->
+                      <div class="sm:col-span-2">
+                        <nz-select [(ngModel)]="row.op" class="w-full custom-dark-select">
+                          @for (op of availableFilterOps; track op) {
+                            <nz-option [nzValue]="op" [nzLabel]="op"></nz-option>
+                          }
+                        </nz-select>
+                      </div>
+
+                      <!-- Filter Value -->
+                      <div class="sm:col-span-5">
+                        <input
+                          nz-input
+                          type="text"
+                          placeholder="Filter criteria value..."
+                          [(ngModel)]="row.value"
+                          (keyup.enter)="applyFilters()"
+                          class="!bg-slate-950 !border-slate-800 !text-white !rounded-xl !h-8 text-xs" />
+                      </div>
+
+                      <!-- Remove Filter -->
+                      <div class="sm:col-span-1 text-right">
+                        <button
+                          nz-button
+                          nzType="text"
+                          nzDanger
+                          (click)="removeFilterRow($index)"
+                          class="!p-1 !h-auto">
+                          <span nz-icon nzType="close-circle"></span>
+                        </button>
+                      </div>
+                    </div>
+                  }
+
+                  <div class="flex items-center justify-end gap-2 pt-2">
+                    <button
+                      nz-button
+                      nzSize="small"
+                      (click)="clearFilters()"
+                      class="!bg-slate-800 !border-slate-700 !text-slate-300 !rounded-lg text-xs">
+                      Clear Filters
+                    </button>
+                    <button
+                      nz-button
+                      nzSize="small"
+                      (click)="applyFilters()"
+                      class="!bg-indigo-600 hover:!bg-indigo-500 !border-none !text-white !rounded-lg text-xs font-semibold px-4">
+                      Apply Filters
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+
+            <!-- Tabular Data Grid -->
+            <div class="overflow-x-auto rounded-xl border border-slate-800/80">
+              <nz-table
+                #gridTable
+                [nzData]="gridData()"
+                [nzLoading]="gridLoading()"
+                [nzFrontPagination]="false"
+                [nzTotal]="totalRows()"
+                [nzPageIndex]="pageIndex"
+                [nzPageSize]="pageSize"
+                (nzPageIndexChange)="onPageChange($event)"
+                class="custom-dark-table">
+                <thead>
+                  <tr>
+                    @for (col of gridColumns(); track col) {
+                      <th class="!bg-slate-950 !text-slate-300 text-xs font-semibold uppercase tracking-wider whitespace-nowrap">
+                        {{ col }}
+                      </th>
+                    }
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (dataRow of gridTable.data; track $index) {
+                    <tr class="hover:!bg-slate-800/50">
+                      @for (col of gridColumns(); track col) {
+                        <td class="text-xs text-slate-300 whitespace-nowrap font-mono">
+                          {{ dataRow[col] }}
+                        </td>
+                      }
+                    </tr>
+                  }
+                </tbody>
+              </nz-table>
+            </div>
+          </div>
+        </nz-tab>
+
+        <!-- TAB 2: Schema & Columns -->
+        <nz-tab nzTitle="Schema & Columns">
+          <div class="p-4 space-y-4">
+            <div class="overflow-x-auto rounded-xl border border-slate-800/80">
+              <nz-table #schemaTable [nzData]="dataset()!.columns" [nzShowPagination]="false" class="custom-dark-table">
+                <thead>
+                  <tr>
+                    <th class="!bg-slate-950 !text-slate-300 text-xs font-semibold">Column Name</th>
+                    <th class="!bg-slate-950 !text-slate-300 text-xs font-semibold">Data Type</th>
+                    <th class="!bg-slate-950 !text-slate-300 text-xs font-semibold">Description</th>
+                    <th class="!bg-slate-950 !text-slate-300 text-xs font-semibold">Role</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (col of schemaTable.data; track col.name) {
+                    <tr class="hover:!bg-slate-800/50">
+                      <td class="text-xs font-bold text-indigo-400 font-mono">{{ col.name }}</td>
+                      <td>
+                        <nz-tag class="!bg-slate-800 !border-slate-700 !text-slate-300 text-[10px] py-0.5 px-2 rounded-md font-mono">
+                          {{ col.data_type }}
+                        </nz-tag>
+                      </td>
+                      <td class="text-xs text-slate-400">{{ col.description || '—' }}</td>
+                      <td class="text-xs text-slate-400 capitalize">{{ col.type || 'Dimension' }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </nz-table>
+            </div>
+          </div>
+        </nz-tab>
+
+        <!-- TAB 3: DuckDB Quick Preview -->
+        <nz-tab nzTitle="Quick Preview (10 Rows)">
+          <div class="p-4 space-y-4">
+            @if (dataset()!.preview && dataset()!.preview.length > 0) {
+              <div class="overflow-x-auto rounded-xl border border-slate-800/80">
+                <nz-table #previewTable [nzData]="dataset()!.preview" [nzShowPagination]="false" class="custom-dark-table">
+                  <thead>
+                    <tr>
+                      @for (col of dataset()!.columns; track col.name) {
+                        <th class="!bg-slate-950 !text-slate-300 text-xs font-semibold font-mono whitespace-nowrap">
+                          {{ col.name }}
+                        </th>
+                      }
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (row of previewTable.data; track $index) {
+                      <tr class="hover:!bg-slate-800/50">
+                        @for (col of dataset()!.columns; track col.name) {
+                          <td class="text-xs text-slate-300 whitespace-nowrap font-mono">
+                            {{ row[col.name] }}
+                          </td>
+                        }
+                      </tr>
+                    }
+                  </tbody>
+                </nz-table>
+              </div>
+            } @else {
+              <nz-empty nzNotFoundImage="simple" nzNotFoundContent="No preview records available for this version."></nz-empty>
+            }
+          </div>
+        </nz-tab>
+      </nz-tabs>
+    </nz-card>
+  }
+
+  <!-- Modal: Upload New Version -->
+  <nz-modal
+    [(nzVisible)]="isVersionModalVisible"
+    nzTitle="Upload New Dataset Version"
+    (nzOnCancel)="isVersionModalVisible = false"
+    (nzOnOk)="submitNewVersion()"
+    [nzOkLoading]="versionModalLoading"
+    [nzOkDisabled]="!stagedResult"
+    nzOkText="Publish Version">
+    <ng-container *nzModalContent>
+      <div class="space-y-4 py-2">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Version Code</label>
+          <input
+            nz-input
+            type="text"
+            [(ngModel)]="newVersionCode"
+            placeholder="e.g. v2.0"
+            class="!bg-slate-950 !border-slate-700 !text-white !rounded-xl !h-10 text-xs" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Select Replacement File</label>
+          <input
+            type="file"
+            (change)="onFileSelected($event)"
+            accept=".csv,.xls,.xlsx,.json,.parquet"
+            class="block w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500 cursor-pointer" />
+        </div>
+
+        @if (stagedResult) {
+          <div class="bg-slate-950/90 border border-emerald-800/60 rounded-xl p-3 text-xs text-slate-300 space-y-1">
+            <div class="text-emerald-400 font-semibold flex items-center gap-1.5">
+              <span nz-icon nzType="check-circle"></span>
+              <span>File Staged Successfully</span>
+            </div>
+            <div>Detected Rows: <span class="text-white font-mono font-bold">{{ stagedResult.rows }}</span></div>
+            <div>Columns: <span class="text-white font-mono font-bold">{{ stagedResult.file_schema.length }}</span></div>
+          </div>
+        }
+      </div>
+    </ng-container>
+  </nz-modal>
+
+  <!-- Modal: Share Dataset -->
+  <nz-modal
+    [(nzVisible)]="isShareModalVisible"
+    nzTitle="Share Dataset"
+    (nzOnCancel)="isShareModalVisible = false"
+    (nzOnOk)="submitShare()"
+    [nzOkLoading]="shareModalLoading"
+    nzOkText="Save Sharing Rules">
+    <ng-container *nzModalContent>
+      <div class="space-y-4 py-2">
+        <p class="text-xs text-slate-400">
+          Grant individual users or operational teams access permissions to this dataset.
+        </p>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">User ID (Target User)</label>
+          <input
+            nz-input
+            type="number"
+            placeholder="e.g. 2"
+            [(ngModel)]="shareTargetUserId"
+            class="!bg-slate-950 !border-slate-700 !text-white !rounded-xl !h-10 text-xs" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Team ID (Target Team)</label>
+          <input
+            nz-input
+            type="number"
+            placeholder="e.g. 5"
+            [(ngModel)]="shareTargetTeamId"
+            class="!bg-slate-950 !border-slate-700 !text-white !rounded-xl !h-10 text-xs" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Permission Role</label>
+          <nz-select [(ngModel)]="shareRole" class="w-full custom-dark-select">
+            <nz-option [nzValue]="1" nzLabel="Viewer (Read-only)"></nz-option>
+            <nz-option [nzValue]="2" nzLabel="Editor (Can modify schema)"></nz-option>
+          </nz-select>
+        </div>
+      </div>
+    </ng-container>
+  </nz-modal>
+</div>

@@ -68,6 +68,13 @@ export const routes: Routes = [
             (m) => m.DatasetCatalogComponent
           ),
       },
+      {
+        path: 'datasets/:slug',
+        loadComponent: () =>
+          import('./features/datasets/dataset-detail/dataset-detail.component').then(
+            (m) => m.DatasetDetailComponent
+          ),
+      },
 
       // Ingestion routes
       {

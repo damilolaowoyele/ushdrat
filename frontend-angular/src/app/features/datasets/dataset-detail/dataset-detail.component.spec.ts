@@ -1,0 +1,148 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ActivatedRoute, provideRouter } from '@angular/router';
+import { provideNzIcons } from 'ng-zorro-antd/icon';
+import { of } from 'rxjs';
+import { describe, beforeEach, it, expect, vi } from 'vitest';
+import { DatasetDetailComponent } from './dataset-detail.component';
+import { DatasetApiService } from '../../../core/services/dataset-api-service/dataset-api.service';
+import { APP_ICONS } from '../../../core/icons';
+import { DatasetDetailResponse, DatasetDataPageResponse } from '../../../core/api/models';
+
+describe('DatasetDetailComponent', () => {
+  let component: DatasetDetailComponent;
+  let fixture: ComponentFixture<DatasetDetailComponent>;
+  let mockDatasetApi: {
+    getDatasetDetail: ReturnType<typeof vi.fn>;
+    getDataPage: ReturnType<typeof vi.fn>;
+    uploadStagingFile: ReturnType<typeof vi.fn>;
+    createDatasetVersion: ReturnType<typeof vi.fn>;
+    getShares: ReturnType<typeof vi.fn>;
+    saveShares: ReturnType<typeof vi.fn>;
+  };
+
+  const dummyDetail: DatasetDetailResponse = {
+    id: 1,
+    name: 'Clinical Indicators',
+    description: 'Monthly health metrics',
+    is_public: true,
+    created_at: '2026-10-22',
+    user_id: 1,
+    category_id: 2,
+    category: 'Health',
+    slug: 'clinical-indicators',
+    uid: 'u-1',
+    tags: ['malaria', 'anc'],
+    preview: [{ state: 'Lagos', cases: 100 }],
+    version: 'v1.0',
+    version_id: 10,
+    versions: [
+      { id: 10, version_code: 'v1.0', rows: 100, created_at: '2026-10-22' }
+    ],
+    columns: [
+      { name: 'state', data_type: 'string', description: 'State name' },
+      { name: 'cases', data_type: 'integer', description: 'Incident cases' }
+    ],
+    user: { id: 1, username: 'admin', firstName: 'John' }
+  };
+
+  const dummyDataPage: DatasetDataPageResponse = {
+    rows: 1,
+    page: 1,
+    page_size: 20,
+    columns: ['state', 'cases'],
+    data: [{ state: 'Lagos', cases: 100 }]
+  };
+
+  beforeEach(async () => {
+    mockDatasetApi = {
+      getDatasetDetail: vi.fn().mockReturnValue(of(dummyDetail)),
+      getDataPage: vi.fn().mockReturnValue(of(dummyDataPage)),
+      uploadStagingFile: vi.fn().mockReturnValue(of({ file_path: 'v2.parquet', file_schema: [], rows: 50 })),
+      createDatasetVersion: vi.fn().mockReturnValue(of({ message: 'Success', version_code: 'v2.0' })),
+      getShares: vi.fn().mockReturnValue(of({ users_share: [], teams_share: [] })),
+      saveShares: vi.fn().mockReturnValue(of({ share: { users: [], teams: [] } }))
+    };
+
+    await TestBed.configureTestingModule({
+      imports: [DatasetDetailComponent],
+      providers: [
+        provideRouter([]),
+        provideNzIcons(APP_ICONS),
+        { provide: DatasetApiService, useValue: mockDatasetApi },
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: {
+              paramMap: {
+                get: (key: string) => (key === 'slug' ? 'clinical-indicators' : null)
+              }
+            }
+          }
+        }
+      ]
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(DatasetDetailComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create and load dataset detail on init', () => {
+    expect(component).toBeTruthy();
+    expect(mockDatasetApi.getDatasetDetail).toHaveBeenCalledWith('clinical-indicators', undefined);
+    expect(mockDatasetApi.getDataPage).toHaveBeenCalled();
+    expect(component.dataset()?.name).toBe('Clinical Indicators');
+    expect(component.selectedVersion()).toBe('v1.0');
+    expect(component.gridData().length).toBe(1);
+  });
+
+  it('should add and remove active filter rows', () => {
+    component.addFilterRow();
+    expect(component.activeFilters.length).toBe(1);
+    expect(component.activeFilters[0].field).toBe('state');
+
+    component.activeFilters[0].value = 'Lagos';
+    component.applyFilters();
+    expect(mockDatasetApi.getDataPage).toHaveBeenCalledWith(
+      'clinical-indicators',
+      expect.objectContaining({
+        filters: [{ field: 'state', op: '=', value: 'Lagos' }]
+      })
+    );
+
+    component.removeFilterRow(0);
+    expect(component.activeFilters.length).toBe(0);
+  });
+
+  it('should trigger upload version workflow', () => {
+    component.openUploadVersionModal();
+    expect(component.isVersionModalVisible).toBe(true);
+
+    component.stagedResult = { file_path: 'v2.parquet', file_schema: [], rows: 50 };
+    component.newVersionCode = 'v2.0';
+    component.submitNewVersion();
+
+    expect(mockDatasetApi.createDatasetVersion).toHaveBeenCalledWith(
+      expect.objectContaining({
+        dataset_id: 1,
+        filename: 'v2.parquet',
+        version_code: 'v2.0'
+      })
+    );
+  });
+
+  it('should trigger share dataset workflow', () => {
+    component.openShareModal();
+    expect(component.isShareModalVisible).toBe(true);
+    expect(mockDatasetApi.getShares).toHaveBeenCalledWith(1, 'dataset');
+
+    component.shareTargetUserId = 5;
+    component.shareRole = 1;
+    component.submitShare();
+
+    expect(mockDatasetApi.saveShares).toHaveBeenCalledWith({
+      shared_with_users: [{ user_id: 5, item_id: 1, item_type: 'dataset', role: 1 }],
+      shared_with_teams: []
+    });
+  });
+});
