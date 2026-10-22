@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzTableModule } from 'ng-zorro-antd/table';
@@ -29,9 +29,8 @@ import {
 
 @Component({
   selector: 'app-database-import',
-  standalone: true,
   imports: [
-    FormsModule,
+    ReactiveFormsModule,
     NzCardModule,
     NzButtonModule,
     NzTableModule,
@@ -78,22 +77,123 @@ export class DatabaseImportComponent implements OnInit {
   readonly testConnectionResult = signal<TestConnectionResponse | null>(null);
   readonly isSavingConnection = signal<boolean>(false);
 
-  newConnName = '';
-  newConnDbType = 3; // 3: Postgres, 4: MySQL, 5: SQLite
-  newConnHost = 'localhost';
-  newConnPort = 5432;
-  newConnUsername = '';
-  newConnPassword = '';
-  newConnDatabase = '';
+  readonly connectionForm = new FormGroup({
+    name: new FormControl<string>('', { nonNullable: true }),
+    dbType: new FormControl<number>(3, { nonNullable: true }),
+    host: new FormControl<string>('localhost', { nonNullable: true }),
+    port: new FormControl<number>(5432, { nonNullable: true }),
+    username: new FormControl<string>('', { nonNullable: true }),
+    password: new FormControl<string>('', { nonNullable: true }),
+    database: new FormControl<string>('', { nonNullable: true })
+  });
 
-  // Dataset Config
-  datasetName = '';
-  datasetDescription = '';
-  selectedCategoryId: number | null = null;
-  selectedFolderId: number | null = null;
-  isPublic = false;
+  get newConnName(): string {
+    return this.connectionForm.controls.name.value;
+  }
+  set newConnName(val: string) {
+    this.connectionForm.controls.name.setValue(val);
+  }
+
+  get newConnDbType(): number {
+    return this.connectionForm.controls.dbType.value;
+  }
+  set newConnDbType(val: number) {
+    if (this.connectionForm.controls.dbType.value !== val) {
+      this.connectionForm.controls.dbType.setValue(val);
+    }
+  }
+
+  get newConnHost(): string {
+    return this.connectionForm.controls.host.value;
+  }
+  set newConnHost(val: string) {
+    if (this.connectionForm.controls.host.value !== val) {
+      this.connectionForm.controls.host.setValue(val);
+    }
+  }
+
+  get newConnPort(): number {
+    return this.connectionForm.controls.port.value;
+  }
+  set newConnPort(val: number) {
+    if (this.connectionForm.controls.port.value !== val) {
+      this.connectionForm.controls.port.setValue(val);
+    }
+  }
+
+  get newConnUsername(): string {
+    return this.connectionForm.controls.username.value;
+  }
+  set newConnUsername(val: string) {
+    if (this.connectionForm.controls.username.value !== val) {
+      this.connectionForm.controls.username.setValue(val);
+    }
+  }
+
+  get newConnPassword(): string {
+    return this.connectionForm.controls.password.value;
+  }
+  set newConnPassword(val: string) {
+    if (this.connectionForm.controls.password.value !== val) {
+      this.connectionForm.controls.password.setValue(val);
+    }
+  }
+
+  get newConnDatabase(): string {
+    return this.connectionForm.controls.database.value;
+  }
+  set newConnDatabase(val: string) {
+    if (this.connectionForm.controls.database.value !== val) {
+      this.connectionForm.controls.database.setValue(val);
+    }
+  }
+
+  // Dataset Config Form
+  readonly datasetForm = new FormGroup({
+    name: new FormControl<string>('', { nonNullable: true }),
+    description: new FormControl<string>('', { nonNullable: true }),
+    categoryId: new FormControl<number | null>(null),
+    folderId: new FormControl<number | null>(null),
+    isPublic: new FormControl<boolean>(false, { nonNullable: true })
+  });
+
+  get datasetName(): string {
+    return this.datasetForm.controls.name.value;
+  }
+  set datasetName(val: string) {
+    this.datasetForm.controls.name.setValue(val);
+  }
+
+  get datasetDescription(): string {
+    return this.datasetForm.controls.description.value;
+  }
+  set datasetDescription(val: string) {
+    this.datasetForm.controls.description.setValue(val);
+  }
+
+  get selectedCategoryId(): number | null {
+    return this.datasetForm.controls.categoryId.value;
+  }
+  set selectedCategoryId(val: number | null) {
+    this.datasetForm.controls.categoryId.setValue(val);
+  }
+
+  get selectedFolderId(): number | null {
+    return this.datasetForm.controls.folderId.value;
+  }
+  set selectedFolderId(val: number | null) {
+    this.datasetForm.controls.folderId.setValue(val);
+  }
+
+  get isPublic(): boolean {
+    return this.datasetForm.controls.isPublic.value;
+  }
+  set isPublic(val: boolean) {
+    this.datasetForm.controls.isPublic.setValue(val);
+  }
 
   ngOnInit(): void {
+    this.connectionForm.controls.dbType.valueChanges.subscribe((t) => this.onDbTypeChange(t));
     this.loadConnections();
     this.loadCategories();
   }
@@ -179,13 +279,15 @@ export class DatabaseImportComponent implements OnInit {
   }
 
   openNewConnectionModal(): void {
-    this.newConnName = '';
-    this.newConnDbType = 3;
-    this.newConnHost = 'localhost';
-    this.newConnPort = 5432;
-    this.newConnUsername = '';
-    this.newConnPassword = '';
-    this.newConnDatabase = '';
+    this.connectionForm.reset({
+      name: '',
+      dbType: 3,
+      host: 'localhost',
+      port: 5432,
+      username: '',
+      password: '',
+      database: ''
+    });
     this.testConnectionResult.set(null);
     this.isNewConnModalVisible.set(true);
   }
@@ -195,7 +297,9 @@ export class DatabaseImportComponent implements OnInit {
   }
 
   onDbTypeChange(type: number): void {
-    this.newConnDbType = type;
+    if (this.connectionForm.controls.dbType.value !== type) {
+      this.connectionForm.controls.dbType.setValue(type, { emitEvent: false });
+    }
     if (type === 3) {
       this.newConnPort = 5432;
     } else if (type === 4) {
@@ -282,16 +386,18 @@ export class DatabaseImportComponent implements OnInit {
   publishDataset(): void {
     const connId = this.selectedConnectionId();
     const tableName = this.selectedTable();
+    const name = this.datasetName.trim();
+    const categoryId = this.selectedCategoryId;
 
     if (!connId || !tableName) {
       this.submitError.set('Please select a connection and a database table.');
       return;
     }
-    if (!this.datasetName.trim()) {
+    if (!name) {
       this.submitError.set('Dataset name is required.');
       return;
     }
-    if (!this.selectedCategoryId) {
+    if (!categoryId) {
       this.submitError.set('Please select a category.');
       return;
     }
@@ -300,9 +406,9 @@ export class DatabaseImportComponent implements OnInit {
     this.submitError.set(null);
 
     const payload: CreateDbDatasetPayload = {
-      name: this.datasetName.trim(),
+      name: name,
       description: this.datasetDescription.trim() || undefined,
-      category_id: this.selectedCategoryId,
+      category_id: categoryId,
       connection_id: connId,
       table_name: tableName,
       folder_id: this.selectedFolderId ?? undefined,

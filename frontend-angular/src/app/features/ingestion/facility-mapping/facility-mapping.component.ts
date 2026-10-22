@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzTableModule } from 'ng-zorro-antd/table';
@@ -16,9 +16,8 @@ import { OrganisationMapping, PaginatedResponse } from '../../../core/api/models
 
 @Component({
   selector: 'app-facility-mapping',
-  standalone: true,
   imports: [
-    FormsModule,
+    ReactiveFormsModule,
     NzCardModule,
     NzButtonModule,
     NzTableModule,
@@ -46,8 +45,25 @@ export class FacilityMappingComponent implements OnInit {
   readonly isUploading = signal<boolean>(false);
   readonly uploadError = signal<string | null>(null);
 
-  mappingName = '';
-  sheetName = '';
+  readonly uploadForm = new FormGroup({
+    mappingName: new FormControl<string>('', { nonNullable: true }),
+    sheetName: new FormControl<string>('', { nonNullable: true })
+  });
+
+  get mappingName(): string {
+    return this.uploadForm.controls.mappingName.value;
+  }
+  set mappingName(val: string) {
+    this.uploadForm.controls.mappingName.setValue(val);
+  }
+
+  get sheetName(): string {
+    return this.uploadForm.controls.sheetName.value;
+  }
+  set sheetName(val: string) {
+    this.uploadForm.controls.sheetName.setValue(val);
+  }
+
   selectedFile: File | null = null;
 
   ngOnInit(): void {
@@ -77,8 +93,7 @@ export class FacilityMappingComponent implements OnInit {
   }
 
   openUploadModal(): void {
-    this.mappingName = '';
-    this.sheetName = '';
+    this.uploadForm.reset({ mappingName: '', sheetName: '' });
     this.selectedFile = null;
     this.uploadError.set(null);
     this.isUploadModalVisible.set(true);
@@ -100,7 +115,8 @@ export class FacilityMappingComponent implements OnInit {
   }
 
   submitMappingUpload(): void {
-    if (!this.mappingName.trim()) {
+    const name = this.mappingName.trim();
+    if (!name) {
       this.uploadError.set('Mapping definition name is required.');
       return;
     }
@@ -114,7 +130,7 @@ export class FacilityMappingComponent implements OnInit {
 
     this.dhisApi
       .uploadOrganisationMapping(
-        this.mappingName.trim(),
+        name,
         this.selectedFile,
         this.sheetName.trim() || undefined
       )

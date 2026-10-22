@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NzTabsModule } from 'ng-zorro-antd/tabs';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzButtonModule } from 'ng-zorro-antd/button';
@@ -31,9 +31,8 @@ import {
 
 @Component({
   selector: 'app-dhis2-sync',
-  standalone: true,
   imports: [
-    FormsModule,
+    ReactiveFormsModule,
     NzTabsModule,
     NzCardModule,
     NzButtonModule,
@@ -56,31 +55,80 @@ export class Dhis2SyncComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly message = inject(NzMessageService);
 
+  // Forms
+  readonly authForm = new FormGroup({
+    serverUrl: new FormControl('', { nonNullable: true }),
+    username: new FormControl('', { nonNullable: true }),
+    password: new FormControl('', { nonNullable: true })
+  });
+
+  readonly actionTypeControl = new FormControl<'harmonized' | 'dataset'>('harmonized', { nonNullable: true });
+
+  readonly harmonizedForm = new FormGroup({
+    selectedDx: new FormControl('', { nonNullable: true }),
+    selectedOu: new FormControl('', { nonNullable: true }),
+    startDate: new FormControl('', { nonNullable: true }),
+    selectedPeriodType: new FormControl('', { nonNullable: true }),
+    selectedMappingId: new FormControl<number | null>(null),
+    mappingOrgColumn: new FormControl('', { nonNullable: true })
+  });
+
+  readonly datasetForm = new FormGroup({
+    datasetName: new FormControl('', { nonNullable: true }),
+    datasetDescription: new FormControl('', { nonNullable: true }),
+    selectedCategoryId: new FormControl<number | null>(null)
+  });
+
+  // Getters / Setters for seamless test and template interaction
+  get serverUrl(): string { return this.authForm.controls.serverUrl.value; }
+  set serverUrl(val: string) { this.authForm.controls.serverUrl.setValue(val ?? ''); }
+
+  get username(): string { return this.authForm.controls.username.value; }
+  set username(val: string) { this.authForm.controls.username.setValue(val ?? ''); }
+
+  get password(): string { return this.authForm.controls.password.value; }
+  set password(val: string) { this.authForm.controls.password.setValue(val ?? ''); }
+
+  get actionType(): 'harmonized' | 'dataset' { return this.actionTypeControl.value; }
+  set actionType(val: 'harmonized' | 'dataset') { this.actionTypeControl.setValue(val); }
+
+  get selectedDx(): string { return this.harmonizedForm.controls.selectedDx.value; }
+  set selectedDx(val: string) { this.harmonizedForm.controls.selectedDx.setValue(val ?? ''); }
+
+  get selectedOu(): string { return this.harmonizedForm.controls.selectedOu.value; }
+  set selectedOu(val: string) { this.harmonizedForm.controls.selectedOu.setValue(val ?? ''); }
+
+  get startDate(): string { return this.harmonizedForm.controls.startDate.value; }
+  set startDate(val: string) { this.harmonizedForm.controls.startDate.setValue(val ?? ''); }
+
+  get selectedPeriodType(): string { return this.harmonizedForm.controls.selectedPeriodType.value; }
+  set selectedPeriodType(val: string) { this.harmonizedForm.controls.selectedPeriodType.setValue(val ?? ''); }
+
+  get selectedMappingId(): number | null { return this.harmonizedForm.controls.selectedMappingId.value; }
+  set selectedMappingId(val: number | null) { this.harmonizedForm.controls.selectedMappingId.setValue(val); }
+
+  get mappingOrgColumn(): string { return this.harmonizedForm.controls.mappingOrgColumn.value; }
+  set mappingOrgColumn(val: string) { this.harmonizedForm.controls.mappingOrgColumn.setValue(val ?? ''); }
+
+  get datasetName(): string { return this.datasetForm.controls.datasetName.value; }
+  set datasetName(val: string) { this.datasetForm.controls.datasetName.setValue(val ?? ''); }
+
+  get datasetDescription(): string { return this.datasetForm.controls.datasetDescription.value; }
+  set datasetDescription(val: string) { this.datasetForm.controls.datasetDescription.setValue(val ?? ''); }
+
+  get selectedCategoryId(): number | null { return this.datasetForm.controls.selectedCategoryId.value; }
+  set selectedCategoryId(val: number | null) { this.datasetForm.controls.selectedCategoryId.setValue(val); }
+
   // Tab 1: Live Explorer state
-  serverUrl = '';
-  username = '';
-  password = '';
   readonly isLoggingIn = signal<boolean>(false);
   readonly loginError = signal<string | null>(null);
   readonly dhisData = signal<DhisLoginResponse | null>(null);
 
-  // Action choice: 'harmonized' | 'dataset'
-  actionType: 'harmonized' | 'dataset' = 'harmonized';
-
-  // Harmonized Pull form
-  selectedDx = '';
-  selectedOu = '';
-  startDate = '';
-  selectedPeriodType = '';
-  selectedMappingId: number | null = null;
-  mappingOrgColumn = '';
+  // Harmonized Pull state
   readonly isTriggeringPull = signal<boolean>(false);
   readonly pullResult = signal<{ success: boolean; message: string } | null>(null);
 
-  // Standalone Dataset Creation form
-  datasetName = '';
-  datasetDescription = '';
-  selectedCategoryId: number | null = null;
+  // Standalone Dataset Creation state
   readonly isCreatingDataset = signal<boolean>(false);
   readonly datasetError = signal<string | null>(null);
 

@@ -72,7 +72,7 @@ describe('DatasetCatalogComponent', () => {
   });
 
   it('should filter datasets on search', () => {
-    component.searchTerm = 'Monthly';
+    component.searchControl.setValue('Monthly');
     component.onSearch();
 
     expect(mockDatasetApi.getDatasets).toHaveBeenCalledWith(
@@ -85,7 +85,7 @@ describe('DatasetCatalogComponent', () => {
 
   it('should create folder category', () => {
     component.openCreateFolderModal();
-    component.folderCategoryName = 'New Folder';
+    component.folderCategoryNameControl.setValue('New Folder');
     component.saveFolderCategory();
 
     expect(mockDatasetApi.createFolderCategory).toHaveBeenCalledWith('New Folder');

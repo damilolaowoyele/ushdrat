@@ -5,7 +5,6 @@ import { NzTagModule } from 'ng-zorro-antd/tag';
 
 @Component({
   selector: 'app-dashboards',
-  standalone: true,
   imports: [NzCardModule, NzIconModule, NzTagModule],
   templateUrl: './dashboards.component.html',
   styleUrl: './dashboards.component.css',

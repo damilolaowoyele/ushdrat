@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzIconModule } from 'ng-zorro-antd/icon';
@@ -19,10 +19,9 @@ import { Category, Dataset, FolderTreeNode } from '../../../core/api/models';
 
 @Component({
   selector: 'app-dataset-catalog',
-  standalone: true,
   imports: [
     DatePipe,
-    FormsModule,
+    ReactiveFormsModule,
     RouterLink,
     NzCardModule,
     NzIconModule,
@@ -52,20 +51,22 @@ export class DatasetCatalogComponent implements OnInit {
   readonly folderTreeNodes = signal<NzTreeNodeOptions[]>([]);
   readonly error = signal<string | null>(null);
 
-  // Filters & Pagination State
-  searchTerm = '';
-  selectedCategoryId: number | null = null;
-  selectedVisibility: string | null = null;
+  // Form Controls for Filters
+  readonly searchControl = new FormControl<string>('', { nonNullable: true });
+  readonly categoryControl = new FormControl<number | null>(null);
+  readonly visibilityControl = new FormControl<string | null>(null);
   currentPage = 1;
   pageSize = 12;
 
   // Folder Category Modal State
   isFolderModalVisible = false;
   folderModalLoading = false;
-  folderCategoryName = '';
+  readonly folderCategoryNameControl = new FormControl<string>('', { nonNullable: true });
   editingFolderId: number | null = null;
 
   ngOnInit(): void {
+    this.categoryControl.valueChanges.subscribe(() => this.onFilterChange());
+    this.visibilityControl.valueChanges.subscribe(() => this.onFilterChange());
     this.loadFolderTree();
     this.loadCategories();
     this.loadDatasets();
@@ -110,18 +111,21 @@ export class DatasetCatalogComponent implements OnInit {
     this.error.set(null);
 
     const filterParts: string[] = [];
-    if (this.selectedCategoryId) {
-      filterParts.push(`category_id:${this.selectedCategoryId}`);
+    const catId = this.categoryControl.value;
+    if (catId) {
+      filterParts.push(`category_id:${catId}`);
     }
-    if (this.selectedVisibility !== null) {
-      filterParts.push(`is_public:${this.selectedVisibility}`);
+    const vis = this.visibilityControl.value;
+    if (vis !== null && vis !== '') {
+      filterParts.push(`is_public:${vis}`);
     }
 
+    const searchVal = this.searchControl.value.trim();
     this.datasetApi
       .getDatasets({
         page: this.currentPage,
         pagesize: this.pageSize,
-        search: this.searchTerm ? `name:${this.searchTerm}` : undefined,
+        search: searchVal ? `name:${searchVal}` : undefined,
         filter: filterParts.length > 0 ? filterParts.join(',') : undefined,
       })
       .subscribe({
@@ -142,6 +146,13 @@ export class DatasetCatalogComponent implements OnInit {
     this.loadDatasets();
   }
 
+  clearAllFilters(): void {
+    this.searchControl.setValue('');
+    this.categoryControl.setValue(null);
+    this.visibilityControl.setValue('');
+    this.onSearch();
+  }
+
   onFilterChange(): void {
     this.currentPage = 1;
     this.loadDatasets();
@@ -158,7 +169,7 @@ export class DatasetCatalogComponent implements OnInit {
       const itemId = (node.origin as { item_id?: number }).item_id;
       const matched = this.datasets().find((d) => d.id === itemId);
       if (matched) {
-        this.searchTerm = matched.name;
+        this.searchControl.setValue(matched.name);
         this.onSearch();
       }
     }
@@ -166,7 +177,7 @@ export class DatasetCatalogComponent implements OnInit {
 
   openCreateFolderModal(): void {
     this.editingFolderId = null;
-    this.folderCategoryName = '';
+    this.folderCategoryNameControl.setValue('');
     this.isFolderModalVisible = true;
   }
 
@@ -175,19 +186,20 @@ export class DatasetCatalogComponent implements OnInit {
     if (key.startsWith('c-')) {
       const id = parseInt(key.replace('c-', ''), 10);
       this.editingFolderId = id;
-      this.folderCategoryName = node.title;
+      this.folderCategoryNameControl.setValue(node.title);
       this.isFolderModalVisible = true;
     }
   }
 
   saveFolderCategory(): void {
-    if (!this.folderCategoryName.trim()) {
+    const name = this.folderCategoryNameControl.value.trim();
+    if (!name) {
       return;
     }
 
     this.folderModalLoading = true;
     if (this.editingFolderId) {
-      this.datasetApi.updateFolderCategory(this.editingFolderId, this.folderCategoryName.trim()).subscribe({
+      this.datasetApi.updateFolderCategory(this.editingFolderId, name).subscribe({
         next: () => {
           this.folderModalLoading = false;
           this.isFolderModalVisible = false;
@@ -196,7 +208,7 @@ export class DatasetCatalogComponent implements OnInit {
         error: () => (this.folderModalLoading = false),
       });
     } else {
-      this.datasetApi.createFolderCategory(this.folderCategoryName.trim()).subscribe({
+      this.datasetApi.createFolderCategory(name).subscribe({
         next: () => {
           this.folderModalLoading = false;
           this.isFolderModalVisible = false;

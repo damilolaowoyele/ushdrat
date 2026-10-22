@@ -26,7 +26,6 @@ const passwordsMatchValidator: ValidatorFn = (control: AbstractControl): Validat
 
 @Component({
   selector: 'app-profile',
-  standalone: true,
   imports: [
     ReactiveFormsModule,
     NzTabsModule,

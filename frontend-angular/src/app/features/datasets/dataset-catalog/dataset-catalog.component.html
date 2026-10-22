@@ -85,7 +85,7 @@
                 type="text"
                 nz-input
                 placeholder="Search datasets by name..."
-                [(ngModel)]="searchTerm"
+                [formControl]="searchControl"
                 (keyup.enter)="onSearch()"
                 class="!bg-transparent !text-white text-xs" />
             </nz-input-group>
@@ -94,8 +94,7 @@
           <!-- Category Selector -->
           <div class="sm:col-span-3">
             <nz-select
-              [(ngModel)]="selectedCategoryId"
-              (ngModelChange)="onFilterChange()"
+              [formControl]="categoryControl"
               [nzPlaceHolder]="'All Categories'"
               nzAllowClear
               class="w-full custom-dark-select">
@@ -108,8 +107,7 @@
           <!-- Visibility Selector -->
           <div class="sm:col-span-2">
             <nz-select
-              [(ngModel)]="selectedVisibility"
-              (ngModelChange)="onFilterChange()"
+              [formControl]="visibilityControl"
               [nzPlaceHolder]="'Visibility'"
               nzAllowClear
               class="w-full custom-dark-select">
@@ -218,7 +216,7 @@
           </nz-empty>
           <button
             nz-button
-            (click)="searchTerm = ''; selectedCategoryId = null; selectedVisibility = null; onSearch()"
+            (click)="clearAllFilters()"
             class="mt-4 !bg-slate-800 hover:!bg-slate-700 !border-slate-700 !text-slate-200 !rounded-xl !h-9 !px-4 text-xs">
             Clear Filters
           </button>
@@ -242,7 +240,7 @@
           nz-input
           type="text"
           placeholder="e.g. Clinical Surveillance, Hospital Ingestion"
-          [(ngModel)]="folderCategoryName"
+          [formControl]="folderCategoryNameControl"
           (keyup.enter)="saveFolderCategory()"
           class="!bg-slate-950 !border-slate-700 !text-white !rounded-xl !h-10 text-xs" />
       </div>

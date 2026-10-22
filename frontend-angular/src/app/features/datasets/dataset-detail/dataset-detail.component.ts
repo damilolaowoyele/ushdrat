@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzIconModule } from 'ng-zorro-antd/icon';
@@ -25,18 +25,17 @@ import {
   UploadStagingResponse
 } from '../../../core/api/models';
 
-interface ActiveFilterRow {
-  field: string;
-  op: DatasetFilterOp;
-  value: string;
+export interface FilterRowControls {
+  field: FormControl<string>;
+  op: FormControl<DatasetFilterOp>;
+  value: FormControl<string>;
 }
 
 @Component({
   selector: 'app-dataset-detail',
-  standalone: true,
   imports: [
     DatePipe,
-    FormsModule,
+    ReactiveFormsModule,
     RouterLink,
     NzCardModule,
     NzIconModule,
@@ -66,33 +65,61 @@ export class DatasetDetailComponent implements OnInit {
   readonly dataset = signal<DatasetDetailResponse | null>(null);
   readonly selectedVersion = signal<string | null>(null);
 
+  // Reactive Form Controls
+  readonly versionControl = new FormControl<string | null>(null);
+  readonly shuffleControl = new FormControl<boolean>(false, { nonNullable: true });
+  readonly pageSizeControl = new FormControl<number>(20, { nonNullable: true });
+
+  get pageSize(): number {
+    return this.pageSizeControl.value;
+  }
+  set pageSize(val: number) {
+    this.pageSizeControl.setValue(val);
+  }
+
   // Tab 1: Data Explorer Grid State
   readonly gridLoading = signal<boolean>(false);
   readonly gridData = signal<Record<string, unknown>[]>([]);
   readonly gridColumns = signal<string[]>([]);
   readonly totalRows = signal<number>(0);
   pageIndex = 1;
-  pageSize = 20;
-  shuffle = false;
-  activeFilters: ActiveFilterRow[] = [];
+  readonly activeFilterRows = signal<FilterRowControls[]>([]);
   readonly availableFilterOps: DatasetFilterOp[] = ['=', '>', '<', '>=', '<=', '!=', 'LIKE', 'IN'];
+
+  get activeFilters(): FilterRowControls[] {
+    return this.activeFilterRows();
+  }
 
   // Upload New Version Modal State
   isVersionModalVisible = false;
   versionModalLoading = false;
   stagingFile: File | null = null;
   stagedResult: UploadStagingResponse | null = null;
-  newVersionCode = '';
+  readonly newVersionCodeControl = new FormControl<string>('', { nonNullable: true });
 
   // Share Dataset Modal State
   isShareModalVisible = false;
   shareModalLoading = false;
   shareData = signal<ShareResponse | null>(null);
-  shareTargetUserId: number | null = null;
-  shareTargetTeamId: number | null = null;
-  shareRole = 1; // 1 = viewer, 2 = editor
+  readonly shareTargetUserIdControl = new FormControl<number | null>(null);
+  readonly shareTargetTeamIdControl = new FormControl<number | null>(null);
+  readonly shareRoleControl = new FormControl<number>(1, { nonNullable: true });
 
   ngOnInit(): void {
+    this.versionControl.valueChanges.subscribe((v) => {
+      if (v && v !== this.selectedVersion()) {
+        this.onVersionChange(v);
+      }
+    });
+
+    this.shuffleControl.valueChanges.subscribe(() => {
+      this.applyFilters();
+    });
+
+    this.pageSizeControl.valueChanges.subscribe((size) => {
+      this.onPageSizeChange(size);
+    });
+
     const slugParam = this.route.snapshot.paramMap.get('slug');
     if (slugParam) {
       this.slug.set(slugParam);
@@ -113,6 +140,9 @@ export class DatasetDetailComponent implements OnInit {
         this.dataset.set(detail);
         if (!this.selectedVersion() && detail.version) {
           this.selectedVersion.set(detail.version);
+          this.versionControl.setValue(detail.version, { emitEvent: false });
+        } else if (this.selectedVersion()) {
+          this.versionControl.setValue(this.selectedVersion(), { emitEvent: false });
         }
         this.loading.set(false);
         this.loadDataExplorerPage();
@@ -126,6 +156,7 @@ export class DatasetDetailComponent implements OnInit {
 
   onVersionChange(newVersion: string): void {
     this.selectedVersion.set(newVersion);
+    this.versionControl.setValue(newVersion, { emitEvent: false });
     this.loadDatasetDetail();
   }
 
@@ -139,20 +170,20 @@ export class DatasetDetailComponent implements OnInit {
 
     this.gridLoading.set(true);
 
-    const filterConditions: DatasetFilterCondition[] = this.activeFilters
-      .filter((f) => f.field && f.value !== undefined && f.value !== '')
+    const filterConditions: DatasetFilterCondition[] = this.activeFilterRows()
+      .filter((f) => f.field.value && f.value.value.trim() !== '')
       .map((f) => ({
-        field: f.field,
-        op: f.op,
-        value: f.value,
+        field: f.field.value,
+        op: f.op.value,
+        value: f.value.value.trim(),
       }));
 
     this.datasetApi
       .getDataPage(currentSlug, {
         version: this.selectedVersion() || undefined,
         page: this.pageIndex,
-        page_size: this.pageSize,
-        shuffle: this.shuffle,
+        page_size: this.pageSizeControl.value,
+        shuffle: this.shuffleControl.value,
         filters: filterConditions.length > 0 ? filterConditions : undefined,
       })
       .subscribe({
@@ -161,7 +192,6 @@ export class DatasetDetailComponent implements OnInit {
           this.gridData.set(rows);
           this.totalRows.set(res.rows || rows.length);
 
-          // Extract column headers dynamically if not provided
           if (res.columns && res.columns.length > 0) {
             this.gridColumns.set(res.columns);
           } else if (rows.length > 0) {
@@ -179,15 +209,22 @@ export class DatasetDetailComponent implements OnInit {
 
   addFilterRow(): void {
     const firstCol = this.dataset()?.columns?.[0]?.name || '';
-    this.activeFilters.push({
-      field: firstCol,
-      op: '=',
-      value: '',
-    });
+    this.activeFilterRows.update((rows) => [
+      ...rows,
+      {
+        field: new FormControl<string>(firstCol, { nonNullable: true }),
+        op: new FormControl<DatasetFilterOp>('=', { nonNullable: true }),
+        value: new FormControl<string>('', { nonNullable: true }),
+      },
+    ]);
   }
 
   removeFilterRow(index: number): void {
-    this.activeFilters.splice(index, 1);
+    this.activeFilterRows.update((rows) => {
+      const next = [...rows];
+      next.splice(index, 1);
+      return next;
+    });
     this.applyFilters();
   }
 
@@ -197,7 +234,7 @@ export class DatasetDetailComponent implements OnInit {
   }
 
   clearFilters(): void {
-    this.activeFilters = [];
+    this.activeFilterRows.set([]);
     this.pageIndex = 1;
     this.loadDataExplorerPage();
   }
@@ -208,7 +245,7 @@ export class DatasetDetailComponent implements OnInit {
   }
 
   onPageSizeChange(size: number): void {
-    this.pageSize = size;
+    this.pageSizeControl.setValue(size, { emitEvent: false });
     this.pageIndex = 1;
     this.loadDataExplorerPage();
   }
@@ -221,7 +258,7 @@ export class DatasetDetailComponent implements OnInit {
     this.stagingFile = null;
     this.stagedResult = null;
     const currentCount = this.dataset()?.versions?.length || 1;
-    this.newVersionCode = `v${currentCount + 1}`;
+    this.newVersionCodeControl.setValue(`v${currentCount + 1}`);
     this.isVersionModalVisible = true;
   }
 
@@ -229,42 +266,42 @@ export class DatasetDetailComponent implements OnInit {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
       this.stagingFile = input.files[0];
-      this.uploadStagedVersionFile();
+      this.versionModalLoading = true;
+      this.datasetApi.uploadStagingFile(this.stagingFile).subscribe({
+        next: (res) => {
+          this.stagedResult = res;
+          this.versionModalLoading = false;
+        },
+        error: () => {
+          this.versionModalLoading = false;
+        },
+      });
     }
   }
 
-  uploadStagedVersionFile(): void {
-    if (!this.stagingFile) return;
-
-    this.versionModalLoading = true;
-    this.datasetApi.uploadStagingFile(this.stagingFile).subscribe({
-      next: (res) => {
-        this.stagedResult = res;
-        this.versionModalLoading = false;
-      },
-      error: () => {
-        this.versionModalLoading = false;
-      },
-    });
-  }
-
   submitNewVersion(): void {
-    if (!this.stagedResult || !this.dataset()?.id) return;
+    const ds = this.dataset();
+    if (!ds || !this.stagedResult) return;
 
     this.versionModalLoading = true;
     this.datasetApi
       .createDatasetVersion({
-        dataset_id: this.dataset()!.id,
+        dataset_id: ds.id,
         filename: this.stagedResult.file_path,
-        version_code: this.newVersionCode || undefined,
+        version_code: this.newVersionCodeControl.value.trim() || undefined,
         rows: this.stagedResult.rows,
-        columns: this.stagedResult.file_schema,
+        columns: this.stagedResult.file_schema.map((s) => ({
+          name: s.name,
+          data_type: s.data_type,
+          description: s.description,
+        })),
       })
       .subscribe({
         next: (res) => {
           this.versionModalLoading = false;
           this.isVersionModalVisible = false;
           this.selectedVersion.set(res.version_code);
+          this.versionControl.setValue(res.version_code, { emitEvent: false });
           this.loadDatasetDetail();
         },
         error: () => {
@@ -299,22 +336,25 @@ export class DatasetDetailComponent implements OnInit {
     if (!dsId) return;
 
     const userShares: ShareItem[] = [];
-    if (this.shareTargetUserId) {
+    const targetUserId = this.shareTargetUserIdControl.value;
+    const role = this.shareRoleControl.value;
+    if (targetUserId) {
       userShares.push({
-        user_id: this.shareTargetUserId,
+        user_id: targetUserId,
         item_id: dsId,
         item_type: 'dataset',
-        role: this.shareRole,
+        role: role,
       });
     }
 
     const teamShares: ShareItem[] = [];
-    if (this.shareTargetTeamId) {
+    const targetTeamId = this.shareTargetTeamIdControl.value;
+    if (targetTeamId) {
       teamShares.push({
-        team_id: this.shareTargetTeamId,
+        team_id: targetTeamId,
         item_id: dsId,
         item_type: 'dataset',
-        role: this.shareRole,
+        role: role,
       });
     }
 
@@ -328,8 +368,8 @@ export class DatasetDetailComponent implements OnInit {
         next: () => {
           this.shareModalLoading = false;
           this.isShareModalVisible = false;
-          this.shareTargetUserId = null;
-          this.shareTargetTeamId = null;
+          this.shareTargetUserIdControl.setValue(null);
+          this.shareTargetTeamIdControl.setValue(null);
         },
         error: () => {
           this.shareModalLoading = false;

@@ -18,7 +18,6 @@ const passwordsMatchValidator: ValidatorFn = (control: AbstractControl): Validat
 
 @Component({
   selector: 'app-reset-password',
-  standalone: true,
   imports: [
     ReactiveFormsModule,
     RouterLink,

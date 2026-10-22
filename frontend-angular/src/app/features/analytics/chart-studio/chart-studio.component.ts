@@ -5,7 +5,6 @@ import { NzTagModule } from 'ng-zorro-antd/tag';
 
 @Component({
   selector: 'app-chart-studio',
-  standalone: true,
   imports: [NzCardModule, NzIconModule, NzTagModule],
   templateUrl: './chart-studio.component.html',
   styleUrl: './chart-studio.component.css',

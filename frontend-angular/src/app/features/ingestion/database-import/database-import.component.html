@@ -176,7 +176,7 @@
             ></nz-alert>
           }
 
-          <div class="space-y-4">
+          <div class="space-y-4" [formGroup]="datasetForm">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <!-- Name -->
               <div class="space-y-1">
@@ -186,7 +186,7 @@
                 <input
                   nz-input
                   placeholder="Dataset Name"
-                  [(ngModel)]="datasetName"
+                  formControlName="name"
                   class="rounded-lg"
                 />
               </div>
@@ -197,7 +197,7 @@
                   Category <span class="text-red-500">*</span>
                 </label>
                 <nz-select
-                  [(ngModel)]="selectedCategoryId"
+                  formControlName="categoryId"
                   nzPlaceHolder="Select category"
                   class="w-full"
                 >
@@ -213,7 +213,7 @@
                   Folder Category
                 </label>
                 <nz-select
-                  [(ngModel)]="selectedFolderId"
+                  formControlName="folderId"
                   nzPlaceHolder="Select folder category"
                   nzAllowClear
                   class="w-full"
@@ -230,7 +230,7 @@
                   Visibility
                 </label>
                 <div class="flex items-center gap-3 pt-2">
-                  <nz-switch [(ngModel)]="isPublic"></nz-switch>
+                  <nz-switch formControlName="isPublic"></nz-switch>
                   <span class="text-xs text-gray-600 dark:text-gray-400">
                     {{ isPublic ? 'Public Repository' : 'Private Workspace' }}
                   </span>
@@ -246,7 +246,7 @@
                   nz-input
                   rows="2"
                   placeholder="Context and details regarding this database table snapshot..."
-                  [(ngModel)]="datasetDescription"
+                  formControlName="description"
                   class="rounded-lg"
                 ></textarea>
               </div>
@@ -297,7 +297,7 @@
           }
         }
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" [formGroup]="connectionForm">
           <!-- Connection Name -->
           <div class="space-y-1 sm:col-span-2">
             <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
@@ -306,7 +306,7 @@
             <input
               nz-input
               placeholder="e.g. Production PostgreSQL DB"
-              [(ngModel)]="newConnName"
+              formControlName="name"
               class="rounded-lg"
             />
           </div>
@@ -317,8 +317,7 @@
               Database Engine
             </label>
             <nz-select
-              [ngModel]="newConnDbType"
-              (ngModelChange)="onDbTypeChange($event)"
+              formControlName="dbType"
               class="w-full"
             >
               <nz-option [nzValue]="3" nzLabel="PostgreSQL"></nz-option>
@@ -335,7 +334,7 @@
             <input
               nz-input
               placeholder="e.g. health_registry"
-              [(ngModel)]="newConnDatabase"
+              formControlName="database"
               class="rounded-lg"
             />
           </div>
@@ -347,7 +346,7 @@
               <input
                 nz-input
                 placeholder="localhost"
-                [(ngModel)]="newConnHost"
+                formControlName="host"
                 class="rounded-lg"
               />
             </div>
@@ -356,7 +355,7 @@
             <div class="space-y-1">
               <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">Port</label>
               <nz-input-number
-                [(ngModel)]="newConnPort"
+                formControlName="port"
                 [nzMin]="1"
                 [nzMax]="65535"
                 class="w-full"
@@ -369,7 +368,7 @@
               <input
                 nz-input
                 placeholder="postgres"
-                [(ngModel)]="newConnUsername"
+                formControlName="username"
                 class="rounded-lg"
               />
             </div>
@@ -381,7 +380,7 @@
                 nz-input
                 type="password"
                 placeholder="••••••••"
-                [(ngModel)]="newConnPassword"
+                formControlName="password"
                 class="rounded-lg"
               />
             </div>

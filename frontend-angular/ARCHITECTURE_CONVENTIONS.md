@@ -1,10 +1,34 @@
 # Angular 22 Architecture Conventions & Coding Standards
 
-This document establishes the mandatory architectural rules and standards for the `frontend-angular/` application. All contributors, agents, and automation tools must adhere strictly to these principles across all phases.
+This document establishes the mandatory architectural rules and standards for the `frontend-angular/` application. All contributors, agents, and automation tools must adhere strictly to these principles across all development phases.
 
 ---
 
-## 1. Native Control Flow & Modern Angular 22 Syntax
+## 1. Standalone Architecture & Default Standalone Rule
+
+- **Standalone by Default (Omit `standalone: true`):**
+  - In Angular 22, components, directives, and pipes are standalone by default.
+  - Specifying `standalone: true` in `@Component`, `@Directive`, or `@Pipe` decorators is redundant boilerplate and is strictly forbidden.
+  - Explicitly import only the required components, directives, and modules in the `imports: [...]` array.
+- **No NgModules for Features:**
+  - Feature modules (`@NgModule`) are obsolete and forbidden. Route-level lazy loading must point directly to standalone component imports via `loadComponent: () => import(...)`.
+
+---
+
+## 2. Eradication of Template-Driven Forms (`FormsModule` & `[(ngModel)]`)
+
+- **Strict Prohibition of `FormsModule` & `[(ngModel)]`:**
+  - `FormsModule` and template-driven two-way bindings (`[(ngModel)]`, `(ngModelChange)`) are strictly forbidden across the codebase.
+- **Allowed Form Paradigms:**
+  1. **Strongly-Typed Reactive Forms (`ReactiveFormsModule`):**
+     - Use `FormGroup`, `FormControl`, and `FormArray` with explicit type parameters or non-nullable options.
+     - Bind controls in templates using `[formGroup]`, `formControlName="..."`, or direct control binding `[formControl]="ctrl"`.
+  2. **Reactive Angular Signals (`signal()`):**
+     - For simple filter/toggle fields not requiring validation groups, bind via one-way value and event: e.g. `[value]="field()"` and `(input)="field.set($event.target.value)"`.
+
+---
+
+## 3. Strict Native Control Flow & Modern Angular 22 Syntax
 
 - **Built-in Control Flow is Mandatory:**
   - Use `@if (condition) { ... } @else if (condition) { ... } @else { ... }` for conditional rendering.
@@ -13,16 +37,23 @@ This document establishes the mandatory architectural rules and standards for th
 - **Legacy Directives are Forbidden:**
   - Never import or use `CommonModule`.
   - Never use structural directives `*ngIf`, `*ngFor`, `*ngSwitch`, `*ngSwitchCase`, or `*ngSwitchDefault`.
-- **Standalone Components Only:**
-  - All components, directives, and pipes must be standalone (`standalone: true` or default in Angular modern builds).
-  - Explicitly import only the required modules/components in the `imports` array.
 
 ---
 
-## 2. Reactivity & State Management via Signals
+## 4. Modern Dependency Injection (`inject()`)
+
+- **Strict Prohibition of Constructor Injection:**
+  - Do NOT declare dependencies as constructor parameters: e.g., `constructor(private myService: MyService) {}` is strictly forbidden.
+- **`inject()` Function Mandatory:**
+  - Services, guards, interceptors, and components must initialize dependencies as class field properties using `private readonly myService = inject(MyService);`.
+  - Use functional router guards (`CanActivateFn`) and functional HTTP interceptors (`HttpInterceptorFn`) utilizing `inject()`.
+
+---
+
+## 5. Reactivity & State Management via Signals
 
 - **Angular Signals:**
-  - Hold component and service mutable state in `signal()`.
+  - Hold component and service mutable state in `signal<T>()`.
   - Derive read-only state using `computed()`.
   - Avoid calling methods or functions directly inside templates for derived values; bind directly to signals or computed values (e.g., `user()?.name`).
 - **RxJS / Signal Interoperability:**
@@ -30,7 +61,7 @@ This document establishes the mandatory architectural rules and standards for th
 
 ---
 
-## 3. Dedicated Artifact Folders & File Separation (Strict 1 Artifact = 1 Folder Rule)
+## 6. Dedicated Artifact Folders & File Separation (Strict 1 Artifact = 1 Folder Rule)
 
 ### A. Components: Exactly 4 Files Per Component
 Every component must reside in its own dedicated kebab-case folder and consist of 4 distinct files:
@@ -51,10 +82,11 @@ Every service, guard, and interceptor must reside in its own dedicated subfolder
 
 ---
 
-## 4. Schematics Enforcement
+## 7. Schematics Enforcement
 
 The Angular CLI schematics in `angular.json` are permanently configured to enforce these standards:
 - Component: `style: "css"`, `inlineTemplate: false`, `inlineStyle: false`, `skipTests: false`, `flat: false`
 - Service: `skipTests: false`, `flat: false`
 - Guard: `skipTests: false`, `flat: false`
 - Interceptor: `skipTests: false`, `flat: false`
+

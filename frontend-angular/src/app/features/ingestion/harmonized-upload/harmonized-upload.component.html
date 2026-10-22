@@ -38,7 +38,7 @@
   <div class="space-y-6">
     <!-- Section 1: File & Registry Selection -->
     <nz-card nzTitle="1. File & Master Registry Selection" nzBordered="false" class="shadow-sm rounded-xl">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" [formGroup]="harmonizedForm">
         <!-- File Picker -->
         <div class="space-y-1 md:col-span-2">
           <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
@@ -63,8 +63,7 @@
             Master Facility Mapping <span class="text-red-500">*</span>
           </label>
           <nz-select
-            [ngModel]="selectedMappingId()"
-            (ngModelChange)="onMappingChange($event)"
+            formControlName="mappingId"
             nzPlaceHolder="Choose Master Facility Registry"
             class="w-full"
           >
@@ -82,7 +81,7 @@
           <input
             nz-input
             placeholder="e.g. Monthly_Data"
-            [(ngModel)]="sheetName"
+            formControlName="sheetName"
             class="rounded-lg"
           />
         </div>
@@ -91,7 +90,7 @@
 
     <!-- Section 2: Hierarchy & Alignment Configuration -->
     <nz-card nzTitle="2. Facility Alignment & Period Parameters" nzBordered="false" class="shadow-sm rounded-xl">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" [formGroup]="harmonizedForm">
         <!-- Data File Org Column -->
         <div class="space-y-1">
           <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
@@ -100,7 +99,7 @@
           <input
             nz-input
             placeholder="e.g. facility_name or health_center"
-            [(ngModel)]="dataFileOrgColumn"
+            formControlName="dataFileOrgColumn"
             class="rounded-lg"
           />
           <span class="text-[11px] text-gray-400">Column containing facility names in your uploaded file</span>
@@ -114,7 +113,7 @@
           <input
             nz-input
             placeholder="e.g. facility_name or official_name"
-            [(ngModel)]="mappingOrgColumn"
+            formControlName="mappingOrgColumn"
             class="rounded-lg"
           />
           <span class="text-[11px] text-gray-400">Matching facility name column in the Master Registry</span>
@@ -128,7 +127,7 @@
           <input
             nz-input
             placeholder="e.g. facility_code or mfl_id"
-            [(ngModel)]="masterFacilityIdColumn"
+            formControlName="masterFacilityIdColumn"
             class="rounded-lg"
           />
           <span class="text-[11px] text-gray-400">Canonical unique identifier column in the Master Registry</span>
@@ -142,7 +141,7 @@
           <input
             nz-input
             placeholder="e.g. report_month or period"
-            [(ngModel)]="periodColumn"
+            formControlName="periodColumn"
             class="rounded-lg"
           />
           <span class="text-[11px] text-gray-400">Reporting timeframe or monthly timestamp column</span>
@@ -166,7 +165,8 @@
               <input
                 nz-input
                 placeholder="e.g. anc_1st_visit"
-                [(ngModel)]="vm.source_column_name"
+                [value]="vm.source_column_name"
+                (input)="updateSourceColumnName(idx, $any($event.target).value)"
                 class="rounded-lg text-xs"
               />
             </div>
@@ -174,7 +174,7 @@
             <div class="w-1/2 space-y-1">
               <label class="text-[11px] font-semibold text-gray-500">Target Standard Data Element</label>
               <nz-select
-                [(ngModel)]="vm.data_element"
+                [formControl]="getElementControl(idx)"
                 nzPlaceHolder="Select standard data element"
                 nzShowSearch
                 class="w-full"

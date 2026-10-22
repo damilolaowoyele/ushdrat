@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NzStepsModule } from 'ng-zorro-antd/steps';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzButtonModule } from 'ng-zorro-antd/button';
@@ -26,9 +26,8 @@ import {
 
 @Component({
   selector: 'app-file-upload',
-  standalone: true,
   imports: [
-    FormsModule,
+    ReactiveFormsModule,
     NzStepsModule,
     NzCardModule,
     NzButtonModule,
@@ -65,14 +64,66 @@ export class FileUploadComponent implements OnInit {
   readonly isSubmitting = signal<boolean>(false);
   readonly submitError = signal<string | null>(null);
 
-  // Form Model
-  datasetName = '';
-  datasetDescription = '';
-  selectedCategoryId: number | null = null;
-  selectedFolderId: number | null = null;
-  versionCode = 'v1';
-  source = '';
-  isPublic = false;
+  // Strongly-Typed Reactive Form
+  readonly metadataForm = new FormGroup({
+    name: new FormControl<string>('', { nonNullable: true }),
+    description: new FormControl<string>('', { nonNullable: true }),
+    categoryId: new FormControl<number | null>(null),
+    folderId: new FormControl<number | null>(null),
+    versionCode: new FormControl<string>('v1', { nonNullable: true }),
+    source: new FormControl<string>('', { nonNullable: true }),
+    isPublic: new FormControl<boolean>(false, { nonNullable: true })
+  });
+
+  // Getters/setters for ergonomics and test compatibility
+  get datasetName(): string {
+    return this.metadataForm.controls.name.value;
+  }
+  set datasetName(val: string) {
+    this.metadataForm.controls.name.setValue(val);
+  }
+
+  get datasetDescription(): string {
+    return this.metadataForm.controls.description.value;
+  }
+  set datasetDescription(val: string) {
+    this.metadataForm.controls.description.setValue(val);
+  }
+
+  get selectedCategoryId(): number | null {
+    return this.metadataForm.controls.categoryId.value;
+  }
+  set selectedCategoryId(val: number | null) {
+    this.metadataForm.controls.categoryId.setValue(val);
+  }
+
+  get selectedFolderId(): number | null {
+    return this.metadataForm.controls.folderId.value;
+  }
+  set selectedFolderId(val: number | null) {
+    this.metadataForm.controls.folderId.setValue(val);
+  }
+
+  get versionCode(): string {
+    return this.metadataForm.controls.versionCode.value;
+  }
+  set versionCode(val: string) {
+    this.metadataForm.controls.versionCode.setValue(val);
+  }
+
+  get source(): string {
+    return this.metadataForm.controls.source.value;
+  }
+  set source(val: string) {
+    this.metadataForm.controls.source.setValue(val);
+  }
+
+  get isPublic(): boolean {
+    return this.metadataForm.controls.isPublic.value;
+  }
+  set isPublic(val: boolean) {
+    this.metadataForm.controls.isPublic.setValue(val);
+  }
 
   readonly acceptedExtensions = '.csv,.xls,.xlsx,.json,.parquet,.sas7bdat,.dta,.sav,.tsv';
 
@@ -89,9 +140,7 @@ export class FileUploadComponent implements OnInit {
           this.categories.set((res as PaginatedResponse<Category>).items);
         }
       },
-      error: () => {
-        // Fallback or leave empty
-      }
+      error: () => {}
     });
 
     this.datasetApi.getFolderCategories({ paging: 'false' }).subscribe({
@@ -105,11 +154,10 @@ export class FileUploadComponent implements OnInit {
   }
 
   beforeUpload = (file: NzUploadFile): boolean => {
-    // Cast to native File object
     const nativeFile = file as unknown as File;
     this.selectedFile.set(nativeFile);
     this.stagingError.set(null);
-    return false; // Prevent automatic ng-zorro upload
+    return false;
   };
 
   onFileSelected(event: Event): void {
@@ -143,7 +191,6 @@ export class FileUploadComponent implements OnInit {
         }));
         this.columns.set(cols);
 
-        // Prepopulate dataset name from file name without extension
         if (!this.datasetName) {
           const baseName = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
           this.datasetName = baseName.replace(/[-_]/g, ' ');
@@ -173,11 +220,13 @@ export class FileUploadComponent implements OnInit {
   }
 
   submitDataset(): void {
-    if (!this.datasetName.trim()) {
+    const name = this.datasetName.trim();
+    const categoryId = this.selectedCategoryId;
+    if (!name) {
       this.submitError.set('Dataset name is required.');
       return;
     }
-    if (!this.selectedCategoryId) {
+    if (!categoryId) {
       this.submitError.set('Please select a category.');
       return;
     }
@@ -191,11 +240,10 @@ export class FileUploadComponent implements OnInit {
     this.isSubmitting.set(true);
     this.submitError.set(null);
 
-    // Backend expects is_public serialized as string "true" | "false"
     const payload: CreateFileDatasetPayload = {
-      name: this.datasetName.trim(),
+      name: name,
       description: this.datasetDescription.trim() || undefined,
-      category_id: this.selectedCategoryId,
+      category_id: categoryId,
       folder_id: this.selectedFolderId ?? undefined,
       is_public: this.isPublic ? 'true' : 'false',
       file_name: staged.file_path,

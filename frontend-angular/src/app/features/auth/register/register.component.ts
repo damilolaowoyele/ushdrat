@@ -19,7 +19,6 @@ const passwordsMatchValidator: ValidatorFn = (control: AbstractControl): Validat
 
 @Component({
   selector: 'app-register',
-  standalone: true,
   imports: [
     ReactiveFormsModule,
     RouterLink,

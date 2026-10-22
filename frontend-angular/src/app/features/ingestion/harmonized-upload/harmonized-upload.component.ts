@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzInputModule } from 'ng-zorro-antd/input';
@@ -18,9 +18,8 @@ import {
 
 @Component({
   selector: 'app-harmonized-upload',
-  standalone: true,
   imports: [
-    FormsModule,
+    ReactiveFormsModule,
     NzCardModule,
     NzButtonModule,
     NzInputModule,
@@ -43,21 +42,66 @@ export class HarmonizedUploadComponent implements OnInit {
   readonly selectedMappingId = signal<number | null>(null);
   readonly selectedFile = signal<File | null>(null);
 
-  sheetName = '';
-  dataFileOrgColumn = '';
-  mappingOrgColumn = '';
-  masterFacilityIdColumn = '';
-  periodColumn = '';
+  readonly harmonizedForm = new FormGroup({
+    mappingId: new FormControl<number | null>(null),
+    sheetName: new FormControl<string>('', { nonNullable: true }),
+    dataFileOrgColumn: new FormControl<string>('', { nonNullable: true }),
+    mappingOrgColumn: new FormControl<string>('', { nonNullable: true }),
+    masterFacilityIdColumn: new FormControl<string>('', { nonNullable: true }),
+    periodColumn: new FormControl<string>('', { nonNullable: true })
+  });
+
+  get sheetName(): string {
+    return this.harmonizedForm.controls.sheetName.value;
+  }
+  set sheetName(val: string) {
+    this.harmonizedForm.controls.sheetName.setValue(val);
+  }
+
+  get dataFileOrgColumn(): string {
+    return this.harmonizedForm.controls.dataFileOrgColumn.value;
+  }
+  set dataFileOrgColumn(val: string) {
+    this.harmonizedForm.controls.dataFileOrgColumn.setValue(val);
+  }
+
+  get mappingOrgColumn(): string {
+    return this.harmonizedForm.controls.mappingOrgColumn.value;
+  }
+  set mappingOrgColumn(val: string) {
+    this.harmonizedForm.controls.mappingOrgColumn.setValue(val);
+  }
+
+  get masterFacilityIdColumn(): string {
+    return this.harmonizedForm.controls.masterFacilityIdColumn.value;
+  }
+  set masterFacilityIdColumn(val: string) {
+    this.harmonizedForm.controls.masterFacilityIdColumn.setValue(val);
+  }
+
+  get periodColumn(): string {
+    return this.harmonizedForm.controls.periodColumn.value;
+  }
+  set periodColumn(val: string) {
+    this.harmonizedForm.controls.periodColumn.setValue(val);
+  }
 
   readonly valueMappings = signal<ValueColumnMapping[]>([
     { source_column_name: '', data_element: undefined }
   ]);
+
+  private readonly elementControls: FormControl<number | string | undefined>[] = [];
 
   readonly isSubmitting = signal<boolean>(false);
   readonly submitError = signal<string | null>(null);
   readonly submitSuccess = signal<boolean>(false);
 
   ngOnInit(): void {
+    this.harmonizedForm.controls.mappingId.valueChanges.subscribe((id) => {
+      this.selectedMappingId.set(id);
+      this.onMappingChange(id);
+    });
+
     this.loadLookups();
   }
 
@@ -94,10 +138,11 @@ export class HarmonizedUploadComponent implements OnInit {
 
   onMappingChange(id: number | null): void {
     this.selectedMappingId.set(id);
+    if (this.harmonizedForm.controls.mappingId.value !== id) {
+      this.harmonizedForm.controls.mappingId.setValue(id, { emitEvent: false });
+    }
     const chosen = this.mappings().find((m) => m.id === id);
     if (chosen && chosen.column_definitions && chosen.column_definitions.length > 0) {
-      // Intelligently hint common facility columns if present
-      const names = chosen.column_definitions.map((c) => c.name.toLowerCase());
       const facilityCol = chosen.column_definitions.find((c) =>
         c.name.toLowerCase().includes('facility') || c.name.toLowerCase().includes('name')
       );
@@ -114,6 +159,36 @@ export class HarmonizedUploadComponent implements OnInit {
     }
   }
 
+  getElementControl(index: number): FormControl<number | string | undefined> {
+    while (this.elementControls.length <= index) {
+      const idx = this.elementControls.length;
+      const initialVal = this.valueMappings()[idx]?.data_element;
+      const ctrl = new FormControl<number | string | undefined>(initialVal, { nonNullable: true });
+      ctrl.valueChanges.subscribe((val) => {
+        this.valueMappings.update((list) => {
+          if (list[idx]) {
+            const next = [...list];
+            next[idx] = { ...next[idx], data_element: val };
+            return next;
+          }
+          return list;
+        });
+      });
+      this.elementControls.push(ctrl);
+    }
+    return this.elementControls[index];
+  }
+
+  updateSourceColumnName(index: number, name: string): void {
+    this.valueMappings.update((list) => {
+      const next = [...list];
+      if (next[index]) {
+        next[index] = { ...next[index], source_column_name: name };
+      }
+      return next;
+    });
+  }
+
   addValueMapping(): void {
     this.valueMappings.update((list) => [
       ...list,
@@ -127,6 +202,9 @@ export class HarmonizedUploadComponent implements OnInit {
       updated.splice(index, 1);
       return updated.length > 0 ? updated : [{ source_column_name: '', data_element: undefined }];
     });
+    if (index < this.elementControls.length) {
+      this.elementControls.splice(index, 1);
+    }
   }
 
   submitHarmonizedUpload(): void {
@@ -150,7 +228,6 @@ export class HarmonizedUploadComponent implements OnInit {
       return;
     }
 
-    // Filter valid value mappings
     const validMappings = this.valueMappings().filter(
       (m) => m.source_column_name.trim() && m.data_element
     );
@@ -186,11 +263,15 @@ export class HarmonizedUploadComponent implements OnInit {
   resetForm(): void {
     this.selectedFile.set(null);
     this.selectedMappingId.set(null);
-    this.dataFileOrgColumn = '';
-    this.mappingOrgColumn = '';
-    this.masterFacilityIdColumn = '';
-    this.periodColumn = '';
-    this.sheetName = '';
+    this.harmonizedForm.reset({
+      mappingId: null,
+      sheetName: '',
+      dataFileOrgColumn: '',
+      mappingOrgColumn: '',
+      masterFacilityIdColumn: '',
+      periodColumn: ''
+    });
+    this.elementControls.length = 0;
     this.valueMappings.set([{ source_column_name: '', data_element: undefined }]);
     this.submitSuccess.set(false);
     this.submitError.set(null);

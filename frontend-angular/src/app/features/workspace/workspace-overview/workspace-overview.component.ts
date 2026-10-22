@@ -15,7 +15,6 @@ import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-workspace-overview',
-  standalone: true,
   imports: [
     DatePipe,
     RouterLink,

@@ -5,7 +5,6 @@ import { NzTagModule } from 'ng-zorro-antd/tag';
 
 @Component({
   selector: 'app-scheduler',
-  standalone: true,
   imports: [NzCardModule, NzIconModule, NzTagModule],
   templateUrl: './scheduler.component.html',
   styleUrl: './scheduler.component.css',

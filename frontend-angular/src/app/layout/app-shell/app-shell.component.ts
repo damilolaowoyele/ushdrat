@@ -14,7 +14,6 @@ import { AppInfo } from '../../core/auth/auth.models';
 
 @Component({
   selector: 'app-shell',
-  standalone: true,
   imports: [
     RouterOutlet,
     RouterLink,

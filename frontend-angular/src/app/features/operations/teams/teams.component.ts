@@ -5,7 +5,6 @@ import { NzTagModule } from 'ng-zorro-antd/tag';
 
 @Component({
   selector: 'app-teams',
-  standalone: true,
   imports: [NzCardModule, NzIconModule, NzTagModule],
   templateUrl: './teams.component.html',
   styleUrl: './teams.component.css',

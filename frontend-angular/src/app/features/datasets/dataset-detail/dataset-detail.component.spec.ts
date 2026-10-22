@@ -98,10 +98,10 @@ describe('DatasetDetailComponent', () => {
 
   it('should add and remove active filter rows', () => {
     component.addFilterRow();
-    expect(component.activeFilters.length).toBe(1);
-    expect(component.activeFilters[0].field).toBe('state');
+    expect(component.activeFilterRows().length).toBe(1);
+    expect(component.activeFilterRows()[0].field.value).toBe('state');
 
-    component.activeFilters[0].value = 'Lagos';
+    component.activeFilterRows()[0].value.setValue('Lagos');
     component.applyFilters();
     expect(mockDatasetApi.getDataPage).toHaveBeenCalledWith(
       'clinical-indicators',
@@ -111,7 +111,7 @@ describe('DatasetDetailComponent', () => {
     );
 
     component.removeFilterRow(0);
-    expect(component.activeFilters.length).toBe(0);
+    expect(component.activeFilterRows().length).toBe(0);
   });
 
   it('should trigger upload version workflow', () => {
@@ -119,7 +119,7 @@ describe('DatasetDetailComponent', () => {
     expect(component.isVersionModalVisible).toBe(true);
 
     component.stagedResult = { file_path: 'v2.parquet', file_schema: [], rows: 50 };
-    component.newVersionCode = 'v2.0';
+    component.newVersionCodeControl.setValue('v2.0');
     component.submitNewVersion();
 
     expect(mockDatasetApi.createDatasetVersion).toHaveBeenCalledWith(
@@ -136,8 +136,8 @@ describe('DatasetDetailComponent', () => {
     expect(component.isShareModalVisible).toBe(true);
     expect(mockDatasetApi.getShares).toHaveBeenCalledWith(1, 'dataset');
 
-    component.shareTargetUserId = 5;
-    component.shareRole = 1;
+    component.shareTargetUserIdControl.setValue(5);
+    component.shareRoleControl.setValue(1);
     component.submitShare();
 
     expect(mockDatasetApi.saveShares).toHaveBeenCalledWith({

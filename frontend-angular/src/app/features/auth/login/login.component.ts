@@ -11,7 +11,6 @@ import { AuthService } from '../../../core/auth/auth-service/auth.service';
 
 @Component({
   selector: 'app-login',
-  standalone: true,
   imports: [
     ReactiveFormsModule,
     RouterLink,

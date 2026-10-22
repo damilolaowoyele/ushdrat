@@ -133,8 +133,8 @@
                   <input
                     nz-input
                     placeholder="Enter description..."
-                    [ngModel]="col.description"
-                    (ngModelChange)="updateColumnDescription(i, $event)"
+                    [value]="col.description"
+                    (input)="updateColumnDescription(i, $any($event.target).value)"
                     class="text-xs rounded"
                   />
                 </td>
@@ -168,7 +168,7 @@
           ></nz-alert>
         }
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" [formGroup]="metadataForm">
           <!-- Name -->
           <div class="space-y-1">
             <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">
@@ -177,7 +177,7 @@
             <input
               nz-input
               placeholder="e.g. Health Facility Monthly Survey"
-              [(ngModel)]="datasetName"
+              formControlName="name"
               class="rounded-lg"
             />
           </div>
@@ -188,7 +188,7 @@
               Category <span class="text-red-500">*</span>
             </label>
             <nz-select
-              [(ngModel)]="selectedCategoryId"
+              formControlName="categoryId"
               nzPlaceHolder="Select dataset category"
               class="w-full"
             >
@@ -204,7 +204,7 @@
               Folder Group
             </label>
             <nz-select
-              [(ngModel)]="selectedFolderId"
+              formControlName="folderId"
               nzPlaceHolder="Select optional folder category"
               nzAllowClear
               class="w-full"
@@ -223,7 +223,7 @@
             <input
               nz-input
               placeholder="v1"
-              [(ngModel)]="versionCode"
+              formControlName="versionCode"
               class="rounded-lg"
             />
           </div>
@@ -236,7 +236,7 @@
             <input
               nz-input
               placeholder="e.g. National HMIS Survey 2024"
-              [(ngModel)]="source"
+              formControlName="source"
               class="rounded-lg"
             />
           </div>
@@ -247,7 +247,7 @@
               Visibility
             </label>
             <div class="flex items-center gap-3 pt-2">
-              <nz-switch [(ngModel)]="isPublic"></nz-switch>
+              <nz-switch formControlName="isPublic"></nz-switch>
               <span class="text-sm text-gray-600 dark:text-gray-400">
                 {{ isPublic ? 'Public (Visible in public repository)' : 'Private (Restricted to workspace members)' }}
               </span>
@@ -263,7 +263,7 @@
               nz-input
               rows="3"
               placeholder="Brief context and metadata regarding this dataset..."
-              [(ngModel)]="datasetDescription"
+              formControlName="description"
               class="rounded-lg"
             ></textarea>
           </div>
