@@ -1,0 +1,239 @@
+import type { EChartsOption, SeriesOption } from 'echarts';
+import { ChartDataResponse } from '../../core/api/models';
+
+export interface ChartMapperConfig {
+  title?: string;
+  subtitle?: string;
+  stacked?: boolean;
+  legendPosition?: 'top' | 'bottom' | 'left' | 'right' | 'none';
+  showToolbox?: boolean;
+  colors?: string[];
+  xAxisName?: string;
+  yAxisName?: string;
+  darkMode?: boolean;
+}
+
+const DEFAULT_PALETTE = [
+  '#6366f1', // Indigo
+  '#06b6d4', // Cyan
+  '#10b981', // Emerald
+  '#f59e0b', // Amber
+  '#ef4444', // Red
+  '#8b5cf6', // Violet
+  '#ec4899', // Pink
+  '#3b82f6', // Blue
+  '#14b8a6', // Teal
+  '#f97316', // Orange
+];
+
+/**
+ * Maps Flask `/api/v1/chart-data` response into an Apache ECharts configuration.
+ * Supports bar, line, area, stack, pie, and scatter series types.
+ */
+export function mapChartDataToEChartsOption(
+  response: ChartDataResponse,
+  chartTypes: string[] = ['bar'],
+  optionsConfig: ChartMapperConfig = {}
+): EChartsOption {
+  if (!response || !response.labels || !response.data) {
+    return {
+      title: optionsConfig.title ? { text: optionsConfig.title } : undefined,
+      series: []
+    };
+  }
+
+  // Derive X-axis category labels
+  const rawLabels = response.labels;
+  const labelCount = rawLabels[0]?.values?.length || 0;
+  const categories: string[] = [];
+
+  for (let i = 0; i < labelCount; i++) {
+    const parts = rawLabels
+      .map((l) => (l.values && l.values[i] !== undefined && l.values[i] !== null ? String(l.values[i]) : ''))
+      .filter(Boolean);
+    categories.push(parts.join(' - ') || `Category ${i + 1}`);
+  }
+
+  // Primary chart type determination
+  const primaryType = (chartTypes[0] || 'bar').toLowerCase();
+  const isPie = primaryType === 'pie';
+  const isDarkMode = !!optionsConfig.darkMode;
+  const textColor = isDarkMode ? '#cbd5e1' : '#475569';
+  const axisLineColor = isDarkMode ? '#334155' : '#e2e8f0';
+
+  // Base Option Structure
+  const option: EChartsOption = {
+    color: optionsConfig.colors || DEFAULT_PALETTE,
+    title: optionsConfig.title
+      ? {
+          text: optionsConfig.title,
+          subtext: optionsConfig.subtitle,
+          left: 'left',
+          textStyle: {
+            fontSize: 14,
+            fontWeight: 600,
+            color: isDarkMode ? '#f8fafc' : '#0f172a'
+          },
+          subtextStyle: {
+            fontSize: 12,
+            color: textColor
+          }
+        }
+      : undefined,
+    tooltip: isPie
+      ? {
+          trigger: 'item',
+          formatter: '{b}: {c} ({d}%)'
+        }
+      : {
+          trigger: 'axis',
+          axisPointer: {
+            type: 'cross',
+            crossStyle: { color: '#94a3b8' }
+          }
+        },
+    toolbox: optionsConfig.showToolbox !== false
+      ? {
+          feature: {
+            saveAsImage: { title: 'Save Image' },
+            dataView: { title: 'Data View', readOnly: true },
+            restore: { title: 'Reset' }
+          },
+          top: 0,
+          right: 10
+        }
+      : undefined
+  };
+
+  // Configure Legend
+  if (optionsConfig.legendPosition !== 'none') {
+    option.legend = {
+      type: 'scroll',
+      orient: optionsConfig.legendPosition === 'left' || optionsConfig.legendPosition === 'right' ? 'vertical' : 'horizontal',
+      top: optionsConfig.legendPosition === 'top' ? 25 : undefined,
+      bottom: optionsConfig.legendPosition === 'bottom' || !optionsConfig.legendPosition ? 0 : undefined,
+      left: optionsConfig.legendPosition === 'left' ? 0 : (optionsConfig.legendPosition === 'right' ? undefined : 'center'),
+      right: optionsConfig.legendPosition === 'right' ? 0 : undefined,
+      textStyle: { color: textColor }
+    };
+  }
+
+  // PIE CHART PATH
+  if (isPie) {
+    const firstMetric = response.data[0];
+    const pieData = categories.map((cat, idx) => ({
+      name: cat,
+      value: Number(firstMetric?.values?.[idx] ?? 0)
+    }));
+
+    option.series = [
+      {
+        name: firstMetric?.column_name || 'Value',
+        type: 'pie',
+        radius: ['38%', '68%'],
+        center: ['50%', '52%'],
+        avoidLabelOverlap: true,
+        itemStyle: {
+          borderRadius: 6,
+          borderColor: isDarkMode ? '#0f172a' : '#ffffff',
+          borderWidth: 2
+        },
+        label: {
+          show: true,
+          color: textColor,
+          formatter: '{b}: {d}%'
+        },
+        emphasis: {
+          label: {
+            show: true,
+            fontSize: 14,
+            fontWeight: 'bold'
+          }
+        },
+        data: pieData
+      }
+    ];
+
+    return option;
+  }
+
+  // CARTESIAN (Bar, Line, Area, Stack, Scatter) PATH
+  option.grid = {
+    left: '3%',
+    right: '4%',
+    bottom: optionsConfig.legendPosition === 'bottom' || !optionsConfig.legendPosition ? '12%' : '8%',
+    top: optionsConfig.title ? '16%' : '10%',
+    containLabel: true
+  };
+
+  option.xAxis = {
+    type: 'category',
+    data: categories,
+    name: optionsConfig.xAxisName,
+    axisTick: { alignWithLabel: true },
+    axisLine: { lineStyle: { color: axisLineColor } },
+    axisLabel: {
+      color: textColor,
+      interval: 0,
+      rotate: categories.length > 8 ? 30 : 0
+    }
+  };
+
+  option.yAxis = {
+    type: 'value',
+    name: optionsConfig.yAxisName,
+    axisLine: { lineStyle: { color: axisLineColor } },
+    splitLine: { lineStyle: { color: axisLineColor, type: 'dashed' } },
+    axisLabel: { color: textColor }
+  };
+
+  const seriesList: SeriesOption[] = response.data.map((metric, idx) => {
+    const requestedType = (chartTypes[idx] || chartTypes[0] || 'bar').toLowerCase();
+    const isStacked = optionsConfig.stacked || requestedType === 'stack';
+
+    if (requestedType === 'line') {
+      return {
+        name: metric.column_name,
+        type: 'line',
+        smooth: true,
+        data: metric.values as number[],
+        stack: isStacked ? 'total' : undefined
+      };
+    }
+
+    if (requestedType === 'area') {
+      return {
+        name: metric.column_name,
+        type: 'line',
+        smooth: true,
+        areaStyle: { opacity: 0.35 },
+        data: metric.values as number[],
+        stack: isStacked ? 'total' : undefined
+      };
+    }
+
+    if (requestedType === 'scatter') {
+      return {
+        name: metric.column_name,
+        type: 'scatter',
+        symbolSize: 12,
+        data: metric.values as number[]
+      };
+    }
+
+    // Default to Bar
+    return {
+      name: metric.column_name,
+      type: 'bar',
+      data: metric.values as number[],
+      stack: isStacked ? 'total' : undefined,
+      barMaxWidth: 48,
+      itemStyle: {
+        borderRadius: isStacked ? [0, 0, 0, 0] : [4, 4, 0, 0]
+      }
+    };
+  });
+
+  option.series = seriesList;
+  return option;
+}

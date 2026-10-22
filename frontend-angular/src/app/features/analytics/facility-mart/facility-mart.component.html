@@ -1,18 +1,167 @@
 <div class="space-y-6">
-  <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+  <!-- Top Bar -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
     <div>
       <h1 class="text-2xl font-bold text-white tracking-tight">Facility Analytics Mart</h1>
-      <p class="text-xs text-slate-400 mt-1">Aggregated facility-level reporting performance and completeness indicators.</p>
+      <p class="text-xs text-slate-400 mt-1">
+        Pivoted health facility mart with DuckDB aggregation across State, LGA, Ward, and Facility dimensions.
+      </p>
     </div>
-    <nz-tag class="!bg-indigo-950/60 !border-indigo-800/60 !text-indigo-300 text-xs py-1 px-3 rounded-lg">Data Mart</nz-tag>
+    <div class="flex flex-wrap items-center gap-3">
+      <nz-tag class="!bg-indigo-950/60 !border-indigo-800/60 !text-indigo-300 text-xs py-1 px-3 rounded-lg">
+        /api/v1/data-set-creator
+      </nz-tag>
+      <button
+        nz-button
+        class="!bg-slate-800 hover:!bg-slate-700 !border-slate-700 !text-slate-200 !rounded-xl flex items-center gap-2"
+        (click)="openOrgUnitDrawer()"
+      >
+        <span nz-icon nzType="apartment"></span>
+        <span>Org Unit Hierarchy</span>
+      </button>
+      <button
+        nz-button
+        nzType="primary"
+        [nzLoading]="rebuilding()"
+        class="!bg-indigo-600 hover:!bg-indigo-500 !border-none !rounded-xl !text-white flex items-center gap-2"
+        nz-popconfirm
+        nzPopconfirmTitle="Trigger DuckDB PostgreSQL full table pivot? This rebuilds data_full.parquet for all analytics."
+        nzOkText="Rebuild Dataset"
+        nzCancelText="Cancel"
+        (nzOnConfirm)="rebuildMart()"
+      >
+        <span nz-icon nzType="sync"></span>
+        <span>Rebuild Full Analytics Dataset</span>
+      </button>
+    </div>
   </div>
-  <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl p-8 text-center">
-    <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl mx-auto mb-3">
-      <span nz-icon nzType="bar-chart"></span>
+
+  <!-- Main Pivoted Table -->
+  <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl overflow-hidden p-0">
+    <div class="p-4 border-b border-slate-800/80 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-bold text-slate-200">Pivoted Records</span>
+        <nz-tag class="!bg-slate-800 !border-slate-700 !text-slate-400 text-xs rounded-md">
+          Total: {{ total().toLocaleString() }} rows
+        </nz-tag>
+      </div>
+      <button
+        nz-button
+        nzSize="small"
+        class="!bg-slate-800 hover:!bg-slate-700 !border-slate-700 !text-slate-300 !rounded-lg flex items-center gap-1.5"
+        (click)="loadData()"
+      >
+        <span nz-icon nzType="reload"></span>
+        <span>Refresh</span>
+      </button>
     </div>
-    <h3 class="text-base font-bold text-white">Facility Performance Mart</h3>
-    <p class="text-xs text-slate-400 max-w-md mx-auto mt-1">
-      Aggregated tabular drilldowns by administrative hierarchy and facility type.
-    </p>
+
+    @if (loading()) {
+      <div class="py-24 text-center">
+        <nz-spin nzSimple [nzSize]="'large'"></nz-spin>
+        <p class="text-xs text-slate-400 mt-3">Querying pivoted facility records from DuckDB parquet...</p>
+      </div>
+    } @else if (tableData().length === 0) {
+      <div class="p-12 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl mx-auto mb-3">
+          <span nz-icon nzType="table"></span>
+        </div>
+        <h3 class="text-base font-bold text-white">No Pivoted Mart Records</h3>
+        <p class="text-xs text-slate-400 max-w-md mx-auto mt-1 mb-5">
+          Click "Rebuild Full Analytics Dataset" above to run the DuckDB pivot on your health facility records.
+        </p>
+      </div>
+    } @else {
+      <nz-table
+        #martTable
+        [nzData]="tableData()"
+        [nzFrontPagination]="false"
+        [nzTotal]="total()"
+        [nzPageIndex]="pageIndex()"
+        [nzPageSize]="pageSize()"
+        [nzShowSizeChanger]="true"
+        [nzPageSizeOptions]="[10, 20, 50, 100]"
+        (nzPageIndexChange)="onPageIndexChange($event)"
+        (nzPageSizeChange)="onPageSizeChange($event)"
+        [nzScroll]="{ x: '1800px', y: '560px' }"
+        nzSize="small"
+        class="custom-dark-table"
+      >
+        <thead>
+          <tr>
+            <th nzLeft class="!bg-slate-950 !text-slate-300 !border-slate-800" nzWidth="100px">Facility ID</th>
+            <th nzLeft class="!bg-slate-950 !text-slate-300 !border-slate-800" nzWidth="220px">Facility Name</th>
+            <th class="!bg-slate-950 !text-slate-300 !border-slate-800" nzWidth="140px">Ward</th>
+            <th class="!bg-slate-950 !text-slate-300 !border-slate-800" nzWidth="140px">LGA</th>
+            <th class="!bg-slate-950 !text-slate-300 !border-slate-800" nzWidth="130px">State</th>
+            <th class="!bg-slate-950 !text-slate-300 !border-slate-800" nzWidth="110px">Period</th>
+            @for (metricCol of dynamicMetricColumns(); track metricCol) {
+              <th class="!bg-slate-950 !text-indigo-300 !border-slate-800 text-right" nzWidth="160px">
+                {{ metricCol }}
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of martTable.data; track $index) {
+            <tr class="hover:!bg-slate-800/50 transition-colors">
+              <td nzLeft class="!border-slate-800 font-mono text-xs text-slate-400">
+                #{{ row['facility_id'] }}
+              </td>
+              <td nzLeft class="!border-slate-800 font-semibold text-white text-xs">
+                {{ row['facility_name'] }}
+              </td>
+              <td class="!border-slate-800 text-xs text-slate-300">
+                {{ row['Ward'] || '-' }}
+              </td>
+              <td class="!border-slate-800 text-xs text-slate-300">
+                {{ row['LGA'] || '-' }}
+              </td>
+              <td class="!border-slate-800 text-xs text-slate-300">
+                {{ row['State'] || '-' }}
+              </td>
+              <td class="!border-slate-800 font-mono text-xs text-slate-400">
+                {{ row['period'] || '-' }}
+              </td>
+              @for (metricCol of dynamicMetricColumns(); track metricCol) {
+                <td class="!border-slate-800 font-mono text-xs text-right text-slate-200">
+                  {{ formatCellValue(row[metricCol]) }}
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </nz-table>
+    }
   </nz-card>
 </div>
+
+<!-- ======================================================================= -->
+<!-- ORGANISATION UNIT HIERARCHY DRAWER                                      -->
+<!-- ======================================================================= -->
+<nz-drawer
+  [nzVisible]="drawerVisible()"
+  nzPlacement="right"
+  nzTitle="Organisation Unit Hierarchy (National -> State -> LGA -> Ward -> Facility)"
+  [nzWidth]="480"
+  (nzOnClose)="closeOrgUnitDrawer()"
+>
+  <ng-container *nzDrawerContent>
+    @if (loadingOrgUnits()) {
+      <div class="py-20 text-center">
+        <nz-spin nzSimple></nz-spin>
+        <p class="text-xs text-slate-400 mt-2">Loading administrative hierarchy...</p>
+      </div>
+    } @else if (orgUnitNodes().length === 0) {
+      <nz-empty nzNotFoundImage="simple" nzNotFoundContent="No organisation units found."></nz-empty>
+    } @else {
+      <div class="p-2">
+        <nz-tree
+          [nzData]="orgUnitNodes()"
+          [nzBlockNode]="true"
+          class="custom-dark-tree"
+        ></nz-tree>
+      </div>
+    }
+  </ng-container>
+</nz-drawer>

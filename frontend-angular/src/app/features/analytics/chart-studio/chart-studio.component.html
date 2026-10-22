@@ -1,18 +1,512 @@
-<div class="space-y-6">
-  <div class="flex items-center justify-between pb-4 border-b border-slate-800">
-    <div>
-      <h1 class="text-2xl font-bold text-white tracking-tight">Chart Studio</h1>
-      <p class="text-xs text-slate-400 mt-1">Configure Apache ECharts line, bar, scatter, and thematic health charts.</p>
+<div class="space-y-6 max-w-7xl mx-auto">
+  <!-- ========================================================================= -->
+  <!-- 1. CATALOG MODE                                                           -->
+  <!-- ========================================================================= -->
+  @if (viewMode() === 'catalog') {
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2">
+          <nz-icon nzType="bar-chart" class="text-indigo-600" />
+          Chart Studio
+        </h1>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+          Explore interactive visualizations or build custom analytical charts using Apache ECharts.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <input
+          nz-input
+          placeholder="Search charts..."
+          [formControl]="searchFilter"
+          class="w-64 rounded-lg text-xs"
+        />
+
+        <button
+          nz-button
+          nzType="primary"
+          (click)="openNewChart()"
+          class="rounded-lg bg-indigo-600 hover:bg-indigo-500 border-none px-4 flex items-center gap-1.5"
+        >
+          <nz-icon nzType="plus" /> New Chart
+        </button>
+      </div>
     </div>
-    <nz-tag class="!bg-indigo-950/60 !border-indigo-800/60 !text-indigo-300 text-xs py-1 px-3 rounded-lg">/api/v1/charts</nz-tag>
-  </div>
-  <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl p-8 text-center">
-    <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl mx-auto mb-3">
-      <span nz-icon nzType="line-chart"></span>
+
+    <!-- Charts Grid -->
+    @if (loadingCharts()) {
+      <div class="p-16 flex flex-col items-center justify-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800">
+        <nz-spin nzSimple></nz-spin>
+        <span class="text-xs text-gray-500 mt-3">Loading charts catalog...</span>
+      </div>
+    } @else if (filteredCharts().length === 0) {
+      <nz-card nzBordered="false" class="shadow-sm rounded-2xl text-center py-12">
+        <nz-empty
+          nzNotFoundImage="simple"
+          [nzNotFoundContent]="'No charts found. Create your first visualization!'"
+        ></nz-empty>
+        <button
+          nz-button
+          nzType="primary"
+          (click)="openNewChart()"
+          class="mt-4 rounded-lg bg-indigo-600 hover:bg-indigo-500 border-none"
+        >
+          <nz-icon nzType="plus" /> Create New Chart
+        </button>
+      </nz-card>
+    } @else {
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (chart of filteredCharts(); track chart.id) {
+          <nz-card
+            nzHoverable
+            (click)="openEditChart(chart.id!)"
+            class="rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col"
+          >
+            <!-- Thumbnail / Header Image Preview -->
+            <div class="h-36 bg-gray-50 dark:bg-gray-800 flex items-center justify-center border-b border-gray-100 dark:border-gray-700/60 overflow-hidden relative group">
+              @if (chart.uid) {
+                <img
+                  [src]="'/charts/thumbnail/' + chart.uid + '.png'"
+                  alt="Chart Thumbnail"
+                  class="w-full h-full object-cover"
+                  (error)="$any($event.target).style.display = 'none'"
+                />
+              }
+              <div class="absolute inset-0 flex items-center justify-center text-gray-400 group-hover:scale-110 transition-transform">
+                <nz-icon nzType="line-chart" class="text-4xl text-indigo-400/60" />
+              </div>
+              <div class="absolute top-2 right-2 flex gap-1">
+                <nz-tag nzColor="indigo" class="m-0 text-xs font-semibold">
+                  {{ chart.chart_type || 'bar' | uppercase }}
+                </nz-tag>
+              </div>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base font-bold text-gray-900 dark:text-gray-100 mb-1 truncate">
+                  {{ chart.name }}
+                </h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mb-3 line-clamp-2">
+                  {{ getChartSubtitle(chart) }}
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-800/80 text-xs text-gray-400">
+                <span>Dataset #{{ chart.dataset_id }}</span>
+                <div class="flex items-center gap-2" (click)="$event.stopPropagation()">
+                  <button
+                    nz-button
+                    nzType="text"
+                    nzSize="small"
+                    (click)="openEditChart(chart.id!)"
+                    class="text-indigo-600 hover:text-indigo-500"
+                  >
+                    <nz-icon nzType="edit" /> Edit
+                  </button>
+                  <button
+                    nz-button
+                    nzType="text"
+                    nzDanger
+                    nzSize="small"
+                    nz-popconfirm
+                    nzPopconfirmTitle="Are you sure you want to delete this chart?"
+                    (nzOnConfirm)="deleteChart(chart.id!)"
+                  >
+                    <nz-icon nzType="delete" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </nz-card>
+        }
+      </div>
+    }
+  }
+
+  <!-- ========================================================================= -->
+  <!-- 2. BUILDER MODE                                                           -->
+  <!-- ========================================================================= -->
+  @if (viewMode() === 'builder') {
+    <!-- Top Action Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200 dark:border-gray-800">
+      <div class="flex items-center gap-3">
+        <button
+          nz-button
+          nzType="default"
+          (click)="backToCatalog()"
+          class="rounded-lg flex items-center gap-1.5 text-xs"
+        >
+          <nz-icon nzType="arrow-left" /> Back to Catalog
+        </button>
+        <div>
+          <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-0">
+            {{ editingChartId() ? 'Edit Chart #' + editingChartId() : 'Interactive Chart Studio' }}
+          </h2>
+          <span class="text-xs text-gray-500">Configure dimensions, aggregations, and live filters</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          nz-button
+          nzType="default"
+          [nzLoading]="isQuerying()"
+          (click)="runQuery()"
+          class="rounded-lg text-xs"
+        >
+          <nz-icon nzType="reload" /> Run Query
+        </button>
+        <button
+          nz-button
+          nzType="primary"
+          [nzLoading]="isSaving()"
+          (click)="saveChart()"
+          class="rounded-lg bg-indigo-600 hover:bg-indigo-500 border-none px-5 text-xs flex items-center gap-1.5"
+        >
+          <nz-icon nzType="check" /> Save Chart
+        </button>
+      </div>
     </div>
-    <h3 class="text-base font-bold text-white">Visual Analytics & ECharts Builder</h3>
-    <p class="text-xs text-slate-400 max-w-md mx-auto mt-1">
-      Interactive dimension and metric aggregation powered by <code>ngx-echarts</code> and Apache ECharts v5.
-    </p>
-  </nz-card>
+
+    <!-- 2-Column Responsive Builder Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- LEFT CONFIGURATION RAIL (5 Cols) -->
+      <div class="lg:col-span-5 space-y-4" [formGroup]="chartForm">
+        <!-- Section A: Metadata & Dataset Selection -->
+        <nz-card nzBordered="false" class="shadow-sm rounded-xl">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">1. Dataset & Metadata</h4>
+          <div class="space-y-3">
+            <div>
+              <label class="text-xs font-semibold text-gray-700 dark:text-gray-300 block mb-1">
+                Chart Name <span class="text-red-500">*</span>
+              </label>
+              <input
+                nz-input
+                placeholder="e.g. Immunization Coverage by LGA"
+                formControlName="name"
+                class="rounded-lg text-xs"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-semibold text-gray-700 dark:text-gray-300 block mb-1">
+                  Target Dataset <span class="text-red-500">*</span>
+                </label>
+                <nz-select
+                  formControlName="datasetId"
+                  nzPlaceHolder="Select dataset"
+                  nzShowSearch
+                  class="w-full text-xs"
+                >
+                  @for (ds of availableDatasets(); track ds.id) {
+                    <nz-option [nzValue]="ds.id" [nzLabel]="ds.name"></nz-option>
+                  }
+                </nz-select>
+              </div>
+
+              <div>
+                <label class="text-xs font-semibold text-gray-700 dark:text-gray-300 block mb-1">
+                  Version
+                </label>
+                <nz-select
+                  formControlName="version"
+                  nzPlaceHolder="Latest"
+                  nzAllowClear
+                  class="w-full text-xs"
+                >
+                  @for (ver of datasetVersions(); track ver) {
+                    <nz-option [nzValue]="ver" [nzLabel]="ver"></nz-option>
+                  }
+                </nz-select>
+              </div>
+            </div>
+
+            <!-- Dimensions (X-Axis) -->
+            <div>
+              <label class="text-xs font-semibold text-gray-700 dark:text-gray-300 block mb-1">
+                Category Dimensions (Columns)
+              </label>
+              <nz-select
+                [formControl]="dimensionControl"
+                nzMode="multiple"
+                nzPlaceHolder="Select 1 or more dimensions (e.g. facility, LGA)"
+                class="w-full text-xs"
+              >
+                @for (col of datasetColumns(); track col) {
+                  <nz-option [nzValue]="col" [nzLabel]="col"></nz-option>
+                }
+              </nz-select>
+            </div>
+          </div>
+        </nz-card>
+
+        <!-- Section B: Metrics Builder -->
+        <nz-card nzBordered="false" class="shadow-sm rounded-xl">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-0">2. Metrics & Series</h4>
+            <button
+              nz-button
+              nzType="dashed"
+              nzSize="small"
+              (click)="addMetric()"
+              class="rounded text-xs"
+            >
+              <nz-icon nzType="plus" /> Add Metric
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            @for (m of metrics(); track $index) {
+              <div class="p-3 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700 space-y-2">
+                <div class="grid grid-cols-12 gap-2">
+                  <!-- Column -->
+                  <div class="col-span-5">
+                    <label class="text-[10px] font-medium text-gray-500 block mb-0.5">Value Column</label>
+                    <nz-select
+                      [formControl]="m.column"
+                      nzPlaceHolder="Select column"
+                      class="w-full text-xs"
+                    >
+                      @for (col of datasetColumns(); track col) {
+                        <nz-option [nzValue]="col" [nzLabel]="col"></nz-option>
+                      }
+                    </nz-select>
+                  </div>
+
+                  <!-- Aggregation -->
+                  <div class="col-span-3">
+                    <label class="text-[10px] font-medium text-gray-500 block mb-0.5">Aggr</label>
+                    <nz-select
+                      [formControl]="m.aggregation"
+                      class="w-full text-xs"
+                    >
+                      @for (agg of aggregations; track agg) {
+                        <nz-option [nzValue]="agg" [nzLabel]="agg | uppercase"></nz-option>
+                      }
+                    </nz-select>
+                  </div>
+
+                  <!-- Chart Type -->
+                  <div class="col-span-3">
+                    <label class="text-[10px] font-medium text-gray-500 block mb-0.5">Type</label>
+                    <nz-select
+                      [formControl]="m.chart_type"
+                      class="w-full text-xs"
+                    >
+                      @for (type of chartTypes; track type) {
+                        <nz-option [nzValue]="type" [nzLabel]="type | uppercase"></nz-option>
+                      }
+                    </nz-select>
+                  </div>
+
+                  <!-- Remove -->
+                  <div class="col-span-1 flex items-end justify-center pb-1">
+                    <button
+                      nz-button
+                      nzType="text"
+                      nzDanger
+                      nzSize="small"
+                      (click)="removeMetric($index)"
+                      class="p-0"
+                    >
+                      <nz-icon nzType="delete" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            } @empty {
+              <p class="text-xs text-gray-400 italic text-center py-2">
+                No metrics configured. Click "Add Metric" to define series values.
+              </p>
+            }
+          </div>
+        </nz-card>
+
+        <!-- Section C: Dynamic Filters -->
+        <nz-card nzBordered="false" class="shadow-sm rounded-xl">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-0">3. Dynamic Filters</h4>
+            <button
+              nz-button
+              nzType="dashed"
+              nzSize="small"
+              (click)="addFilter()"
+              class="rounded text-xs"
+            >
+              <nz-icon nzType="plus" /> Add Filter
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            @for (f of filterRows(); track $index) {
+              <div class="p-3 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700 space-y-2">
+                <div class="grid grid-cols-12 gap-2 items-center">
+                  <!-- Filter Column -->
+                  <div class="col-span-4">
+                    <nz-select
+                      [formControl]="f.column"
+                      class="w-full text-xs"
+                    >
+                      @for (col of datasetColumns(); track col) {
+                        <nz-option [nzValue]="col" [nzLabel]="col"></nz-option>
+                      }
+                    </nz-select>
+                  </div>
+
+                  <!-- Operator -->
+                  <div class="col-span-3">
+                    <nz-select
+                      [formControl]="f.operator"
+                      class="w-full text-xs"
+                    >
+                      @for (op of filterOperators; track op) {
+                        <nz-option [nzValue]="op" [nzLabel]="op"></nz-option>
+                      }
+                    </nz-select>
+                  </div>
+
+                  <!-- Value (Dropdown if distinct values available or input) -->
+                  <div class="col-span-4">
+                    @if (f.distinctValues.length > 0) {
+                      <nz-select
+                        [formControl]="f.value"
+                        nzShowSearch
+                        class="w-full text-xs"
+                      >
+                        @for (val of f.distinctValues; track val) {
+                          <nz-option [nzValue]="val" [nzLabel]="val"></nz-option>
+                        }
+                      </nz-select>
+                    } @else {
+                      <input
+                        nz-input
+                        placeholder="Value"
+                        [formControl]="f.value"
+                        class="rounded-lg text-xs"
+                      />
+                    }
+                  </div>
+
+                  <!-- Delete -->
+                  <div class="col-span-1 text-center">
+                    <button
+                      nz-button
+                      nzType="text"
+                      nzDanger
+                      nzSize="small"
+                      (click)="removeFilter($index)"
+                      class="p-0"
+                    >
+                      <nz-icon nzType="delete" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            } @empty {
+              <p class="text-xs text-gray-400 italic text-center py-1">
+                No active filters.
+              </p>
+            }
+          </div>
+        </nz-card>
+
+        <!-- Section D: Visual Customization -->
+        <nz-card nzBordered="false" class="shadow-sm rounded-xl">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">4. Visual Presentation</h4>
+          <div class="space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-semibold text-gray-700 dark:text-gray-300 block mb-1">Title</label>
+                <input nz-input placeholder="Display Title" formControlName="title" class="rounded-lg text-xs" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-700 dark:text-gray-300 block mb-1">Subtitle</label>
+                <input nz-input placeholder="Subtitle" formControlName="subtitle" class="rounded-lg text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 items-center">
+              <div>
+                <label class="text-xs font-semibold text-gray-700 dark:text-gray-300 block mb-1">Legend</label>
+                <nz-select formControlName="legendPosition" class="w-full text-xs">
+                  <nz-option nzValue="bottom" nzLabel="Bottom"></nz-option>
+                  <nz-option nzValue="top" nzLabel="Top"></nz-option>
+                  <nz-option nzValue="left" nzLabel="Left"></nz-option>
+                  <nz-option nzValue="right" nzLabel="Right"></nz-option>
+                  <nz-option nzValue="none" nzLabel="Hidden"></nz-option>
+                </nz-select>
+              </div>
+
+              <div class="pt-4 flex items-center justify-between">
+                <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">Stack Series</span>
+                <nz-switch formControlName="stacked"></nz-switch>
+              </div>
+            </div>
+          </div>
+        </nz-card>
+      </div>
+
+      <!-- RIGHT LIVE CANVAS & DATA TABLE (7 Cols) -->
+      <div class="lg:col-span-7 space-y-4">
+        <!-- Live ECharts Visualization Card -->
+        <app-echarts-card
+          [options]="chartOption()"
+          [loading]="isQuerying()"
+          [errorMessage]="queryError()"
+          [title]="chartForm.controls.title.value || chartForm.controls.name.value"
+          [subtitle]="chartForm.controls.subtitle.value"
+          height="420px"
+          (refresh)="runQuery()"
+        ></app-echarts-card>
+
+        <!-- Aggregated Result Data Table -->
+        <nz-card nzBordered="false" class="shadow-sm rounded-xl">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <nz-icon nzType="table" class="text-indigo-600" />
+              <h3 class="text-sm font-bold text-gray-900 dark:text-gray-100 mb-0">
+                Aggregated Result Data
+              </h3>
+            </div>
+            <nz-tag nzColor="blue">{{ tableRows().length }} rows</nz-tag>
+          </div>
+
+          @if (tableRows().length === 0) {
+            <p class="text-xs text-gray-400 italic text-center py-6">
+              Run query to preview aggregated dataset tabular rows.
+            </p>
+          } @else {
+            <nz-table
+              #resTable
+              [nzData]="tableRows()"
+              [nzFrontPagination]="true"
+              [nzPageSize]="5"
+              nzSize="small"
+              class="border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden text-xs"
+            >
+              <thead>
+                <tr>
+                  @for (header of tableHeaders(); track header) {
+                    <th class="font-semibold text-gray-900 dark:text-gray-100">{{ header }}</th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of resTable.data; track $index) {
+                  <tr>
+                    @for (header of tableHeaders(); track header) {
+                      <td class="font-mono text-xs">{{ row[header] }}</td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            </nz-table>
+          }
+        </nz-card>
+      </div>
+    </div>
+  }
 </div>

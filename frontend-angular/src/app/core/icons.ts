@@ -45,6 +45,8 @@ import {
   PlayCircleOutline,
   HistoryOutline,
   InfoCircleOutline,
+  FullscreenOutline,
+  FullscreenExitOutline,
 } from '@ant-design/icons-angular/icons';
 
 export const APP_ICONS = [
@@ -94,4 +96,6 @@ export const APP_ICONS = [
   PlayCircleOutline,
   HistoryOutline,
   InfoCircleOutline,
+  FullscreenOutline,
+  FullscreenExitOutline,
 ];

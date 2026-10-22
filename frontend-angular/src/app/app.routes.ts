@@ -122,7 +122,28 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'analytics/charts/new',
+        loadComponent: () =>
+          import('./features/analytics/chart-studio/chart-studio.component').then(
+            (m) => m.ChartStudioComponent
+          ),
+      },
+      {
+        path: 'analytics/charts/:id',
+        loadComponent: () =>
+          import('./features/analytics/chart-studio/chart-studio.component').then(
+            (m) => m.ChartStudioComponent
+          ),
+      },
+      {
         path: 'analytics/dashboards',
+        loadComponent: () =>
+          import('./features/analytics/dashboards/dashboards.component').then(
+            (m) => m.DashboardsComponent
+          ),
+      },
+      {
+        path: 'analytics/dashboards/:id',
         loadComponent: () =>
           import('./features/analytics/dashboards/dashboards.component').then(
             (m) => m.DashboardsComponent

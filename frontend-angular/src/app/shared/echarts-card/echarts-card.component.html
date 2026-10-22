@@ -1,0 +1,112 @@
+<nz-card
+  [nzTitle]="cardTitle"
+  [nzExtra]="cardControls"
+  [nzBordered]="false"
+  class="shadow-sm rounded-xl border border-gray-100 dark:border-gray-800 flex flex-col h-full bg-white dark:bg-gray-900 transition-all hover:shadow-md"
+>
+  <!-- Card Title Template -->
+  <ng-template #cardTitle>
+    @if (title()) {
+      <div class="flex flex-col">
+        <span class="text-sm font-semibold text-gray-900 dark:text-gray-100 truncate">
+          {{ title() }}
+        </span>
+        @if (subtitle()) {
+          <span class="text-xs text-gray-500 dark:text-gray-400 font-normal truncate">
+            {{ subtitle() }}
+          </span>
+        }
+      </div>
+    }
+  </ng-template>
+
+  <!-- Card Action Controls -->
+  <ng-template #cardControls>
+    @if (showControls()) {
+      <div class="flex items-center gap-1">
+        <button
+          nz-button
+          nzType="text"
+          nzSize="small"
+          nz-tooltip="Refresh Data"
+          (click)="onRefreshClick()"
+          class="text-gray-400 hover:text-indigo-600 rounded-md"
+        >
+          <nz-icon nzType="reload" />
+        </button>
+        <button
+          nz-button
+          nzType="text"
+          nzSize="small"
+          nz-tooltip="Maximize"
+          (click)="toggleFullscreen()"
+          class="text-gray-400 hover:text-indigo-600 rounded-md"
+        >
+          <nz-icon nzType="fullscreen" />
+        </button>
+      </div>
+    }
+  </ng-template>
+
+  <!-- Error Boundary -->
+  @if (errorMessage()) {
+    <div class="p-4">
+      <nz-alert
+        nzType="error"
+        nzShowIcon
+        [nzMessage]="errorMessage()!"
+        class="rounded-lg text-xs"
+      ></nz-alert>
+    </div>
+  } @else {
+    <!-- Main Chart Rendering Area -->
+    <div class="relative w-full flex-1 min-h-[220px]" [style.height]="height()" #chartRef>
+      @if (loading()) {
+        <div class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-white/70 dark:bg-gray-900/70 backdrop-blur-xs rounded-lg">
+          <nz-spin nzSimple></nz-spin>
+          <span class="text-xs text-gray-500 mt-2">Loading chart data...</span>
+        </div>
+      }
+
+      @if (!loading() && !hasData()) {
+        <div class="flex flex-col items-center justify-center h-full p-6 text-center">
+          <nz-empty
+            nzNotFoundImage="simple"
+            [nzNotFoundContent]="'No data returned for the selected filters.'"
+          ></nz-empty>
+        </div>
+      } @else if (options()) {
+        <div
+          echarts
+          [options]="options()!"
+          [autoResize]="true"
+          (chartInit)="onChartInit($event)"
+          class="w-full h-full"
+        ></div>
+      }
+    </div>
+  }
+</nz-card>
+
+<!-- Fullscreen Modal -->
+<nz-modal
+  [nzVisible]="isFullscreen()"
+  [nzTitle]="title() || 'Chart Details'"
+  [nzWidth]="'90vw'"
+  [nzFooter]="null"
+  (nzOnCancel)="toggleFullscreen()"
+  class="fullscreen-chart-modal"
+>
+  <ng-container *nzModalContent>
+    <div class="w-full h-[70vh] p-2">
+      @if (options() && hasData()) {
+        <div
+          echarts
+          [options]="options()!"
+          [autoResize]="true"
+          class="w-full h-full"
+        ></div>
+      }
+    </div>
+  </ng-container>
+</nz-modal>

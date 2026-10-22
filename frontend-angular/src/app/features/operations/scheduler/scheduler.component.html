@@ -1,18 +1,288 @@
 <div class="space-y-6">
-  <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+  <!-- Top Bar -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
     <div>
-      <h1 class="text-2xl font-bold text-white tracking-tight">APScheduler Job Manager</h1>
-      <p class="text-xs text-slate-400 mt-1">Manage scheduled cron and interval ingestion jobs and execution histories.</p>
+      <h1 class="text-2xl font-bold text-white tracking-tight">APScheduler Monitor & Governance</h1>
+      <p class="text-xs text-slate-400 mt-1">
+        Automated recurring DHIS2 synchronization, DuckDB parquet ingestion, and background ETL worker schedules.
+      </p>
     </div>
-    <nz-tag class="!bg-indigo-950/60 !border-indigo-800/60 !text-indigo-300 text-xs py-1 px-3 rounded-lg">/api/v1/scheduler</nz-tag>
+    <div class="flex items-center gap-3">
+      <nz-tag class="!bg-indigo-950/60 !border-indigo-800/60 !text-indigo-300 text-xs py-1 px-3 rounded-lg">
+        /api/v1/scheduler/jobs
+      </nz-tag>
+      <button
+        nz-button
+        nzType="primary"
+        class="!bg-indigo-600 hover:!bg-indigo-500 !border-none !rounded-xl !text-white flex items-center gap-2"
+        (click)="openCreateModal()"
+      >
+        <span nz-icon nzType="plus"></span>
+        <span>Schedule New Job</span>
+      </button>
+    </div>
   </div>
-  <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl p-8 text-center">
-    <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl mx-auto mb-3">
-      <span nz-icon nzType="schedule"></span>
+
+  <!-- Main Jobs Table -->
+  @if (loading()) {
+    <div class="py-24 text-center">
+      <nz-spin nzSimple [nzSize]="'large'"></nz-spin>
+      <p class="text-xs text-slate-400 mt-3">Loading scheduled background jobs...</p>
     </div>
-    <h3 class="text-base font-bold text-white">Scheduled Job Orchestrator</h3>
-    <p class="text-xs text-slate-400 max-w-md mx-auto mt-1">
-      Connected to <code>GET /api/v1/scheduler/jobs</code> and <code>GET /api/v1/scheduler/tasks</code>. Pause, resume, and execution inspection will migrate in Phase 4.
-    </p>
-  </nz-card>
+  } @else if (jobs().length === 0) {
+    <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl p-12 text-center">
+      <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl mx-auto mb-3">
+        <span nz-icon nzType="schedule"></span>
+      </div>
+      <h3 class="text-base font-bold text-white">No Scheduled Jobs</h3>
+      <p class="text-xs text-slate-400 max-w-md mx-auto mt-1 mb-5">
+        Configure scheduled background workers for automated data ingestion, sync routines, and cache refreshes.
+      </p>
+      <button
+        nz-button
+        nzType="primary"
+        class="!bg-indigo-600 hover:!bg-indigo-500 !border-none !rounded-xl !text-white"
+        (click)="openCreateModal()"
+      >
+        Create First Schedule
+      </button>
+    </nz-card>
+  } @else {
+    <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl overflow-hidden p-0">
+      <nz-table
+        #jobTable
+        [nzData]="jobs()"
+        [nzPageSize]="10"
+        nzSize="middle"
+        class="custom-dark-table"
+      >
+        <thead>
+          <tr>
+            <th class="!bg-slate-950 !text-slate-300 !border-slate-800">Job Name & Task</th>
+            <th class="!bg-slate-950 !text-slate-300 !border-slate-800">Trigger Type</th>
+            <th class="!bg-slate-950 !text-slate-300 !border-slate-800">Schedule Cadence</th>
+            <th class="!bg-slate-950 !text-slate-300 !border-slate-800">Next Run Time</th>
+            <th class="!bg-slate-950 !text-slate-300 !border-slate-800">Status</th>
+            <th class="!bg-slate-950 !text-slate-300 !border-slate-800 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (job of jobTable.data; track job.id) {
+            <tr class="hover:!bg-slate-800/50 transition-colors">
+              <td class="!border-slate-800">
+                <div class="font-semibold text-white text-sm">{{ job.name }}</div>
+                <div class="font-mono text-[11px] text-indigo-400 truncate max-w-xs">{{ job.task_name }}</div>
+              </td>
+              <td class="!border-slate-800">
+                <nz-tag class="!bg-slate-800 !border-slate-700 !text-slate-300 text-xs rounded-md uppercase font-mono">
+                  {{ job.trigger_type }}
+                </nz-tag>
+              </td>
+              <td class="!border-slate-800 font-mono text-xs text-slate-300">
+                {{ formatScheduleConfig(job.schedule_config) }}
+              </td>
+              <td class="!border-slate-800 font-mono text-xs text-slate-400">
+                {{ job.next_run_time || 'Pending execution' }}
+              </td>
+              <td class="!border-slate-800">
+                @if (job.enabled) {
+                  <nz-badge nzStatus="success" nzText="Active"></nz-badge>
+                } @else {
+                  <nz-badge nzStatus="default" nzText="Paused"></nz-badge>
+                }
+              </td>
+              <td class="!border-slate-800 text-right space-x-1.5">
+                @if (job.enabled) {
+                  <button
+                    nz-button
+                    nzSize="small"
+                    class="!bg-amber-950/60 hover:!bg-amber-900/60 !border-amber-800/60 !text-amber-300 !rounded-lg text-xs"
+                    (click)="pauseJob(job)"
+                  >
+                    Pause
+                  </button>
+                } @else {
+                  <button
+                    nz-button
+                    nzSize="small"
+                    class="!bg-emerald-950/60 hover:!bg-emerald-900/60 !border-emerald-800/60 !text-emerald-300 !rounded-lg text-xs"
+                    (click)="resumeJob(job)"
+                  >
+                    Resume
+                  </button>
+                }
+
+                <button
+                  nz-button
+                  nzSize="small"
+                  class="!bg-slate-800 hover:!bg-slate-700 !border-slate-700 !text-slate-300 !rounded-lg text-xs"
+                  nz-tooltip
+                  nzTooltipTitle="View Execution History"
+                  (click)="openExecutions(job)"
+                >
+                  <span nz-icon nzType="history"></span>
+                </button>
+
+                <button
+                  nz-button
+                  nzType="text"
+                  nzSize="small"
+                  nzDanger
+                  class="!text-rose-400 hover:!text-rose-300"
+                  nz-popconfirm
+                  nzPopconfirmTitle="Permanently delete this scheduled job?"
+                  nzOkText="Delete"
+                  nzCancelText="Cancel"
+                  (nzOnConfirm)="deleteJob(job.id)"
+                >
+                  <span nz-icon nzType="delete"></span>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </nz-table>
+    </nz-card>
+  }
 </div>
+
+<!-- ======================================================================= -->
+<!-- CREATE SCHEDULED JOB MODAL                                              -->
+<!-- ======================================================================= -->
+<nz-modal
+  [nzVisible]="createModalVisible()"
+  nzTitle="Schedule Background Task"
+  [nzOkLoading]="saving()"
+  nzWidth="640px"
+  (nzOnCancel)="closeCreateModal()"
+  (nzOnOk)="submitCreateJob()"
+>
+  <ng-container *nzModalContent>
+    <div class="space-y-4">
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">
+          Job Name <span class="text-rose-400">*</span>
+        </label>
+        <input
+          nz-input
+          [formControl]="jobNameControl"
+          placeholder="e.g. Nightly DHIS2 Sync & Data Mart Rebuild"
+          class="!bg-slate-950 !border-slate-800 !text-slate-100 !rounded-xl"
+        />
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">
+          Task Handler <span class="text-rose-400">*</span>
+        </label>
+        <nz-select
+          [formControl]="selectedTaskControl"
+          nzPlaceHolder="Select registered task function..."
+          class="w-full"
+        >
+          @for (task of tasks(); track task) {
+            <nz-option [nzValue]="task" [nzLabel]="task"></nz-option>
+          }
+        </nz-select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">
+          Trigger Type
+        </label>
+        <nz-radio-group [formControl]="triggerTypeControl" class="flex gap-4">
+          <label nz-radio nzValue="interval" class="!text-slate-300 text-xs">Interval (Seconds)</label>
+          <label nz-radio nzValue="cron" class="!text-slate-300 text-xs">Cron Expression</label>
+        </nz-radio-group>
+      </div>
+
+      @if (triggerTypeControl.value === 'interval') {
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">
+            Repeat Interval (seconds) <span class="text-rose-400">*</span>
+          </label>
+          <nz-input-number
+            [formControl]="intervalSecondsControl"
+            [nzMin]="10"
+            [nzStep]="60"
+            class="w-full !bg-slate-950 !border-slate-800 !text-slate-100 !rounded-xl"
+          ></nz-input-number>
+        </div>
+      } @else {
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">
+            Standard 5-Field Cron Expression <span class="text-rose-400">*</span>
+          </label>
+          <input
+            nz-input
+            [formControl]="cronExpressionControl"
+            placeholder="0 0 * * * (At midnight every day)"
+            class="!bg-slate-950 !border-slate-800 !text-slate-100 !rounded-xl font-mono"
+          />
+        </div>
+      }
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">
+          Timezone
+        </label>
+        <input
+          nz-input
+          [formControl]="timezoneControl"
+          placeholder="UTC"
+          class="!bg-slate-950 !border-slate-800 !text-slate-100 !rounded-xl font-mono"
+        />
+      </div>
+    </div>
+  </ng-container>
+</nz-modal>
+
+<!-- ======================================================================= -->
+<!-- EXECUTION HISTORY DRAWER                                                -->
+<!-- ======================================================================= -->
+<nz-drawer
+  [nzVisible]="executionsDrawerVisible()"
+  nzPlacement="right"
+  [nzTitle]="'Execution History: ' + (selectedJob()?.name || '')"
+  [nzWidth]="560"
+  (nzOnClose)="closeExecutions()"
+>
+  <ng-container *nzDrawerContent>
+    @if (loadingExecutions()) {
+      <div class="py-20 text-center">
+        <nz-spin nzSimple></nz-spin>
+        <p class="text-xs text-slate-400 mt-2">Loading execution runs...</p>
+      </div>
+    } @else if (executions().length === 0) {
+      <nz-empty nzNotFoundImage="simple" nzNotFoundContent="No execution records found for this job yet."></nz-empty>
+    } @else {
+      <div class="space-y-4 p-2">
+        @for (exec of executions(); track exec.id) {
+          <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-slate-400">Run #{{ exec.id }}</span>
+              <nz-tag
+                [class]="exec.status === 'success' || exec.status === 'completed'
+                  ? '!bg-emerald-950/70 !border-emerald-800/70 !text-emerald-300'
+                  : '!bg-rose-950/70 !border-rose-800/70 !text-rose-300' + ' text-xs rounded-md capitalize font-mono'"
+              >
+                {{ exec.status }}
+              </nz-tag>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-400 font-mono">
+              <div>Started: {{ exec.started_at || '-' }}</div>
+              <div>Finished: {{ exec.finished_at || '-' }}</div>
+            </div>
+
+            @if (exec.error_message) {
+              <div class="p-2.5 rounded-lg bg-rose-950/30 border border-rose-900/50 text-rose-300 text-xs font-mono break-words">
+                {{ exec.error_message }}
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </ng-container>
+</nz-drawer>
