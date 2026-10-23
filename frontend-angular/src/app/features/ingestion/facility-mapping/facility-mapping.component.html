@@ -1,22 +1,23 @@
-<div class="space-y-6 max-w-6xl mx-auto">
+<div class="wb-page">
   <!-- Header Bar -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+  <div class="wb-page-header">
     <div>
       <div class="flex items-center gap-3">
-        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Master Facility Registry Mappings</h1>
-        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200">
+        <h1 class="wb-title">Master Facility Registry Mappings</h1>
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">
           MFL Normalizer
         </span>
       </div>
-      <p class="text-xs text-slate-500 mt-1">
+      <p class="wb-subtitle">
         Maintain national Master Facility Lists (MFL) to standardize facility hierarchies across reporting spreadsheets and DHIS2 endpoints.
       </p>
     </div>
     <div>
       <button
         nz-button
+        nzType="primary"
         (click)="openUploadModal()"
-        class="wb-btn-primary !h-9 !px-4 text-xs flex items-center gap-1.5 shadow-sm">
+        class="wb-btn-primary flex items-center gap-1.5">
         <span nz-icon nzType="upload"></span>
         <span>Upload New Registry</span>
       </button>
@@ -27,10 +28,10 @@
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
     <!-- Left 7 Columns: Available Facility Mappings Registry Table -->
     <div class="lg:col-span-7 space-y-4">
-      <div class="wb-panel p-5 bg-white border border-slate-200 shadow-xs space-y-4">
+      <div class="wb-panel p-5 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200">
           <div class="flex items-center gap-2">
-            <span nz-icon nzType="apartment" class="text-blue-600"></span>
+            <span nz-icon nzType="apartment" class="text-indigo-600"></span>
             <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-0">
               Configured Facility Registries
             </h3>
@@ -67,7 +68,7 @@
                 @for (item of mappings(); track item.id) {
                   <tr
                     class="cursor-pointer transition-colors hover:bg-slate-50/80"
-                    [class.bg-blue-50/50]="selectedMapping()?.id === item.id"
+                    [class.bg-indigo-50/50]="selectedMapping()?.id === item.id"
                     (click)="selectMapping(item)">
                     <td class="py-2.5 px-3 font-semibold text-slate-900 max-w-[160px] truncate">
                       {{ item.name }}
@@ -86,7 +87,7 @@
                         nzType="link"
                         nzSize="small"
                         (click)="selectMapping(item); $event.stopPropagation()"
-                        class="text-xs !p-0 text-blue-600 hover:text-blue-700">
+                        class="text-xs !p-0 text-indigo-600 hover:text-indigo-700">
                         View Schema
                       </button>
                     </td>
@@ -101,7 +102,7 @@
 
     <!-- Right 5 Columns: Selected Mapping Column Definitions -->
     <div class="lg:col-span-5 space-y-4">
-      <div class="wb-panel p-5 bg-white border border-slate-200 shadow-xs space-y-4">
+      <div class="wb-panel p-5 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200">
           <div class="flex items-center gap-2">
             <span nz-icon nzType="appstore" class="text-slate-600"></span>
@@ -110,7 +111,7 @@
             </h3>
           </div>
           @if (selectedMapping()?.column_definitions) {
-            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200 tabular-nums">
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 tabular-nums">
               {{ selectedMapping()!.column_definitions!.length }} Definitions
             </span>
           }
@@ -145,7 +146,7 @@
                   <tbody class="divide-y divide-slate-100">
                     @for (col of selectedMapping()!.column_definitions; track col.name) {
                       <tr class="hover:bg-slate-50/70 transition-colors">
-                        <td class="py-2 px-3 font-mono font-medium text-blue-700">
+                        <td class="py-2 px-3 font-mono font-medium text-indigo-700">
                           {{ col.name }}
                         </td>
                         <td class="py-2 px-3">
@@ -183,52 +184,53 @@
         }
 
         <div class="space-y-4" [formGroup]="uploadForm">
-          <div class="space-y-1">
-            <label class="text-xs font-semibold text-slate-700">
+          <div>
+            <label class="wb-label">
               Mapping Definition Name <span class="text-red-500">*</span>
             </label>
             <input
               nz-input
               placeholder="e.g. National Master Facility List 2026"
               formControlName="mappingName"
-              class="!rounded-md !h-9 text-xs" />
+              class="rounded-md h-9 text-xs w-full" />
           </div>
 
-          <div class="space-y-1">
-            <label class="text-xs font-semibold text-slate-700">
+          <div>
+            <label class="wb-label">
               Excel Sheet Name (Optional)
             </label>
             <input
               nz-input
               placeholder="e.g. Facilities or Sheet1"
               formControlName="sheetName"
-              class="!rounded-md !h-9 text-xs" />
+              class="rounded-md h-9 text-xs w-full" />
           </div>
         </div>
 
-        <div class="space-y-1">
-          <label class="text-xs font-semibold text-slate-700">
+        <div>
+          <label class="wb-label">
             Mapping Spreadsheet (.xlsx, .xls, .csv) <span class="text-red-500">*</span>
           </label>
           <input
             type="file"
             accept=".xlsx,.xls,.csv"
             (change)="onFileChange($event)"
-            class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer" />
+            class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer" />
         </div>
       </div>
     </ng-container>
 
     <ng-template #uploadFooter>
       <div class="flex items-center justify-end gap-2">
-        <button nz-button (click)="closeUploadModal()" class="wb-btn-secondary !h-9 !px-3 text-xs">
+        <button nz-button (click)="closeUploadModal()" class="wb-btn-secondary">
           Cancel
         </button>
         <button
           nz-button
+          nzType="primary"
           [nzLoading]="isUploading()"
           (click)="submitMappingUpload()"
-          class="wb-btn-primary !h-9 !px-4 text-xs">
+          class="wb-btn-primary">
           Upload Registry
         </button>
       </div>

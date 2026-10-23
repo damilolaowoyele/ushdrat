@@ -1,20 +1,20 @@
-<div class="space-y-6 max-w-6xl mx-auto">
+<div class="wb-page">
   <!-- Header Bar -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+  <div class="wb-page-header">
     <div>
       <div class="flex items-center gap-3">
-        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">DHIS2 Sync Studio</h1>
-        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200">
+        <h1 class="wb-title">DHIS2 Sync Studio</h1>
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">
           DHIS2 v2.38+ Interop
         </span>
       </div>
-      <p class="text-xs text-slate-500 mt-1">
+      <p class="wb-subtitle">
         Authenticate live DHIS2 instances, inspect data elements, schedule harmonized health pulls, or extract Parquet datasets.
       </p>
     </div>
   </div>
 
-  <div class="wb-panel p-0 overflow-hidden bg-white border border-slate-200 shadow-xs">
+  <div class="wb-panel p-0 overflow-hidden">
     <nz-tabs [nzAnimated]="false" class="wb-tabs px-4 pt-2">
       <!-- TAB 1: Live Explorer & Setup -->
       <nz-tab [nzTitle]="tab1Title">
@@ -55,41 +55,42 @@
             }
 
             <div [formGroup]="authForm" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div class="space-y-1">
-                <label class="text-xs font-semibold text-slate-700">Server URL</label>
+              <div>
+                <label class="wb-label">Server URL</label>
                 <input
                   nz-input
                   placeholder="https://play.dhis2.org/demo"
                   formControlName="serverUrl"
-                  class="!rounded-md !h-9 text-xs font-mono" />
+                  class="rounded-md h-9 text-xs font-mono w-full" />
               </div>
 
-              <div class="space-y-1">
-                <label class="text-xs font-semibold text-slate-700">Username</label>
+              <div>
+                <label class="wb-label">Username</label>
                 <input
                   nz-input
                   placeholder="admin"
                   formControlName="username"
-                  class="!rounded-md !h-9 text-xs" />
+                  class="rounded-md h-9 text-xs w-full" />
               </div>
 
-              <div class="space-y-1">
-                <label class="text-xs font-semibold text-slate-700">Password</label>
+              <div>
+                <label class="wb-label">Password</label>
                 <input
                   nz-input
                   type="password"
                   placeholder="••••••••"
                   formControlName="password"
-                  class="!rounded-md !h-9 text-xs" />
+                  class="rounded-md h-9 text-xs w-full" />
               </div>
             </div>
 
             <div class="flex justify-end pt-1">
               <button
                 nz-button
+                nzType="primary"
                 [nzLoading]="isLoggingIn()"
                 (click)="loginToDhis()"
-                class="wb-btn-primary !h-9 !px-4 text-xs flex items-center gap-1.5 shadow-sm">
+                class="wb-btn-primary flex items-center gap-1.5">
                 <span nz-icon nzType="sync"></span>
                 <span>Connect & Introspect</span>
               </button>
@@ -156,15 +157,15 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <!-- Dataset / Element (dx) -->
-                      <div class="space-y-1">
-                        <label class="text-xs font-semibold text-slate-700">
+                      <div>
+                        <label class="wb-label">
                           Data Dimension (dx) <span class="text-red-500">*</span>
                         </label>
                         <nz-select
                           formControlName="selectedDx"
                           nzPlaceHolder="Select dataset or indicator"
                           nzShowSearch
-                          class="w-full text-xs">
+                          class="w-full text-xs h-9">
                           @for (ds of dhisData()!.datasets; track ds.id) {
                             <nz-option [nzValue]="ds.id" [nzLabel]="'[Dataset] ' + ds.name"></nz-option>
                           }
@@ -175,35 +176,35 @@
                       </div>
 
                       <!-- Org Unit (ou) -->
-                      <div class="space-y-1">
-                        <label class="text-xs font-semibold text-slate-700">Org Unit (ou)</label>
+                      <div>
+                        <label class="wb-label">Org Unit (ou)</label>
                         <input
                           nz-input
                           placeholder="Org Unit UID"
                           formControlName="selectedOu"
-                          class="!rounded-md !h-9 text-xs font-mono" />
+                          class="rounded-md h-9 text-xs font-mono w-full" />
                       </div>
 
                       <!-- Start Date -->
-                      <div class="space-y-1">
-                        <label class="text-xs font-semibold text-slate-700">
+                      <div>
+                        <label class="wb-label">
                           Start Date <span class="text-red-500">*</span>
                         </label>
                         <input
                           nz-input
                           type="date"
                           formControlName="startDate"
-                          class="!rounded-md !h-9 text-xs" />
+                          class="rounded-md h-9 text-xs w-full" />
                       </div>
 
                       <!-- Period Type -->
-                      <div class="space-y-1">
-                        <label class="text-xs font-semibold text-slate-700">Period Type</label>
+                      <div>
+                        <label class="wb-label">Period Type</label>
                         <nz-select
                           formControlName="selectedPeriodType"
                           nzPlaceHolder="Select period type"
                           nzAllowClear
-                          class="w-full text-xs">
+                          class="w-full text-xs h-9">
                           @for (pt of periodTypes(); track pt.id) {
                             <nz-option [nzValue]="pt.name" [nzLabel]="pt.name"></nz-option>
                           }
@@ -211,13 +212,13 @@
                       </div>
 
                       <!-- Facility Mapping -->
-                      <div class="space-y-1">
-                        <label class="text-xs font-semibold text-slate-700">Master Facility Mapping</label>
+                      <div>
+                        <label class="wb-label">Master Facility Mapping</label>
                         <nz-select
                           formControlName="selectedMappingId"
                           nzPlaceHolder="Select optional registry"
                           nzAllowClear
-                          class="w-full text-xs">
+                          class="w-full text-xs h-9">
                           @for (m of mappings(); track m.id) {
                             <nz-option [nzValue]="m.id" [nzLabel]="m.name"></nz-option>
                           }
@@ -225,22 +226,23 @@
                       </div>
 
                       <!-- Mapping Org Column -->
-                      <div class="space-y-1">
-                        <label class="text-xs font-semibold text-slate-700">Mapping Org Column</label>
+                      <div>
+                        <label class="wb-label">Mapping Org Column</label>
                         <input
                           nz-input
                           placeholder="e.g. facility_name"
                           formControlName="mappingOrgColumn"
-                          class="!rounded-md !h-9 text-xs" />
+                          class="rounded-md h-9 text-xs w-full" />
                       </div>
                     </div>
 
                     <div class="flex justify-end pt-2">
                       <button
                         nz-button
+                        nzType="primary"
                         [nzLoading]="isTriggeringPull()"
                         (click)="triggerHarmonizedPull()"
-                        class="wb-btn-primary !h-9 !px-5 text-xs flex items-center gap-1.5 shadow-sm">
+                        class="wb-btn-primary flex items-center gap-1.5">
                         <span nz-icon nzType="sync"></span>
                         <span>Schedule Harmonized Data Pull</span>
                       </button>
@@ -262,26 +264,26 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <!-- Dataset Name -->
-                      <div class="space-y-1">
-                        <label class="text-xs font-semibold text-slate-700">
+                      <div>
+                        <label class="wb-label">
                           Dataset Name <span class="text-red-500">*</span>
                         </label>
                         <input
                           nz-input
                           placeholder="e.g. National Malaria Monthly Pull"
                           formControlName="datasetName"
-                          class="!rounded-md !h-9 text-xs" />
+                          class="rounded-md h-9 text-xs w-full" />
                       </div>
 
                       <!-- Category -->
-                      <div class="space-y-1">
-                        <label class="text-xs font-semibold text-slate-700">
+                      <div>
+                        <label class="wb-label">
                           Category <span class="text-red-500">*</span>
                         </label>
                         <nz-select
                           formControlName="selectedCategoryId"
                           nzPlaceHolder="Select category"
-                          class="w-full text-xs">
+                          class="w-full text-xs h-9">
                           @for (cat of categories(); track cat.id) {
                             <nz-option [nzValue]="cat.id" [nzLabel]="cat.name"></nz-option>
                           }
@@ -289,15 +291,15 @@
                       </div>
 
                       <!-- Data Dimension -->
-                      <div class="space-y-1 sm:col-span-2">
-                        <label class="text-xs font-semibold text-slate-700">
+                      <div class="sm:col-span-2">
+                        <label class="wb-label">
                           Data Dimension (dx)
                         </label>
                         <nz-select
                           [formControl]="harmonizedForm.controls.selectedDx"
                           nzPlaceHolder="Select dataset to extract"
                           nzShowSearch
-                          class="w-full text-xs">
+                          class="w-full text-xs h-9">
                           @for (ds of dhisData()!.datasets; track ds.id) {
                             <nz-option [nzValue]="ds.id" [nzLabel]="ds.name"></nz-option>
                           }
@@ -305,23 +307,24 @@
                       </div>
 
                       <!-- Description -->
-                      <div class="space-y-1 sm:col-span-2">
-                        <label class="text-xs font-semibold text-slate-700">Description</label>
+                      <div class="sm:col-span-2">
+                        <label class="wb-label">Description</label>
                         <textarea
                           nz-input
                           rows="2"
                           placeholder="Details on this DHIS2 snapshot..."
                           formControlName="datasetDescription"
-                          class="!rounded-md text-xs"></textarea>
+                          class="rounded-md text-xs w-full"></textarea>
                       </div>
                     </div>
 
                     <div class="flex justify-end pt-2">
                       <button
                         nz-button
+                        nzType="primary"
                         [nzLoading]="isCreatingDataset()"
                         (click)="createDatasetDirectly()"
-                        class="wb-btn-primary !h-9 !px-5 text-xs flex items-center gap-1.5 shadow-sm">
+                        class="wb-btn-primary flex items-center gap-1.5">
                         <span nz-icon nzType="cloud-upload"></span>
                         <span>Extract Parquet Dataset</span>
                       </button>
@@ -376,7 +379,7 @@
                         {{ conn.username }}
                       </td>
                       <td class="py-2.5 px-4">
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">
                           {{ conn.connection_type || 'DHIS2' }}
                         </span>
                       </td>
@@ -434,7 +437,7 @@
                     <span
                       [class.text-emerald-400]="getLogStatusBadge(log.status).label === 'COMPLETED'"
                       [class.text-rose-400]="getLogStatusBadge(log.status).label === 'FAILED'"
-                      [class.text-blue-400]="getLogStatusBadge(log.status).label !== 'COMPLETED' && getLogStatusBadge(log.status).label !== 'FAILED'"
+                      [class.text-indigo-400]="getLogStatusBadge(log.status).label !== 'COMPLETED' && getLogStatusBadge(log.status).label !== 'FAILED'"
                       class="font-bold shrink-0">
                       [{{ getLogStatusBadge(log.status).label }}]
                     </span>

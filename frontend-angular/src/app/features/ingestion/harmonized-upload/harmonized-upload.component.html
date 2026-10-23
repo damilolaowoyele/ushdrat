@@ -1,14 +1,14 @@
-<div class="space-y-6 max-w-6xl mx-auto">
+<div class="wb-page">
   <!-- Header Bar -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+  <div class="wb-page-header">
     <div>
       <div class="flex items-center gap-3">
-        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Harmonized Facility Ingestion Pipeline</h1>
-        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200">
+        <h1 class="wb-title">Harmonized Facility Ingestion Pipeline</h1>
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">
           DHIS2 / MFL Ingestion Pipeline
         </span>
       </div>
-      <p class="text-xs text-slate-500 mt-1">
+      <p class="wb-subtitle">
         Align unstructured health reporting spreadsheets with national Master Facility Lists and standard DHIS2 data elements.
       </p>
     </div>
@@ -46,7 +46,7 @@
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
     <!-- Left 5 Columns: Source File & Master Registry Selection -->
     <div class="lg:col-span-5 space-y-4">
-      <div class="wb-panel p-5 bg-white border border-slate-200 shadow-xs space-y-4" [formGroup]="harmonizedForm">
+      <div class="wb-panel p-5 space-y-4" [formGroup]="harmonizedForm">
         <div class="pb-3 border-b border-slate-200">
           <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-0">
             1. Source File & Registry
@@ -54,31 +54,31 @@
         </div>
 
         <!-- File Picker -->
-        <div class="space-y-1">
-          <label class="text-xs font-semibold text-slate-700">
+        <div>
+          <label class="wb-label">
             Source Data File (Excel / CSV) <span class="text-red-500">*</span>
           </label>
           <input
             type="file"
             accept=".xlsx,.xls,.csv"
             (change)="onFileChange($event)"
-            class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer" />
+            class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer" />
           @if (selectedFile()) {
-            <p class="text-[11px] text-blue-700 font-mono font-medium mt-1">
+            <p class="text-[11px] text-indigo-700 font-mono font-medium mt-1">
               Selected: {{ selectedFile()!.name }} ({{ (selectedFile()!.size / 1024).toFixed(1) }} KB)
             </p>
           }
         </div>
 
         <!-- Master Facility Mapping -->
-        <div class="space-y-1">
-          <label class="text-xs font-semibold text-slate-700">
+        <div>
+          <label class="wb-label">
             Master Facility Mapping <span class="text-red-500">*</span>
           </label>
           <nz-select
             formControlName="mappingId"
             nzPlaceHolder="Choose Master Facility Registry"
-            class="w-full text-xs">
+            class="w-full text-xs h-9">
             @for (m of mappings(); track m.id) {
               <nz-option [nzValue]="m.id" [nzLabel]="m.name"></nz-option>
             }
@@ -86,15 +86,15 @@
         </div>
 
         <!-- Sheet Name -->
-        <div class="space-y-1">
-          <label class="text-xs font-semibold text-slate-700">
+        <div>
+          <label class="wb-label">
             Excel Sheet Name (Optional)
           </label>
           <input
             nz-input
             placeholder="e.g. Monthly_Data or Sheet1"
             formControlName="sheetName"
-            class="!rounded-md !h-9 text-xs" />
+            class="rounded-md h-9 text-xs w-full" />
         </div>
       </div>
     </div>
@@ -102,7 +102,7 @@
     <!-- Right 7 Columns: Facility Alignment & Data Element Mappings -->
     <div class="lg:col-span-7 space-y-4">
       <!-- Section 2: Hierarchy & Alignment Parameters -->
-      <div class="wb-panel p-5 bg-white border border-slate-200 shadow-xs space-y-4" [formGroup]="harmonizedForm">
+      <div class="wb-panel p-5 space-y-4" [formGroup]="harmonizedForm">
         <div class="pb-3 border-b border-slate-200">
           <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-0">
             2. Facility Alignment & Period Parameters
@@ -111,61 +111,61 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <!-- Data File Org Column -->
-          <div class="space-y-1">
-            <label class="text-xs font-semibold text-slate-700">
+          <div>
+            <label class="wb-label">
               Data File Facility Column <span class="text-red-500">*</span>
             </label>
             <input
               nz-input
               placeholder="e.g. facility_name"
               formControlName="dataFileOrgColumn"
-              class="!rounded-md !h-9 text-xs font-mono" />
-            <span class="text-[11px] text-slate-400">Column containing facility names in your uploaded file</span>
+              class="rounded-md h-9 text-xs font-mono w-full" />
+            <span class="text-[11px] text-slate-400 mt-1 block">Column containing facility names in your uploaded file</span>
           </div>
 
           <!-- Mapping Org Column -->
-          <div class="space-y-1">
-            <label class="text-xs font-semibold text-slate-700">
+          <div>
+            <label class="wb-label">
               Mapping Facility Column <span class="text-red-500">*</span>
             </label>
             <input
               nz-input
               placeholder="e.g. official_name"
               formControlName="mappingOrgColumn"
-              class="!rounded-md !h-9 text-xs font-mono" />
-            <span class="text-[11px] text-slate-400">Matching facility name column in Master Registry</span>
+              class="rounded-md h-9 text-xs font-mono w-full" />
+            <span class="text-[11px] text-slate-400 mt-1 block">Matching facility name column in Master Registry</span>
           </div>
 
           <!-- Master Facility ID Column -->
-          <div class="space-y-1">
-            <label class="text-xs font-semibold text-slate-700">
+          <div>
+            <label class="wb-label">
               Master Facility ID Column <span class="text-red-500">*</span>
             </label>
             <input
               nz-input
               placeholder="e.g. facility_code or mfl_id"
               formControlName="masterFacilityIdColumn"
-              class="!rounded-md !h-9 text-xs font-mono" />
-            <span class="text-[11px] text-slate-400">Canonical unique identifier column in Master Registry</span>
+              class="rounded-md h-9 text-xs font-mono w-full" />
+            <span class="text-[11px] text-slate-400 mt-1 block">Canonical unique identifier column in Master Registry</span>
           </div>
 
           <!-- Period Column -->
-          <div class="space-y-1">
-            <label class="text-xs font-semibold text-slate-700">
+          <div>
+            <label class="wb-label">
               Period / Timestamp Column <span class="text-red-500">*</span>
             </label>
             <input
               nz-input
               placeholder="e.g. report_month or period"
               formControlName="periodColumn"
-              class="!rounded-md !h-9 text-xs font-mono" />
-            <span class="text-[11px] text-slate-400">Reporting timeframe or monthly timestamp column</span>
+              class="rounded-md h-9 text-xs font-mono w-full" />
+            <span class="text-[11px] text-slate-400 mt-1 block">Reporting timeframe or monthly timestamp column</span>
           </div>
         </div>
       </div>
 
       <!-- Section 3: Indicator & Data Element Mapping -->
-      <div class="wb-panel p-5 bg-white border border-slate-200 shadow-xs space-y-4">
+      <div class="wb-panel p-5 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200">
           <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-0">
             3. Value Columns to Standard Data Elements
@@ -179,23 +179,23 @@
         <div class="space-y-2.5">
           @for (vm of valueMappings(); track $index; let idx = $index) {
             <div class="flex items-center gap-3 p-3 bg-slate-50 border border-slate-200 rounded-lg">
-              <div class="w-1/2 space-y-1">
-                <label class="text-[11px] font-semibold text-slate-500">Source Column in File</label>
+              <div class="w-1/2">
+                <label class="wb-label">Source Column in File</label>
                 <input
                   nz-input
                   placeholder="e.g. anc_1st_visit"
                   [value]="vm.source_column_name"
                   (input)="updateSourceColumnName(idx, $any($event.target).value)"
-                  class="!rounded-md !h-8 text-xs font-mono bg-white" />
+                  class="rounded-md h-8 text-xs font-mono bg-white w-full border border-slate-300" />
               </div>
 
-              <div class="w-1/2 space-y-1">
-                <label class="text-[11px] font-semibold text-slate-500">Target Standard Data Element</label>
+              <div class="w-1/2">
+                <label class="wb-label">Target Standard Data Element</label>
                 <nz-select
                   [formControl]="getElementControl(idx)"
                   nzPlaceHolder="Select standard element"
                   nzShowSearch
-                  class="w-full text-xs">
+                  class="w-full text-xs h-8">
                   @for (de of dataElements(); track de.id) {
                     <nz-option [nzValue]="de.id" [nzLabel]="de.name"></nz-option>
                   }
@@ -219,9 +219,10 @@
         <div class="pt-4 border-t border-slate-200 flex justify-end">
           <button
             nz-button
+            nzType="primary"
             [nzLoading]="isSubmitting()"
             (click)="submitHarmonizedUpload()"
-            class="wb-btn-primary !h-9 !px-5 text-xs flex items-center gap-1.5 shadow-sm">
+            class="wb-btn-primary flex items-center gap-1.5">
             <span nz-icon nzType="cloud-upload"></span>
             <span>Ingest & Harmonize Facility File</span>
           </button>
