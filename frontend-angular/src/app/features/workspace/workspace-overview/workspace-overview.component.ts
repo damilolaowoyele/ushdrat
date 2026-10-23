@@ -1,31 +1,28 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { NzCardModule } from 'ng-zorro-antd/card';
+import { DatePipe } from '@angular/common';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzTagModule } from 'ng-zorro-antd/tag';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzSkeletonModule } from 'ng-zorro-antd/skeleton';
 import { NzAlertModule } from 'ng-zorro-antd/alert';
 import { NzEmptyModule } from 'ng-zorro-antd/empty';
-import { NzDividerModule } from 'ng-zorro-antd/divider';
+import { NzTableModule } from 'ng-zorro-antd/table';
 import { WorkspaceApiService } from '../../../core/services/workspace-api-service/workspace-api.service';
 import { AppInfoResponse, WorkspaceSummaryResponse } from '../../../core/api/models';
-
-import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-workspace-overview',
   imports: [
     DatePipe,
     RouterLink,
-    NzCardModule,
     NzIconModule,
     NzTagModule,
     NzButtonModule,
     NzSkeletonModule,
     NzAlertModule,
     NzEmptyModule,
-    NzDividerModule,
+    NzTableModule,
   ],
   templateUrl: './workspace-overview.component.html',
   styleUrl: './workspace-overview.component.css',

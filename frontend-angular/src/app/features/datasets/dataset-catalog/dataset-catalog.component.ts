@@ -55,6 +55,7 @@ export class DatasetCatalogComponent implements OnInit {
   readonly searchControl = new FormControl<string>('', { nonNullable: true });
   readonly categoryControl = new FormControl<number | null>(null);
   readonly visibilityControl = new FormControl<string | null>(null);
+  readonly viewMode = signal<'table' | 'grid'>('table');
   currentPage = 1;
   pageSize = 12;
 

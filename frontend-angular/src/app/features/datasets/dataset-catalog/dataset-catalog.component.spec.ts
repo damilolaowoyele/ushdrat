@@ -90,4 +90,12 @@ describe('DatasetCatalogComponent', () => {
 
     expect(mockDatasetApi.createFolderCategory).toHaveBeenCalledWith('New Folder');
   });
+
+  it('should toggle between table and grid view modes', () => {
+    expect(component.viewMode()).toBe('table');
+    component.viewMode.set('grid');
+    expect(component.viewMode()).toBe('grid');
+    component.viewMode.set('table');
+    expect(component.viewMode()).toBe('table');
+  });
 });

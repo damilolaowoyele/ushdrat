@@ -1,15 +1,15 @@
 <div class="space-y-6">
   <!-- Header Bar -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
     <div>
       <div class="flex items-center gap-3">
-        <h1 class="text-3xl font-extrabold text-white tracking-tight">Dataset Catalog</h1>
-        <nz-tag class="!bg-indigo-950/80 !border-indigo-800/80 !text-indigo-300 text-xs py-0.5 px-3 rounded-full font-mono">
-          {{ totalDatasets() }} Available
+        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Dataset Registry & Catalog</h1>
+        <nz-tag class="!bg-slate-100 !border-slate-300 !text-slate-700 text-xs py-0.5 px-2.5 rounded-full font-mono tabular-nums">
+          {{ totalDatasets() }} Assets
         </nz-tag>
       </div>
-      <p class="text-sm text-slate-400 mt-1">
-        Browse, organize, and inspect all harmonized health data assets stored in the high-performance Parquet vault.
+      <p class="text-xs text-slate-500 mt-1">
+        Browse, filter, and inspect all harmonized health data assets stored in the high-performance Parquet vault.
       </p>
     </div>
 
@@ -17,9 +17,9 @@
       <a
         nz-button
         routerLink="/ingestion/file-upload"
-        class="!bg-indigo-600 hover:!bg-indigo-500 !border-none !text-white !font-semibold !rounded-xl !h-10 !px-5 shadow-lg shadow-indigo-600/30 flex items-center gap-2 transition-all">
+        class="wb-btn-primary flex items-center gap-2">
         <span nz-icon nzType="plus"></span>
-        <span>New Dataset</span>
+        <span>+ Ingest Dataset</span>
       </a>
     </div>
   </div>
@@ -32,7 +32,7 @@
       (nzOnClose)="error.set(null)"
       [nzMessage]="error()!"
       nzShowIcon
-      class="!bg-rose-950/40 !border-rose-800/60 !rounded-xl">
+      class="rounded-lg">
     </nz-alert>
   }
 
@@ -40,54 +40,54 @@
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
     <!-- Left Panel: Folder Categories Tree -->
     <div class="lg:col-span-3 space-y-4">
-      <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl p-4">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+      <div class="wb-panel p-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200">
           <div class="flex items-center gap-2">
-            <span nz-icon nzType="folder" class="text-indigo-400"></span>
-            <span class="text-sm font-bold text-white">Folders & Tree</span>
+            <span nz-icon nzType="folder" class="text-blue-600"></span>
+            <span class="text-xs font-semibold text-slate-800 uppercase tracking-wider">Collections & Tree</span>
           </div>
           <button
             nz-button
             nzType="text"
             (click)="openCreateFolderModal()"
-            class="!text-indigo-400 hover:!text-indigo-300 !p-1 !h-auto flex items-center gap-1 text-xs">
+            class="!text-blue-600 hover:!text-blue-700 !p-1 !h-auto flex items-center gap-1 text-xs">
             <span nz-icon nzType="plus"></span>
             <span>New Folder</span>
           </button>
         </div>
 
-        <div class="mt-4">
+        <div class="mt-3">
           @if (treeLoading()) {
-            <nz-skeleton [nzActive]="true" [nzParagraph]="{ rows: 3 }"></nz-skeleton>
+            <nz-skeleton [nzActive]="true" [nzParagraph]="{ rows: 4 }"></nz-skeleton>
           } @else if (folderTreeNodes().length > 0) {
             <nz-tree
               [nzData]="folderTreeNodes()"
               [nzShowLine]="true"
               (nzClick)="onFolderTreeClick($event)"
-              class="custom-dark-tree">
+              class="wb-tree text-xs">
             </nz-tree>
           } @else {
-            <nz-empty nzNotFoundImage="simple" nzNotFoundContent="No folders created"></nz-empty>
+            <nz-empty nzNotFoundImage="simple" nzNotFoundContent="No collections created"></nz-empty>
           }
         </div>
-      </nz-card>
+      </div>
     </div>
 
-    <!-- Right Panel: Search, Filters & Datasets Grid -->
-    <div class="lg:col-span-9 space-y-6">
-      <!-- Search & Filters Toolbar -->
-      <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl p-4">
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+    <!-- Right Panel: Search, Filters & Datasets View -->
+    <div class="lg:col-span-9 space-y-4">
+      <!-- Unified Filter Toolbar -->
+      <div class="wb-toolbar p-3 bg-white border border-slate-200 rounded-lg shadow-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
           <!-- Search Input -->
           <div class="sm:col-span-5">
-            <nz-input-group nzPrefixIcon="search" class="!bg-slate-950/70 !border-slate-800 !rounded-xl !h-10">
+            <nz-input-group nzPrefixIcon="search" class="!rounded-md !h-9 bg-slate-50 border-slate-200">
               <input
                 type="text"
                 nz-input
                 placeholder="Search datasets by name..."
                 [formControl]="searchControl"
                 (keyup.enter)="onSearch()"
-                class="!bg-transparent !text-white text-xs" />
+                class="text-xs !bg-transparent text-slate-800 placeholder:text-slate-400" />
             </nz-input-group>
           </div>
 
@@ -97,7 +97,7 @@
               [formControl]="categoryControl"
               [nzPlaceHolder]="'All Categories'"
               nzAllowClear
-              class="w-full custom-dark-select">
+              class="w-full text-xs">
               @for (cat of categories(); track cat.id) {
                 <nz-option [nzValue]="cat.id" [nzLabel]="cat.name"></nz-option>
               }
@@ -110,91 +110,200 @@
               [formControl]="visibilityControl"
               [nzPlaceHolder]="'Visibility'"
               nzAllowClear
-              class="w-full custom-dark-select">
+              class="w-full text-xs">
               <nz-option nzValue="true" nzLabel="Public"></nz-option>
               <nz-option nzValue="false" nzLabel="Private"></nz-option>
             </nz-select>
           </div>
 
-          <!-- Apply Filter Button -->
-          <div class="sm:col-span-2 flex items-center gap-2">
+          <!-- Actions & View Switcher -->
+          <div class="sm:col-span-2 flex items-center justify-end gap-2">
             <button
               nz-button
               (click)="onSearch()"
-              class="!bg-indigo-600 hover:!bg-indigo-500 !border-none !text-white !rounded-xl !h-10 w-full font-medium text-xs">
+              class="wb-btn-primary !h-9 !px-3 text-xs">
               Filter
             </button>
+
+            <!-- Table / Card Segmented View Switcher -->
+            <div class="inline-flex rounded-md border border-slate-200 bg-slate-100 p-0.5" role="group" aria-label="Dataset layout switcher">
+              <button
+                type="button"
+                aria-label="Table view"
+                (click)="viewMode.set('table')"
+                [class.bg-white]="viewMode() === 'table'"
+                [class.shadow-xs]="viewMode() === 'table'"
+                [class.text-slate-900]="viewMode() === 'table'"
+                [class.text-slate-500]="viewMode() !== 'table'"
+                class="px-2 py-1 rounded text-xs transition-colors flex items-center justify-center">
+                <span nz-icon nzType="table"></span>
+              </button>
+              <button
+                type="button"
+                aria-label="Card view"
+                (click)="viewMode.set('grid')"
+                [class.bg-white]="viewMode() === 'grid'"
+                [class.shadow-xs]="viewMode() === 'grid'"
+                [class.text-slate-900]="viewMode() === 'grid'"
+                [class.text-slate-500]="viewMode() !== 'grid'"
+                class="px-2 py-1 rounded text-xs transition-colors flex items-center justify-center">
+                <span nz-icon nzType="appstore"></span>
+              </button>
+            </div>
           </div>
         </div>
-      </nz-card>
+      </div>
 
-      <!-- Datasets Loading / Empty / Grid -->
+      <!-- Datasets Loading / Empty / Content -->
       @if (loading()) {
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          @for (item of [1, 2, 3, 4, 5, 6]; track item) {
-            <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl p-5">
-              <nz-skeleton [nzActive]="true" [nzParagraph]="{ rows: 3 }"></nz-skeleton>
-            </nz-card>
+        <div class="space-y-3">
+          @for (item of [1, 2, 3, 4]; track item) {
+            <div class="wb-panel p-4">
+              <nz-skeleton [nzActive]="true" [nzParagraph]="{ rows: 2 }"></nz-skeleton>
+            </div>
           }
         </div>
       } @else if (datasets().length > 0) {
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          @for (dataset of datasets(); track dataset.id) {
-            <nz-card class="!bg-slate-900/90 !border-slate-800/80 hover:!border-indigo-500/50 !rounded-2xl shadow-xl transition-all duration-300 flex flex-col justify-between group">
-              <div class="space-y-3">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="flex-1 min-w-0">
-                    <h3 class="text-base font-bold text-white group-hover:text-indigo-400 transition-colors truncate">
-                      {{ dataset.name }}
-                    </h3>
-                    <div class="text-[11px] text-slate-500 font-mono mt-0.5 truncate">
-                      {{ dataset.slug }}
+        <!-- TABLE VIEW -->
+        @if (viewMode() === 'table') {
+          <div class="wb-panel overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50/80 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                    <th class="py-3 px-4">Dataset Name & Description</th>
+                    <th class="py-3 px-3">Category</th>
+                    <th class="py-3 px-3">Source Type</th>
+                    <th class="py-3 px-3">Access</th>
+                    <th class="py-3 px-3">Created</th>
+                    <th class="py-3 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-xs">
+                  @for (dataset of datasets(); track dataset.id) {
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                      <td class="py-3 px-4 max-w-md">
+                        <a [routerLink]="['/datasets', dataset.slug]" class="font-semibold text-slate-900 hover:text-blue-600 transition-colors block truncate">
+                          {{ dataset.name }}
+                        </a>
+                        <div class="text-[11px] text-slate-400 font-mono truncate mt-0.5">
+                          {{ dataset.slug }}
+                        </div>
+                        @if (dataset.description) {
+                          <p class="text-xs text-slate-500 line-clamp-1 mt-1">
+                            {{ dataset.description }}
+                          </p>
+                        }
+                      </td>
+                      <td class="py-3 px-3 whitespace-nowrap">
+                        @if (dataset.category) {
+                          <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200">
+                            {{ dataset.category }}
+                          </span>
+                        } @else {
+                          <span class="text-slate-400">—</span>
+                        }
+                      </td>
+                      <td class="py-3 px-3 whitespace-nowrap">
+                        @if (dataset.data_source_type) {
+                          <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                            {{ dataset.data_source_type.value }}
+                          </span>
+                        } @else {
+                          <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-slate-100 text-slate-600 border border-slate-200">
+                            PARQUET
+                          </span>
+                        }
+                      </td>
+                      <td class="py-3 px-3 whitespace-nowrap">
+                        <span
+                          [class]="dataset.is_public ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'"
+                          class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium border">
+                          {{ dataset.is_public ? 'Public' : 'Private' }}
+                        </span>
+                      </td>
+                      <td class="py-3 px-3 whitespace-nowrap text-slate-500 font-mono text-[11px]">
+                        {{ dataset.created_at | date: 'mediumDate' }}
+                      </td>
+                      <td class="py-3 px-4 text-right whitespace-nowrap">
+                        <div class="inline-flex items-center gap-1.5">
+                          <a
+                            nz-button
+                            nzSize="small"
+                            [routerLink]="['/datasets', dataset.slug]"
+                            class="wb-btn-secondary !h-7 !px-2.5 text-xs flex items-center gap-1">
+                            <span>Explore</span>
+                            <span nz-icon nzType="arrow-right"></span>
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        } @else {
+          <!-- CARD / GRID VIEW -->
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            @for (dataset of datasets(); track dataset.id) {
+              <div class="wb-panel p-5 flex flex-col justify-between hover:border-blue-400 hover:shadow-md transition-all group">
+                <div class="space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex-1 min-w-0">
+                      <a [routerLink]="['/datasets', dataset.slug]" class="text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors truncate block">
+                        {{ dataset.name }}
+                      </a>
+                      <div class="text-[11px] text-slate-400 font-mono mt-0.5 truncate">
+                        {{ dataset.slug }}
+                      </div>
                     </div>
+                    <span
+                      [class]="dataset.is_public ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'"
+                      class="text-[10px] py-0.5 px-2 rounded-full font-medium border shrink-0">
+                      {{ dataset.is_public ? 'Public' : 'Private' }}
+                    </span>
                   </div>
-                  <nz-tag
-                    [class]="dataset.is_public ? '!bg-emerald-950/80 !border-emerald-800/80 !text-emerald-300' : '!bg-slate-800 !border-slate-700 !text-slate-400'"
-                    class="text-[10px] py-0.5 px-2 rounded-full shrink-0">
-                    {{ dataset.is_public ? 'Public' : 'Private' }}
-                  </nz-tag>
+
+                  <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                    {{ dataset.description || 'No description entered for this dataset.' }}
+                  </p>
+
+                  <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                    @if (dataset.category) {
+                      <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-700 border border-slate-200">
+                        {{ dataset.category }}
+                      </span>
+                    }
+                    @if (dataset.data_source_type) {
+                      <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                        {{ dataset.data_source_type.value }}
+                      </span>
+                    }
+                  </div>
                 </div>
 
-                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
-                  {{ dataset.description || 'No description entered for this dataset.' }}
-                </p>
-
-                <div class="flex flex-wrap items-center gap-1.5 pt-2">
-                  @if (dataset.category) {
-                    <nz-tag class="!bg-slate-800/80 !border-slate-700/80 !text-slate-300 text-[10px] py-0.5 px-2 rounded-md">
-                      {{ dataset.category }}
-                    </nz-tag>
-                  }
-                  @if (dataset.data_source_type) {
-                    <nz-tag class="!bg-indigo-950/60 !border-indigo-800/60 !text-indigo-300 text-[10px] py-0.5 px-2 rounded-md">
-                      {{ dataset.data_source_type.value }}
-                    </nz-tag>
-                  }
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                  <span class="text-[11px] text-slate-400 font-mono">
+                    {{ dataset.created_at | date: 'mediumDate' }}
+                  </span>
+                  <a
+                    nz-button
+                    nzSize="small"
+                    [routerLink]="['/datasets', dataset.slug]"
+                    class="wb-btn-secondary !h-7 !px-2.5 text-xs flex items-center gap-1">
+                    <span>Explore</span>
+                    <span nz-icon nzType="arrow-right"></span>
+                  </a>
                 </div>
               </div>
+            }
+          </div>
+        }
 
-              <div class="mt-5 pt-3 border-t border-slate-800/80 flex items-center justify-between">
-                <span class="text-[11px] text-slate-500">
-                  {{ dataset.created_at | date: 'mediumDate' }}
-                </span>
-                <a
-                  nz-button
-                  [routerLink]="['/datasets', dataset.slug]"
-                  class="!bg-indigo-600/10 hover:!bg-indigo-600 !border-indigo-500/20 hover:!border-indigo-500 !text-indigo-400 hover:!text-white !rounded-xl !h-8 !px-3 text-xs flex items-center gap-1.5 transition-all">
-                  <span>Explore</span>
-                  <span nz-icon nzType="arrow-right"></span>
-                </a>
-              </div>
-            </nz-card>
-          }
-        </div>
-
-        <!-- Pagination -->
-        <div class="flex items-center justify-between pt-4">
-          <span class="text-xs text-slate-400 font-mono">
+        <!-- Pagination Bar -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 px-1">
+          <span class="text-xs text-slate-500 font-mono tabular-nums">
             Showing {{ datasets().length }} of {{ totalDatasets() }} datasets
           </span>
           <nz-table
@@ -204,12 +313,12 @@
             [nzPageIndex]="currentPage"
             [nzPageSize]="pageSize"
             (nzPageIndexChange)="onPageChange($event)"
-            [nzShowPagination]="true"
-            class="hidden">
+            [nzShowPagination]="true">
           </nz-table>
         </div>
       } @else {
-        <nz-card class="!bg-slate-900/60 !border-slate-800/80 !rounded-2xl p-12 text-center">
+        <!-- Empty State -->
+        <div class="wb-panel p-12 text-center">
           <nz-empty
             nzNotFoundImage="simple"
             [nzNotFoundContent]="'No datasets matching the filter criteria were found.'">
@@ -217,10 +326,10 @@
           <button
             nz-button
             (click)="clearAllFilters()"
-            class="mt-4 !bg-slate-800 hover:!bg-slate-700 !border-slate-700 !text-slate-200 !rounded-xl !h-9 !px-4 text-xs">
+            class="mt-4 wb-btn-secondary !h-8 !px-3 text-xs">
             Clear Filters
           </button>
-        </nz-card>
+        </div>
       }
     </div>
   </div>
@@ -235,14 +344,14 @@
     [nzOkText]="editingFolderId ? 'Save Changes' : 'Create Folder'">
     <ng-container *nzModalContent>
       <div class="space-y-4 py-2">
-        <label class="block text-xs font-semibold text-slate-300">Folder Name</label>
+        <label class="block text-xs font-semibold text-slate-700">Folder Name</label>
         <input
           nz-input
           type="text"
           placeholder="e.g. Clinical Surveillance, Hospital Ingestion"
           [formControl]="folderCategoryNameControl"
           (keyup.enter)="saveFolderCategory()"
-          class="!bg-slate-950 !border-slate-700 !text-white !rounded-xl !h-10 text-xs" />
+          class="!rounded-md !h-9 text-xs" />
       </div>
     </ng-container>
   </nz-modal>
