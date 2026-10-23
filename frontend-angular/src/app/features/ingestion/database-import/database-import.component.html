@@ -1,223 +1,248 @@
 <div class="space-y-6 max-w-6xl mx-auto">
-  <!-- Header -->
-  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+  <!-- Header Bar -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
     <div>
-      <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2">
-        <nz-icon nzType="database" class="text-purple-600" />
-        External Database Import
-      </h1>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-        Connect to external relational databases (PostgreSQL, MySQL, SQLite), inspect tables, and extract Parquet snapshots.
+      <div class="flex items-center gap-3">
+        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Database Import Studio</h1>
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200">
+          SQL Connector
+        </span>
+      </div>
+      <p class="text-xs text-slate-500 mt-1">
+        Connect to external relational databases, introspect relational tables, and generate high-performance Parquet datasets.
       </p>
     </div>
-    <button
-      nz-button
-      nzType="primary"
-      (click)="openNewConnectionModal()"
-      class="rounded-lg bg-purple-600 hover:bg-purple-500 border-none"
-    >
-      <nz-icon nzType="plus" /> New Connection
-    </button>
+    <div>
+      <button
+        nz-button
+        (click)="openNewConnectionModal()"
+        class="wb-btn-primary !h-9 !px-4 text-xs flex items-center gap-1.5 shadow-sm">
+        <span nz-icon nzType="plus"></span>
+        <span>New Connection</span>
+      </button>
+    </div>
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-    <!-- Left Column: Connection & Table Selection -->
-    <div class="space-y-6">
-      <!-- Select Connection Card -->
-      <nz-card nzTitle="1. Select Database Connection" [nzExtra]="connExtra" nzBordered="false" class="shadow-sm rounded-xl">
-        <ng-template #connExtra>
-          <span class="text-xs text-gray-400">{{ connections().length }} saved</span>
-        </ng-template>
-
-        @if (loadingConnections()) {
-          <div class="py-8 text-center"><nz-spin></nz-spin></div>
-        } @else if (connections().length === 0) {
-          <nz-empty
-            nzNotFoundImage="simple"
-            nzNotFoundContent="No saved connections yet."
-          >
-            <button
-              nz-button
-              nzType="primary"
-              nzSize="small"
-              (click)="openNewConnectionModal()"
-              class="mt-2 rounded"
-            >
-              Add Connection
-            </button>
-          </nz-empty>
-        } @else {
-          <div class="space-y-2">
-            @for (conn of connections(); track conn.id) {
-              <div
-                (click)="onSelectConnection(conn.id)"
-                class="p-3 border rounded-xl cursor-pointer transition-all flex items-center justify-between"
-                [class.border-purple-600]="selectedConnectionId() === conn.id"
-                [class.bg-purple-50]="selectedConnectionId() === conn.id"
-                [class.dark:bg-purple-950/30]="selectedConnectionId() === conn.id"
-                [class.border-gray-200]="selectedConnectionId() !== conn.id"
-                [class.dark:border-gray-800]="selectedConnectionId() !== conn.id"
-              >
-                <div>
-                  <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-0">
-                    {{ conn.name }}
-                  </h4>
-                  <p class="text-xs text-gray-500 mb-0">
-                    {{ conn.host }}:{{ conn.port }}/{{ conn.database }}
-                  </p>
-                </div>
-                <nz-tag nzColor="purple">{{ getDbTypeName(conn.db_type) }}</nz-tag>
-              </div>
-            }
+  <!-- 2-Pane Workbench Layout -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- Left Pane: Saved Database Connections Registry (lg:col-span-4) -->
+    <div class="lg:col-span-4 space-y-4">
+      <div class="wb-panel p-4 bg-white border border-slate-200 shadow-xs">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+          <div class="flex items-center gap-2">
+            <span nz-icon nzType="database" class="text-blue-600"></span>
+            <span class="text-xs font-bold text-slate-900 uppercase tracking-wider">Connections</span>
           </div>
-        }
-      </nz-card>
+          <span class="text-[11px] text-slate-500 font-mono tabular-nums">
+            {{ connections().length }} saved
+          </span>
+        </div>
 
-      <!-- Tables List Card -->
-      @if (selectedConnectionId()) {
-        <nz-card nzTitle="2. Select Table" nzBordered="false" class="shadow-sm rounded-xl">
-          @if (loadingTables()) {
+        <div class="mt-3">
+          @if (loadingConnections()) {
             <div class="py-8 text-center"><nz-spin></nz-spin></div>
-          } @else if (tables().length === 0) {
-            <nz-empty nzNotFoundImage="simple" nzNotFoundContent="No tables found in database."></nz-empty>
+          } @else if (connections().length === 0) {
+            <div class="py-6 text-center">
+              <nz-empty nzNotFoundImage="simple" nzNotFoundContent="No database connections configured yet."></nz-empty>
+              <button
+                nz-button
+                (click)="openNewConnectionModal()"
+                class="mt-3 wb-btn-secondary !h-8 !px-3 text-xs">
+                Add Connection
+              </button>
+            </div>
           } @else {
-            <div class="space-y-1 max-h-72 overflow-y-auto pr-1">
-              @for (tbl of tables(); track tbl) {
+            <div class="space-y-2 max-h-[380px] overflow-y-auto pr-0.5">
+              @for (conn of connections(); track conn.id) {
                 <div
-                  (click)="onSelectTable(tbl)"
-                  class="px-3 py-2 rounded-lg cursor-pointer text-sm font-mono transition-colors flex items-center justify-between"
-                  [class.bg-purple-600]="selectedTable() === tbl"
-                  [class.text-white]="selectedTable() === tbl"
-                  [class.hover:bg-gray-100]="selectedTable() !== tbl"
-                  [class.dark:hover:bg-gray-800]="selectedTable() !== tbl"
-                  [class.text-gray-800]="selectedTable() !== tbl"
-                  [class.dark:text-gray-200]="selectedTable() !== tbl"
-                >
-                  <span>{{ tbl }}</span>
-                  <nz-icon nzType="right" class="text-xs opacity-60" />
+                  (click)="onSelectConnection(conn.id)"
+                  class="p-3 border rounded-lg cursor-pointer transition-all flex items-center justify-between"
+                  [class.border-blue-500]="selectedConnectionId() === conn.id"
+                  [class.bg-blue-50/60]="selectedConnectionId() === conn.id"
+                  [class.shadow-2xs]="selectedConnectionId() === conn.id"
+                  [class.border-slate-200]="selectedConnectionId() !== conn.id"
+                  [class.hover:border-slate-300]="selectedConnectionId() !== conn.id">
+                  <div class="min-w-0 pr-2">
+                    <h4 class="text-xs font-bold text-slate-900 truncate mb-0.5">
+                      {{ conn.name }}
+                    </h4>
+                    <p class="text-[11px] text-slate-500 font-mono truncate mb-0">
+                      {{ conn.host }}:{{ conn.port }}/{{ conn.database }}
+                    </p>
+                  </div>
+                  <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
+                    {{ getDbTypeName(conn.db_type) }}
+                  </span>
                 </div>
               }
             </div>
           }
-        </nz-card>
+        </div>
+      </div>
+
+      <!-- Discovered Tables Panel -->
+      @if (selectedConnectionId()) {
+        <div class="wb-panel p-4 bg-white border border-slate-200 shadow-xs">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+            <div class="flex items-center gap-2">
+              <span nz-icon nzType="table" class="text-slate-600"></span>
+              <span class="text-xs font-bold text-slate-900 uppercase tracking-wider">Tables</span>
+            </div>
+            <span class="text-[11px] text-slate-500 font-mono tabular-nums">
+              {{ tables().length }} found
+            </span>
+          </div>
+
+          <div class="mt-3">
+            @if (loadingTables()) {
+              <div class="py-8 text-center"><nz-spin></nz-spin></div>
+            } @else if (tables().length === 0) {
+              <nz-empty nzNotFoundImage="simple" nzNotFoundContent="No accessible tables found."></nz-empty>
+            } @else {
+              <div class="space-y-1 max-h-64 overflow-y-auto pr-0.5">
+                @for (tbl of tables(); track tbl) {
+                  <div
+                    (click)="onSelectTable(tbl)"
+                    class="px-3 py-2 rounded-md cursor-pointer text-xs font-mono transition-colors flex items-center justify-between"
+                    [class.bg-blue-600]="selectedTable() === tbl"
+                    [class.text-white]="selectedTable() === tbl"
+                    [class.font-semibold]="selectedTable() === tbl"
+                    [class.hover:bg-slate-100]="selectedTable() !== tbl"
+                    [class.text-slate-700]="selectedTable() !== tbl">
+                    <span class="truncate">{{ tbl }}</span>
+                    <span nz-icon nzType="right" class="text-[10px] opacity-70"></span>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
       }
     </div>
 
-    <!-- Right Column: Schema Introspection & Publish Form -->
-    <div class="lg:col-span-2 space-y-6">
+    <!-- Right Pane: Table Introspection, Preview & Extraction Form (lg:col-span-8) -->
+    <div class="lg:col-span-8 space-y-4">
       @if (!selectedConnectionId()) {
-        <nz-card nzBordered="false" class="shadow-sm rounded-xl py-12 text-center">
-          <nz-icon nzType="database" class="text-5xl text-gray-300 dark:text-gray-700 mb-3" />
-          <h3 class="text-base font-semibold text-gray-700 dark:text-gray-300">
+        <div class="wb-panel p-12 bg-white border border-slate-200 shadow-xs text-center">
+          <span nz-icon nzType="database" class="text-4xl text-slate-300 mb-2 block"></span>
+          <h3 class="text-sm font-semibold text-slate-800">
             Select a Database Connection to begin
           </h3>
-          <p class="text-sm text-gray-500 max-w-md mx-auto mt-1">
-            Choose an existing connection from the left panel or create a new PostgreSQL, MySQL, or SQLite connection.
+          <p class="text-xs text-slate-500 max-w-md mx-auto mt-1">
+            Choose an existing connection from the left panel or create a new PostgreSQL, MySQL, or SQLite connection to introspect tables.
           </p>
-        </nz-card>
+        </div>
       } @else if (!selectedTable()) {
-        <nz-card nzBordered="false" class="shadow-sm rounded-xl py-12 text-center">
-          <nz-icon nzType="table" class="text-5xl text-purple-300 dark:text-purple-700 mb-3" />
-          <h3 class="text-base font-semibold text-gray-700 dark:text-gray-300">
+        <div class="wb-panel p-12 bg-white border border-slate-200 shadow-xs text-center">
+          <span nz-icon nzType="table" class="text-4xl text-blue-300 mb-2 block"></span>
+          <h3 class="text-sm font-semibold text-slate-800">
             Choose a Table
           </h3>
-          <p class="text-sm text-gray-500 max-w-md mx-auto mt-1">
-            Select one of the tables discovered in your database to inspect its schema and configure the dataset snapshot.
+          <p class="text-xs text-slate-500 max-w-md mx-auto mt-1">
+            Select one of the tables discovered in your database connection to inspect column data types and configure dataset extraction.
           </p>
-        </nz-card>
+        </div>
       } @else {
-        <!-- Schema Preview Card -->
-        <nz-card nzTitle="3. Introspected Schema" [nzExtra]="schemaExtra" nzBordered="false" class="shadow-sm rounded-xl">
-          <ng-template #schemaExtra>
-            <nz-tag nzColor="blue">{{ tableColumns().length }} Columns</nz-tag>
-          </ng-template>
+        <!-- Introspected Schema Card -->
+        <div class="wb-panel p-5 bg-white border border-slate-200 shadow-xs space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+            <div class="flex items-center gap-2">
+              <span nz-icon nzType="appstore" class="text-blue-600"></span>
+              <span class="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                Introspected Columns: <span class="font-mono text-blue-700">{{ selectedTable() }}</span>
+              </span>
+            </div>
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200 tabular-nums">
+              {{ tableColumns().length }} Columns
+            </span>
+          </div>
 
           @if (loadingColumns()) {
             <div class="py-6 text-center"><nz-spin></nz-spin></div>
           } @else {
-            <nz-table
-              #colsTable
-              [nzData]="tableColumns()"
-              [nzFrontPagination]="false"
-              [nzShowPagination]="false"
-              nzSize="small"
-              class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden max-h-60 overflow-y-auto"
-            >
-              <thead>
-                <tr>
-                  <th>Column Name</th>
-                  <th>SQL Data Type</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (col of colsTable.data; track col.name) {
-                  <tr>
-                    <td class="font-mono text-xs font-semibold text-gray-800 dark:text-gray-200">
-                      {{ col.name }}
-                    </td>
-                    <td>
-                      <nz-tag nzColor="geekblue">{{ col.type }}</nz-tag>
-                    </td>
+            <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white max-h-56 overflow-y-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                    <th class="py-2.5 px-4">Column Name</th>
+                    <th class="py-2.5 px-4">SQL Data Type</th>
                   </tr>
-                }
-              </tbody>
-            </nz-table>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-xs">
+                  @for (col of tableColumns(); track col.name) {
+                    <tr class="hover:bg-slate-50/70 transition-colors">
+                      <td class="py-2 px-4 font-mono font-medium text-slate-800">
+                        {{ col.name }}
+                      </td>
+                      <td class="py-2 px-4">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-slate-100 text-slate-700 border border-slate-200">
+                          {{ col.type }}
+                        </span>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
           }
-        </nz-card>
+        </div>
 
-        <!-- Publish Dataset Form Card -->
-        <nz-card nzTitle="4. Dataset Metadata & Snapshot" nzBordered="false" class="shadow-sm rounded-xl">
+        <!-- Dataset Metadata & Snapshot Form -->
+        <div class="wb-panel p-5 bg-white border border-slate-200 shadow-xs space-y-4">
+          <div class="pb-3 border-b border-slate-200">
+            <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">
+              Dataset Metadata & Extraction Snapshot
+            </h3>
+          </div>
+
           @if (submitError()) {
             <nz-alert
               nzType="error"
               nzShowIcon
               [nzMessage]="submitError()!"
-              class="rounded-lg mb-4"
-            ></nz-alert>
+              class="rounded-lg mb-2">
+            </nz-alert>
           }
 
           <div class="space-y-4" [formGroup]="datasetForm">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <!-- Name -->
               <div class="space-y-1">
-                <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+                <label class="text-xs font-semibold text-slate-700">
                   Dataset Name <span class="text-red-500">*</span>
                 </label>
                 <input
                   nz-input
                   placeholder="Dataset Name"
                   formControlName="name"
-                  class="rounded-lg"
-                />
+                  class="!rounded-md !h-9 text-xs" />
               </div>
 
               <!-- Category -->
               <div class="space-y-1">
-                <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+                <label class="text-xs font-semibold text-slate-700">
                   Category <span class="text-red-500">*</span>
                 </label>
                 <nz-select
                   formControlName="categoryId"
                   nzPlaceHolder="Select category"
-                  class="w-full"
-                >
+                  class="w-full text-xs">
                   @for (cat of categories(); track cat.id) {
                     <nz-option [nzValue]="cat.id" [nzLabel]="cat.name"></nz-option>
                   }
                 </nz-select>
               </div>
 
-              <!-- Folder -->
+              <!-- Folder Category -->
               <div class="space-y-1">
-                <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
-                  Folder Category
+                <label class="text-xs font-semibold text-slate-700">
+                  Folder Collection (Optional)
                 </label>
                 <nz-select
                   formControlName="folderId"
-                  nzPlaceHolder="Select folder category"
+                  nzPlaceHolder="Select folder collection"
                   nzAllowClear
-                  class="w-full"
-                >
+                  class="w-full text-xs">
                   @for (fc of folderCategories(); track fc.id) {
                     <nz-option [nzValue]="fc.id" [nzLabel]="fc.name"></nz-option>
                   }
@@ -226,12 +251,12 @@
 
               <!-- Public Toggle -->
               <div class="space-y-1">
-                <label class="text-xs font-semibold text-gray-700 dark:text-gray-300 block">
-                  Visibility
+                <label class="text-xs font-semibold text-slate-700 block">
+                  Access Visibility
                 </label>
-                <div class="flex items-center gap-3 pt-2">
-                  <nz-switch formControlName="isPublic"></nz-switch>
-                  <span class="text-xs text-gray-600 dark:text-gray-400">
+                <div class="flex items-center gap-3 pt-1.5">
+                  <nz-switch formControlName="isPublic" nzSize="small"></nz-switch>
+                  <span class="text-xs text-slate-600">
                     {{ isPublic ? 'Public Repository' : 'Private Workspace' }}
                   </span>
                 </div>
@@ -239,7 +264,7 @@
 
               <!-- Description -->
               <div class="space-y-1 sm:col-span-2">
-                <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+                <label class="text-xs font-semibold text-slate-700">
                   Description
                 </label>
                 <textarea
@@ -247,24 +272,22 @@
                   rows="2"
                   placeholder="Context and details regarding this database table snapshot..."
                   formControlName="description"
-                  class="rounded-lg"
-                ></textarea>
+                  class="!rounded-md text-xs"></textarea>
               </div>
             </div>
 
-            <div class="pt-4 border-t border-gray-100 dark:border-gray-800 flex justify-end">
+            <div class="pt-4 border-t border-slate-200 flex justify-end">
               <button
                 nz-button
-                nzType="primary"
                 [nzLoading]="isSubmitting()"
                 (click)="publishDataset()"
-                class="rounded-lg bg-purple-600 hover:bg-purple-500 border-none px-6"
-              >
-                <nz-icon nzType="cloud-upload" /> Import Table Snapshot
+                class="wb-btn-primary !h-9 !px-5 text-xs flex items-center gap-1.5 shadow-sm">
+                <span nz-icon nzType="cloud-upload"></span>
+                <span>Extract Table Snapshot</span>
               </button>
             </div>
           </div>
-        </nz-card>
+        </div>
       }
     </div>
   </div>
@@ -272,54 +295,51 @@
   <!-- New Database Connection Modal -->
   <nz-modal
     [nzVisible]="isNewConnModalVisible()"
-    nzTitle="Create New Database Connection"
+    nzTitle="Register Database Connection"
     (nzOnCancel)="closeNewConnectionModal()"
     [nzFooter]="modalFooter"
-    [nzWidth]="640"
-  >
+    [nzWidth]="640">
     <ng-container *nzModalContent>
-      <div class="space-y-4">
+      <div class="space-y-4 py-2">
         @if (testConnectionResult()) {
           @if (testConnectionResult()!.connected) {
             <nz-alert
               nzType="success"
               nzShowIcon
-              nzMessage="Connection Succeeded! Successfully contacted database server."
-              class="rounded-lg"
-            ></nz-alert>
+              nzMessage="Connection Succeeded! Successfully verified database host and credentials."
+              class="rounded-lg">
+            </nz-alert>
           } @else {
             <nz-alert
               nzType="error"
               nzShowIcon
               [nzMessage]="testConnectionResult()!.message || 'Connection test failed. Check host and credentials.'"
-              class="rounded-lg"
-            ></nz-alert>
+              class="rounded-lg">
+            </nz-alert>
           }
         }
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" [formGroup]="connectionForm">
           <!-- Connection Name -->
           <div class="space-y-1 sm:col-span-2">
-            <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+            <label class="text-xs font-semibold text-slate-700">
               Connection Name <span class="text-red-500">*</span>
             </label>
             <input
               nz-input
-              placeholder="e.g. Production PostgreSQL DB"
+              placeholder="e.g. Clinical Warehouse PostgreSQL"
               formControlName="name"
-              class="rounded-lg"
-            />
+              class="!rounded-md !h-9 text-xs" />
           </div>
 
           <!-- DB Type -->
           <div class="space-y-1">
-            <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+            <label class="text-xs font-semibold text-slate-700">
               Database Engine
             </label>
             <nz-select
               formControlName="dbType"
-              class="w-full"
-            >
+              class="w-full text-xs">
               <nz-option [nzValue]="3" nzLabel="PostgreSQL"></nz-option>
               <nz-option [nzValue]="4" nzLabel="MySQL"></nz-option>
               <nz-option [nzValue]="5" nzLabel="SQLite"></nz-option>
@@ -328,61 +348,56 @@
 
           <!-- Database Name -->
           <div class="space-y-1">
-            <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+            <label class="text-xs font-semibold text-slate-700">
               Database Name <span class="text-red-500">*</span>
             </label>
             <input
               nz-input
-              placeholder="e.g. health_registry"
+              placeholder="e.g. health_surveillance_dw"
               formControlName="database"
-              class="rounded-lg"
-            />
+              class="!rounded-md !h-9 text-xs" />
           </div>
 
           @if (newConnDbType !== 5) {
             <!-- Host -->
             <div class="space-y-1">
-              <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">Host</label>
+              <label class="text-xs font-semibold text-slate-700">Host</label>
               <input
                 nz-input
                 placeholder="localhost"
                 formControlName="host"
-                class="rounded-lg"
-              />
+                class="!rounded-md !h-9 text-xs font-mono" />
             </div>
 
             <!-- Port -->
             <div class="space-y-1">
-              <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">Port</label>
+              <label class="text-xs font-semibold text-slate-700">Port</label>
               <nz-input-number
                 formControlName="port"
                 [nzMin]="1"
                 [nzMax]="65535"
-                class="w-full"
-              ></nz-input-number>
+                class="w-full !rounded-md text-xs font-mono"></nz-input-number>
             </div>
 
             <!-- Username -->
             <div class="space-y-1">
-              <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">Username</label>
+              <label class="text-xs font-semibold text-slate-700">Username</label>
               <input
                 nz-input
                 placeholder="postgres"
                 formControlName="username"
-                class="rounded-lg"
-              />
+                class="!rounded-md !h-9 text-xs" />
             </div>
 
             <!-- Password -->
             <div class="space-y-1">
-              <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">Password</label>
+              <label class="text-xs font-semibold text-slate-700">Password</label>
               <input
                 nz-input
                 type="password"
                 placeholder="••••••••"
                 formControlName="password"
-                class="rounded-lg"
-              />
+                class="!rounded-md !h-9 text-xs" />
             </div>
           }
         </div>
@@ -393,25 +408,22 @@
       <div class="flex items-center justify-between w-full">
         <button
           nz-button
-          nzType="default"
           [nzLoading]="isTestingConnection()"
           (click)="testConnection()"
-          class="rounded-lg"
-        >
-          <nz-icon nzType="sync" /> Test Connection
+          class="wb-btn-secondary !h-9 !px-3 text-xs flex items-center gap-1.5">
+          <span nz-icon nzType="sync"></span>
+          <span>Test Credentials</span>
         </button>
 
         <div class="flex items-center gap-2">
-          <button nz-button nzType="default" (click)="closeNewConnectionModal()" class="rounded-lg">
+          <button nz-button (click)="closeNewConnectionModal()" class="wb-btn-secondary !h-9 !px-3 text-xs">
             Cancel
           </button>
           <button
             nz-button
-            nzType="primary"
             [nzLoading]="isSavingConnection()"
             (click)="saveConnection()"
-            class="rounded-lg bg-purple-600 hover:bg-purple-500 border-none"
-          >
+            class="wb-btn-primary !h-9 !px-4 text-xs">
             Save Connection
           </button>
         </div>

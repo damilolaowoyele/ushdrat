@@ -1,43 +1,47 @@
 <div class="space-y-6 max-w-6xl mx-auto">
-  <!-- Header -->
-  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+  <!-- Header Bar -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
     <div>
-      <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2">
-        <nz-icon nzType="sync" class="text-indigo-600" />
-        DHIS2 Sync Studio
-      </h1>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-        Authenticate live DHIS2 instances, inspect data elements and indicators, trigger harmonized data pulls, or extract Parquet datasets.
+      <div class="flex items-center gap-3">
+        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">DHIS2 Sync Studio</h1>
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200">
+          DHIS2 v2.38+ Interop
+        </span>
+      </div>
+      <p class="text-xs text-slate-500 mt-1">
+        Authenticate live DHIS2 instances, inspect data elements, schedule harmonized health pulls, or extract Parquet datasets.
       </p>
     </div>
   </div>
 
-  <nz-card nzBordered="false" class="shadow-sm rounded-xl">
-    <nz-tabs>
+  <div class="wb-panel p-0 overflow-hidden bg-white border border-slate-200 shadow-xs">
+    <nz-tabs [nzAnimated]="false" class="wb-tabs px-4 pt-2">
       <!-- TAB 1: Live Explorer & Setup -->
       <nz-tab [nzTitle]="tab1Title">
         <ng-template #tab1Title>
-          <span class="flex items-center gap-2">
-            <nz-icon nzType="global" /> Live Explorer & Setup
+          <span class="flex items-center gap-1.5 text-xs font-semibold">
+            <span nz-icon nzType="global"></span>
+            <span>Live Explorer & Extraction</span>
           </span>
         </ng-template>
 
-        <div class="space-y-6 py-4">
+        <div class="space-y-6 p-4">
           <!-- Step A: Authenticate -->
-          <div class="p-5 border border-gray-200 dark:border-gray-800 rounded-xl bg-gray-50 dark:bg-gray-800/40 space-y-4">
+          <div class="p-4 border border-slate-200 rounded-lg bg-slate-50/70 space-y-4">
             <div class="flex items-center justify-between">
               <div>
-                <h3 class="text-sm font-bold text-gray-900 dark:text-gray-100 mb-0">
-                  Step A: Authenticate with DHIS2 Server
+                <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-0.5">
+                  Step 1: Authenticate with DHIS2 Server
                 </h3>
-                <p class="text-xs text-gray-500 mb-0">
-                  Enter server URL and credentials to introspect organization units and data structures.
+                <p class="text-xs text-slate-500 mb-0">
+                  Provide server endpoint and credentials to discover available organization units and indicator registries.
                 </p>
               </div>
               @if (dhisData()) {
-                <nz-tag nzColor="green">
-                  <nz-icon nzType="check-circle" /> Connected
-                </nz-tag>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span nz-icon nzType="check-circle"></span>
+                  <span>Connected</span>
+                </span>
               }
             </div>
 
@@ -46,93 +50,92 @@
                 nzType="error"
                 nzShowIcon
                 [nzMessage]="loginError()!"
-                class="rounded-lg"
-              ></nz-alert>
+                class="rounded-lg">
+              </nz-alert>
             }
 
             <div [formGroup]="authForm" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div class="space-y-1">
-                <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">Server URL</label>
+                <label class="text-xs font-semibold text-slate-700">Server URL</label>
                 <input
                   nz-input
                   placeholder="https://play.dhis2.org/demo"
                   formControlName="serverUrl"
-                  class="rounded-lg text-xs"
-                />
+                  class="!rounded-md !h-9 text-xs font-mono" />
               </div>
 
               <div class="space-y-1">
-                <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">Username</label>
+                <label class="text-xs font-semibold text-slate-700">Username</label>
                 <input
                   nz-input
                   placeholder="admin"
                   formControlName="username"
-                  class="rounded-lg text-xs"
-                />
+                  class="!rounded-md !h-9 text-xs" />
               </div>
 
               <div class="space-y-1">
-                <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">Password</label>
+                <label class="text-xs font-semibold text-slate-700">Password</label>
                 <input
                   nz-input
                   type="password"
                   placeholder="••••••••"
                   formControlName="password"
-                  class="rounded-lg text-xs"
-                />
+                  class="!rounded-md !h-9 text-xs" />
               </div>
             </div>
 
-            <div class="flex justify-end pt-2">
+            <div class="flex justify-end pt-1">
               <button
                 nz-button
-                nzType="primary"
                 [nzLoading]="isLoggingIn()"
                 (click)="loginToDhis()"
-                class="rounded-lg bg-indigo-600 hover:bg-indigo-500 border-none"
-              >
-                <nz-icon nzType="link" /> Connect & Introspect
+                class="wb-btn-primary !h-9 !px-4 text-xs flex items-center gap-1.5 shadow-sm">
+                <span nz-icon nzType="sync"></span>
+                <span>Connect & Introspect</span>
               </button>
             </div>
           </div>
 
           <!-- Step B: Available Structures & Ingestion Action -->
           @if (dhisData()) {
-            <div class="space-y-6">
-              <!-- Summary Metrics -->
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div class="p-3 bg-indigo-50 dark:bg-indigo-950/30 rounded-xl border border-indigo-100 dark:border-indigo-900/50">
-                  <span class="text-xs text-gray-500">Root Org Unit</span>
-                  <p class="text-sm font-bold text-indigo-700 dark:text-indigo-400 mb-0 truncate">
+            <div class="space-y-5">
+              <!-- Summary Metrics Strip -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                  <span class="text-[11px] text-slate-500 font-medium">Root Org Unit</span>
+                  <p class="text-xs font-bold text-slate-900 truncate mb-0 font-mono mt-0.5">
                     {{ dhisData()!.org_unit || 'Default Root' }}
                   </p>
                 </div>
-                <div class="p-3 bg-blue-50 dark:bg-blue-950/30 rounded-xl border border-indigo-100 dark:border-blue-900/50">
-                  <span class="text-xs text-gray-500">Datasets</span>
-                  <p class="text-base font-bold text-blue-700 dark:text-blue-400 mb-0">
+                <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                  <span class="text-[11px] text-slate-500 font-medium">Datasets Available</span>
+                  <p class="text-sm font-bold text-slate-900 mb-0 tabular-nums font-mono mt-0.5">
                     {{ dhisData()!.datasets.length || 0 }}
                   </p>
                 </div>
-                <div class="p-3 bg-purple-50 dark:bg-purple-950/30 rounded-xl border border-purple-100 dark:border-purple-900/50">
-                  <span class="text-xs text-gray-500">Data Elements</span>
-                  <p class="text-base font-bold text-purple-700 dark:text-purple-400 mb-0">
+                <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                  <span class="text-[11px] text-slate-500 font-medium">Data Elements</span>
+                  <p class="text-sm font-bold text-slate-900 mb-0 tabular-nums font-mono mt-0.5">
                     {{ dhisData()!.data_elements.length || 0 }}
                   </p>
                 </div>
-                <div class="p-3 bg-emerald-50 dark:bg-emerald-950/30 rounded-xl border border-emerald-100 dark:border-emerald-900/50">
-                  <span class="text-xs text-gray-500">Indicators</span>
-                  <p class="text-base font-bold text-emerald-700 dark:text-emerald-400 mb-0">
+                <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                  <span class="text-[11px] text-slate-500 font-medium">Indicators</span>
+                  <p class="text-sm font-bold text-slate-900 mb-0 tabular-nums font-mono mt-0.5">
                     {{ dhisData()!.indicators.length || 0 }}
                   </p>
                 </div>
               </div>
 
-              <!-- Action Selector -->
-              <div class="p-4 border border-gray-200 dark:border-gray-800 rounded-xl space-y-4">
-                <div class="flex items-center justify-between">
-                  <h3 class="text-sm font-bold text-gray-900 dark:text-gray-100 mb-0">
-                    Step B: Choose Ingestion Flow
-                  </h3>
+              <!-- Action Selector & Mode Form -->
+              <div class="p-4 border border-slate-200 rounded-lg bg-white space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
+                  <div>
+                    <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-0.5">
+                      Step 2: Choose Ingestion Flow
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-0">Select whether to stage harmonized metrics or create a direct Parquet snapshot.</p>
+                  </div>
                   <nz-radio-group [formControl]="actionTypeControl">
                     <label nz-radio-button nzValue="harmonized">Harmonized Data Pull</label>
                     <label nz-radio-button nzValue="dataset">Direct Parquet Dataset</label>
@@ -141,28 +144,27 @@
 
                 <!-- Mode 1: Harmonized Data Pull -->
                 @if (actionType === 'harmonized') {
-                  <div [formGroup]="harmonizedForm" class="space-y-4 pt-2">
+                  <div [formGroup]="harmonizedForm" class="space-y-4 pt-1">
                     @if (pullResult()) {
                       <nz-alert
                         [nzType]="pullResult()!.success ? 'success' : 'error'"
                         nzShowIcon
                         [nzMessage]="pullResult()!.message"
-                        class="rounded-lg"
-                      ></nz-alert>
+                        class="rounded-lg">
+                      </nz-alert>
                     }
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <!-- Dataset / Element (dx) -->
                       <div class="space-y-1">
-                        <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+                        <label class="text-xs font-semibold text-slate-700">
                           Data Dimension (dx) <span class="text-red-500">*</span>
                         </label>
                         <nz-select
                           formControlName="selectedDx"
                           nzPlaceHolder="Select dataset or indicator"
                           nzShowSearch
-                          class="w-full"
-                        >
+                          class="w-full text-xs">
                           @for (ds of dhisData()!.datasets; track ds.id) {
                             <nz-option [nzValue]="ds.id" [nzLabel]="'[Dataset] ' + ds.name"></nz-option>
                           }
@@ -174,37 +176,34 @@
 
                       <!-- Org Unit (ou) -->
                       <div class="space-y-1">
-                        <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">Org Unit (ou)</label>
+                        <label class="text-xs font-semibold text-slate-700">Org Unit (ou)</label>
                         <input
                           nz-input
                           placeholder="Org Unit UID"
                           formControlName="selectedOu"
-                          class="rounded-lg text-xs"
-                        />
+                          class="!rounded-md !h-9 text-xs font-mono" />
                       </div>
 
                       <!-- Start Date -->
                       <div class="space-y-1">
-                        <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+                        <label class="text-xs font-semibold text-slate-700">
                           Start Date <span class="text-red-500">*</span>
                         </label>
                         <input
                           nz-input
                           type="date"
                           formControlName="startDate"
-                          class="rounded-lg text-xs"
-                        />
+                          class="!rounded-md !h-9 text-xs" />
                       </div>
 
                       <!-- Period Type -->
                       <div class="space-y-1">
-                        <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">Period Type</label>
+                        <label class="text-xs font-semibold text-slate-700">Period Type</label>
                         <nz-select
                           formControlName="selectedPeriodType"
                           nzPlaceHolder="Select period type"
                           nzAllowClear
-                          class="w-full"
-                        >
+                          class="w-full text-xs">
                           @for (pt of periodTypes(); track pt.id) {
                             <nz-option [nzValue]="pt.name" [nzLabel]="pt.name"></nz-option>
                           }
@@ -213,13 +212,12 @@
 
                       <!-- Facility Mapping -->
                       <div class="space-y-1">
-                        <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">Facility Mapping</label>
+                        <label class="text-xs font-semibold text-slate-700">Master Facility Mapping</label>
                         <nz-select
                           formControlName="selectedMappingId"
-                          nzPlaceHolder="Select optional facility mapping"
+                          nzPlaceHolder="Select optional registry"
                           nzAllowClear
-                          class="w-full"
-                        >
+                          class="w-full text-xs">
                           @for (m of mappings(); track m.id) {
                             <nz-option [nzValue]="m.id" [nzLabel]="m.name"></nz-option>
                           }
@@ -228,25 +226,23 @@
 
                       <!-- Mapping Org Column -->
                       <div class="space-y-1">
-                        <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">Mapping Org Column</label>
+                        <label class="text-xs font-semibold text-slate-700">Mapping Org Column</label>
                         <input
                           nz-input
                           placeholder="e.g. facility_name"
                           formControlName="mappingOrgColumn"
-                          class="rounded-lg text-xs"
-                        />
+                          class="!rounded-md !h-9 text-xs" />
                       </div>
                     </div>
 
-                    <div class="flex justify-end pt-3">
+                    <div class="flex justify-end pt-2">
                       <button
                         nz-button
-                        nzType="primary"
                         [nzLoading]="isTriggeringPull()"
                         (click)="triggerHarmonizedPull()"
-                        class="rounded-lg bg-indigo-600 hover:bg-indigo-500 border-none px-6"
-                      >
-                        <nz-icon nzType="sync" /> Schedule Harmonized Data Pull
+                        class="wb-btn-primary !h-9 !px-5 text-xs flex items-center gap-1.5 shadow-sm">
+                        <span nz-icon nzType="sync"></span>
+                        <span>Schedule Harmonized Data Pull</span>
                       </button>
                     </div>
                   </div>
@@ -254,40 +250,38 @@
 
                 <!-- Mode 2: Direct Parquet Dataset -->
                 @if (actionType === 'dataset') {
-                  <div [formGroup]="datasetForm" class="space-y-4 pt-2">
+                  <div [formGroup]="datasetForm" class="space-y-4 pt-1">
                     @if (datasetError()) {
                       <nz-alert
                         nzType="error"
                         nzShowIcon
                         [nzMessage]="datasetError()!"
-                        class="rounded-lg"
-                      ></nz-alert>
+                        class="rounded-lg">
+                      </nz-alert>
                     }
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <!-- Dataset Name -->
                       <div class="space-y-1">
-                        <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+                        <label class="text-xs font-semibold text-slate-700">
                           Dataset Name <span class="text-red-500">*</span>
                         </label>
                         <input
                           nz-input
                           placeholder="e.g. National Malaria Monthly Pull"
                           formControlName="datasetName"
-                          class="rounded-lg text-xs"
-                        />
+                          class="!rounded-md !h-9 text-xs" />
                       </div>
 
                       <!-- Category -->
                       <div class="space-y-1">
-                        <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+                        <label class="text-xs font-semibold text-slate-700">
                           Category <span class="text-red-500">*</span>
                         </label>
                         <nz-select
                           formControlName="selectedCategoryId"
                           nzPlaceHolder="Select category"
-                          class="w-full"
-                        >
+                          class="w-full text-xs">
                           @for (cat of categories(); track cat.id) {
                             <nz-option [nzValue]="cat.id" [nzLabel]="cat.name"></nz-option>
                           }
@@ -296,15 +290,14 @@
 
                       <!-- Data Dimension -->
                       <div class="space-y-1 sm:col-span-2">
-                        <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+                        <label class="text-xs font-semibold text-slate-700">
                           Data Dimension (dx)
                         </label>
                         <nz-select
                           [formControl]="harmonizedForm.controls.selectedDx"
                           nzPlaceHolder="Select dataset to extract"
                           nzShowSearch
-                          class="w-full"
-                        >
+                          class="w-full text-xs">
                           @for (ds of dhisData()!.datasets; track ds.id) {
                             <nz-option [nzValue]="ds.id" [nzLabel]="ds.name"></nz-option>
                           }
@@ -313,26 +306,24 @@
 
                       <!-- Description -->
                       <div class="space-y-1 sm:col-span-2">
-                        <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">Description</label>
+                        <label class="text-xs font-semibold text-slate-700">Description</label>
                         <textarea
                           nz-input
                           rows="2"
                           placeholder="Details on this DHIS2 snapshot..."
                           formControlName="datasetDescription"
-                          class="rounded-lg text-xs"
-                        ></textarea>
+                          class="!rounded-md text-xs"></textarea>
                       </div>
                     </div>
 
-                    <div class="flex justify-end pt-3">
+                    <div class="flex justify-end pt-2">
                       <button
                         nz-button
-                        nzType="primary"
                         [nzLoading]="isCreatingDataset()"
                         (click)="createDatasetDirectly()"
-                        class="rounded-lg bg-emerald-600 hover:bg-emerald-500 border-none px-6"
-                      >
-                        <nz-icon nzType="cloud-upload" /> Create Parquet Dataset
+                        class="wb-btn-primary !h-9 !px-5 text-xs flex items-center gap-1.5 shadow-sm">
+                        <span nz-icon nzType="cloud-upload"></span>
+                        <span>Extract Parquet Dataset</span>
                       </button>
                     </div>
                   </div>
@@ -346,122 +337,120 @@
       <!-- TAB 2: Saved Connections & Sync History -->
       <nz-tab [nzTitle]="tab2Title">
         <ng-template #tab2Title>
-          <span class="flex items-center gap-2">
-            <nz-icon nzType="history" /> Saved Connections & Logs
+          <span class="flex items-center gap-1.5 text-xs font-semibold">
+            <span nz-icon nzType="history"></span>
+            <span>Saved Connections & Live Terminal</span>
           </span>
         </ng-template>
 
-        <div class="space-y-6 py-4">
+        <div class="space-y-6 p-4">
           <!-- Saved Connections -->
           <div>
-            <h3 class="text-sm font-bold text-gray-900 dark:text-gray-100 mb-2">
-              Configured DHIS2 Connections
-            </h3>
-            <nz-table
-              #connTable
-              [nzData]="savedConnections()"
-              [nzFrontPagination]="true"
-              [nzPageSize]="5"
-              nzSize="small"
-              class="border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden"
-            >
-              <thead>
-                <tr>
-                  <th>Connection Host</th>
-                  <th>Username</th>
-                  <th>Type</th>
-                  <th>Last Synced</th>
-                  <th class="text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (conn of connTable.data; track conn.id) {
-                  <tr>
-                    <td class="font-mono text-xs font-semibold text-gray-900 dark:text-gray-100">
-                      {{ conn.host }}
-                    </td>
-                    <td class="text-xs text-gray-600 dark:text-gray-400">
-                      {{ conn.username }}
-                    </td>
-                    <td>
-                      <nz-tag nzColor="indigo">{{ conn.connection_type || 'DHIS2' }}</nz-tag>
-                    </td>
-                    <td class="text-xs text-gray-500">
-                      {{ conn.last_synced_at || 'Never' }}
-                    </td>
-                    <td class="text-right">
-                      <button
-                        nz-button
-                        nzType="primary"
-                        nzSize="small"
-                        [nzLoading]="syncingId() === conn.id"
-                        (click)="syncConnectionNow(conn.id)"
-                        class="rounded bg-indigo-600 hover:bg-indigo-500 border-none"
-                      >
-                        <nz-icon nzType="sync" /> Sync Now
-                      </button>
-                    </td>
+            <div class="pb-2 border-b border-slate-200 mb-3 flex items-center justify-between">
+              <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-0">
+                Registered DHIS2 Connectors
+              </h3>
+              <span class="text-[11px] text-slate-500 font-mono tabular-nums">
+                {{ savedConnections().length }} configured
+              </span>
+            </div>
+
+            <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                    <th class="py-2.5 px-4">Connection Host</th>
+                    <th class="py-2.5 px-4">Username</th>
+                    <th class="py-2.5 px-4">Type</th>
+                    <th class="py-2.5 px-4">Last Synced</th>
+                    <th class="py-2.5 px-4 text-right">Action</th>
                   </tr>
-                }
-              </tbody>
-            </nz-table>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-xs">
+                  @for (conn of savedConnections(); track conn.id) {
+                    <tr class="hover:bg-slate-50/70 transition-colors">
+                      <td class="py-2.5 px-4 font-mono font-medium text-slate-800">
+                        {{ conn.host }}
+                      </td>
+                      <td class="py-2.5 px-4 text-slate-600">
+                        {{ conn.username }}
+                      </td>
+                      <td class="py-2.5 px-4">
+                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                          {{ conn.connection_type || 'DHIS2' }}
+                        </span>
+                      </td>
+                      <td class="py-2.5 px-4 text-slate-500 font-mono text-[11px]">
+                        {{ conn.last_synced_at || 'Never' }}
+                      </td>
+                      <td class="py-2.5 px-4 text-right">
+                        <button
+                          nz-button
+                          nzSize="small"
+                          [nzLoading]="syncingId() === conn.id"
+                          (click)="syncConnectionNow(conn.id)"
+                          class="wb-btn-secondary !h-7 !px-2.5 text-xs flex items-center gap-1 inline-flex">
+                          <span nz-icon nzType="sync"></span>
+                          <span>Sync Now</span>
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <!-- Execution Logs -->
+          <!-- Live Terminal Output for Execution Logs -->
           <div>
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="text-sm font-bold text-gray-900 dark:text-gray-100 mb-0">
-                Sync Execution Logs
-              </h3>
-              <button nz-button nzType="default" nzSize="small" (click)="loadConnectionLogs()" class="rounded">
-                <nz-icon nzType="reload" /> Refresh Logs
+            <div class="flex items-center justify-between pb-2 border-b border-slate-200 mb-3">
+              <div class="flex items-center gap-2">
+                <span nz-icon nzType="code" class="text-slate-600"></span>
+                <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-0">
+                  Sync Execution Terminal Log
+                </h3>
+              </div>
+              <button nz-button (click)="loadConnectionLogs()" class="wb-btn-secondary !h-7 !px-2.5 text-xs flex items-center gap-1">
+                <span nz-icon nzType="reload"></span>
+                <span>Refresh Logs</span>
               </button>
             </div>
 
-            <nz-table
-              #logTable
-              [nzData]="syncLogs()"
-              [nzFrontPagination]="true"
-              [nzPageSize]="10"
-              nzSize="small"
-              class="border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden"
-            >
-              <thead>
-                <tr>
-                  <th>Connection ID</th>
-                  <th>Status</th>
-                  <th>Message</th>
-                  <th>Error</th>
-                  <th>Timestamp</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (log of logTable.data; track log.id) {
-                  <tr>
-                    <td class="text-xs font-mono">
-                      #{{ log.connection_id || log.id }}
-                    </td>
-                    <td>
-                      <nz-tag [nzColor]="getLogStatusBadge(log.status).color">
-                        {{ getLogStatusBadge(log.status).label }}
-                      </nz-tag>
-                    </td>
-                    <td class="text-xs text-gray-700 dark:text-gray-300">
-                      {{ log.message || '—' }}
-                    </td>
-                    <td class="text-xs text-red-500 font-mono">
-                      {{ log.error || '—' }}
-                    </td>
-                    <td class="text-xs text-gray-400">
-                      {{ log.created_at || '—' }}
-                    </td>
-                  </tr>
+            <!-- Dark Surface ONLY for Terminal Box per UX Instructions -->
+            <div class="bg-slate-900 text-slate-100 font-mono text-xs p-4 rounded-lg border border-slate-800 space-y-2 max-h-80 overflow-y-auto">
+              <div class="text-[11px] text-slate-400 pb-2 border-b border-slate-800 flex items-center justify-between">
+                <span>[dhis2-interop-daemon: ready]</span>
+                <span>{{ syncLogs().length }} entries recorded</span>
+              </div>
+
+              @if (syncLogs().length === 0) {
+                <div class="text-slate-500 py-3 italic">No sync execution logs recorded. Trigger a sync job to inspect streaming events.</div>
+              } @else {
+                @for (log of syncLogs(); track log.id) {
+                  <div class="py-1 border-b border-slate-800/60 flex items-start gap-3">
+                    <span class="text-slate-400 text-[11px] shrink-0 font-mono">
+                      [{{ log.created_at || 'LOG' }}]
+                    </span>
+                    <span
+                      [class.text-emerald-400]="getLogStatusBadge(log.status).label === 'COMPLETED'"
+                      [class.text-rose-400]="getLogStatusBadge(log.status).label === 'FAILED'"
+                      [class.text-blue-400]="getLogStatusBadge(log.status).label !== 'COMPLETED' && getLogStatusBadge(log.status).label !== 'FAILED'"
+                      class="font-bold shrink-0">
+                      [{{ getLogStatusBadge(log.status).label }}]
+                    </span>
+                    <span class="text-slate-200 flex-1 break-all">
+                      #{{ log.connection_id || log.id }}: {{ log.message || 'Job executed' }}
+                      @if (log.error) {
+                        <span class="text-rose-400 block mt-0.5">Error: {{ log.error }}</span>
+                      }
+                    </span>
+                  </div>
                 }
-              </tbody>
-            </nz-table>
+              }
+            </div>
           </div>
         </div>
       </nz-tab>
     </nz-tabs>
-  </nz-card>
+  </div>
 </div>
