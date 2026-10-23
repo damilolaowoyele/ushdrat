@@ -1,4 +1,4 @@
-<div class="wb-panel p-8 shadow-sm">
+<div class="wb-panel p-6 sm:p-8">
   <div class="mb-6">
     <h2 class="text-xl font-bold text-slate-900 tracking-tight">Sign in to USHDRAT</h2>
     <p class="text-xs text-slate-500 mt-1">Enter your credentials to access the data harmonization platform.</p>
@@ -17,7 +17,7 @@
   <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-4">
     <!-- Email Field -->
     <div>
-      <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Email address</label>
+      <label class="wb-label">Email address</label>
       <nz-input-group nzPrefixIcon="user" class="h-9 rounded-md border border-slate-300">
         <input
           type="email"
@@ -37,8 +37,8 @@
     <!-- Password Field -->
     <div>
       <div class="flex items-center justify-between mb-1.5">
-        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700">Password</label>
-        <a routerLink="/auth/forgot-password" class="text-xs text-blue-600 hover:text-blue-700 font-medium transition-colors">
+        <label class="wb-label !mb-0">Password</label>
+        <a routerLink="/auth/forgot-password" class="text-xs text-indigo-600 hover:text-indigo-700 font-medium transition-colors">
           Forgot password?
         </a>
       </div>
@@ -73,7 +73,7 @@
       nzType="primary"
       [nzLoading]="loading()"
       [disabled]="loginForm.invalid || loading()"
-      class="w-full h-10 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md shadow-sm transition-colors mt-2"
+      class="wb-btn-primary w-full justify-center mt-2"
     >
       Sign In to Workspace
     </button>
@@ -82,7 +82,7 @@
   <!-- Bottom Register Link -->
   <div class="mt-8 pt-6 border-t border-slate-200 text-center text-xs text-slate-500">
     Don't have an enterprise account?
-    <a routerLink="/auth/register" class="text-blue-600 hover:text-blue-700 font-medium ml-1 transition-colors">
+    <a routerLink="/auth/register" class="text-indigo-600 hover:text-indigo-700 font-medium ml-1 transition-colors">
       Create an account
     </a>
   </div>

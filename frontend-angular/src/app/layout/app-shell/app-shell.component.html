@@ -17,7 +17,7 @@
   >
     <!-- Brand Header -->
     <div class="h-14 flex items-center px-4 border-b border-slate-800/80 gap-3 shrink-0">
-      <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white text-base font-bold shadow-sm shadow-blue-500/20 shrink-0">
+      <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white text-base font-bold shadow-sm shadow-indigo-500/20 shrink-0">
         <span nz-icon nzType="database"></span>
       </div>
       @if (!isCollapsed() || mobileMenuOpen()) {
@@ -42,8 +42,8 @@
         <div class="space-y-0.5">
           <a
             routerLink="/workspace"
-            routerLinkActive="bg-blue-600/15 text-white font-medium !border-blue-500"
-            class="flex items-center gap-3 px-3 py-2 text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
+            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
+            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
             [title]="isCollapsed() ? 'Workspace' : ''"
           >
             <span nz-icon nzType="dashboard" class="text-sm shrink-0"></span>
@@ -53,8 +53,8 @@
           </a>
           <a
             routerLink="/datasets"
-            routerLinkActive="bg-blue-600/15 text-white font-medium !border-blue-500"
-            class="flex items-center gap-3 px-3 py-2 text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
+            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
+            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
             [title]="isCollapsed() ? 'Dataset Catalog' : ''"
           >
             <span nz-icon nzType="database" class="text-sm shrink-0"></span>
@@ -77,8 +77,8 @@
         <div class="space-y-0.5">
           <a
             routerLink="/ingestion/file-upload"
-            routerLinkActive="bg-blue-600/15 text-white font-medium !border-blue-500"
-            class="flex items-center gap-3 px-3 py-2 text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
+            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
+            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
             [title]="isCollapsed() ? 'File Ingest Wizard' : ''"
           >
             <span nz-icon nzType="cloud-upload" class="text-sm shrink-0"></span>
@@ -88,8 +88,8 @@
           </a>
           <a
             routerLink="/ingestion/database"
-            routerLinkActive="bg-blue-600/15 text-white font-medium !border-blue-500"
-            class="flex items-center gap-3 px-3 py-2 text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
+            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
+            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
             [title]="isCollapsed() ? 'Database Import' : ''"
           >
             <span nz-icon nzType="database" class="text-sm shrink-0"></span>
@@ -99,8 +99,8 @@
           </a>
           <a
             routerLink="/ingestion/dhis2"
-            routerLinkActive="bg-blue-600/15 text-white font-medium !border-blue-500"
-            class="flex items-center gap-3 px-3 py-2 text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
+            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
+            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
             [title]="isCollapsed() ? 'DHIS2 & Health Sync' : ''"
           >
             <span nz-icon nzType="sync" class="text-sm shrink-0"></span>
@@ -110,8 +110,8 @@
           </a>
           <a
             routerLink="/ingestion/facility-mapping"
-            routerLinkActive="bg-blue-600/15 text-white font-medium !border-blue-500"
-            class="flex items-center gap-3 px-3 py-2 text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
+            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
+            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
             [title]="isCollapsed() ? 'Facility Mapping' : ''"
           >
             <span nz-icon nzType="apartment" class="text-sm shrink-0"></span>
@@ -121,8 +121,8 @@
           </a>
           <a
             routerLink="/ingestion/harmonized-upload"
-            routerLinkActive="bg-blue-600/15 text-white font-medium !border-blue-500"
-            class="flex items-center gap-3 px-3 py-2 text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
+            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
+            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
             [title]="isCollapsed() ? 'Harmonized Upload' : ''"
           >
             <span nz-icon nzType="table" class="text-sm shrink-0"></span>
@@ -145,8 +145,8 @@
         <div class="space-y-0.5">
           <a
             routerLink="/analytics/charts"
-            routerLinkActive="bg-blue-600/15 text-white font-medium !border-blue-500"
-            class="flex items-center gap-3 px-3 py-2 text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
+            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
+            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
             [title]="isCollapsed() ? 'Chart Studio' : ''"
           >
             <span nz-icon nzType="line-chart" class="text-sm shrink-0"></span>
@@ -156,8 +156,8 @@
           </a>
           <a
             routerLink="/analytics/dashboards"
-            routerLinkActive="bg-blue-600/15 text-white font-medium !border-blue-500"
-            class="flex items-center gap-3 px-3 py-2 text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
+            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
+            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
             [title]="isCollapsed() ? 'Dashboards' : ''"
           >
             <span nz-icon nzType="appstore" class="text-sm shrink-0"></span>
@@ -167,8 +167,8 @@
           </a>
           <a
             routerLink="/analytics/indicators"
-            routerLinkActive="bg-blue-600/15 text-white font-medium !border-blue-500"
-            class="flex items-center gap-3 px-3 py-2 text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
+            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
+            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
             [title]="isCollapsed() ? 'Health Indicators' : ''"
           >
             <span nz-icon nzType="pie-chart" class="text-sm shrink-0"></span>
@@ -178,8 +178,8 @@
           </a>
           <a
             routerLink="/analytics/facility-mart"
-            routerLinkActive="bg-blue-600/15 text-white font-medium !border-blue-500"
-            class="flex items-center gap-3 px-3 py-2 text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
+            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
+            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
             [title]="isCollapsed() ? 'Facility Analytics Mart' : ''"
           >
             <span nz-icon nzType="bar-chart" class="text-sm shrink-0"></span>
@@ -202,8 +202,8 @@
         <div class="space-y-0.5">
           <a
             routerLink="/operations/scheduler"
-            routerLinkActive="bg-blue-600/15 text-white font-medium !border-blue-500"
-            class="flex items-center gap-3 px-3 py-2 text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
+            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
+            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
             [title]="isCollapsed() ? 'Job Scheduler' : ''"
           >
             <span nz-icon nzType="schedule" class="text-sm shrink-0"></span>
@@ -213,8 +213,8 @@
           </a>
           <a
             routerLink="/settings/teams"
-            routerLinkActive="bg-blue-600/15 text-white font-medium !border-blue-500"
-            class="flex items-center gap-3 px-3 py-2 text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
+            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
+            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
             [title]="isCollapsed() ? 'Teams & Access' : ''"
           >
             <span nz-icon nzType="team" class="text-sm shrink-0"></span>
@@ -224,8 +224,8 @@
           </a>
           <a
             routerLink="/settings/profile"
-            routerLinkActive="bg-blue-600/15 text-white font-medium !border-blue-500"
-            class="flex items-center gap-3 px-3 py-2 text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
+            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
+            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
             [title]="isCollapsed() ? 'Profile & API Tokens' : ''"
           >
             <span nz-icon nzType="key" class="text-sm shrink-0"></span>
@@ -258,7 +258,7 @@
   <!-- Main Layout Body -->
   <div class="flex flex-1 flex-col min-w-0 overflow-hidden">
     <!-- Top Context Header -->
-    <header class="h-14 bg-white border-b border-slate-200 px-4 lg:px-6 flex items-center justify-between sticky top-0 z-20 shrink-0">
+    <header class="h-14 bg-white/95 backdrop-blur border-b border-slate-200 px-4 lg:px-6 flex items-center justify-between sticky top-0 z-20 shrink-0">
       <!-- Left: Sidebar Toggle & Context Breadcrumb -->
       <div class="flex items-center gap-3">
         <button
@@ -275,7 +275,7 @@
 
         <nz-breadcrumb class="text-xs text-slate-500">
           <nz-breadcrumb-item>
-            <a routerLink="/workspace" class="text-slate-500 hover:text-blue-600 transition-colors font-medium">
+            <a routerLink="/workspace" class="text-slate-500 hover:text-indigo-600 transition-colors font-medium">
               USHDRAT
             </a>
           </nz-breadcrumb-item>
@@ -291,7 +291,7 @@
           nz-button
           nzType="primary"
           routerLink="/ingestion/file-upload"
-          class="!h-8 !px-3 !text-xs !font-medium hidden sm:inline-flex items-center gap-1.5"
+          class="wb-btn-primary !h-8 !px-3 !text-xs !font-medium hidden sm:inline-flex items-center gap-1.5"
         >
           <span nz-icon nzType="plus"></span>
           <span>New Dataset</span>
@@ -308,7 +308,7 @@
         >
           <nz-avatar
             [nzText]="userInitials()"
-            class="!bg-blue-600 !text-white text-xs font-semibold"
+            class="!bg-indigo-600 !text-white text-xs font-semibold"
             nzSize="small"
           ></nz-avatar>
           <div class="hidden md:block text-left leading-tight">
@@ -341,7 +341,7 @@
     </header>
 
     <!-- Main Dynamic Page Content Outlet -->
-    <main class="flex-1 overflow-y-auto bg-slate-50 p-4 lg:p-6 text-slate-900">
+    <main class="flex-1 overflow-y-auto p-6 lg:p-8 bg-[var(--bg-canvas)] text-slate-900">
       <router-outlet></router-outlet>
     </main>
   </div>
