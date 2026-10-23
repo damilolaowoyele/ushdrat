@@ -1,4 +1,4 @@
-<div class="bg-white border border-slate-200 rounded-lg shadow-2xs flex flex-col h-full transition-colors hover:border-slate-300 overflow-hidden">
+<div class="wb-panel flex flex-col h-full transition-colors hover:border-slate-300 overflow-hidden">
   <!-- Card Header -->
   @if (title() || showControls()) {
     <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-3 bg-white">
@@ -27,7 +27,7 @@
             nz-tooltip="Refresh Data"
             aria-label="Refresh Data"
             (click)="onRefreshClick()"
-            class="!text-slate-400 hover:!text-blue-600 hover:!bg-slate-100 !rounded-md !p-1.5 !h-auto">
+            class="text-slate-400 hover:text-indigo-600 hover:bg-slate-100 rounded-md p-1.5 h-7 w-7">
             <span nz-icon nzType="reload"></span>
           </button>
           <button
@@ -37,7 +37,7 @@
             nz-tooltip="Maximize"
             aria-label="Maximize chart"
             (click)="toggleFullscreen()"
-            class="!text-slate-400 hover:!text-blue-600 hover:!bg-slate-100 !rounded-md !p-1.5 !h-auto">
+            class="text-slate-400 hover:text-indigo-600 hover:bg-slate-100 rounded-md p-1.5 h-7 w-7">
             <span nz-icon nzType="fullscreen"></span>
           </button>
         </div>

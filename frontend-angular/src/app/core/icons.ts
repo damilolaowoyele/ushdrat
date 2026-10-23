@@ -48,6 +48,9 @@ import {
   InfoCircleOutline,
   FullscreenOutline,
   FullscreenExitOutline,
+  MinusSquareOutline,
+  PlusSquareOutline,
+  CodeOutline,
 } from '@ant-design/icons-angular/icons';
 
 export const APP_ICONS = [
@@ -100,4 +103,7 @@ export const APP_ICONS = [
   InfoCircleOutline,
   FullscreenOutline,
   FullscreenExitOutline,
+  MinusSquareOutline,
+  PlusSquareOutline,
+  CodeOutline,
 ];

@@ -14,14 +14,14 @@ export interface ChartMapperConfig {
 }
 
 const DEFAULT_PALETTE = [
-  '#2563eb', // Blue
+  '#4f46e5', // Indigo (Brand Primary)
   '#0d9488', // Teal
   '#7c3aed', // Purple
   '#ea580c', // Orange
   '#0284c7', // Sky
+  '#2563eb', // Blue
   '#65a30d', // Lime
   '#db2777', // Pink
-  '#4f46e5', // Indigo
   '#d97706', // Amber
   '#dc2626', // Red
 ];
