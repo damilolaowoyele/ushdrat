@@ -1,9 +1,9 @@
-<div class="space-y-6">
+<div class="wb-page">
   <!-- Top Bar & Summary Strip -->
-  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+  <div class="wb-page-header">
     <div>
       <div class="flex items-center gap-2.5 flex-wrap">
-        <h1 class="text-xl font-bold text-slate-900 tracking-tight">Automated Job Scheduler & Telemetry</h1>
+        <h1 class="wb-title">Automated Job Scheduler & Telemetry</h1>
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-slate-100 text-slate-700 border border-slate-200">
           <span class="tabular-nums font-semibold">{{ jobs().length }}</span>&nbsp;total jobs
         </span>
@@ -15,11 +15,11 @@
           <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
           <span class="tabular-nums font-semibold">{{ pausedJobsCount() }}</span> paused
         </span>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">
           <span class="tabular-nums font-semibold">{{ tasks().length }}</span>&nbsp;registered tasks
         </span>
       </div>
-      <p class="text-xs text-slate-500 mt-1">
+      <p class="wb-subtitle">
         Automated recurring DHIS2 synchronization, DuckDB parquet ingestion, and background ETL worker schedules.
       </p>
     </div>
@@ -27,7 +27,8 @@
     <div class="flex items-center gap-2.5">
       <button
         nz-button
-        class="wb-btn-primary flex items-center gap-1.5"
+        nzType="primary"
+        class="wb-btn-primary flex items-center gap-1.5 shadow-sm"
         (click)="openCreateModal()"
       >
         <span nz-icon nzType="plus"></span>
@@ -72,6 +73,7 @@
           <div class="mt-4">
             <button
               nz-button
+              nzType="primary"
               class="wb-btn-primary"
               (click)="openCreateModal()"
             >
@@ -83,108 +85,108 @@
       } @else {
         <div class="overflow-x-auto">
           <nz-table
-          #jobTable
-          [nzData]="jobs()"
-          [nzPageSize]="10"
-          nzSize="middle"
-          class="wb-table"
-        >
-          <thead>
-            <tr class="text-xs font-semibold text-slate-700 bg-slate-100">
-              <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Job Name & Task</th>
-              <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Trigger</th>
-              <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Schedule Cadence</th>
-              <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Next Run Time</th>
-              <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Status</th>
-              <th class="bg-slate-100 text-slate-700 border-b border-slate-200 text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody class="text-xs text-slate-700 divide-y divide-slate-100">
-            @for (job of jobTable.data; track job.id) {
-              <tr class="hover:bg-slate-50/80 transition-colors">
-                <td>
-                  <div class="font-semibold text-slate-900 text-xs">{{ job.name }}</div>
-                  <div class="font-mono text-[11px] text-slate-500 truncate max-w-xs">{{ job.task_name }}</div>
-                </td>
-                <td>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase bg-slate-100 text-slate-700 border border-slate-200">
-                    {{ job.trigger_type }}
-                  </span>
-                </td>
-                <td>
-                  <span class="font-mono text-xs bg-slate-100 px-2 py-0.5 rounded border border-slate-200 text-slate-700">
-                    {{ formatScheduleConfig(job.schedule_config) }}
-                  </span>
-                </td>
-                <td class="font-mono text-xs text-slate-600 tabular-nums">
-                  {{ job.next_run_time || 'Pending execution' }}
-                </td>
-                <td>
-                  @if (job.enabled) {
-                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                      Active
-                    </span>
-                  } @else {
-                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200">
-                      <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                      Paused
-                    </span>
-                  }
-                </td>
-                <td class="text-right space-x-1.5">
-                  @if (job.enabled) {
-                    <button
-                      nz-button
-                      nzSize="small"
-                      class="wb-btn-secondary !text-xs !h-7"
-                      (click)="pauseJob(job)"
-                    >
-                      Pause
-                    </button>
-                  } @else {
-                    <button
-                      nz-button
-                      nzSize="small"
-                      class="wb-btn-secondary !text-xs !h-7 !text-emerald-700 hover:!bg-emerald-50"
-                      (click)="resumeJob(job)"
-                    >
-                      Resume
-                    </button>
-                  }
-
-                  <button
-                    nz-button
-                    nzSize="small"
-                    class="wb-btn-secondary !text-xs !h-7"
-                    nz-tooltip
-                    nzTooltipTitle="View Execution History"
-                    aria-label="View Execution History"
-                    (click)="openExecutions(job)"
-                  >
-                    <span nz-icon nzType="history"></span>
-                  </button>
-
-                  <button
-                    nz-button
-                    nzType="text"
-                    nzSize="small"
-                    nzDanger
-                    class="text-rose-600 hover:text-rose-700"
-                    nz-popconfirm
-                    nzPopconfirmTitle="Permanently delete this scheduled job?"
-                    nzOkText="Delete"
-                    nzCancelText="Cancel"
-                    aria-label="Delete scheduled job"
-                    (nzOnConfirm)="deleteJob(job.id)"
-                  >
-                    <span nz-icon nzType="delete"></span>
-                  </button>
-                </td>
+            #jobTable
+            [nzData]="jobs()"
+            [nzPageSize]="10"
+            nzSize="middle"
+            class="wb-table"
+          >
+            <thead>
+              <tr class="text-xs font-semibold text-slate-700 bg-slate-100">
+                <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Job Name & Task</th>
+                <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Trigger</th>
+                <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Schedule Cadence</th>
+                <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Next Run Time</th>
+                <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Status</th>
+                <th class="bg-slate-100 text-slate-700 border-b border-slate-200 text-right">Actions</th>
               </tr>
-            }
-          </tbody>
-        </nz-table>
+            </thead>
+            <tbody class="text-xs text-slate-700 divide-y divide-slate-100">
+              @for (job of jobTable.data; track job.id) {
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                  <td>
+                    <div class="font-semibold text-slate-900 text-xs">{{ job.name }}</div>
+                    <div class="font-mono text-[11px] text-slate-500 truncate max-w-xs">{{ job.task_name }}</div>
+                  </td>
+                  <td>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase bg-slate-100 text-slate-700 border border-slate-200">
+                      {{ job.trigger_type }}
+                    </span>
+                  </td>
+                  <td>
+                    <span class="font-mono text-xs bg-slate-100 px-2 py-0.5 rounded border border-slate-200 text-slate-700">
+                      {{ formatScheduleConfig(job.schedule_config) }}
+                    </span>
+                  </td>
+                  <td class="font-mono text-xs text-slate-600 tabular-nums">
+                    {{ job.next_run_time || 'Pending execution' }}
+                  </td>
+                  <td>
+                    @if (job.enabled) {
+                      <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        Active
+                      </span>
+                    } @else {
+                      <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                        Paused
+                      </span>
+                    }
+                  </td>
+                  <td class="text-right space-x-1.5">
+                    @if (job.enabled) {
+                      <button
+                        nz-button
+                        nzSize="small"
+                        class="wb-btn-secondary text-xs h-7"
+                        (click)="pauseJob(job)"
+                      >
+                        Pause
+                      </button>
+                    } @else {
+                      <button
+                        nz-button
+                        nzSize="small"
+                        class="wb-btn-secondary text-xs h-7 text-emerald-700 hover:bg-emerald-50"
+                        (click)="resumeJob(job)"
+                      >
+                        Resume
+                      </button>
+                    }
+
+                    <button
+                      nz-button
+                      nzSize="small"
+                      class="wb-btn-secondary text-xs h-7"
+                      nz-tooltip
+                      nzTooltipTitle="View Execution History"
+                      aria-label="View Execution History"
+                      (click)="openExecutions(job)"
+                    >
+                      <span nz-icon nzType="history"></span>
+                    </button>
+
+                    <button
+                      nz-button
+                      nzType="text"
+                      nzSize="small"
+                      nzDanger
+                      class="text-rose-600 hover:text-rose-700"
+                      nz-popconfirm
+                      nzPopconfirmTitle="Permanently delete this scheduled job?"
+                      nzOkText="Delete"
+                      nzCancelText="Cancel"
+                      aria-label="Delete scheduled job"
+                      (nzOnConfirm)="deleteJob(job.id)"
+                    >
+                      <span nz-icon nzType="delete"></span>
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </nz-table>
         </div>
       }
     </div>
@@ -220,7 +222,7 @@
               <button
                 nz-button
                 nzSize="small"
-                class="wb-btn-secondary !text-xs !h-7 shrink-0"
+                class="wb-btn-secondary text-xs h-7 shrink-0"
                 (click)="quickScheduleTask(task)"
               >
                 + Schedule
@@ -247,7 +249,7 @@
   <ng-container *nzModalContent>
     <div class="space-y-4 py-1">
       <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+        <label class="wb-label mb-1.5">
           Job Name <span class="text-rose-600">*</span>
         </label>
         <input
@@ -259,7 +261,7 @@
       </div>
 
       <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+        <label class="wb-label mb-1.5">
           Task Handler Function <span class="text-rose-600">*</span>
         </label>
         <nz-select
@@ -274,7 +276,7 @@
       </div>
 
       <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+        <label class="wb-label mb-1.5">
           Trigger Type
         </label>
         <nz-radio-group [formControl]="triggerTypeControl" class="flex gap-4">
@@ -285,7 +287,7 @@
 
       @if (triggerTypeControl.value === 'interval') {
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+          <label class="wb-label mb-1.5">
             Repeat Interval (seconds) <span class="text-rose-600">*</span>
           </label>
           <nz-input-number
@@ -297,7 +299,7 @@
         </div>
       } @else {
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+          <label class="wb-label mb-1.5">
             Standard 5-Field Cron Expression <span class="text-rose-600">*</span>
           </label>
           <input
@@ -310,7 +312,7 @@
       }
 
       <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+        <label class="wb-label mb-1.5">
           Timezone
         </label>
         <input
@@ -362,7 +364,7 @@
                 [class]="exec.status === 'success' || exec.status === 'completed'
                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                   : exec.status === 'running'
-                  ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                  ? 'bg-indigo-50 text-indigo-700 border border-indigo-200'
                   : 'bg-rose-50 text-rose-700 border border-rose-200'"
               >
                 {{ exec.status }}

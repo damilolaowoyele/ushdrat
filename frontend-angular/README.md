@@ -16,10 +16,11 @@ This application adheres strictly to modern Angular 22 architecture standards (d
 - **Reactive State with Signals & Resources:**
   - UI state and derived computation managed with `signal()`, `computed()`, and `effect()`.
   - HTTP resource streaming via `httpResource()` and `rxResource()`.
-- **Design System & Visual Aesthetics:**
-  - **Tailwind CSS 4:** Modern CSS engine powering a curated, dark-mode slate theme.
-  - **NG-ZORRO (`ng-zorro-antd`):** Enterprise table, modal, drawer, and input components configured for dark ergonomics.
-  - **Apache ECharts (`echarts` + `ngx-echarts`):** High-density canvas rendering for multi-series bar, line, area gradient, stacked, pie, and scatter analytics.
+- **Design System & Visual Aesthetics (Obsidian & Alabaster Daylight Workbench):**
+  - **Tailwind CSS 4.3.3 & CSS Cascade Architecture:** Built on deterministic CSS `@layer` ordering (`@layer theme, base, ng-zorro, components, utilities`) to ensure predictable specificity and eliminate specificity conflicts.
+  - **Indigo-Slate Design Token System:** Clean, high-density, accessible light workbench palette featuring crisp Alabaster surfaces (`#ffffff`, `#f8fafc`, `#f1f5f9`), Obsidian borders and typography (`#0f172a`, `#334155`), and refined Indigo accents (`#4f46e5`, `#4338ca`).
+  - **NG-ZORRO (`ng-zorro-antd` 22.1.2):** Enterprise tables, modals, drawers, trees, and inputs harmonized with workbench tokens (`.wb-page`, `.wb-page-header`, `.wb-panel`, `.wb-toolbar`, `.wb-table`, `.wb-btn-primary`, `.wb-btn-secondary`, `.wb-input`, `.wb-label`).
+  - **Apache ECharts (`echarts` + `ngx-echarts`):** High-density canvas rendering with coordinated Indigo-Slate categorical palettes for multi-series bar, line, area gradient, stacked, pie, and scatter analytics.
 - **Dedicated Folder Architecture (1 Artifact = 1 Folder):**
   Every component, service, guard, and utility lives in its own dedicated directory containing:
   - `<artifact-name>.component.ts` (TypeScript class logic & DI)
@@ -56,7 +57,7 @@ frontend-angular/
 │   │   └── app.config.ts               # App providers, HTTP interceptor, ECharts & Icons
 │   ├── index.html
 │   ├── main.ts
-│   └── styles.css                      # Tailwind CSS 4 & dark theme overrides
+│   └── styles.css                      # Tailwind CSS 4, @layer cascade & Daylight Workbench design tokens
 ├── proxy.conf.json                     # Local dev proxy configuration to Flask port 5080
 ├── package.json
 └── README.md

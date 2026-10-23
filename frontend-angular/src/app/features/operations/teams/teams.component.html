@@ -1,14 +1,14 @@
-<div class="space-y-6">
+<div class="wb-page">
   <!-- Top Bar -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+  <div class="wb-page-header">
     <div>
       <div class="flex items-center gap-2.5">
-        <h1 class="text-xl font-bold text-slate-900 tracking-tight">Team Governance & Access</h1>
+        <h1 class="wb-title">Team Governance & Access</h1>
         <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-mono font-medium bg-slate-100 text-slate-700 border border-slate-200">
           <span class="tabular-nums font-semibold">{{ teams().length }}</span>&nbsp;teams
         </span>
       </div>
-      <p class="text-xs text-slate-500 mt-1">
+      <p class="wb-subtitle">
         Manage institutional project teams, facility access domains, and role-scoped member invitations.
       </p>
     </div>
@@ -16,7 +16,8 @@
     <div class="flex items-center gap-2.5">
       <button
         nz-button
-        class="wb-btn-primary flex items-center gap-1.5"
+        nzType="primary"
+        class="wb-btn-primary flex items-center gap-1.5 shadow-sm"
         (click)="openCreateTeamModal()"
       >
         <span nz-icon nzType="plus"></span>
@@ -39,6 +40,7 @@
       <div class="mt-4">
         <button
           nz-button
+          nzType="primary"
           class="wb-btn-primary"
           (click)="openCreateTeamModal()"
         >
@@ -65,9 +67,9 @@
           @for (team of teams(); track team.id) {
             <div
               class="p-4 transition-all cursor-pointer flex items-center justify-between gap-3 hover:bg-slate-50"
-              [class.bg-blue-50/50]="selectedTeam()?.id === team.id"
+              [class.bg-indigo-50/50]="selectedTeam()?.id === team.id"
               [class.border-l-4]="selectedTeam()?.id === team.id"
-              [class.border-l-blue-600]="selectedTeam()?.id === team.id"
+              [class.border-l-indigo-600]="selectedTeam()?.id === team.id"
               (click)="selectTeam(team)"
             >
               <div class="min-w-0 flex-1">
@@ -122,7 +124,8 @@
             </div>
             <button
               nz-button
-              class="wb-btn-primary flex items-center gap-1.5"
+              nzType="primary"
+              class="wb-btn-primary flex items-center gap-1.5 shadow-sm"
               (click)="openInviteModal()"
             >
               <span nz-icon nzType="mail"></span>
@@ -212,7 +215,7 @@
   <ng-container *nzModalContent>
     <div class="space-y-4 py-1">
       <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+        <label class="wb-label mb-1.5">
           Team Name <span class="text-rose-600">*</span>
         </label>
         <input
@@ -224,7 +227,7 @@
       </div>
 
       <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+        <label class="wb-label mb-1.5">
           URL Slug Identifier
         </label>
         <input
@@ -251,7 +254,7 @@
   <ng-container *nzModalContent>
     <div class="space-y-4 py-1">
       <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+        <label class="wb-label mb-1.5">
           User Email Address <span class="text-rose-600">*</span>
         </label>
         <input
@@ -263,7 +266,7 @@
       </div>
 
       <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+        <label class="wb-label mb-1.5">
           Authorization Role
         </label>
         <nz-select [formControl]="inviteRoleControl" class="w-full">
