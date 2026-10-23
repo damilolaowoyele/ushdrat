@@ -1,14 +1,14 @@
-<div class="space-y-6">
+<div class="wb-page">
   <!-- Sticky / Top Breadcrumb & Metadata Header -->
   <div class="space-y-4">
     <!-- Breadcrumb Link -->
     <div class="flex items-center gap-2 text-xs text-slate-500">
-      <a routerLink="/datasets" class="hover:text-blue-600 transition-colors flex items-center gap-1 font-medium">
+      <a routerLink="/datasets" class="hover:text-indigo-600 transition-colors flex items-center gap-1 font-medium">
         <span nz-icon nzType="arrow-left"></span>
         <span>Dataset Catalog</span>
       </a>
       <span>/</span>
-      <span class="text-slate-800 font-mono">{{ slug() }}</span>
+      <span class="text-slate-800 font-mono font-medium">{{ slug() }}</span>
     </div>
 
     <!-- Loading State -->
@@ -27,7 +27,7 @@
       </nz-alert>
     } @else if (dataset()) {
       <!-- Dataset Header Banner -->
-      <div class="wb-panel p-5 bg-white border border-slate-200 shadow-xs">
+      <div class="wb-panel p-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div class="space-y-2.5 flex-1 min-w-0">
             <div class="flex flex-wrap items-center gap-2.5">
@@ -80,7 +80,7 @@
           <!-- Action Controls -->
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
             <!-- Version Selector Dropdown -->
-            <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-md px-2.5 py-1">
+            <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-md px-2.5 h-9">
               <span class="text-xs text-slate-500 font-medium">Version:</span>
               <nz-select
                 [formControl]="versionControl"
@@ -112,6 +112,7 @@
             <!-- Visualize CTA -->
             <a
               nz-button
+              nzType="primary"
               routerLink="/analytics/charts"
               class="wb-btn-primary !h-9 !px-4 text-xs flex items-center gap-1.5 shadow-sm">
               <span nz-icon nzType="bar-chart"></span>
@@ -122,19 +123,19 @@
       </div>
 
       <!-- Tabbed Explorer Workbench -->
-      <div class="wb-panel p-0 overflow-hidden bg-white">
+      <div class="wb-panel p-0 overflow-hidden">
         <nz-tabs [nzAnimated]="false" class="wb-tabs px-4 pt-2">
           <!-- TAB 1: Data Explorer Grid -->
           <nz-tab nzTitle="Data Preview (Parquet Grid)">
             <div class="p-4 space-y-4">
               <!-- Filter Bar & Options Toolbar -->
-              <div class="wb-toolbar p-3 bg-slate-50/70 border border-slate-200 rounded-lg space-y-3">
+              <div class="wb-toolbar flex-col items-stretch gap-3">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div class="flex items-center gap-2">
-                    <span nz-icon nzType="filter" class="text-blue-600"></span>
+                    <span nz-icon nzType="filter" class="text-indigo-600"></span>
                     <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">Dynamic Parquet Filters</span>
                     @if (activeFilters.length > 0) {
-                      <span class="bg-blue-50 text-blue-700 border border-blue-200 text-[10px] py-0.5 px-2 rounded-full font-mono tabular-nums">
+                      <span class="bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] py-0.5 px-2 rounded-full font-mono tabular-nums">
                         {{ activeFilters.length }} Active
                       </span>
                     }
@@ -234,6 +235,7 @@
                       </button>
                       <button
                         nz-button
+                        nzType="primary"
                         nzSize="small"
                         (click)="applyFilters()"
                         class="wb-btn-primary !h-7 !px-3 text-xs font-semibold">
@@ -298,7 +300,7 @@
                   <tbody class="divide-y divide-slate-100 text-xs">
                     @for (col of dataset()!.columns; track col.name) {
                       <tr class="hover:bg-slate-50/70 transition-colors">
-                        <td class="py-3 px-4 font-mono font-medium text-blue-700">
+                        <td class="py-3 px-4 font-mono font-medium text-indigo-600">
                           {{ col.name }}
                         </td>
                         <td class="py-3 px-3">
@@ -308,7 +310,7 @@
                         </td>
                         <td class="py-3 px-3">
                           <span
-                            [class]="col.type === 'metric' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-blue-50 text-blue-700 border-blue-200'"
+                            [class]="col.type === 'metric' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-indigo-50 text-indigo-700 border-indigo-200'"
                             class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium border capitalize">
                             {{ col.type || 'Dimension' }}
                           </span>
@@ -340,12 +342,12 @@
                   <tbody class="divide-y divide-slate-100 text-xs">
                     @for (ver of dataset()!.versions; track ver.id) {
                       <tr
-                        [class.bg-blue-50/40]="ver.version_code === selectedVersion()"
+                        [class.bg-indigo-50/40]="ver.version_code === selectedVersion()"
                         class="hover:bg-slate-50/70 transition-colors">
                         <td class="py-3 px-4 font-mono font-bold text-slate-900 flex items-center gap-2">
                           <span>{{ ver.version_code }}</span>
                           @if (ver.version_code === selectedVersion()) {
-                            <span class="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-medium bg-blue-100 text-blue-800">
+                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-indigo-100 text-indigo-800">
                               Active
                             </span>
                           }
@@ -405,7 +407,7 @@
             type="file"
             (change)="onFileSelected($event)"
             accept=".csv,.xls,.xlsx,.json,.parquet"
-            class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer" />
+            class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer" />
         </div>
 
         @if (stagedResult) {

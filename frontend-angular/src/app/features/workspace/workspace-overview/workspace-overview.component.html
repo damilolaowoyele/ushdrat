@@ -5,7 +5,7 @@
       <div class="flex items-center gap-3">
         <h1 class="wb-title">Workspace Intelligence Overview</h1>
         @if (appInfo()?.version) {
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
             v{{ appInfo()?.version }}
           </span>
@@ -21,7 +21,7 @@
         nz-button
         (click)="loadWorkspaceData()"
         [disabled]="loading()"
-        class="h-9 px-3 text-xs flex items-center gap-1.5"
+        class="wb-btn-secondary"
       >
         <span nz-icon nzType="reload" [nzSpin]="loading()"></span>
         <span>Refresh</span>
@@ -30,7 +30,7 @@
       <a
         nz-button
         routerLink="/analytics/charts"
-        class="h-9 px-3.5 text-xs flex items-center gap-1.5"
+        class="wb-btn-secondary"
       >
         <span nz-icon nzType="line-chart"></span>
         <span>Chart Studio</span>
@@ -40,7 +40,7 @@
         nz-button
         nzType="primary"
         routerLink="/ingestion/file-upload"
-        class="h-9 px-4 text-xs font-medium flex items-center gap-1.5 shadow-xs"
+        class="wb-btn-primary"
       >
         <span nz-icon nzType="cloud-upload"></span>
         <span>Ingest Data</span>
@@ -83,7 +83,7 @@
     <!-- 2. KPI Telemetry Strip -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <!-- KPI 1: Harmonized Datasets -->
-      <div class="wb-panel p-5 border-l-4 border-l-blue-600 hover:shadow-sm transition-all group">
+      <div class="wb-panel p-5 hover:shadow-xs transition-all group">
         <div class="flex items-start justify-between">
           <div>
             <div class="text-xs uppercase tracking-wider font-semibold text-slate-500">
@@ -92,19 +92,19 @@
             <div class="text-2xl font-bold text-slate-900 mt-1.5 tabular-nums">
               {{ summary()?.datasets?.length ?? 0 }}
             </div>
-            <div class="text-xs text-blue-600 mt-1 flex items-center gap-1 font-medium">
+            <div class="text-xs text-indigo-600 mt-1 flex items-center gap-1 font-medium">
               <span>Managed in Parquet</span>
               <span nz-icon nzType="arrow-right" class="text-[10px]"></span>
             </div>
           </div>
-          <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-lg group-hover:scale-105 transition-transform">
+          <div class="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-base shrink-0 group-hover:scale-105 transition-transform">
             <span nz-icon nzType="database"></span>
           </div>
         </div>
       </div>
 
       <!-- KPI 2: Saved Visualizations -->
-      <div class="wb-panel p-5 border-l-4 border-l-indigo-600 hover:shadow-sm transition-all group">
+      <div class="wb-panel p-5 hover:shadow-xs transition-all group">
         <div class="flex items-start justify-between">
           <div>
             <div class="text-xs uppercase tracking-wider font-semibold text-slate-500">
@@ -118,14 +118,14 @@
               <span nz-icon nzType="arrow-right" class="text-[10px]"></span>
             </div>
           </div>
-          <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg group-hover:scale-105 transition-transform">
+          <div class="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-base shrink-0 group-hover:scale-105 transition-transform">
             <span nz-icon nzType="line-chart"></span>
           </div>
         </div>
       </div>
 
       <!-- KPI 3: Active Dashboards -->
-      <div class="wb-panel p-5 border-l-4 border-l-emerald-600 hover:shadow-sm transition-all group">
+      <div class="wb-panel p-5 hover:shadow-xs transition-all group">
         <div class="flex items-start justify-between">
           <div>
             <div class="text-xs uppercase tracking-wider font-semibold text-slate-500">
@@ -139,14 +139,14 @@
               <span nz-icon nzType="arrow-right" class="text-[10px]"></span>
             </div>
           </div>
-          <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:scale-105 transition-transform">
+          <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-base shrink-0 group-hover:scale-105 transition-transform">
             <span nz-icon nzType="appstore"></span>
           </div>
         </div>
       </div>
 
       <!-- KPI 4: Queries & Pipelines -->
-      <div class="wb-panel p-5 border-l-4 border-l-amber-600 hover:shadow-sm transition-all group">
+      <div class="wb-panel p-5 hover:shadow-xs transition-all group">
         <div class="flex items-start justify-between">
           <div>
             <div class="text-xs uppercase tracking-wider font-semibold text-slate-500">
@@ -160,7 +160,7 @@
               <span nz-icon nzType="arrow-right" class="text-[10px]"></span>
             </div>
           </div>
-          <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-lg group-hover:scale-105 transition-transform">
+          <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-base shrink-0 group-hover:scale-105 transition-transform">
             <span nz-icon nzType="table"></span>
           </div>
         </div>
@@ -171,7 +171,7 @@
     <div class="space-y-3">
       <div class="flex items-center justify-between">
         <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-          <span nz-icon nzType="cloud-upload" class="text-blue-600"></span>
+          <span nz-icon nzType="cloud-upload" class="text-indigo-600"></span>
           <span>Data Ingestion & Transformation Workflows</span>
         </h2>
         <span class="text-xs text-slate-500 font-mono">Supported: Parquet, CSV, Excel, SQL, DHIS2</span>
@@ -180,12 +180,12 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Tile 1: File Upload -->
         <a routerLink="/ingestion/file-upload" class="block group">
-          <div class="wb-panel p-4 h-full hover:border-blue-500 transition-all">
+          <div class="wb-panel p-4 h-full hover:border-indigo-400 transition-all">
             <div class="space-y-2.5">
-              <div class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-base group-hover:bg-blue-600 group-hover:text-white transition-colors">
+              <div class="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-base group-hover:bg-indigo-600 group-hover:text-white transition-colors">
                 <span nz-icon nzType="cloud-upload"></span>
               </div>
-              <h3 class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+              <h3 class="text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
                 File Ingest Wizard
               </h3>
               <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">
@@ -197,7 +197,7 @@
 
         <!-- Tile 2: Database Connection -->
         <a routerLink="/ingestion/database" class="block group">
-          <div class="wb-panel p-4 h-full hover:border-blue-500 transition-all">
+          <div class="wb-panel p-4 h-full hover:border-indigo-400 transition-all">
             <div class="space-y-2.5">
               <div class="w-9 h-9 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-base group-hover:bg-purple-600 group-hover:text-white transition-colors">
                 <span nz-icon nzType="database"></span>
@@ -214,7 +214,7 @@
 
         <!-- Tile 3: DHIS2 Sync -->
         <a routerLink="/ingestion/dhis2" class="block group">
-          <div class="wb-panel p-4 h-full hover:border-blue-500 transition-all">
+          <div class="wb-panel p-4 h-full hover:border-indigo-400 transition-all">
             <div class="space-y-2.5">
               <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-base group-hover:bg-emerald-600 group-hover:text-white transition-colors">
                 <span nz-icon nzType="sync"></span>
@@ -231,7 +231,7 @@
 
         <!-- Tile 4: Health Indicators -->
         <a routerLink="/analytics/indicators" class="block group">
-          <div class="wb-panel p-4 h-full hover:border-blue-500 transition-all">
+          <div class="wb-panel p-4 h-full hover:border-indigo-400 transition-all">
             <div class="space-y-2.5">
               <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-base group-hover:bg-amber-600 group-hover:text-white transition-colors">
                 <span nz-icon nzType="pie-chart"></span>
@@ -255,10 +255,10 @@
         <div>
           <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span nz-icon nzType="database" class="text-blue-600"></span>
+              <span nz-icon nzType="database" class="text-indigo-600"></span>
               <h3 class="text-sm font-bold text-slate-900">Recent Datasets</h3>
             </div>
-            <a routerLink="/datasets" class="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1 transition-colors">
+            <a routerLink="/datasets" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 transition-colors">
               <span>View Catalog</span>
               <span nz-icon nzType="arrow-right"></span>
             </a>
@@ -273,7 +273,7 @@
                       <div class="flex items-center gap-2">
                         <a
                           [routerLink]="['/datasets', dataset.slug]"
-                          class="text-sm font-semibold text-slate-900 hover:text-blue-600 transition-colors truncate"
+                          class="text-sm font-semibold text-slate-900 hover:text-indigo-600 transition-colors truncate"
                         >
                           {{ dataset.name }}
                         </a>
@@ -296,7 +296,7 @@
                       nz-button
                       nzSize="small"
                       [routerLink]="['/datasets', dataset.slug]"
-                      class="text-xs shrink-0"
+                      class="wb-btn-secondary !h-7 !px-2.5 text-xs shrink-0 flex items-center gap-1"
                     >
                       <span>Explore</span>
                       <span nz-icon nzType="arrow-right"></span>
@@ -313,7 +313,7 @@
         </div>
 
         <div class="px-5 py-3 border-t border-slate-100 bg-slate-50/50 flex justify-end">
-          <a routerLink="/datasets" class="text-xs font-medium text-slate-600 hover:text-blue-600 transition-colors">
+          <a routerLink="/datasets" class="text-xs font-medium text-slate-600 hover:text-indigo-600 transition-colors">
             Browse all {{ summary()?.datasets?.length ?? 0 }} datasets →
           </a>
         </div>
@@ -327,7 +327,7 @@
               <span nz-icon nzType="line-chart" class="text-indigo-600"></span>
               <h3 class="text-sm font-bold text-slate-900">Recent Visualizations</h3>
             </div>
-            <a routerLink="/analytics/charts" class="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1 transition-colors">
+            <a routerLink="/analytics/charts" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 transition-colors">
               <span>Chart Studio</span>
               <span nz-icon nzType="arrow-right"></span>
             </a>
@@ -359,7 +359,7 @@
                       nz-button
                       nzSize="small"
                       [routerLink]="['/analytics/charts', chart.id]"
-                      class="text-xs shrink-0"
+                      class="wb-btn-secondary !h-7 !px-2.5 text-xs shrink-0 flex items-center gap-1"
                     >
                       <span>Open</span>
                       <span nz-icon nzType="arrow-right"></span>
@@ -376,7 +376,7 @@
         </div>
 
         <div class="px-5 py-3 border-t border-slate-100 bg-slate-50/50 flex justify-end">
-          <a routerLink="/analytics/charts" class="text-xs font-medium text-slate-600 hover:text-blue-600 transition-colors">
+          <a routerLink="/analytics/charts" class="text-xs font-medium text-slate-600 hover:text-indigo-600 transition-colors">
             Manage all {{ summary()?.charts?.length ?? 0 }} visualizations →
           </a>
         </div>

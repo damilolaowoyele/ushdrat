@@ -1,14 +1,14 @@
-<div class="space-y-6">
+<div class="wb-page">
   <!-- Header Bar -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+  <div class="wb-page-header">
     <div>
       <div class="flex items-center gap-3">
-        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Dataset Registry & Catalog</h1>
-        <nz-tag class="!bg-slate-100 !border-slate-300 !text-slate-700 text-xs py-0.5 px-2.5 rounded-full font-mono tabular-nums">
+        <h1 class="wb-title">Dataset Registry & Catalog</h1>
+        <span class="wb-badge bg-slate-100 text-slate-700 border border-slate-200 text-xs py-0.5 px-2.5 rounded-full font-mono tabular-nums">
           {{ totalDatasets() }} Assets
-        </nz-tag>
+        </span>
       </div>
-      <p class="text-xs text-slate-500 mt-1">
+      <p class="wb-subtitle">
         Browse, filter, and inspect all harmonized health data assets stored in the high-performance Parquet vault.
       </p>
     </div>
@@ -16,10 +16,11 @@
     <div class="flex items-center gap-3">
       <a
         nz-button
+        nzType="primary"
         routerLink="/ingestion/file-upload"
-        class="wb-btn-primary flex items-center gap-2">
+        class="wb-btn-primary">
         <span nz-icon nzType="plus"></span>
-        <span>+ Ingest Dataset</span>
+        <span>Ingest Dataset</span>
       </a>
     </div>
   </div>
@@ -43,14 +44,14 @@
       <div class="wb-panel p-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200">
           <div class="flex items-center gap-2">
-            <span nz-icon nzType="folder" class="text-blue-600"></span>
+            <span nz-icon nzType="folder" class="text-indigo-600"></span>
             <span class="text-xs font-semibold text-slate-800 uppercase tracking-wider">Collections & Tree</span>
           </div>
           <button
             nz-button
             nzType="text"
             (click)="openCreateFolderModal()"
-            class="!text-blue-600 hover:!text-blue-700 !p-1 !h-auto flex items-center gap-1 text-xs">
+            class="text-indigo-600 hover:text-indigo-700 p-1 h-auto flex items-center gap-1 text-xs">
             <span nz-icon nzType="plus"></span>
             <span>New Folder</span>
           </button>
@@ -76,11 +77,11 @@
     <!-- Right Panel: Search, Filters & Datasets View -->
     <div class="lg:col-span-9 space-y-4">
       <!-- Unified Filter Toolbar -->
-      <div class="wb-toolbar p-3 bg-white border border-slate-200 rounded-lg shadow-sm">
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+      <div class="wb-toolbar">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center w-full">
           <!-- Search Input -->
           <div class="sm:col-span-5">
-            <nz-input-group nzPrefixIcon="search" class="!rounded-md !h-9 bg-slate-50 border-slate-200">
+            <nz-input-group nzPrefixIcon="search" class="!rounded-md !h-9 bg-white border border-slate-200">
               <input
                 type="text"
                 nz-input
@@ -97,7 +98,7 @@
               [formControl]="categoryControl"
               [nzPlaceHolder]="'All Categories'"
               nzAllowClear
-              class="w-full text-xs">
+              class="w-full text-xs h-9">
               @for (cat of categories(); track cat.id) {
                 <nz-option [nzValue]="cat.id" [nzLabel]="cat.name"></nz-option>
               }
@@ -110,7 +111,7 @@
               [formControl]="visibilityControl"
               [nzPlaceHolder]="'Visibility'"
               nzAllowClear
-              class="w-full text-xs">
+              class="w-full text-xs h-9">
               <nz-option nzValue="true" nzLabel="Public"></nz-option>
               <nz-option nzValue="false" nzLabel="Private"></nz-option>
             </nz-select>
@@ -120,22 +121,23 @@
           <div class="sm:col-span-2 flex items-center justify-end gap-2">
             <button
               nz-button
+              nzType="primary"
               (click)="onSearch()"
               class="wb-btn-primary !h-9 !px-3 text-xs">
               Filter
             </button>
 
             <!-- Table / Card Segmented View Switcher -->
-            <div class="inline-flex rounded-md border border-slate-200 bg-slate-100 p-0.5" role="group" aria-label="Dataset layout switcher">
+            <div class="inline-flex rounded-md border border-slate-200 bg-slate-100 p-0.5 h-9 items-center" role="group" aria-label="Dataset layout switcher">
               <button
                 type="button"
                 aria-label="Table view"
                 (click)="viewMode.set('table')"
                 [class.bg-white]="viewMode() === 'table'"
                 [class.shadow-xs]="viewMode() === 'table'"
-                [class.text-slate-900]="viewMode() === 'table'"
+                [class.text-indigo-600]="viewMode() === 'table'"
                 [class.text-slate-500]="viewMode() !== 'table'"
-                class="px-2 py-1 rounded text-xs transition-colors flex items-center justify-center">
+                class="h-7 px-2.5 rounded text-xs transition-colors flex items-center justify-center">
                 <span nz-icon nzType="table"></span>
               </button>
               <button
@@ -144,9 +146,9 @@
                 (click)="viewMode.set('grid')"
                 [class.bg-white]="viewMode() === 'grid'"
                 [class.shadow-xs]="viewMode() === 'grid'"
-                [class.text-slate-900]="viewMode() === 'grid'"
+                [class.text-indigo-600]="viewMode() === 'grid'"
                 [class.text-slate-500]="viewMode() !== 'grid'"
-                class="px-2 py-1 rounded text-xs transition-colors flex items-center justify-center">
+                class="h-7 px-2.5 rounded text-xs transition-colors flex items-center justify-center">
                 <span nz-icon nzType="appstore"></span>
               </button>
             </div>
@@ -183,7 +185,7 @@
                   @for (dataset of datasets(); track dataset.id) {
                     <tr class="hover:bg-slate-50/80 transition-colors">
                       <td class="py-3 px-4 max-w-md">
-                        <a [routerLink]="['/datasets', dataset.slug]" class="font-semibold text-slate-900 hover:text-blue-600 transition-colors block truncate">
+                        <a [routerLink]="['/datasets', dataset.slug]" class="font-semibold text-slate-900 hover:text-indigo-600 transition-colors block truncate">
                           {{ dataset.name }}
                         </a>
                         <div class="text-[11px] text-slate-400 font-mono truncate mt-0.5">
@@ -206,7 +208,7 @@
                       </td>
                       <td class="py-3 px-3 whitespace-nowrap">
                         @if (dataset.data_source_type) {
-                          <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                          <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">
                             {{ dataset.data_source_type.value }}
                           </span>
                         } @else {
@@ -247,11 +249,11 @@
           <!-- CARD / GRID VIEW -->
           <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
             @for (dataset of datasets(); track dataset.id) {
-              <div class="wb-panel p-5 flex flex-col justify-between hover:border-blue-400 hover:shadow-md transition-all group">
+              <div class="wb-panel p-5 flex flex-col justify-between hover:border-indigo-400 hover:shadow-md transition-all group">
                 <div class="space-y-3">
                   <div class="flex items-start justify-between gap-2">
                     <div class="flex-1 min-w-0">
-                      <a [routerLink]="['/datasets', dataset.slug]" class="text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors truncate block">
+                      <a [routerLink]="['/datasets', dataset.slug]" class="text-sm font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors truncate block">
                         {{ dataset.name }}
                       </a>
                       <div class="text-[11px] text-slate-400 font-mono mt-0.5 truncate">
@@ -276,7 +278,7 @@
                       </span>
                     }
                     @if (dataset.data_source_type) {
-                      <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">
                         {{ dataset.data_source_type.value }}
                       </span>
                     }
