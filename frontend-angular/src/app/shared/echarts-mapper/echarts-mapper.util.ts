@@ -14,16 +14,16 @@ export interface ChartMapperConfig {
 }
 
 const DEFAULT_PALETTE = [
-  '#6366f1', // Indigo
-  '#06b6d4', // Cyan
-  '#10b981', // Emerald
-  '#f59e0b', // Amber
-  '#ef4444', // Red
-  '#8b5cf6', // Violet
-  '#ec4899', // Pink
-  '#3b82f6', // Blue
-  '#14b8a6', // Teal
-  '#f97316', // Orange
+  '#2563eb', // Blue
+  '#0d9488', // Teal
+  '#7c3aed', // Purple
+  '#ea580c', // Orange
+  '#0284c7', // Sky
+  '#65a30d', // Lime
+  '#db2777', // Pink
+  '#4f46e5', // Indigo
+  '#d97706', // Amber
+  '#dc2626', // Red
 ];
 
 /**
@@ -60,10 +60,14 @@ export function mapChartDataToEChartsOption(
   const isDarkMode = !!optionsConfig.darkMode;
   const textColor = isDarkMode ? '#cbd5e1' : '#475569';
   const axisLineColor = isDarkMode ? '#334155' : '#e2e8f0';
+  const splitLineColor = isDarkMode ? '#1e293b' : '#f1f5f9';
 
   // Base Option Structure
   const option: EChartsOption = {
     color: optionsConfig.colors || DEFAULT_PALETTE,
+    textStyle: {
+      fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+    },
     title: optionsConfig.title
       ? {
           text: optionsConfig.title,
@@ -83,10 +87,20 @@ export function mapChartDataToEChartsOption(
     tooltip: isPie
       ? {
           trigger: 'item',
+          backgroundColor: 'rgba(15, 23, 42, 0.94)',
+          borderColor: '#334155',
+          borderWidth: 1,
+          padding: [8, 12],
+          textStyle: { color: '#f8fafc', fontSize: 12 },
           formatter: '{b}: {c} ({d}%)'
         }
       : {
           trigger: 'axis',
+          backgroundColor: 'rgba(15, 23, 42, 0.94)',
+          borderColor: '#334155',
+          borderWidth: 1,
+          padding: [8, 12],
+          textStyle: { color: '#f8fafc', fontSize: 12 },
           axisPointer: {
             type: 'cross',
             crossStyle: { color: '#94a3b8' }
@@ -183,7 +197,7 @@ export function mapChartDataToEChartsOption(
     type: 'value',
     name: optionsConfig.yAxisName,
     axisLine: { lineStyle: { color: axisLineColor } },
-    splitLine: { lineStyle: { color: axisLineColor, type: 'dashed' } },
+    splitLine: { lineStyle: { color: splitLineColor, type: 'dashed' } },
     axisLabel: { color: textColor }
   };
 
