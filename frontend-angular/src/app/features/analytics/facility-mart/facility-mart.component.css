@@ -20,6 +20,6 @@
 }
 
 :host ::ng-deep .wb-tree .ant-tree .ant-tree-node-content-wrapper.ant-tree-node-selected {
-  background-color: #eff6ff !important;
-  color: #1d4ed8 !important;
+  background-color: #eef2ff !important;
+  color: #4338ca !important;
 }

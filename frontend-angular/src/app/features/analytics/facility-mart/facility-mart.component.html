@@ -1,20 +1,20 @@
-<div class="space-y-6">
+<div class="wb-page">
   <!-- Top Bar & Telemetry -->
-  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+  <div class="wb-page-header">
     <div>
       <div class="flex items-center gap-2.5 flex-wrap">
-        <h1 class="text-xl font-bold text-slate-900 tracking-tight">Facility Analytics Data Mart</h1>
+        <h1 class="wb-title">Facility Analytics Data Mart</h1>
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-slate-100 text-slate-700 border border-slate-200">
           <span class="tabular-nums font-semibold">{{ total().toLocaleString() }}</span>&nbsp;rows
         </span>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">
           <span class="tabular-nums font-semibold">{{ dynamicMetricColumns().length }}</span>&nbsp;metrics
         </span>
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
           <span class="tabular-nums font-semibold">{{ standardColumns.length }}</span>&nbsp;dimensions
         </span>
       </div>
-      <p class="text-xs text-slate-500 mt-1">
+      <p class="wb-subtitle">
         High-density pivoted health facility data mart aggregated via DuckDB across State, LGA, Ward, and Facility dimensions.
       </p>
     </div>
@@ -32,7 +32,8 @@
 
       <button
         nz-button
-        class="wb-btn-primary flex items-center gap-1.5"
+        nzType="primary"
+        class="wb-btn-primary flex items-center gap-1.5 shadow-sm"
         [nzLoading]="rebuilding()"
         nz-popconfirm
         nzPopconfirmTitle="Trigger DuckDB PostgreSQL full table pivot? This rebuilds data_full.parquet for all analytics."
@@ -49,7 +50,7 @@
   <!-- High-Density Pivot Table Workbench -->
   <div class="wb-panel overflow-hidden">
     <!-- Filter & Search Toolbar -->
-    <div class="bg-slate-100/80 border-b border-slate-200 p-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div class="wb-toolbar bg-slate-50 border-b border-slate-200 p-3 flex flex-col sm:flex-row items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 w-full sm:w-auto flex-1 max-w-md">
         <input
           nz-input
@@ -91,6 +92,7 @@
         <div class="mt-4">
           <button
             nz-button
+            nzType="primary"
             class="wb-btn-primary"
             (click)="rebuildMart()"
           >
@@ -213,7 +215,7 @@
         <!-- Level Badges Legend -->
         <div class="flex flex-wrap items-center gap-1.5 pt-1">
           <span class="text-[10px] uppercase font-bold text-slate-400 mr-1">Levels:</span>
-          <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+          <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
             L1 National
           </span>
           <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">
