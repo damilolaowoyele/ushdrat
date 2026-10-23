@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NzBadgeModule } from 'ng-zorro-antd/badge';
 import { NzButtonModule } from 'ng-zorro-antd/button';
@@ -52,6 +52,9 @@ export class SchedulerComponent implements OnInit {
   readonly saving = signal<boolean>(false);
   readonly jobs = signal<ScheduledJob[]>([]);
   readonly tasks = signal<string[]>([]);
+
+  readonly activeJobsCount = computed(() => this.jobs().filter((j) => j.enabled).length);
+  readonly pausedJobsCount = computed(() => this.jobs().filter((j) => !j.enabled).length);
 
   // Create Job Modal
   readonly createModalVisible = signal<boolean>(false);
@@ -112,6 +115,13 @@ export class SchedulerComponent implements OnInit {
     this.cronExpressionControl.reset('0 0 * * *');
     this.timezoneControl.reset('UTC');
     this.createModalVisible.set(true);
+  }
+
+  quickScheduleTask(task: string): void {
+    this.openCreateModal();
+    this.selectedTaskControl.setValue(task);
+    const readable = task.replace(/_/g, ' ');
+    this.jobNameControl.setValue(`Scheduled ${readable.charAt(0).toUpperCase() + readable.slice(1)}`);
   }
 
   closeCreateModal(): void {

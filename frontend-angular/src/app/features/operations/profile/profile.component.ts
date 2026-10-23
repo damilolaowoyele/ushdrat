@@ -11,6 +11,7 @@ import { NzModalModule } from 'ng-zorro-antd/modal';
 import { NzAlertModule } from 'ng-zorro-antd/alert';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzTagModule } from 'ng-zorro-antd/tag';
+import { NzTooltipModule } from 'ng-zorro-antd/tooltip';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { AuthService } from '../../../core/auth/auth-service/auth.service';
 import { UserToken } from '../../../core/auth/auth.models';
@@ -39,6 +40,7 @@ const passwordsMatchValidator: ValidatorFn = (control: AbstractControl): Validat
     NzAlertModule,
     NzIconModule,
     NzTagModule,
+    NzTooltipModule,
   ],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.css',
@@ -88,6 +90,14 @@ export class ProfileComponent implements OnInit {
     );
 
     this.loadTokens();
+  }
+
+  getUserInitials(): string {
+    const user = this.currentUser();
+    if (!user) return 'US';
+    const f = user.firstName ? user.firstName.charAt(0).toUpperCase() : '';
+    const l = user.lastName ? user.lastName.charAt(0).toUpperCase() : '';
+    return f + l || (user.username ? user.username.charAt(0).toUpperCase() : 'U');
   }
 
   onSaveProfile(): void {
@@ -178,5 +188,12 @@ export class ProfileComponent implements OnInit {
         this.message.error('Failed to revoke token.');
       },
     });
+  }
+
+  copyToken(token: string): void {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(token);
+    }
+    this.message.success('Token copied to clipboard.');
   }
 }

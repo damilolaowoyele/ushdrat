@@ -212,4 +212,15 @@ export class TeamsComponent implements OnInit {
       },
     });
   }
+
+  getRoleBadge(roleId: number | undefined): { label: string; class: string } {
+    switch (roleId) {
+      case 3:
+        return { label: 'Administrator', class: 'bg-purple-50 text-purple-700 border-purple-200' };
+      case 2:
+        return { label: 'Supervisor / Editor', class: 'bg-blue-50 text-blue-700 border-blue-200' };
+      default:
+        return { label: 'Member / Analyst', class: 'bg-slate-100 text-slate-700 border-slate-200' };
+    }
+  }
 }

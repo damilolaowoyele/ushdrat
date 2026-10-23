@@ -1,20 +1,22 @@
 <div class="space-y-6">
   <!-- Top Bar -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
     <div>
-      <h1 class="text-2xl font-bold text-white tracking-tight">Team Governance & Access</h1>
-      <p class="text-xs text-slate-400 mt-1">
-        Manage project teams, facility access domains, and member invitations.
+      <div class="flex items-center gap-2.5">
+        <h1 class="text-xl font-bold text-slate-900 tracking-tight">Team Governance & Access</h1>
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-mono font-medium bg-slate-100 text-slate-700 border border-slate-200">
+          <span class="tabular-nums font-semibold">{{ teams().length }}</span>&nbsp;teams
+        </span>
+      </div>
+      <p class="text-xs text-slate-500 mt-1">
+        Manage institutional project teams, facility access domains, and role-scoped member invitations.
       </p>
     </div>
-    <div class="flex items-center gap-3">
-      <nz-tag class="!bg-indigo-950/60 !border-indigo-800/60 !text-indigo-300 text-xs py-1 px-3 rounded-lg">
-        /api/v1/teams
-      </nz-tag>
+
+    <div class="flex items-center gap-2.5">
       <button
         nz-button
-        nzType="primary"
-        class="!bg-indigo-600 hover:!bg-indigo-500 !border-none !rounded-xl !text-white flex items-center gap-2"
+        class="wb-btn-primary flex items-center gap-1.5"
         (click)="openCreateTeamModal()"
       >
         <span nz-icon nzType="plus"></span>
@@ -26,57 +28,62 @@
   @if (loading()) {
     <div class="py-24 text-center">
       <nz-spin nzSimple [nzSize]="'large'"></nz-spin>
-      <p class="text-xs text-slate-400 mt-3">Loading teams and governance data...</p>
+      <p class="text-xs text-slate-500 mt-3">Loading teams and governance data...</p>
     </div>
   } @else if (teams().length === 0) {
-    <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl p-12 text-center">
-      <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl mx-auto mb-3">
-        <span nz-icon nzType="team"></span>
+    <div class="wb-panel p-16 text-center">
+      <nz-empty
+        nzNotFoundImage="simple"
+        nzNotFoundContent="No institutional teams configured yet."
+      ></nz-empty>
+      <div class="mt-4">
+        <button
+          nz-button
+          class="wb-btn-primary"
+          (click)="openCreateTeamModal()"
+        >
+          <span nz-icon nzType="plus"></span>
+          <span>Create First Team</span>
+        </button>
       </div>
-      <h3 class="text-base font-bold text-white">No Teams Configured</h3>
-      <p class="text-xs text-slate-400 max-w-md mx-auto mt-1 mb-5">
-        Organize analytics users, facility data clerks, and supervisors into role-scoped teams.
-      </p>
-      <button
-        nz-button
-        nzType="primary"
-        class="!bg-indigo-600 hover:!bg-indigo-500 !border-none !rounded-xl !text-white"
-        (click)="openCreateTeamModal()"
-      >
-        Create First Team
-      </button>
-    </nz-card>
+    </div>
   } @else {
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <!-- Left Column: Teams List -->
-      <div class="space-y-3">
-        <div class="flex items-center justify-between text-xs font-bold text-slate-300 px-1">
-          <span>Active Teams ({{ teams().length }})</span>
+    <!-- Master-Detail Governance Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- =================================================================== -->
+      <!-- LEFT TEAMS DIRECTORY (lg:col-span-4 wb-panel)                       -->
+      <!-- =================================================================== -->
+      <div class="lg:col-span-4 wb-panel overflow-hidden">
+        <div class="p-4 border-b border-slate-200 bg-slate-50/70 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">Teams Directory</h3>
+          <span class="text-xs font-mono text-slate-500">
+            <span class="tabular-nums font-semibold">{{ teams().length }}</span> teams
+          </span>
         </div>
 
-        <div class="space-y-2">
+        <div class="divide-y divide-slate-100 max-h-[680px] overflow-y-auto">
           @for (team of teams(); track team.id) {
             <div
-              class="p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between"
-              [class]="selectedTeam()?.id === team.id
-                ? 'bg-indigo-950/40 border-indigo-500/60 shadow-lg'
-                : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'"
+              class="p-4 transition-all cursor-pointer flex items-center justify-between gap-3 hover:bg-slate-50"
+              [class.bg-blue-50/50]="selectedTeam()?.id === team.id"
+              [class.border-l-4]="selectedTeam()?.id === team.id"
+              [class.border-l-blue-600]="selectedTeam()?.id === team.id"
               (click)="selectTeam(team)"
             >
-              <div>
-                <div class="font-semibold text-sm text-white">{{ team.name }}</div>
-                <div class="text-[11px] font-mono text-slate-400 mt-0.5">
-                  Slug: {{ team.slug || 'default' }}
+              <div class="min-w-0 flex-1">
+                <div class="font-semibold text-xs text-slate-900 truncate">{{ team.name }}</div>
+                <div class="text-[11px] font-mono text-slate-500 mt-0.5 truncate">
+                  slug: {{ team.slug || 'default' }}
                 </div>
               </div>
 
-              <div class="flex items-center gap-2" (click)="$event.stopPropagation()">
+              <div class="flex items-center gap-1 shrink-0" (click)="$event.stopPropagation()">
                 <button
                   nz-button
                   nzType="text"
                   nzSize="small"
                   nzDanger
-                  class="!text-rose-400 hover:!text-rose-300"
+                  class="text-rose-600 hover:text-rose-700"
                   nz-popconfirm
                   nzPopconfirmTitle="Are you sure you want to delete this team?"
                   nzOkText="Delete"
@@ -91,86 +98,98 @@
         </div>
       </div>
 
-      <!-- Right Column: Team Members & Invites -->
-      <div class="lg:col-span-2">
+      <!-- =================================================================== -->
+      <!-- RIGHT TEAM MEMBERS & RBAC INVITATIONS (lg:col-span-8 wb-panel)      -->
+      <!-- =================================================================== -->
+      <div class="lg:col-span-8 wb-panel overflow-hidden">
         @if (selectedTeam(); as team) {
-          <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl overflow-hidden p-0">
-            <div class="p-4 border-b border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2">
-                  <h3 class="text-base font-bold text-white">{{ team.name }}</h3>
-                  <nz-tag class="!bg-indigo-950/80 !border-indigo-800 !text-indigo-300 text-xs rounded-md">
-                    ID: #{{ team.id }}
-                  </nz-tag>
-                </div>
-                <p class="text-xs text-slate-400 mt-0.5">
-                  Manage members assigned to this team.
-                </p>
+          <!-- Selected Team Header -->
+          <div class="p-4 border-b border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-base font-bold text-slate-900">{{ team.name }}</h3>
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-slate-200 text-slate-700">
+                  ID: #{{ team.id }}
+                </span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  Active
+                </span>
               </div>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Manage role-based memberships and invitations for this governance domain.
+              </p>
+            </div>
+            <button
+              nz-button
+              class="wb-btn-primary flex items-center gap-1.5"
+              (click)="openInviteModal()"
+            >
+              <span nz-icon nzType="mail"></span>
+              <span>Invite Member</span>
+            </button>
+          </div>
+
+          <!-- Members Table -->
+          @if (loadingTeamUsers()) {
+            <div class="py-20 text-center">
+              <nz-spin nzSimple></nz-spin>
+              <p class="text-xs text-slate-500 mt-2">Loading team members...</p>
+            </div>
+          } @else if (teamUsers().length === 0) {
+            <div class="p-16 text-center">
+              <p class="text-xs text-slate-500 mb-4">No members assigned to this team yet.</p>
               <button
                 nz-button
-                nzType="primary"
-                class="!bg-indigo-600 hover:!bg-indigo-500 !border-none !rounded-xl !text-white flex items-center gap-2"
+                class="wb-btn-secondary"
                 (click)="openInviteModal()"
               >
-                <span nz-icon nzType="mail"></span>
-                <span>Invite User</span>
+                Send First Invitation
               </button>
             </div>
-
-            @if (loadingTeamUsers()) {
-              <div class="py-16 text-center">
-                <nz-spin nzSimple></nz-spin>
-                <p class="text-xs text-slate-400 mt-2">Loading members...</p>
-              </div>
-            } @else if (teamUsers().length === 0) {
-              <div class="p-12 text-center">
-                <p class="text-xs text-slate-400 mb-4">No members assigned to this team yet.</p>
-                <button
-                  nz-button
-                  class="!bg-slate-800 hover:!bg-slate-700 !border-slate-700 !text-slate-300 !rounded-xl"
-                  (click)="openInviteModal()"
-                >
-                  Send First Invitation
-                </button>
-              </div>
-            } @else {
-              <nz-table
-                #userTable
-                [nzData]="teamUsers()"
-                [nzPageSize]="5"
-                nzSize="small"
-                class="custom-dark-table"
-              >
-                <thead>
-                  <tr>
-                    <th class="!bg-slate-950 !text-slate-300 !border-slate-800">User ID</th>
-                    <th class="!bg-slate-950 !text-slate-300 !border-slate-800">Role Code</th>
-                    <th class="!bg-slate-950 !text-slate-300 !border-slate-800">Status</th>
-                    <th class="!bg-slate-950 !text-slate-300 !border-slate-800">Assigned At</th>
+          } @else {
+            <nz-table
+              #userTable
+              [nzData]="teamUsers()"
+              [nzPageSize]="10"
+              nzSize="small"
+              class="wb-table"
+            >
+              <thead>
+                <tr class="text-xs font-semibold text-slate-700 bg-slate-100">
+                  <th class="bg-slate-100 text-slate-700 border-b border-slate-200">User Identifier</th>
+                  <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Governance Role</th>
+                  <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Status</th>
+                  <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Assignment Timestamp</th>
+                </tr>
+              </thead>
+              <tbody class="text-xs text-slate-700 divide-y divide-slate-100">
+                @for (user of userTable.data; track user.id) {
+                  <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="font-mono text-xs text-slate-800 font-medium">
+                      User #{{ user.user_id }}
+                    </td>
+                    <td>
+                      <span
+                        class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium border"
+                        [class]="getRoleBadge(user.user_role).class"
+                      >
+                        {{ getRoleBadge(user.user_role).label }}
+                      </span>
+                    </td>
+                    <td>
+                      <span class="inline-flex items-center gap-1.5 text-[11px] text-emerald-700 font-medium">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        Active
+                      </span>
+                    </td>
+                    <td class="font-mono text-xs text-slate-500 tabular-nums">
+                      {{ user.created_at || 'Registered' }}
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  @for (user of userTable.data; track user.id) {
-                    <tr class="hover:!bg-slate-800/50 transition-colors">
-                      <td class="!border-slate-800 font-mono text-xs text-white">
-                        User #{{ user.user_id }}
-                      </td>
-                      <td class="!border-slate-800 font-mono text-xs text-indigo-400">
-                        Role #{{ user.user_role || 1 }}
-                      </td>
-                      <td class="!border-slate-800">
-                        <nz-badge nzStatus="success" nzText="Active"></nz-badge>
-                      </td>
-                      <td class="!border-slate-800 font-mono text-xs text-slate-400">
-                        {{ user.created_at || 'Registered' }}
-                      </td>
-                    </tr>
-                  }
-                </tbody>
-              </nz-table>
-            }
-          </nz-card>
+                }
+              </tbody>
+            </nz-table>
+          }
         }
       </div>
     </div>
@@ -188,28 +207,28 @@
   (nzOnOk)="submitCreateTeam()"
 >
   <ng-container *nzModalContent>
-    <div class="space-y-4">
+    <div class="space-y-4 py-1">
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">
-          Team Name <span class="text-rose-400">*</span>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+          Team Name <span class="text-rose-600">*</span>
         </label>
         <input
           nz-input
           [formControl]="teamNameControl"
           placeholder="e.g. Lagos State M&E Officers"
-          class="!bg-slate-950 !border-slate-800 !text-slate-100 !rounded-xl"
+          class="wb-input w-full text-xs"
         />
       </div>
 
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
           URL Slug Identifier
         </label>
         <input
           nz-input
           [formControl]="teamSlugControl"
           placeholder="e.g. lagos-state-me"
-          class="!bg-slate-950 !border-slate-800 !text-slate-100 !rounded-xl font-mono"
+          class="wb-input w-full font-mono text-xs"
         />
       </div>
     </div>
@@ -227,21 +246,21 @@
   (nzOnOk)="submitInvite()"
 >
   <ng-container *nzModalContent>
-    <div class="space-y-4">
+    <div class="space-y-4 py-1">
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">
-          User Email Address <span class="text-rose-400">*</span>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+          User Email Address <span class="text-rose-600">*</span>
         </label>
         <input
           nz-input
           [formControl]="inviteEmailControl"
           placeholder="officer@health.gov.ng"
-          class="!bg-slate-950 !border-slate-800 !text-slate-100 !rounded-xl"
+          class="wb-input w-full text-xs"
         />
       </div>
 
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
           Authorization Role
         </label>
         <nz-select [formControl]="inviteRoleControl" class="w-full">

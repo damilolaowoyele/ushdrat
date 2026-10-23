@@ -1,265 +1,293 @@
 <div class="space-y-6">
   <!-- Page Header -->
-  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
     <div>
-      <h1 class="text-2xl font-bold text-white tracking-tight">Account & Security Settings</h1>
-      <p class="text-xs text-slate-400 mt-1">Manage personal profile details, authentication credentials, and API access keys.</p>
-    </div>
-    <div class="flex items-center gap-2">
-      <nz-tag class="!bg-indigo-950/60 !border-indigo-800/60 !text-indigo-300 text-xs py-1 px-3 rounded-lg">
-        User ID: #{{ currentUser()?.id || '—' }}
-      </nz-tag>
-      <nz-tag class="!bg-emerald-950/60 !border-emerald-800/60 !text-emerald-300 text-xs py-1 px-3 rounded-lg">
-        Status: Active
-      </nz-tag>
+      <div class="flex items-center gap-2.5">
+        <h1 class="text-xl font-bold text-slate-900 tracking-tight">Account & Security Settings</h1>
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-mono font-medium bg-slate-100 text-slate-700 border border-slate-200">
+          User ID: #{{ currentUser()?.id || '—' }}
+        </span>
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+          Status: Active
+        </span>
+      </div>
+      <p class="text-xs text-slate-500 mt-1">
+        Manage personal profile details, authentication credentials, and API access keys.
+      </p>
     </div>
   </div>
 
-  <!-- Main Tabs Container -->
-  <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl overflow-hidden">
-    <nz-tabs [(nzSelectedIndex)]="activeTabIndex" nzSize="large">
-      
-      <!-- TAB 1: Profile Information -->
-      <nz-tab nzTitle="Personal Profile">
-        <div class="max-w-2xl py-4">
-          @if (profileSuccessMessage()) {
-            <nz-alert
-              nzType="success"
-              [nzMessage]="profileSuccessMessage()!"
-              nzShowIcon
-              class="!mb-6 !rounded-xl !bg-emerald-950/40 !border-emerald-800/60 !text-emerald-200"
-            ></nz-alert>
-          }
-          @if (profileErrorMessage()) {
-            <nz-alert
-              nzType="error"
-              [nzMessage]="profileErrorMessage()!"
-              nzShowIcon
-              class="!mb-6 !rounded-xl !bg-rose-950/40 !border-rose-800/60 !text-rose-200"
-            ></nz-alert>
-          }
-
-          <form [formGroup]="profileForm" (ngSubmit)="onSaveProfile()" class="space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1.5">First Name</label>
-                <input
-                  type="text"
-                  nz-input
-                  formControlName="first_name"
-                  class="!bg-slate-950 !border-slate-800 !text-slate-100 !rounded-xl text-sm py-2"
-                />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Last Name</label>
-                <input
-                  type="text"
-                  nz-input
-                  formControlName="last_name"
-                  class="!bg-slate-950 !border-slate-800 !text-slate-100 !rounded-xl text-sm py-2"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address</label>
-              <input
-                type="email"
-                nz-input
-                formControlName="email"
-                class="!bg-slate-950 !border-slate-800 !text-slate-100 !rounded-xl text-sm py-2"
-              />
-              @if (profileForm.get('email')?.touched && profileForm.get('email')?.invalid) {
-                <div class="text-xs text-rose-400 mt-1">
-                  Please provide a valid email address.
-                </div>
+  <!-- 2-Column Security & Identity Layout -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- =================================================================== -->
+    <!-- LEFT COLUMN: Profile Card & Change Password (lg:col-span-5)         -->
+    <!-- =================================================================== -->
+    <div class="lg:col-span-5 space-y-6">
+      <!-- 1. Institutional Profile Card -->
+      <div class="wb-panel p-6 space-y-4">
+        <!-- Identity Header with Avatar -->
+        <div class="flex items-center gap-3.5 pb-4 border-b border-slate-200">
+          <div class="w-12 h-12 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm shadow-sm shrink-0">
+            {{ getUserInitials() }}
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 class="text-sm font-bold text-slate-900 truncate">
+              {{ currentUser()?.firstName }} {{ currentUser()?.lastName }}
+            </h3>
+            <p class="text-xs font-mono text-slate-500 truncate">
+              {{ currentUser()?.email || currentUser()?.username }}
+            </p>
+            <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+              @for (role of currentUser()?.roles || []; track role.id) {
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-blue-50 text-blue-700 border border-blue-200 uppercase">
+                  {{ role.name }}
+                </span>
               }
             </div>
-
-            <div class="pt-4">
-              <button
-                nz-button
-                nzType="primary"
-                [nzLoading]="profileLoading()"
-                [disabled]="profileForm.invalid || profileLoading()"
-                class="!h-10 !px-6 !rounded-xl !bg-indigo-600 hover:!bg-indigo-500 !border-none !text-white font-medium text-xs shadow-md"
-              >
-                Save Profile Changes
-              </button>
-            </div>
-          </form>
+          </div>
         </div>
-      </nz-tab>
 
-      <!-- TAB 2: Change Password -->
-      <nz-tab nzTitle="Security & Password">
-        <div class="max-w-2xl py-4">
-          @if (passwordSuccessMessage()) {
-            <nz-alert
-              nzType="success"
-              [nzMessage]="passwordSuccessMessage()!"
-              nzShowIcon
-              class="!mb-6 !rounded-xl !bg-emerald-950/40 !border-emerald-800/60 !text-emerald-200"
-            ></nz-alert>
-          }
-          @if (passwordErrorMessage()) {
-            <nz-alert
-              nzType="error"
-              [nzMessage]="passwordErrorMessage()!"
-              nzShowIcon
-              class="!mb-6 !rounded-xl !bg-rose-950/40 !border-rose-800/60 !text-rose-200"
-            ></nz-alert>
-          }
+        @if (profileSuccessMessage()) {
+          <nz-alert
+            nzType="success"
+            [nzMessage]="profileSuccessMessage()!"
+            nzShowIcon
+            class="!mb-4 rounded-md"
+          ></nz-alert>
+        }
+        @if (profileErrorMessage()) {
+          <nz-alert
+            nzType="error"
+            [nzMessage]="profileErrorMessage()!"
+            nzShowIcon
+            class="!mb-4 rounded-md"
+          ></nz-alert>
+        }
 
-          <form [formGroup]="passwordForm" (ngSubmit)="onChangePassword()" class="space-y-4">
+        <form [formGroup]="profileForm" (ngSubmit)="onSaveProfile()" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">New Password</label>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">First Name</label>
               <input
-                type="password"
+                type="text"
                 nz-input
-                formControlName="newPassword"
-                placeholder="Enter at least 6 characters"
-                class="!bg-slate-950 !border-slate-800 !text-slate-100 !rounded-xl text-sm py-2"
+                formControlName="first_name"
+                class="wb-input w-full text-xs"
               />
             </div>
-
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Confirm New Password</label>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Last Name</label>
               <input
-                type="password"
+                type="text"
                 nz-input
-                formControlName="confirmPassword"
-                placeholder="Re-enter new password"
-                class="!bg-slate-950 !border-slate-800 !text-slate-100 !rounded-xl text-sm py-2"
+                formControlName="last_name"
+                class="wb-input w-full text-xs"
               />
-              @if (passwordForm.errors?.['passwordMismatch'] && passwordForm.get('confirmPassword')?.touched) {
-                <div class="text-xs text-rose-400 mt-1">
-                  Passwords do not match.
-                </div>
-              }
             </div>
-
-            <div class="pt-4">
-              <button
-                nz-button
-                nzType="primary"
-                [nzLoading]="passwordLoading()"
-                [disabled]="passwordForm.invalid || passwordLoading()"
-                class="!h-10 !px-6 !rounded-xl !bg-indigo-600 hover:!bg-indigo-500 !border-none !text-white font-medium text-xs shadow-md"
-              >
-                Update Account Password
-              </button>
-            </div>
-          </form>
-        </div>
-      </nz-tab>
-
-      <!-- TAB 3: Personal API Tokens -->
-      <nz-tab nzTitle="Personal API Tokens">
-        <div class="py-4 space-y-4">
-          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-            <div>
-              <h3 class="text-base font-bold text-white">Scoped API Authentication Keys</h3>
-              <p class="text-xs text-slate-400">Tokens are passed as <code>Authorization: Bearer &lt;token&gt;</code> for programmatic REST API calls.</p>
-            </div>
-            <button
-              nz-button
-              nzType="primary"
-              (click)="isCreateTokenModalOpen.set(true)"
-              class="!rounded-xl !bg-indigo-600 hover:!bg-indigo-500 !border-none !text-white text-xs font-medium !h-9 flex items-center gap-1.5"
-            >
-              <span nz-icon nzType="plus"></span>
-              Generate New Token
-            </button>
           </div>
 
-          <!-- Tokens Table -->
-          <nz-table
-            #tokenTable
-            [nzData]="tokens()"
-            [nzLoading]="tokensLoading()"
-            [nzPageSize]="10"
-            class="!bg-transparent"
-          >
-            <thead>
-              <tr class="!bg-slate-950/60 !border-b !border-slate-800">
-                <th class="!bg-transparent !text-slate-400 text-xs font-semibold">Name / Description</th>
-                <th class="!bg-transparent !text-slate-400 text-xs font-semibold">Token String</th>
-                <th class="!bg-transparent !text-slate-400 text-xs font-semibold">Created Date</th>
-                <th class="!bg-transparent !text-slate-400 text-xs font-semibold text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (token of tokenTable.data; track token.id) {
-                <tr class="!border-b !border-slate-800/60 hover:!bg-slate-800/30 transition-colors">
-                  <td class="text-sm font-semibold text-white">
-                    {{ token.name }}
-                  </td>
-                  <td>
-                    <code class="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-xs text-indigo-300 font-mono">
-                      {{ token.token.slice(0, 10) }}••••••••••••••••{{ token.token.slice(-6) }}
-                    </code>
-                  </td>
-                  <td class="text-xs text-slate-400">
-                    {{ token.created_at || 'Recently Created' }}
-                  </td>
-                  <td class="text-right">
-                    <button
-                      nz-button
-                      nzType="text"
-                      nzDanger
-                      nz-popconfirm
-                      nzPopconfirmTitle="Are you sure you want to revoke this API token?"
-                      (nzOnConfirm)="onDeleteToken(token.id)"
-                      class="text-xs hover:!bg-rose-500/10"
-                    >
-                      <span nz-icon nzType="delete"></span>
-                      Revoke
-                    </button>
-                  </td>
-                </tr>
-              }
-              @if (tokens().length === 0 && !tokensLoading()) {
-                <tr>
-                  <td colspan="4" class="text-center py-8 text-xs text-slate-500">
-                    No personal API tokens generated yet. Click "Generate New Token" above to create one.
-                  </td>
-                </tr>
-              }
-            </tbody>
-          </nz-table>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Email Address</label>
+            <input
+              type="email"
+              nz-input
+              formControlName="email"
+              class="wb-input w-full text-xs"
+            />
+            @if (profileForm.get('email')?.touched && profileForm.get('email')?.invalid) {
+              <div class="text-xs text-red-600 mt-1">
+                Please provide a valid email address.
+              </div>
+            }
+          </div>
+
+          <div class="pt-2">
+            <button
+              nz-button
+              class="wb-btn-primary w-full"
+              [nzLoading]="profileLoading()"
+              [disabled]="profileForm.invalid || profileLoading()"
+            >
+              Save Profile Changes
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 2. Change Password Card -->
+      <div class="wb-panel p-6 space-y-4">
+        <div class="pb-3 border-b border-slate-200">
+          <h3 class="text-sm font-bold text-slate-900">Update Account Password</h3>
+          <p class="text-xs text-slate-500">Ensure a strong password with at least 6 characters.</p>
         </div>
-      </nz-tab>
 
-    </nz-tabs>
-  </nz-card>
+        @if (passwordSuccessMessage()) {
+          <nz-alert
+            nzType="success"
+            [nzMessage]="passwordSuccessMessage()!"
+            nzShowIcon
+            class="!mb-4 rounded-md"
+          ></nz-alert>
+        }
+        @if (passwordErrorMessage()) {
+          <nz-alert
+            nzType="error"
+            [nzMessage]="passwordErrorMessage()!"
+            nzShowIcon
+            class="!mb-4 rounded-md"
+          ></nz-alert>
+        }
 
-  <!-- Create Token Modal -->
-  <nz-modal
-    [(nzVisible)]="isCreateTokenModalOpen"
-    nzTitle="Generate Personal API Token"
-    (nzOnCancel)="isCreateTokenModalOpen.set(false)"
-    (nzOnOk)="onCreateToken()"
-    [nzOkLoading]="creatingToken()"
-    [nzOkDisabled]="newTokenName().trim().length === 0"
-  >
-    <ng-container *nzModalContent>
-      <div class="space-y-4 py-2">
-        <p class="text-xs text-slate-400">
-          Give your token a descriptive name (e.g., "DHIS2 Ingestion Service", "CLI Script Access").
+        <form [formGroup]="passwordForm" (ngSubmit)="onChangePassword()" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">New Password</label>
+            <input
+              type="password"
+              nz-input
+              formControlName="newPassword"
+              placeholder="Enter at least 6 characters"
+              class="wb-input w-full text-xs"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Confirm New Password</label>
+            <input
+              type="password"
+              nz-input
+              formControlName="confirmPassword"
+              placeholder="Re-enter new password"
+              class="wb-input w-full text-xs"
+            />
+            @if (passwordForm.errors?.['passwordMismatch'] && passwordForm.get('confirmPassword')?.touched) {
+              <div class="text-xs text-red-600 mt-1">
+                Passwords do not match.
+              </div>
+            }
+          </div>
+
+          <div class="pt-2">
+            <button
+              nz-button
+              class="wb-btn-primary w-full"
+              [nzLoading]="passwordLoading()"
+              [disabled]="passwordForm.invalid || passwordLoading()"
+            >
+              Update Password
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- RIGHT COLUMN: Personal API Bearer Tokens Console (lg:col-span-7)   -->
+    <!-- =================================================================== -->
+    <div class="lg:col-span-7 wb-panel p-6 space-y-5">
+      <div class="pb-3 border-b border-slate-200">
+        <h3 class="text-sm font-bold text-slate-900">Personal API Bearer Tokens Console</h3>
+        <p class="text-xs text-slate-500 mt-0.5">
+          Credentials for <code class="px-1 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">&#64;token_required</code> endpoints. Pass as <code class="px-1 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Authorization: Bearer &lt;token&gt;</code> in REST API requests.
         </p>
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Token Label</label>
+      </div>
+
+      <!-- Token Generation Bar -->
+      <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700">
+          Generate New API Token
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2">
           <input
             type="text"
             nz-input
             [value]="newTokenName()"
             (input)="newTokenName.set($any($event.target).value)"
-            placeholder="e.g. My Analytics Worker"
-            class="!bg-slate-950 !border-slate-800 !text-slate-100 !rounded-xl text-sm py-2"
+            placeholder="e.g. Ingestion Pipeline Worker, CLI Token"
+            class="wb-input flex-1 text-xs"
           />
+          <button
+            nz-button
+            class="wb-btn-primary shrink-0 flex items-center gap-1.5"
+            [nzLoading]="creatingToken()"
+            [disabled]="!newTokenName().trim() || creatingToken()"
+            (click)="onCreateToken()"
+          >
+            <span nz-icon nzType="plus"></span>
+            <span>Generate Token</span>
+          </button>
         </div>
       </div>
-    </ng-container>
-  </nz-modal>
+
+      <!-- Tokens Table -->
+      <div class="overflow-x-auto">
+        <nz-table
+          #tokenTable
+          [nzData]="tokens()"
+          [nzLoading]="tokensLoading()"
+          [nzPageSize]="10"
+          nzSize="small"
+          class="wb-table"
+        >
+          <thead>
+            <tr class="text-xs font-semibold text-slate-700 bg-slate-100">
+              <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Token Name</th>
+              <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Bearer Token</th>
+              <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Created Date</th>
+              <th class="bg-slate-100 text-slate-700 border-b border-slate-200 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="text-xs text-slate-700 divide-y divide-slate-100">
+            @for (token of tokenTable.data; track token.id) {
+              <tr class="hover:bg-slate-50/80 transition-colors">
+                <td class="font-semibold text-xs text-slate-900">
+                  {{ token.name }}
+                </td>
+                <td>
+                  <div class="inline-flex items-center gap-1.5 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                    <code class="text-xs font-mono text-slate-700">
+                      {{ token.token.slice(0, 8) }}••••••••••••{{ token.token.slice(-6) }}
+                    </code>
+                    <button
+                      type="button"
+                      nz-tooltip
+                      nzTooltipTitle="Copy Token String"
+                      class="text-slate-400 hover:text-blue-600 transition-colors cursor-pointer"
+                      (click)="copyToken(token.token)"
+                    >
+                      <span nz-icon nzType="share-alt" class="text-xs"></span>
+                    </button>
+                  </div>
+                </td>
+                <td class="font-mono text-xs text-slate-500 tabular-nums">
+                  {{ token.created_at || 'Recently Created' }}
+                </td>
+                <td class="text-right">
+                  <button
+                    nz-button
+                    nzType="text"
+                    nzDanger
+                    nzSize="small"
+                    nz-popconfirm
+                    nzPopconfirmTitle="Are you sure you want to revoke this API token?"
+                    (nzOnConfirm)="onDeleteToken(token.id)"
+                    class="text-xs text-rose-600 hover:text-rose-700"
+                  >
+                    <span nz-icon nzType="delete"></span>
+                    Revoke
+                  </button>
+                </td>
+              </tr>
+            }
+            @if (tokens().length === 0 && !tokensLoading()) {
+              <tr>
+                <td colspan="4" class="text-center py-10 text-xs text-slate-500">
+                  No personal API bearer tokens generated yet. Use the bar above to create one.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </nz-table>
+      </div>
+    </div>
+  </div>
 </div>

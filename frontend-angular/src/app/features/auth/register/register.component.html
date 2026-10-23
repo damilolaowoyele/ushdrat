@@ -1,7 +1,7 @@
-<div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-8 shadow-2xl backdrop-blur-xl">
+<div class="wb-panel p-8 shadow-sm">
   <div class="mb-6">
-    <h2 class="text-2xl font-bold text-white tracking-tight">Create your account</h2>
-    <p class="text-xs text-slate-400 mt-1">Join the USHDRAT data collaboration network.</p>
+    <h2 class="text-xl font-bold text-slate-900 tracking-tight">Create Institutional Account</h2>
+    <p class="text-xs text-slate-500 mt-1">Join the USHDRAT data intelligence & harmonization network.</p>
   </div>
 
   <!-- Alerts -->
@@ -10,7 +10,7 @@
       nzType="error"
       [nzMessage]="errorMessage()!"
       nzShowIcon
-      class="!mb-6 !rounded-xl !bg-rose-950/40 !border-rose-800/60 !text-rose-200"
+      class="!mb-6 rounded-md"
     ></nz-alert>
   }
 
@@ -19,7 +19,7 @@
       nzType="success"
       [nzMessage]="successMessage()!"
       nzShowIcon
-      class="!mb-6 !rounded-xl !bg-emerald-950/40 !border-emerald-800/60 !text-emerald-200"
+      class="!mb-6 rounded-md"
     ></nz-alert>
   }
 
@@ -27,41 +27,41 @@
     <!-- First & Last Name Grid -->
     <div class="grid grid-cols-2 gap-3">
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1">First name</label>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">First name</label>
         <input
           type="text"
           nz-input
           formControlName="firstName"
           placeholder="First name"
-          class="!bg-slate-950 !border-slate-700/80 !text-slate-100 placeholder:!text-slate-500 !rounded-xl text-sm py-2"
+          class="h-9 rounded-md border border-slate-300 text-xs w-full"
         />
       </div>
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1">Last name</label>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Last name</label>
         <input
           type="text"
           nz-input
           formControlName="lastName"
           placeholder="Last name"
-          class="!bg-slate-950 !border-slate-700/80 !text-slate-100 placeholder:!text-slate-500 !rounded-xl text-sm py-2"
+          class="h-9 rounded-md border border-slate-300 text-xs w-full"
         />
       </div>
     </div>
 
     <!-- Email Field -->
     <div>
-      <label class="block text-xs font-semibold text-slate-300 mb-1">Work email</label>
-      <nz-input-group nzPrefixIcon="mail" class="!rounded-xl !bg-slate-950 !border-slate-700/80 !text-slate-100">
+      <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Work email</label>
+      <nz-input-group nzPrefixIcon="mail" class="h-9 rounded-md border border-slate-300">
         <input
           type="email"
           nz-input
           formControlName="email"
           placeholder="name@organization.org"
-          class="!bg-transparent !text-slate-100 placeholder:!text-slate-500 text-sm py-2"
+          class="text-xs"
         />
       </nz-input-group>
       @if (registerForm.get('email')?.touched && registerForm.get('email')?.invalid) {
-        <div class="text-[11px] text-rose-400 mt-1">
+        <div class="text-xs text-red-600 mt-1">
           Please enter a valid work email address.
         </div>
       }
@@ -69,38 +69,43 @@
 
     <!-- Password Field -->
     <div>
-      <label class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
-      <nz-input-group nzPrefixIcon="lock" class="!rounded-xl !bg-slate-950 !border-slate-700/80 !text-slate-100">
+      <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Password</label>
+      <nz-input-group nzPrefixIcon="lock" class="h-9 rounded-md border border-slate-300">
         <input
           [type]="passwordVisible ? 'text' : 'password'"
           nz-input
           formControlName="password"
           placeholder="Minimum 6 characters"
-          class="!bg-transparent !text-slate-100 placeholder:!text-slate-500 text-sm py-2"
+          class="text-xs"
         />
         <span
           nz-icon
           [nzType]="passwordVisible ? 'eye-invisible' : 'eye'"
           (click)="passwordVisible = !passwordVisible"
-          class="cursor-pointer text-slate-400 hover:text-slate-200"
+          class="cursor-pointer text-slate-400 hover:text-slate-600"
         ></span>
       </nz-input-group>
+      @if (registerForm.get('password')?.touched && registerForm.get('password')?.invalid) {
+        <div class="text-xs text-red-600 mt-1">
+          Password must be at least 6 characters.
+        </div>
+      }
     </div>
 
     <!-- Confirm Password Field -->
     <div>
-      <label class="block text-xs font-semibold text-slate-300 mb-1">Confirm password</label>
-      <nz-input-group nzPrefixIcon="lock" class="!rounded-xl !bg-slate-950 !border-slate-700/80 !text-slate-100">
+      <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Confirm password</label>
+      <nz-input-group nzPrefixIcon="lock" class="h-9 rounded-md border border-slate-300">
         <input
           type="password"
           nz-input
           formControlName="confirmPassword"
           placeholder="Repeat password"
-          class="!bg-transparent !text-slate-100 placeholder:!text-slate-500 text-sm py-2"
+          class="text-xs"
         />
       </nz-input-group>
       @if (registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched) {
-        <div class="text-[11px] text-rose-400 mt-1">
+        <div class="text-xs text-red-600 mt-1">
           Passwords do not match.
         </div>
       }
@@ -112,15 +117,15 @@
       nzType="primary"
       [nzLoading]="loading()"
       [disabled]="registerForm.invalid || loading()"
-      class="!w-full !h-11 !rounded-xl !bg-indigo-600 hover:!bg-indigo-500 !border-none !text-white font-semibold text-sm shadow-lg shadow-indigo-600/30 transition-all !mt-4"
+      class="w-full h-10 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md shadow-sm transition-colors !mt-4"
     >
-      Create Enterprise Account
+      Create Institutional Account
     </button>
   </form>
 
-  <div class="mt-6 pt-5 border-t border-slate-800 text-center text-xs text-slate-400">
+  <div class="mt-6 pt-5 border-t border-slate-200 text-center text-xs text-slate-500">
     Already registered?
-    <a routerLink="/auth/login" class="text-indigo-400 hover:text-indigo-300 font-semibold ml-1 transition-colors">
+    <a routerLink="/auth/login" class="text-blue-600 hover:text-blue-700 font-medium ml-1 transition-colors">
       Sign in
     </a>
   </div>

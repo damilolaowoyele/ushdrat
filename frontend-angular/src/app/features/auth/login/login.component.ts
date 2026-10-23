@@ -55,7 +55,14 @@ export class LoginComponent implements OnInit {
     this.loading.set(true);
     this.errorMessage.set(null);
 
-    this.authService.login(this.loginForm.value).subscribe({
+    const val = this.loginForm.value;
+    const payload = {
+      email: val.email,
+      password: val.password,
+      username: val.email,
+    };
+
+    this.authService.login(payload).subscribe({
       next: () => {
         this.loading.set(false);
         this.router.navigateByUrl(this.returnUrl);
