@@ -1,20 +1,21 @@
 <div class="space-y-6">
-  <!-- Top Bar -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+  <!-- Top Bar & Telemetry -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
     <div>
-      <h1 class="text-2xl font-bold text-white tracking-tight">Health Indicators & Formulas</h1>
-      <p class="text-xs text-slate-400 mt-1">
-        Define standardized health indicators with arithmetic expression DAGs, weighting factors, and DHIS2 data elements.
+      <div class="flex items-center gap-2.5">
+        <h1 class="text-xl font-bold text-slate-900 tracking-tight">Health Indicator Formula Builder</h1>
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-mono font-medium bg-slate-100 text-slate-700 border border-slate-200">
+          <span class="tabular-nums font-semibold">{{ indicators().length }}</span>&nbsp;indicators
+        </span>
+      </div>
+      <p class="text-xs text-slate-500 mt-1">
+        Define standardized health rates and ratios with arithmetic expression DAGs, weighting factors, and DHIS2 data elements.
       </p>
     </div>
-    <div class="flex items-center gap-3">
-      <nz-tag class="!bg-indigo-950/60 !border-indigo-800/60 !text-indigo-300 text-xs py-1 px-3 rounded-lg">
-        /api/v1/indicators
-      </nz-tag>
+    <div class="flex items-center gap-2.5">
       <button
         nz-button
-        nzType="primary"
-        class="!bg-indigo-600 hover:!bg-indigo-500 !border-none !rounded-xl !text-white flex items-center gap-2"
+        class="wb-btn-primary flex items-center gap-1.5"
         (click)="openCreateModal()"
       >
         <span nz-icon nzType="plus"></span>
@@ -23,314 +24,488 @@
     </div>
   </div>
 
-  <!-- Main Indicators Table -->
-  @if (loading()) {
-    <div class="py-24 text-center">
-      <nz-spin nzSimple [nzSize]="'large'"></nz-spin>
-      <p class="text-xs text-slate-400 mt-3">Loading health indicators...</p>
-    </div>
-  } @else if (indicators().length === 0) {
-    <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl p-12 text-center">
-      <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl mx-auto mb-3">
-        <span nz-icon nzType="line-chart"></span>
-      </div>
-      <h3 class="text-base font-bold text-white">No Indicators Defined</h3>
-      <p class="text-xs text-slate-400 max-w-md mx-auto mt-1 mb-5">
-        Create formula indicators linking raw data elements (e.g. Immunization, ANC Visits) into actionable health rates.
-      </p>
-      <button
-        nz-button
-        nzType="primary"
-        class="!bg-indigo-600 hover:!bg-indigo-500 !border-none !rounded-xl !text-white"
-        (click)="openCreateModal()"
-      >
-        Build First Indicator
-      </button>
-    </nz-card>
-  } @else {
-    <nz-card class="!bg-slate-900/90 !border-slate-800/80 !rounded-2xl shadow-xl overflow-hidden p-0">
-      <nz-table
-        #indicatorTable
-        [nzData]="indicators()"
-        [nzPageSize]="10"
-        nzSize="middle"
-        class="custom-dark-table"
-      >
-        <thead>
-          <tr>
-            <th class="!bg-slate-950 !text-slate-300 !border-slate-800">Indicator Name</th>
-            <th class="!bg-slate-950 !text-slate-300 !border-slate-800">Code</th>
-            <th class="!bg-slate-950 !text-slate-300 !border-slate-800">Formula Expression</th>
-            <th class="!bg-slate-950 !text-slate-300 !border-slate-800">Factor</th>
-            <th class="!bg-slate-950 !text-slate-300 !border-slate-800">Status</th>
-            <th class="!bg-slate-950 !text-slate-300 !border-slate-800 text-right">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (ind of indicatorTable.data; track ind.id) {
-            <tr class="hover:!bg-slate-800/50 transition-colors">
-              <td class="!border-slate-800">
-                <div class="font-semibold text-white text-sm">{{ ind.name }}</div>
-                @if (ind.description) {
-                  <div class="text-[11px] text-slate-400 truncate max-w-xs">{{ ind.description }}</div>
-                }
-              </td>
-              <td class="!border-slate-800 font-mono text-xs text-slate-300">
-                {{ ind.code || '-' }}
-              </td>
-              <td class="!border-slate-800">
-                <div class="font-mono text-[11px] text-indigo-300 bg-slate-950/70 px-2 py-1 rounded border border-slate-800 max-w-md truncate" [title]="getFormulaDisplay(ind)">
-                  {{ getFormulaDisplay(ind) }}
-                </div>
-              </td>
-              <td class="!border-slate-800 font-mono text-xs text-slate-300">
-                {{ ind.factor ?? 100 }}
-              </td>
-              <td class="!border-slate-800">
-                <nz-tag [class]="ind.status === 'Inactive' ? '!bg-rose-950/60 !border-rose-800/60 !text-rose-300' : '!bg-emerald-950/60 !border-emerald-800/60 !text-emerald-300' + ' text-xs rounded-md'">
-                  {{ ind.status || 'Active' }}
-                </nz-tag>
-              </td>
-              <td class="!border-slate-800 text-right space-x-2">
-                <button
-                  nz-button
-                  nzType="text"
-                  nzSize="small"
-                  class="!text-indigo-400 hover:!text-indigo-300"
-                  (click)="openEditModal(ind)"
-                >
-                  <span nz-icon nzType="edit"></span>
-                </button>
-                <button
-                  nz-button
-                  nzType="text"
-                  nzSize="small"
-                  nzDanger
-                  class="!text-rose-400 hover:!text-rose-300"
-                  nz-popconfirm
-                  nzPopconfirmTitle="Are you sure you want to delete this indicator?"
-                  nzOkText="Delete"
-                  nzCancelText="Cancel"
-                  (nzOnConfirm)="deleteIndicator(ind.id)"
-                >
-                  <span nz-icon nzType="delete"></span>
-                </button>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </nz-table>
-    </nz-card>
-  }
-</div>
-
-<!-- ======================================================================= -->
-<!-- INDICATOR FORMULA BUILDER MODAL                                         -->
-<!-- ======================================================================= -->
-<nz-modal
-  [nzVisible]="modalVisible()"
-  [nzTitle]="editingIndicatorId() ? 'Edit Health Indicator Formula' : 'Build Health Indicator Formula'"
-  [nzOkLoading]="saving()"
-  nzWidth="780px"
-  (nzOnCancel)="closeModal()"
-  (nzOnOk)="saveIndicator()"
->
-  <ng-container *nzModalContent>
-    <div class="space-y-5 max-h-[75vh] overflow-y-auto pr-1">
-      <!-- General Metadata -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <!-- Master-Detail Workbench Layout -->
+  <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+    <!-- ===================================================================== -->
+    <!-- LEFT / TOP COMPOSER PANE (xl:col-span-7 wb-panel p-6 space-y-6)       -->
+    <!-- ===================================================================== -->
+    <div class="xl:col-span-7 wb-panel p-6 space-y-6">
+      <!-- Composer Header -->
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">
-            Indicator Name <span class="text-rose-400">*</span>
-          </label>
-          <input
-            nz-input
-            [formControl]="nameControl"
-            placeholder="e.g. Pentavalent 3 Vaccination Coverage"
-            class="!bg-slate-950 !border-slate-800 !text-slate-100 !rounded-xl"
-          />
+          <h2 class="text-sm font-bold text-slate-900">
+            {{ editingIndicatorId() ? 'Edit Health Indicator #' + editingIndicatorId() : 'Create Health Indicator' }}
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Configure indicator metadata, target weighting factor, and expression formula.
+          </p>
         </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">
-            Short Code
-          </label>
-          <input
-            nz-input
-            [formControl]="codeControl"
-            placeholder="e.g. IND_PENTA_3"
-            class="!bg-slate-950 !border-slate-800 !text-slate-100 !rounded-xl font-mono"
-          />
-        </div>
+        @if (editingIndicatorId()) {
+          <button
+            nz-button
+            nzSize="small"
+            class="wb-btn-secondary text-xs"
+            (click)="openCreateModal()"
+          >
+            Cancel / New
+          </button>
+        }
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="sm:col-span-2">
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">
-            Description
-          </label>
-          <input
-            nz-input
-            [formControl]="descriptionControl"
-            placeholder="Operational definition and national reporting standard..."
-            class="!bg-slate-950 !border-slate-800 !text-slate-100 !rounded-xl"
-          />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">
-            Factor Multiplier
-          </label>
-          <nz-input-number
-            [formControl]="factorControl"
-            [nzMin]="1"
-            [nzStep]="10"
-            class="w-full !bg-slate-950 !border-slate-800 !text-slate-100 !rounded-xl"
-          ></nz-input-number>
-        </div>
-      </div>
-
-      <!-- Live Formula Preview Banner -->
-      <div class="p-3.5 rounded-xl bg-slate-950 border border-indigo-500/30">
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400">
-            Formula Definition Preview
-          </span>
-          <nz-tag class="!bg-indigo-950/80 !border-indigo-800 !text-indigo-300 text-[10px] rounded">
-            Factor: {{ factorControl.value || 100 }}
-          </nz-tag>
-        </div>
-        <div class="font-mono text-xs text-white bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 break-words">
-          {{ formulaPreview() }}
-        </div>
-      </div>
-
-      <!-- Expression Builder Section -->
-      <div class="border border-slate-800 rounded-xl p-4 bg-slate-900/60 space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-slate-200">Expression Block Builder</span>
-          <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
-            <button
-              type="button"
-              class="px-3 py-1 rounded-lg text-xs font-medium transition-all"
-              [class]="activeTarget() === 'numerator' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'"
-              (click)="activeTarget.set('numerator')"
-            >
-              Numerator Expression ({{ numeratorBlocks().length }})
-            </button>
-            <button
-              type="button"
-              class="px-3 py-1 rounded-lg text-xs font-medium transition-all"
-              [class]="activeTarget() === 'denominator' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'"
-              (click)="activeTarget.set('denominator')"
-            >
-              Denominator Expression ({{ denominatorBlocks().length }})
-            </button>
+      <!-- General Metadata Form -->
+      <div class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+              Indicator Name <span class="text-rose-600">*</span>
+            </label>
+            <input
+              nz-input
+              [formControl]="nameControl"
+              placeholder="e.g. Pentavalent 3 Vaccination Coverage"
+              class="wb-input w-full"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+              Short Code
+            </label>
+            <input
+              nz-input
+              [formControl]="codeControl"
+              placeholder="e.g. IND_PENTA_3"
+              class="wb-input w-full font-mono text-xs"
+            />
           </div>
         </div>
 
-        <!-- Token Palette -->
-        <div class="space-y-3 p-3 bg-slate-950 rounded-xl border border-slate-800">
-          <!-- Data Element Picker -->
-          <div class="flex flex-col sm:flex-row gap-2">
-            <nz-select
-              [formControl]="selectedDataElementId"
-              nzPlaceHolder="Pick a Data Element to append..."
-              nzShowSearch
-              class="flex-1"
-            >
-              @for (elem of dataElements(); track elem.id) {
-                <nz-option [nzValue]="elem.id" [nzLabel]="elem.name"></nz-option>
-              }
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+              Operational Description
+            </label>
+            <input
+              nz-input
+              [formControl]="descriptionControl"
+              placeholder="National standard operational definition and reporting instructions..."
+              class="wb-input w-full"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+              Status
+            </label>
+            <nz-select [formControl]="statusControl" class="w-full">
+              <nz-option nzValue="Active" nzLabel="Active"></nz-option>
+              <nz-option nzValue="Inactive" nzLabel="Inactive"></nz-option>
             </nz-select>
-            <button
-              nz-button
-              class="!bg-indigo-950/70 hover:!bg-indigo-900/70 !border-indigo-800/70 !text-indigo-200 !rounded-xl"
-              (click)="addDataElementToken()"
-            >
-              + Add Element
-            </button>
-          </div>
-
-          <!-- Operators & Numbers -->
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
-            <div class="flex items-center gap-1.5">
-              <span class="text-[11px] text-slate-400 mr-1">Operators:</span>
-              @for (op of operators; track op) {
-                <button
-                  type="button"
-                  class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs font-bold transition-colors"
-                  (click)="addOperatorToken(op)"
-                >
-                  {{ op }}
-                </button>
-              }
-            </div>
-
-            <div class="flex items-center gap-1.5">
-              <input
-                nz-input
-                [formControl]="customNumberValue"
-                type="number"
-                placeholder="Const"
-                class="!w-20 !h-7 !bg-slate-900 !border-slate-800 !text-slate-200 !text-xs !rounded-lg text-center"
-              />
-              <button
-                nz-button
-                nzSize="small"
-                class="!bg-slate-800 hover:!bg-slate-700 !border-slate-700 !text-slate-300 !rounded-lg !text-xs"
-                (click)="addNumberToken()"
-              >
-                + Const
-              </button>
-            </div>
           </div>
         </div>
 
-        <!-- Active Target Blocks Container -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-semibold text-slate-300">
-              Active: <span class="text-indigo-400 capitalize">{{ activeTarget() }}</span> Tokens
+        <!-- Factor Multiplier Selector -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-semibold text-slate-700">
+              Factor Multiplier (Weighting)
+            </label>
+            <span class="text-xs font-mono text-slate-500">
+              Current: <strong class="text-slate-800">×{{ factorControl.value || 100 }}</strong>
             </span>
-            <button
-              type="button"
-              class="text-[11px] text-rose-400 hover:text-rose-300 transition-colors"
-              (click)="clearBlocks(activeTarget())"
-            >
-              Clear {{ activeTarget() }}
-            </button>
           </div>
-
-          <div class="min-h-[52px] p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap gap-1.5 items-center">
-            @if (activeTarget() === 'numerator') {
-              @if (numeratorBlocks().length === 0) {
-                <span class="text-xs text-slate-500 italic">No tokens in numerator. Click elements/operators above to build.</span>
-              }
-              @for (block of numeratorBlocks(); track $index) {
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono"
-                  [class]="block.type === 'element' ? 'bg-indigo-950/80 text-indigo-300 border border-indigo-800/80' : 'bg-slate-800 text-slate-200 border border-slate-700'">
-                  <span>{{ block.label }}</span>
-                  <button type="button" class="text-slate-400 hover:text-rose-400 text-xs font-bold" (click)="removeBlock('numerator', $index)">
-                    &times;
-                  </button>
-                </span>
-              }
-            } @else {
-              @if (denominatorBlocks().length === 0) {
-                <span class="text-xs text-slate-500 italic">No tokens in denominator (optional for simple counts/factors).</span>
-              }
-              @for (block of denominatorBlocks(); track $index) {
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono"
-                  [class]="block.type === 'element' ? 'bg-indigo-950/80 text-indigo-300 border border-indigo-800/80' : 'bg-slate-800 text-slate-200 border border-slate-700'">
-                  <span>{{ block.label }}</span>
-                  <button type="button" class="text-slate-400 hover:text-rose-400 text-xs font-bold" (click)="removeBlock('denominator', $index)">
-                    &times;
-                  </button>
-                </span>
-              }
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            @for (opt of factorOptions; track opt.value) {
+              <button
+                type="button"
+                class="h-[36px] px-3 text-xs rounded-md border transition-all text-center flex items-center justify-center cursor-pointer"
+                [class]="factorControl.value === opt.value
+                  ? 'bg-blue-50 border-blue-600 text-blue-700 font-semibold ring-1 ring-blue-500 shadow-sm'
+                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'"
+                (click)="factorControl.setValue(opt.value)"
+              >
+                {{ opt.label }}
+              </button>
             }
           </div>
         </div>
       </div>
+
+      <!-- Live Mathematical Fraction Preview Banner -->
+      <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-lg space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+            Live Mathematical Formula Preview
+          </span>
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-slate-200/80 text-slate-700">
+            Factor: ×{{ factorControl.value || 100 }}
+          </span>
+        </div>
+        <div class="font-mono text-xs text-slate-800 bg-white p-3 rounded-md border border-slate-200 break-words leading-relaxed">
+          @if (numeratorBlocks().length === 0 && denominatorBlocks().length === 0) {
+            <span class="text-slate-400 italic">
+              ( Numerator Expression ) ÷ ( Denominator Expression ) × {{ factorControl.value || 100 }}
+            </span>
+          } @else {
+            <span class="font-bold text-slate-700">(</span>
+            <span class="text-blue-700 font-semibold">{{ renderBlocksString(numeratorBlocks()) || '0' }}</span>
+            <span class="font-bold text-slate-700">)</span>
+            <span class="font-bold text-amber-600 px-1.5">÷</span>
+            <span class="font-bold text-slate-700">(</span>
+            <span class="text-blue-700 font-semibold">{{ renderBlocksString(denominatorBlocks()) || '1' }}</span>
+            <span class="font-bold text-slate-700">)</span>
+            <span class="font-bold text-slate-700 px-1.5">×</span>
+            <span class="text-emerald-700 font-bold">{{ factorControl.value || 100 }}</span>
+          }
+        </div>
+      </div>
+
+      <!-- Numerator & Denominator Expression Builders -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-bold uppercase tracking-wider text-slate-700">
+            Formula Expression Builders
+          </label>
+          <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs">
+            <button
+              type="button"
+              class="px-3 py-1 rounded-md font-medium transition-all cursor-pointer"
+              [class]="activeTarget() === 'numerator' ? 'bg-white text-blue-700 font-semibold shadow-sm' : 'text-slate-600 hover:text-slate-900'"
+              (click)="activeTarget.set('numerator')"
+            >
+              Editing Numerator ({{ numeratorBlocks().length }})
+            </button>
+            <button
+              type="button"
+              class="px-3 py-1 rounded-md font-medium transition-all cursor-pointer"
+              [class]="activeTarget() === 'denominator' ? 'bg-white text-blue-700 font-semibold shadow-sm' : 'text-slate-600 hover:text-slate-900'"
+              (click)="activeTarget.set('denominator')"
+            >
+              Editing Denominator ({{ denominatorBlocks().length }})
+            </button>
+          </div>
+        </div>
+
+        <!-- Numerator Box -->
+        <div
+          class="bg-slate-50 border rounded-lg p-4 space-y-3 cursor-pointer transition-all"
+          [class]="activeTarget() === 'numerator' ? 'border-blue-500 ring-2 ring-blue-500 bg-blue-50/20' : 'border-slate-200 hover:border-slate-300'"
+          (click)="activeTarget.set('numerator')"
+        >
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-800">Numerator Expression</span>
+              @if (activeTarget() === 'numerator') {
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-100 text-blue-700">
+                  Editing Active
+                </span>
+              } @else {
+                <span class="text-[11px] text-slate-400">Click to activate as target</span>
+              }
+            </div>
+            @if (numeratorBlocks().length > 0) {
+              <button
+                type="button"
+                class="text-xs text-rose-600 hover:text-rose-700 font-medium cursor-pointer"
+                (click)="clearBlocks('numerator'); $event.stopPropagation()"
+              >
+                Clear Numerator
+              </button>
+            }
+          </div>
+
+          <!-- Numerator Canvas -->
+          <div class="min-h-[52px] p-2.5 rounded-md bg-white border border-slate-200 flex flex-wrap gap-1.5 items-center">
+            @if (numeratorBlocks().length === 0) {
+              <span class="text-xs text-slate-400 italic">
+                No tokens in numerator. Pick elements and operators below to build.
+              </span>
+            }
+            @for (block of numeratorBlocks(); track $index) {
+              <span
+                class="inline-flex items-center gap-1.5 transition-all"
+                [class]="block.type === 'element' ? 'bg-blue-50 text-blue-800 border border-blue-200 font-medium px-2.5 py-1 rounded-md text-xs' :
+                         block.type === 'operator' ? 'bg-amber-50 text-amber-800 border border-amber-200 font-mono font-bold px-2 py-1 rounded-md text-xs' :
+                         'bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono px-2.5 py-1 rounded-md text-xs'"
+              >
+                <span>{{ block.label }}</span>
+                <button
+                  type="button"
+                  class="text-slate-400 hover:text-rose-600 text-xs font-bold ml-0.5 cursor-pointer"
+                  (click)="removeBlock('numerator', $index); $event.stopPropagation()"
+                >
+                  &times;
+                </button>
+              </span>
+            }
+          </div>
+        </div>
+
+        <!-- Denominator Box -->
+        <div
+          class="bg-slate-50 border rounded-lg p-4 space-y-3 cursor-pointer transition-all"
+          [class]="activeTarget() === 'denominator' ? 'border-blue-500 ring-2 ring-blue-500 bg-blue-50/20' : 'border-slate-200 hover:border-slate-300'"
+          (click)="activeTarget.set('denominator')"
+        >
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-800">Denominator Expression</span>
+              @if (activeTarget() === 'denominator') {
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-100 text-blue-700">
+                  Editing Active
+                </span>
+              } @else {
+                <span class="text-[11px] text-slate-400">Click to activate as target</span>
+              }
+            </div>
+            @if (denominatorBlocks().length > 0) {
+              <button
+                type="button"
+                class="text-xs text-rose-600 hover:text-rose-700 font-medium cursor-pointer"
+                (click)="clearBlocks('denominator'); $event.stopPropagation()"
+              >
+                Clear Denominator
+              </button>
+            }
+          </div>
+
+          <!-- Denominator Canvas -->
+          <div class="min-h-[52px] p-2.5 rounded-md bg-white border border-slate-200 flex flex-wrap gap-1.5 items-center">
+            @if (denominatorBlocks().length === 0) {
+              <span class="text-xs text-slate-400 italic">
+                No tokens in denominator (optional for simple counts or unit rates).
+              </span>
+            }
+            @for (block of denominatorBlocks(); track $index) {
+              <span
+                class="inline-flex items-center gap-1.5 transition-all"
+                [class]="block.type === 'element' ? 'bg-blue-50 text-blue-800 border border-blue-200 font-medium px-2.5 py-1 rounded-md text-xs' :
+                         block.type === 'operator' ? 'bg-amber-50 text-amber-800 border border-amber-200 font-mono font-bold px-2 py-1 rounded-md text-xs' :
+                         'bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono px-2.5 py-1 rounded-md text-xs'"
+              >
+                <span>{{ block.label }}</span>
+                <button
+                  type="button"
+                  class="text-slate-400 hover:text-rose-600 text-xs font-bold ml-0.5 cursor-pointer"
+                  (click)="removeBlock('denominator', $index); $event.stopPropagation()"
+                >
+                  &times;
+                </button>
+              </span>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Token Palette Component -->
+      <div class="space-y-3 p-4 bg-slate-50 border border-slate-200 rounded-lg">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-800">Token Palette</span>
+          <span class="text-xs text-slate-500">
+            Appending tokens into: <strong class="text-blue-600 capitalize">{{ activeTarget() }}</strong>
+          </span>
+        </div>
+
+        <!-- Data Element Picker -->
+        <div class="flex flex-col sm:flex-row gap-2">
+          <nz-select
+            [formControl]="selectedDataElementId"
+            nzPlaceHolder="Pick a DHIS2 Data Element to append..."
+            nzShowSearch
+            class="flex-1"
+          >
+            @for (elem of dataElements(); track elem.id) {
+              <nz-option [nzValue]="elem.id" [nzLabel]="elem.name"></nz-option>
+            }
+          </nz-select>
+          <button
+            nz-button
+            class="wb-btn-secondary"
+            (click)="addDataElementToken()"
+          >
+            <span nz-icon nzType="plus"></span>
+            <span>Add Element</span>
+          </button>
+        </div>
+
+        <!-- Arithmetic Operators & Numeric Constant -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-medium text-slate-500 mr-1">Operators:</span>
+            @for (op of operators; track op) {
+              <button
+                type="button"
+                class="w-8 h-8 rounded bg-white hover:bg-slate-100 text-slate-800 font-mono text-xs font-bold border border-slate-200 transition-colors shadow-sm cursor-pointer"
+                (click)="addOperatorToken(op)"
+              >
+                {{ op }}
+              </button>
+            }
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <input
+              nz-input
+              [formControl]="customNumberValue"
+              type="number"
+              placeholder="Const"
+              class="wb-input !w-20 !h-8 text-center font-mono text-xs"
+            />
+            <button
+              nz-button
+              nzSize="small"
+              class="wb-btn-secondary !h-8"
+              (click)="addNumberToken()"
+            >
+              + Const
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Footer -->
+      <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
+        <button
+          nz-button
+          class="wb-btn-secondary"
+          (click)="openCreateModal()"
+        >
+          Reset Form
+        </button>
+        <button
+          nz-button
+          class="wb-btn-primary"
+          [nzLoading]="saving()"
+          (click)="saveIndicator()"
+        >
+          <span nz-icon nzType="check"></span>
+          <span>{{ editingIndicatorId() ? 'Update Indicator' : 'Save Indicator' }}</span>
+        </button>
+      </div>
     </div>
-  </ng-container>
-</nz-modal>
+
+    <!-- ===================================================================== -->
+    <!-- RIGHT / BOTTOM SAVED INDICATORS REGISTRY (xl:col-span-5 wb-panel)    -->
+    <!-- ===================================================================== -->
+    <div class="xl:col-span-5 wb-panel overflow-hidden">
+      <!-- Registry Header & Search -->
+      <div class="p-4 border-b border-slate-200 bg-slate-50/70 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Saved Indicators Registry</h3>
+            <p class="text-xs text-slate-500">
+              <span class="tabular-nums font-semibold">{{ indicators().length }}</span> active formula definitions
+            </p>
+          </div>
+          <button
+            nz-button
+            nzSize="small"
+            class="wb-btn-secondary flex items-center gap-1"
+            (click)="loadIndicators()"
+          >
+            <span nz-icon nzType="reload"></span>
+            <span>Refresh</span>
+          </button>
+        </div>
+
+        <div>
+          <input
+            nz-input
+            [formControl]="searchRegistry"
+            placeholder="Search indicators by name or code..."
+            class="wb-input w-full text-xs"
+          />
+        </div>
+      </div>
+
+      <!-- Registry Body -->
+      @if (loading()) {
+        <div class="py-20 text-center">
+          <nz-spin nzSimple></nz-spin>
+          <p class="text-xs text-slate-500 mt-2">Loading health indicators...</p>
+        </div>
+      } @else if (filteredIndicators().length === 0) {
+        <div class="p-12 text-center">
+          <nz-empty
+            nzNotFoundImage="simple"
+            [nzNotFoundContent]="indicators().length === 0 ? 'No indicators defined yet. Use the composer on the left to create one.' : 'No indicators match your search query.'"
+          ></nz-empty>
+        </div>
+      } @else {
+        <div class="divide-y divide-slate-100 max-h-[820px] overflow-y-auto">
+          @for (ind of filteredIndicators(); track ind.id) {
+            <div
+              class="p-4 transition-colors hover:bg-slate-50/80 flex flex-col gap-2.5"
+              [class.bg-blue-50/30]="editingIndicatorId() === ind.id"
+              [class.border-l-4]="editingIndicatorId() === ind.id"
+              [class.border-l-blue-600]="editingIndicatorId() === ind.id"
+            >
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-bold text-slate-900 flex items-center gap-1.5 flex-wrap">
+                    <span class="truncate">{{ ind.name }}</span>
+                    @if (ind.code) {
+                      <span class="font-mono text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.2 rounded border border-slate-200">
+                        {{ ind.code }}
+                      </span>
+                    }
+                  </div>
+                  @if (ind.description) {
+                    <div class="text-[11px] text-slate-500 mt-0.5 line-clamp-2">
+                      {{ ind.description }}
+                    </div>
+                  }
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button
+                    nz-button
+                    nzType="text"
+                    nzSize="small"
+                    class="text-blue-600 hover:text-blue-800"
+                    title="Edit indicator formula"
+                    (click)="openEditModal(ind)"
+                  >
+                    <span nz-icon nzType="edit"></span>
+                  </button>
+                  <button
+                    nz-button
+                    nzType="text"
+                    nzSize="small"
+                    nzDanger
+                    class="text-rose-600 hover:text-rose-800"
+                    nz-popconfirm
+                    nzPopconfirmTitle="Are you sure you want to delete this indicator?"
+                    nzOkText="Delete"
+                    nzCancelText="Cancel"
+                    (nzOnConfirm)="deleteIndicator(ind.id)"
+                  >
+                    <span nz-icon nzType="delete"></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Formula Summary Pill -->
+              <div
+                class="font-mono text-[11px] text-slate-700 bg-slate-100/90 px-2.5 py-1 rounded border border-slate-200 truncate"
+                [title]="getFormulaDisplay(ind)"
+              >
+                {{ getFormulaDisplay(ind) }}
+              </div>
+
+              <!-- Metadata Badges -->
+              <div class="flex items-center justify-between text-[11px] text-slate-500 pt-0.5">
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-amber-50 text-amber-800 border border-amber-200">
+                  Factor: {{ ind.factor ?? 100 }}
+                </span>
+                <span
+                  class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium"
+                  [class]="ind.status === 'Inactive' ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'"
+                >
+                  {{ ind.status || 'Active' }}
+                </span>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,9 +1,12 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { NzBadgeModule } from 'ng-zorro-antd/badge';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzDrawerModule } from 'ng-zorro-antd/drawer';
 import { NzEmptyModule } from 'ng-zorro-antd/empty';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
 import { NzSpinModule } from 'ng-zorro-antd/spin';
@@ -17,8 +20,11 @@ import { DhisApiService } from '../../../core/services/dhis-api-service/dhis-api
 @Component({
   selector: 'app-facility-mart',
   imports: [
+    FormsModule,
+    NzBadgeModule,
     NzCardModule,
     NzIconModule,
+    NzInputModule,
     NzTagModule,
     NzButtonModule,
     NzTableModule,
@@ -43,10 +49,14 @@ export class FacilityMartComponent implements OnInit {
   readonly pageIndex = signal<number>(1);
   readonly pageSize = signal<number>(20);
 
+  // Search & Filtering
+  readonly searchQuery = signal<string>('');
+
   // Org Unit Drawer
   readonly drawerVisible = signal<boolean>(false);
   readonly loadingOrgUnits = signal<boolean>(false);
   readonly orgUnitNodes = signal<NzTreeNodeOptions[]>([]);
+  readonly orgUnitSearch = signal<string>('');
 
   readonly standardColumns = [
     'facility_id',
@@ -63,6 +73,17 @@ export class FacilityMartComponent implements OnInit {
     const firstRow = data[0];
     const stdSet = new Set(this.standardColumns);
     return Object.keys(firstRow).filter((k) => !stdSet.has(k));
+  });
+
+  readonly filteredTableData = computed(() => {
+    const query = this.searchQuery().trim().toLowerCase();
+    const data = this.tableData();
+    if (!query) return data;
+    return data.filter((row) =>
+      Object.values(row).some(
+        (val) => val !== null && val !== undefined && String(val).toLowerCase().includes(query)
+      )
+    );
   });
 
   ngOnInit(): void {

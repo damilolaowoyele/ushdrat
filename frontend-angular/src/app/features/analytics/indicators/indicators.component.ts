@@ -83,6 +83,27 @@ export class IndicatorsComponent implements OnInit {
 
   readonly operators = ['+', '-', '*', '/', '(', ')'] as const;
 
+  readonly factorOptions = [
+    { value: 100, label: '% Per 100' },
+    { value: 1000, label: 'Per 1,000' },
+    { value: 10000, label: 'Per 10,000' },
+    { value: 1, label: 'Unit Ratio 1' },
+  ] as const;
+
+  readonly searchRegistry = new FormControl<string>('', { nonNullable: true });
+
+  readonly filteredIndicators = computed(() => {
+    const query = this.searchRegistry.value.trim().toLowerCase();
+    const list = this.indicators();
+    if (!query) return list;
+    return list.filter(
+      (ind) =>
+        ind.name.toLowerCase().includes(query) ||
+        (ind.code && ind.code.toLowerCase().includes(query)) ||
+        (ind.description && ind.description.toLowerCase().includes(query))
+    );
+  });
+
   readonly formulaPreview = computed(() => {
     const numStr = this.renderBlocksString(this.numeratorBlocks());
     const denStr = this.renderBlocksString(this.denominatorBlocks());

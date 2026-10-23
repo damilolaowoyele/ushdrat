@@ -1,22 +1,3 @@
 :host {
   display: block;
 }
-
-:host ::ng-deep .custom-dark-table .ant-table {
-  background: transparent !important;
-  color: #e2e8f0;
-}
-
-:host ::ng-deep .custom-dark-table .ant-table-thead > tr > th {
-  background-color: #020617 !important;
-  border-bottom-color: #1e293b !important;
-}
-
-:host ::ng-deep .custom-dark-table .ant-table-tbody > tr > td {
-  border-bottom-color: #1e293b !important;
-}
-
-:host ::ng-deep .custom-dark-table .ant-pagination-item a,
-:host ::ng-deep .custom-dark-table .ant-pagination-item-link {
-  color: #94a3b8 !important;
-}
