@@ -81,7 +81,8 @@
           </div>
         </div>
       } @else {
-        <nz-table
+        <div class="overflow-x-auto">
+          <nz-table
           #jobTable
           [nzData]="jobs()"
           [nzPageSize]="10"
@@ -158,6 +159,7 @@
                     class="wb-btn-secondary !text-xs !h-7"
                     nz-tooltip
                     nzTooltipTitle="View Execution History"
+                    aria-label="View Execution History"
                     (click)="openExecutions(job)"
                   >
                     <span nz-icon nzType="history"></span>
@@ -173,6 +175,7 @@
                     nzPopconfirmTitle="Permanently delete this scheduled job?"
                     nzOkText="Delete"
                     nzCancelText="Cancel"
+                    aria-label="Delete scheduled job"
                     (nzOnConfirm)="deleteJob(job.id)"
                   >
                     <span nz-icon nzType="delete"></span>
@@ -182,6 +185,7 @@
             }
           </tbody>
         </nz-table>
+        </div>
       }
     </div>
 

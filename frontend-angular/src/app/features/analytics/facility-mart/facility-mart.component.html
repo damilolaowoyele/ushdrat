@@ -53,8 +53,8 @@
       <div class="flex items-center gap-2.5 w-full sm:w-auto flex-1 max-w-md">
         <input
           nz-input
-          [ngModel]="searchQuery()"
-          (ngModelChange)="searchQuery.set($event)"
+          [value]="searchQuery()"
+          (input)="searchQuery.set($any($event.target).value)"
           placeholder="Filter facility, LGA, State, or Ward..."
           class="wb-input w-full text-xs"
         />
@@ -204,8 +204,8 @@
       <div class="space-y-2">
         <input
           nz-input
-          [ngModel]="orgUnitSearch()"
-          (ngModelChange)="orgUnitSearch.set($event)"
+          [value]="orgUnitSearch()"
+          (input)="orgUnitSearch.set($any($event.target).value)"
           placeholder="Search organisation units..."
           class="wb-input w-full text-xs"
         />

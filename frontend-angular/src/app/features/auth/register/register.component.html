@@ -82,6 +82,9 @@
           nz-icon
           [nzType]="passwordVisible ? 'eye-invisible' : 'eye'"
           (click)="passwordVisible = !passwordVisible"
+          role="button"
+          tabindex="0"
+          [attr.aria-label]="passwordVisible ? 'Hide password' : 'Show password'"
           class="cursor-pointer text-slate-400 hover:text-slate-600"
         ></span>
       </nz-input-group>

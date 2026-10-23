@@ -109,6 +109,8 @@
                     nzType="text"
                     nzDanger
                     nzSize="small"
+                    title="Delete chart"
+                    aria-label="Delete chart"
                     nz-popconfirm
                     nzPopconfirmTitle="Are you sure you want to delete this chart?"
                     (nzOnConfirm)="deleteChart(chart.id!)"
@@ -299,6 +301,8 @@
                       nz-button
                       nzType="text"
                       nzDanger
+                      title="Remove metric"
+                      aria-label="Remove metric"
                       (click)="removeMetric($index)"
                       class="!p-0.5 !h-auto">
                       <span nz-icon nzType="delete"></span>
@@ -381,6 +385,8 @@
                       nz-button
                       nzType="text"
                       nzDanger
+                      title="Remove filter"
+                      aria-label="Remove filter"
                       (click)="removeFilter($index)"
                       class="!p-0.5 !h-auto">
                       <span nz-icon nzType="delete"></span>

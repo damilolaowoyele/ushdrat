@@ -229,6 +229,7 @@
                 <span>{{ block.label }}</span>
                 <button
                   type="button"
+                  aria-label="Remove token"
                   class="text-slate-400 hover:text-rose-600 text-xs font-bold ml-0.5 cursor-pointer"
                   (click)="removeBlock('numerator', $index); $event.stopPropagation()"
                 >
@@ -284,6 +285,7 @@
                 <span>{{ block.label }}</span>
                 <button
                   type="button"
+                  aria-label="Remove token"
                   class="text-slate-400 hover:text-rose-600 text-xs font-bold ml-0.5 cursor-pointer"
                   (click)="removeBlock('denominator', $index); $event.stopPropagation()"
                 >
@@ -461,6 +463,7 @@
                     nzSize="small"
                     class="text-blue-600 hover:text-blue-800"
                     title="Edit indicator formula"
+                    aria-label="Edit indicator formula"
                     (click)="openEditModal(ind)"
                   >
                     <span nz-icon nzType="edit"></span>
@@ -471,6 +474,8 @@
                     nzSize="small"
                     nzDanger
                     class="text-rose-600 hover:text-rose-800"
+                    title="Delete indicator"
+                    aria-label="Delete indicator"
                     nz-popconfirm
                     nzPopconfirmTitle="Are you sure you want to delete this indicator?"
                     nzOkText="Delete"

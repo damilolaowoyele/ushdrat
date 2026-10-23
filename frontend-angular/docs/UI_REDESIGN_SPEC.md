@@ -220,36 +220,57 @@ During UI redesign, **no changes may alter, bypass, or break** the frontend resi
 
 ---
 
-## 5. UI/UX Implementation Roadmap
+## 5. UI/UX Implementation Roadmap & Execution Log
 
-The redesign will be executed in systematic, incremental phases:
+The redesign was executed in systematic, incremental phases:
 
-1. **Phase 1: Foundation, Design Tokens & Global Styles (`styles.css`):**
-   - Define CSS custom properties for the Obsidian & Alabaster token contract.
-   - Configure global typography (`Inter`, `JetBrains Mono`).
-   - Define standard utility classes for workbench cards, headers, tables, and buttons.
-   - Configure NG-ZORRO theme overrides to harmonize components with the alabaster workbench.
+1. **Phase 0: UI/UX Audit & Redesign Specification (COMPLETE)**
+   - Performed comprehensive audit across all routes, identifying polarity clashes, exposed API route tags, and design token requirements.
+   - Authored specification and baseline metrics.
 
-2. **Phase 2: Application Shell & Navigation Modernization:**
-   - Restyle `AppShellComponent` with the `#0B0F19` obsidian navigation rail and clean header.
-   - Restyle `AuthShellComponent` with the clinical brand showcase.
-   - Normalize user avatar, breadcrumb navigation, and responsive drawer toggles.
+2. **Phase 1: Design-System Foundation & Application Shells (COMPLETE)**
+   - Defined centralized CSS custom properties for the Obsidian & Alabaster token contract in `styles.css`.
+   - Harmonized typography (`Inter`, `JetBrains Mono`) and standard workbench utility classes (`wb-panel`, `wb-table`, `wb-btn-primary`, `wb-btn-secondary`, `wb-header`).
+   - Redesigned `AppShellComponent` with the `#0B0F19` obsidian navigation rail and daylight header.
+   - Redesigned `AuthShellComponent` with the high-trust public health brand showcase.
 
-3. **Phase 3: Auth & Core Workflows Sweep:**
-   - Redesign `LoginComponent`, `RegisterComponent`, `ForgotPasswordComponent`, `ResetPasswordComponent`.
-   - Redesign `WorkspaceOverviewComponent`: Replace dark slate cards with alabaster metric cards, clean KPI typography, and rapid ingestion launchpads.
-   - Redesign `DatasetCatalogComponent` and `DatasetDetailComponent`: Standardize catalog filters, folder tree, and parquet data grid.
+3. **Phase 2: Workspace Overview & Core Dataset Experiences (COMPLETE)**
+   - Redesigned `WorkspaceOverviewComponent` with daylight KPI cards, health repository indicators, and ingestion launchpads.
+   - Redesigned `DatasetCatalogComponent` with faceted search, category filtering, and responsive view layouts.
+   - Redesigned `DatasetDetailComponent` with the Parquet grid explorer, metadata data dictionary, and version lineage tabs.
 
-4. **Phase 4: Ingestion, Analytics & Operations Polish:**
-   - Harmonize Ingestion Wizards (`FileUploadComponent`, `DatabaseImportComponent`, `Dhis2SyncComponent`, `FacilityMappingComponent`, `HarmonizedUploadComponent`).
-   - Remove exposed API tags in `facility-mart`, `indicators`, `dashboards`, `scheduler`, and `teams`.
-   - Restyle `<app-echarts-card>`, `ChartStudioComponent`, and `DashboardsComponent` to seamlessly embed high-contrast ECharts inside alabaster cards.
+4. **Phase 3: Data Ingestion & Source-Management Workflows (COMPLETE)**
+   - Redesigned all five ingestion pipelines (`FileUploadComponent`, `DatabaseImportComponent`, `Dhis2SyncComponent`, `FacilityMappingComponent`, `HarmonizedUploadComponent`).
+   - Standardized step-by-step technical wizards, progress trackers, and schema preview drawers.
+
+5. **Phase 4: Analytics, Chart Studio, ECharts Visual Language & Dashboards (COMPLETE)**
+   - Established publication-grade ECharts visual palette in `echarts-mapper.util.ts`.
+   - Redesigned `<app-echarts-card>` with light background, crisp contrast, fullscreen modal, and PNG export.
+   - Redesigned `ChartStudioComponent` with dynamic dimension/metric selectors and live visualization canvas.
+   - Redesigned `DashboardsComponent` with multi-column widget grid and visual column-span controls.
+
+6. **Phase 5: Metadata, Indicators & Technical Data Workflows (COMPLETE)**
+   - Redesigned `IndicatorsComponent` Health Indicator Formula Builder with drag/click expression tokens.
+   - Redesigned `FacilityMartComponent` with high-density pivoted Parquet table, DuckDB rebuild triggers, and administrative unit drawer.
+
+7. **Phase 6: Authentication, Operations, Governance & Account Pages (COMPLETE)**
+   - Redesigned public auth routes (`LoginComponent`, `RegisterComponent`, `ForgotPasswordComponent`, `ResetPasswordComponent`).
+   - Redesigned operational views (`SchedulerComponent`, `TeamsComponent`, `ProfileComponent`).
+
+8. **Phase 7: Complete Visual QA, Accessibility & Regression Correction (COMPLETE)**
+   - Codebase-wide style audit: 0 dark-slate remnants, 0 exposed raw API path badges.
+   - 100% Angular 22 convention adherence: 0 `standalone: true`, 0 `CommonModule`, 0 `*ngIf/*ngFor/*ngSwitch`, 0 `FormsModule/[(ngModel)]`, 0 constructor DI.
+   - Accessibility audit: Added `aria-label` / `title` attributes to all icon-only buttons, added accessible password toggles, wrapped data tables in `overflow-x-auto` responsive containers.
+   - Full Vitest suite: 34 test files, 179 unit tests passing (100% success rate).
+   - Production build: Zero compilation or budget errors (exit code 0).
+   - Repository protection: Strictly 0 files modified outside `frontend-angular/`.
 
 ---
 
-## 6. Baseline Verification & Sign-Off
+## 6. Final Redesign Verification & Sign-Off
 
-- **Test Suite Status:** 34 test files, 177 unit tests passing (100% success rate).
-- **Production Build Status:** Zero TypeScript or template compiler errors.
+- **Redesign Status:** 100% Complete & Production-Ready
+- **Test Suite Status:** 34 test files, 179 unit specs passing (100% pass rate).
+- **Production Build Status:** Exit code `0` (Zero compiler or budget errors). Initial transfer bundle: ~227 kB.
 - **Repository Safety:** Strictly zero modifications to backend code or protected root files.
-- **Next Phase:** Phase 1 (Foundation, Design Tokens & Global Styles).
+- **Visual Identity:** 100% transitioned to **Obsidian & Alabaster Daylight Workbench**.

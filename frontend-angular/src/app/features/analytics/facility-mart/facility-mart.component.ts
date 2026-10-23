@@ -1,5 +1,4 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { NzBadgeModule } from 'ng-zorro-antd/badge';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzCardModule } from 'ng-zorro-antd/card';
@@ -20,7 +19,6 @@ import { DhisApiService } from '../../../core/services/dhis-api-service/dhis-api
 @Component({
   selector: 'app-facility-mart',
   imports: [
-    FormsModule,
     NzBadgeModule,
     NzCardModule,
     NzIconModule,

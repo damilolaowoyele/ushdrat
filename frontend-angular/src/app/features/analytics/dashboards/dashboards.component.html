@@ -67,6 +67,7 @@
                     nzPopconfirmTitle="Are you sure you want to delete this dashboard?"
                     nzOkText="Delete"
                     nzCancelText="Cancel"
+                    aria-label="Delete dashboard"
                     (nzOnConfirm)="dashboard.id && deleteDashboard(dashboard.id)"
                     class="!p-1 !h-auto text-slate-400 hover:text-rose-600">
                     <span nz-icon nzType="delete"></span>
@@ -232,6 +233,7 @@
                       nz-button
                       nzSize="small"
                       nzDanger
+                      aria-label="Remove widget from dashboard"
                       (click)="removeWidget(widget.chart.id)"
                       class="!p-1 !h-6 text-slate-400 hover:text-rose-600">
                       <span nz-icon nzType="delete"></span>
@@ -254,6 +256,7 @@
                     nzSize="small"
                     nz-tooltip
                     nzTooltipTitle="Refresh this chart"
+                    aria-label="Refresh this chart"
                     (click)="refreshWidget(widget)"
                     class="!text-slate-400 hover:!text-blue-600 hover:!bg-slate-100 !rounded-md !p-1.5 !h-auto">
                     <span nz-icon nzType="reload"></span>
