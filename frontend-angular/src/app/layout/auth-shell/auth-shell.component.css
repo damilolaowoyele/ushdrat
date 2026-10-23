@@ -1,3 +1,28 @@
 :host {
   display: block;
 }
+
+/* Harmonise legacy dark child cards within the white workbench container */
+::ng-deep app-auth-shell .bg-slate-900\/90 {
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+::ng-deep app-auth-shell .bg-slate-900\/90 h2 {
+  color: #0f172a !important;
+}
+
+::ng-deep app-auth-shell .bg-slate-900\/90 p {
+  color: #475569 !important;
+}
+
+::ng-deep app-auth-shell .bg-slate-900\/90 label {
+  color: #334155 !important;
+}
+
+::ng-deep app-auth-shell .bg-slate-900\/90 .border-slate-800 {
+  border-color: #e2e8f0 !important;
+}

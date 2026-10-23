@@ -1,1 +1,373 @@
 @import "tailwindcss";
+
+/* =========================================================================
+   USHDRAT Design System Tokens: Obsidian & Alabaster Workbench
+   ========================================================================= */
+
+:root {
+  /* Font Family Definitions */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Workbench Palette Tokens */
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-muted: #f1f5f9;
+  --bg-nav: #0b0f19;
+  --bg-nav-surface: #111827;
+  --bg-nav-hover: #1e293b;
+  --bg-nav-active: rgba(37, 99, 235, 0.15);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --text-inverse: #ffffff;
+
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-nav: #1e293b;
+
+  --brand-primary: #2563eb;
+  --brand-hover: #1d4ed8;
+  --brand-active: #1e40af;
+  --brand-subtle: #eff6ff;
+
+  --success: #059669;
+  --success-subtle: #ecfdf5;
+  --warning: #d97706;
+  --warning-subtle: #fffbeb;
+  --danger: #dc2626;
+  --danger-subtle: #fef2f2;
+  --info: #0284c7;
+  --info-subtle: #f0f9ff;
+}
+
+/* Base Typography & Background Defaults */
+html, body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+code, kbd, samp, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+/* =========================================================================
+   Reusable Workbench Layout & Surface Classes
+   ========================================================================= */
+
+.wb-page {
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.wb-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 640px) {
+  .wb-page-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.wb-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.wb-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+  line-height: 1.4;
+}
+
+.wb-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.03);
+}
+
+.wb-toolbar {
+  background-color: rgba(241, 245, 249, 0.8);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================================
+   NG-ZORRO Daylight Workbench Harmonisation
+   ========================================================================= */
+
+/* Buttons */
+.ant-btn {
+  border-radius: 6px;
+  font-weight: 500;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  transition: all 0.15s ease-in-out;
+}
+
+.ant-btn:hover, .ant-btn:focus {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.ant-btn-sm {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+.ant-btn-lg {
+  height: 42px;
+  padding: 0 18px;
+  font-size: 15px;
+  border-radius: 8px;
+}
+
+.ant-btn-primary {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.ant-btn-primary:hover, .ant-btn-primary:focus {
+  background-color: var(--brand-hover) !important;
+  border-color: var(--brand-hover) !important;
+  color: #ffffff !important;
+}
+
+.ant-btn-primary:active {
+  background-color: var(--brand-active) !important;
+  border-color: var(--brand-active) !important;
+}
+
+.ant-btn-dangerous.ant-btn-primary {
+  background-color: var(--danger) !important;
+  border-color: var(--danger) !important;
+}
+
+.ant-btn-dangerous.ant-btn-primary:hover {
+  background-color: #b91c1c !important;
+  border-color: #b91c1c !important;
+}
+
+/* Form Inputs & Selects */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select-single:not(.ant-select-customize-input) .ant-select-selector {
+  border-radius: 6px !important;
+  border-color: var(--border-strong) !important;
+  color: var(--text-primary) !important;
+  background-color: #ffffff !important;
+  min-height: 36px !important;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.02) !important;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
+}
+
+.ant-input:focus,
+.ant-input-affix-wrapper-focused,
+.ant-select-focused:not(.ant-select-disabled).ant-select:not(.ant-select-customize-input) .ant-select-selector {
+  border-color: var(--brand-primary) !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15) !important;
+  outline: none !important;
+}
+
+.ant-select-item {
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 13px;
+  padding: 6px 12px;
+}
+
+.ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background-color: var(--brand-subtle);
+  color: var(--brand-primary);
+  font-weight: 600;
+}
+
+/* Tables */
+.ant-table-wrapper {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.ant-table {
+  background: #ffffff;
+  color: var(--text-primary);
+}
+
+.ant-table-thead > tr > th {
+  background-color: #f8fafc !important;
+  color: var(--text-secondary) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  padding: 10px 16px !important;
+}
+
+.ant-table-tbody > tr > td {
+  padding: 10px 16px !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  color: #1e293b !important;
+  font-size: 13px !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background-color: #f8fafc !important;
+}
+
+/* Cards */
+.ant-card {
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.03);
+}
+
+.ant-card-head {
+  border-bottom: 1px solid var(--border-subtle);
+  min-height: 48px;
+  padding: 0 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ant-card-body {
+  padding: 16px;
+}
+
+/* Modals & Drawers */
+.ant-modal-content {
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--text-primary);
+  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.ant-modal-header {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 16px 20px;
+}
+
+.ant-modal-title {
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.ant-modal-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 12px 20px;
+  background-color: #f8fafc;
+}
+
+.ant-drawer-content {
+  background: #ffffff;
+  color: var(--text-primary);
+}
+
+.ant-drawer-header {
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 16px 20px;
+}
+
+.ant-drawer-title {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* Tabs */
+.ant-tabs-ink-bar {
+  background: var(--brand-primary) !important;
+  height: 2px !important;
+}
+
+.ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--brand-primary) !important;
+  font-weight: 600;
+}
+
+.ant-tabs-tab:hover {
+  color: var(--brand-hover) !important;
+}
+
+/* Tags */
+.ant-tag {
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 20px;
+  padding: 0 8px;
+  border-color: var(--border-subtle);
+}
+
+/* Dropdown Menus */
+.ant-dropdown-menu {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+  padding: 4px;
+}
+
+.ant-dropdown-menu-item {
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  padding: 8px 12px;
+}
+
+.ant-dropdown-menu-item:hover {
+  background-color: var(--bg-muted);
+  color: var(--text-primary);
+}
+
+.ant-dropdown-menu-item-divider {
+  background-color: var(--border-subtle);
+  margin: 4px 0;
+}

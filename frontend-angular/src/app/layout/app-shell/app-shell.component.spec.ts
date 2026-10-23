@@ -33,4 +33,10 @@ describe('AppShellComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should toggle sidebar state', () => {
+    const initial = component.isCollapsed();
+    component.toggleSidebar();
+    expect(component.isCollapsed()).toBe(!initial);
+  });
 });

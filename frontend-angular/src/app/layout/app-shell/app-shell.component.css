@@ -1,17 +1,24 @@
 :host {
   display: block;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
 }
 
-::ng-deep .ant-menu-dark.ant-menu-inline {
+/* Custom scrollbar for obsidian navigation rail */
+aside nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+aside nav::-webkit-scrollbar-track {
   background: transparent;
 }
 
-::ng-deep .ant-menu-dark .ant-menu-item-selected {
-  background-color: rgb(79 70 229 / 0.25) !important;
-  color: #818cf8 !important;
-  border-right: 3px solid #6366f1;
+aside nav::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
 }
 
-::ng-deep .ant-menu-dark .ant-menu-sub {
-  background: rgba(15, 23, 42, 0.6) !important;
+aside nav::-webkit-scrollbar-thumb:hover {
+  background: #334155;
 }

@@ -1,13 +1,10 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
-import { NzLayoutModule } from 'ng-zorro-antd/layout';
-import { NzMenuModule } from 'ng-zorro-antd/menu';
 import { NzDropdownModule } from 'ng-zorro-antd/dropdown';
 import { NzAvatarComponent } from 'ng-zorro-antd/avatar';
 import { NzButtonComponent } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
-import { NzTagComponent } from 'ng-zorro-antd/tag';
 import { NzBreadCrumbModule } from 'ng-zorro-antd/breadcrumb';
 import { AuthService } from '../../core/auth/auth-service/auth.service';
 import { AppInfo } from '../../core/auth/auth.models';
@@ -17,13 +14,11 @@ import { AppInfo } from '../../core/auth/auth.models';
   imports: [
     RouterOutlet,
     RouterLink,
-    NzLayoutModule,
-    NzMenuModule,
+    RouterLinkActive,
     NzDropdownModule,
     NzAvatarComponent,
     NzButtonComponent,
     NzIconModule,
-    NzTagComponent,
     NzBreadCrumbModule,
   ],
   templateUrl: './app-shell.component.html',
@@ -33,9 +28,10 @@ export class AppShellComponent implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
 
-  isCollapsed = false;
+  readonly isCollapsed = signal<boolean>(false);
+  readonly mobileMenuOpen = signal<boolean>(false);
   readonly appInfo = signal<AppInfo | null>(null);
-  readonly currentSection = signal<string>('Workspace');
+  readonly currentSection = signal<string>('Workspace Overview');
 
   readonly userDisplayName = computed(() => {
     const user = this.authService.currentUser();
@@ -69,7 +65,20 @@ export class AppShellComponent implements OnInit {
     this.updateCurrentSection(this.router.url);
     this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe((e) => {
       this.updateCurrentSection((e as NavigationEnd).urlAfterRedirects);
+      this.mobileMenuOpen.set(false);
     });
+  }
+
+  toggleSidebar(): void {
+    if (window.innerWidth < 1024) {
+      this.mobileMenuOpen.update((open) => !open);
+    } else {
+      this.isCollapsed.update((collapsed) => !collapsed);
+    }
+  }
+
+  closeMobileMenu(): void {
+    this.mobileMenuOpen.set(false);
   }
 
   onLogout(): void {
@@ -77,20 +86,20 @@ export class AppShellComponent implements OnInit {
   }
 
   private updateCurrentSection(url: string): void {
-    if (url.includes('/workspace')) this.currentSection.set('Overview / Workspace');
-    else if (url.includes('/datasets')) this.currentSection.set('Data Catalog / Datasets');
-    else if (url.includes('/ingestion/file-upload')) this.currentSection.set('Data Ingestion / File Upload');
-    else if (url.includes('/ingestion/database')) this.currentSection.set('Data Ingestion / Database Import');
-    else if (url.includes('/ingestion/dhis2')) this.currentSection.set('Data Ingestion / DHIS2 Sync');
-    else if (url.includes('/ingestion/facility-mapping')) this.currentSection.set('Data Ingestion / Facility Mapping');
-    else if (url.includes('/ingestion/harmonized-upload')) this.currentSection.set('Data Ingestion / Harmonized Upload');
-    else if (url.includes('/analytics/charts')) this.currentSection.set('Analytics & BI / Chart Studio');
-    else if (url.includes('/analytics/dashboards')) this.currentSection.set('Analytics & BI / Dashboards');
-    else if (url.includes('/analytics/indicators')) this.currentSection.set('Analytics & BI / Health Indicators');
-    else if (url.includes('/analytics/facility-mart')) this.currentSection.set('Analytics & BI / Facility Analytics Mart');
-    else if (url.includes('/operations/scheduler')) this.currentSection.set('Operations / Job Scheduler');
-    else if (url.includes('/settings/teams')) this.currentSection.set('Governance / Teams');
-    else if (url.includes('/settings/profile')) this.currentSection.set('Account & API Tokens');
-    else this.currentSection.set('Platform Hub');
+    if (url.includes('/workspace')) this.currentSection.set('Workspace Overview');
+    else if (url.includes('/datasets')) this.currentSection.set('Dataset Catalog');
+    else if (url.includes('/ingestion/file-upload')) this.currentSection.set('File Upload Ingestion');
+    else if (url.includes('/ingestion/database')) this.currentSection.set('Database Import');
+    else if (url.includes('/ingestion/dhis2')) this.currentSection.set('DHIS2 & Health Sync');
+    else if (url.includes('/ingestion/facility-mapping')) this.currentSection.set('Facility Mapping');
+    else if (url.includes('/ingestion/harmonized-upload')) this.currentSection.set('Harmonized Upload');
+    else if (url.includes('/analytics/charts')) this.currentSection.set('Chart Studio');
+    else if (url.includes('/analytics/dashboards')) this.currentSection.set('Dashboards');
+    else if (url.includes('/analytics/indicators')) this.currentSection.set('Health Indicators');
+    else if (url.includes('/analytics/facility-mart')) this.currentSection.set('Facility Analytics Mart');
+    else if (url.includes('/operations/scheduler')) this.currentSection.set('Job Scheduler');
+    else if (url.includes('/settings/teams')) this.currentSection.set('Teams & Access');
+    else if (url.includes('/settings/profile')) this.currentSection.set('Profile & API Tokens');
+    else this.currentSection.set('Workspace');
   }
 }
