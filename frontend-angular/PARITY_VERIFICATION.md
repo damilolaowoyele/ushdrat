@@ -117,10 +117,26 @@ cd frontend-angular && npm run build
 
 ---
 
-## 5. Live Backend Proxy Verification
+## 5. Live Backend Proxy & Headless Browser Visual QA Verification
 
 - **Proxy Configuration:** `frontend-angular/proxy.conf.json` maps `/api/`, `/hub_api/`, `/login`, `/signUp`, `/logout`, `/update-profile`, `/change-password`, `/reset-password`, and `/charts/` to `http://localhost:5080`.
-- **Backend Reachability Test:** Direct curl to `http://localhost:5080/api/app-info` returned connection refused (code 7), confirming that the backend Docker container is currently idle/stopped on the host. When started via `docker compose up repository_backend`, all Angular requests route seamlessly through the configured dev proxy.
+- **Backend Reachability Test:** Verified live connectivity against running backend Docker container `ushdrat-repository_backend-1`. Direct query to `http://localhost:5080/api/app-info` returns HTTP 200 with platform metadata (`name: "Unified Data Repository"`, `version: "0.1.0"`).
+- **Live Browser Visual QA Execution:** Automated browser inspection and visual verification were conducted across all 11 core routes:
+  1. `/auth/login` & `/auth/register`: Institution registration, password toggle, authenticated session handshake.
+  2. `/workspace`: Obsidian rail (`#0B0F19`), KPI cards, live app telemetry.
+  3. `/datasets`: Faceted filters, category tags, search bar, dataset card grid.
+  4. `/ingestion/file-upload`: 3-step wizard with drag-and-drop dropzone.
+  5. `/analytics/charts/new`: Interactive Chart Studio, dimension/metric builder, live ECharts canvas.
+  6. `/analytics/dashboards`: Multi-chart responsive grid canvas and surveillance layout.
+  7. `/analytics/indicators`: Health Indicator Formula Builder with tokenized DAG expression pills.
+  8. `/analytics/facility-mart`: Pivoted facility data mart with horizontal scrolling container.
+  9. `/operations/scheduler`: Scheduled jobs table, execution history trigger, registered Celery/APScheduler tasks.
+  10. `/settings/teams`: Team directory master-detail view and invitation modal.
+  11. `/settings/profile`: User account settings and personal API Bearer token console.
+- **Responsive Viewports Verified:**
+  - **Desktop (`1440x900`):** Full spatial layout, expanded obsidian navigation rail, multi-column analytical grids.
+  - **Tablet (`1024x768`):** Fluid grid collapsing, no horizontal page overflow.
+  - **Mobile (`390x844`):** Navigation rail collapses into backdrop drawer, tables isolate horizontal scrolling, zero page-level overflow.
 
 ---
 

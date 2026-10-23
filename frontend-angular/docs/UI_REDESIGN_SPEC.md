@@ -260,7 +260,8 @@ The redesign was executed in systematic, incremental phases:
 8. **Phase 7: Complete Visual QA, Accessibility & Regression Correction (COMPLETE)**
    - Codebase-wide style audit: 0 dark-slate remnants, 0 exposed raw API path badges.
    - 100% Angular 22 convention adherence: 0 `standalone: true`, 0 `CommonModule`, 0 `*ngIf/*ngFor/*ngSwitch`, 0 `FormsModule/[(ngModel)]`, 0 constructor DI.
-   - Accessibility audit: Added `aria-label` / `title` attributes to all icon-only buttons, added accessible password toggles, wrapped data tables in `overflow-x-auto` responsive containers.
+   - Accessibility & responsive layout audit: Added `aria-label` / `title` attributes to all icon-only buttons, added accessible password toggles, wrapped data tables in `overflow-x-auto` responsive containers.
+   - Live browser automation & screenshot inspection: Verified all 11 core routes (`/auth/login`, `/workspace`, `/datasets`, `/ingestion/file-upload`, `/analytics/charts/new`, `/analytics/dashboards`, `/analytics/indicators`, `/analytics/facility-mart`, `/operations/scheduler`, `/settings/teams`, `/settings/profile`) across desktop (`1440px`), tablet (`1024px`), and mobile (`390px`) viewports with zero horizontal page overflow.
    - Full Vitest suite: 34 test files, 179 unit tests passing (100% success rate).
    - Production build: Zero compilation or budget errors (exit code 0).
    - Repository protection: Strictly 0 files modified outside `frontend-angular/`.
