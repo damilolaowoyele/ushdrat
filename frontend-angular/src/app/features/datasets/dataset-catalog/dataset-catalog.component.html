@@ -18,7 +18,7 @@
         nz-button
         nzType="primary"
         routerLink="/ingestion/file-upload"
-        class="wb-btn-primary !h-9 text-xs">
+        class="wb-btn-primary h-9 text-xs">
         <span nz-icon nzType="plus"></span>
         <span>Ingest Dataset</span>
       </a>
@@ -81,14 +81,14 @@
         <div class="catalog-filter-bar">
           <!-- Search Input -->
           <div class="catalog-search-box">
-            <nz-input-group nzPrefixIcon="search" class="!rounded-md !h-9 bg-white border border-slate-200 w-full flex items-center">
+            <nz-input-group nzPrefixIcon="search" class="rounded-md h-9 bg-white border border-slate-200 w-full flex items-center">
               <input
                 type="text"
                 nz-input
                 placeholder="Search datasets by name..."
                 [formControl]="searchControl"
                 (keyup.enter)="onSearch()"
-                class="text-xs !bg-transparent text-slate-800 placeholder:text-slate-400 !h-full" />
+                class="text-xs bg-transparent text-slate-800 placeholder:text-slate-400 h-full" />
             </nz-input-group>
           </div>
 
@@ -123,7 +123,7 @@
               nz-button
               nzType="primary"
               (click)="onSearch()"
-              class="wb-btn-primary !h-9 !px-3.5 text-xs">
+              class="wb-btn-primary h-9 px-3.5 text-xs">
               Filter
             </button>
 
@@ -233,7 +233,7 @@
                             nz-button
                             nzSize="small"
                             [routerLink]="['/datasets', dataset.slug]"
-                            class="wb-btn-secondary !h-7 !px-2.5 text-xs flex items-center gap-1">
+                            class="wb-btn-secondary h-7 px-2.5 text-xs flex items-center gap-1">
                             <span>Explore</span>
                             <span nz-icon nzType="arrow-right"></span>
                           </a>
@@ -293,7 +293,7 @@
                     nz-button
                     nzSize="small"
                     [routerLink]="['/datasets', dataset.slug]"
-                    class="wb-btn-secondary !h-7 !px-2.5 text-xs flex items-center gap-1 shrink-0">
+                    class="wb-btn-secondary h-7 px-2.5 text-xs flex items-center gap-1 shrink-0">
                     <span>Explore</span>
                     <span nz-icon nzType="arrow-right"></span>
                   </a>
@@ -327,7 +327,7 @@
           <button
             nz-button
             (click)="clearAllFilters()"
-            class="mt-4 wb-btn-secondary !h-8 !px-3 text-xs">
+            class="mt-4 wb-btn-secondary h-8 px-3 text-xs">
             Clear Filters
           </button>
         </div>
@@ -353,7 +353,7 @@
           placeholder="e.g. Clinical Surveillance, Hospital Ingestion"
           [formControl]="folderCategoryNameControl"
           (keyup.enter)="saveFolderCategory()"
-          class="!rounded-md !h-9 text-xs w-full min-w-0" />
+          class="rounded-md h-9 text-xs w-full min-w-0" />
       </div>
     </ng-container>
   </nz-modal>

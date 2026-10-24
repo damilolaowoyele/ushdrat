@@ -28,7 +28,7 @@
       <button
         nz-button
         nzType="primary"
-        class="wb-btn-primary flex items-center gap-1.5 shadow-sm !h-9 text-xs"
+        class="wb-btn-primary flex items-center gap-1.5 shadow-sm h-9 text-xs"
         (click)="openCreateModal()"
       >
         <span nz-icon nzType="plus"></span>
@@ -51,7 +51,7 @@
         <button
           nz-button
           nzSize="small"
-          class="wb-btn-secondary flex items-center gap-1 text-xs !h-8 !px-3 shrink-0"
+          class="wb-btn-secondary flex items-center gap-1 text-xs h-8 px-3 shrink-0"
           (click)="loadData()"
         >
           <span nz-icon nzType="reload"></span>
@@ -74,7 +74,7 @@
             <button
               nz-button
               nzType="primary"
-              class="wb-btn-primary !h-9 !px-4 text-xs"
+              class="wb-btn-primary h-9 px-4 text-xs"
               (click)="openCreateModal()"
             >
               <span nz-icon nzType="plus"></span>
@@ -142,7 +142,7 @@
                         <button
                           nz-button
                           nzSize="small"
-                          class="wb-btn-secondary text-xs !h-7 !px-2.5 shrink-0"
+                          class="wb-btn-secondary text-xs h-7 px-2.5 shrink-0"
                           (click)="pauseJob(job)"
                         >
                           Pause
@@ -151,7 +151,7 @@
                         <button
                           nz-button
                           nzSize="small"
-                          class="wb-btn-secondary text-xs !h-7 !px-2.5 text-emerald-700 hover:bg-emerald-50 shrink-0"
+                          class="wb-btn-secondary text-xs h-7 px-2.5 text-emerald-700 hover:bg-emerald-50 shrink-0"
                           (click)="resumeJob(job)"
                         >
                           Resume
@@ -161,7 +161,7 @@
                       <button
                         nz-button
                         nzSize="small"
-                        class="wb-btn-secondary text-xs !h-7 !w-7 !p-0 flex items-center justify-center shrink-0"
+                        class="wb-btn-secondary text-xs h-7 w-7 p-0 flex items-center justify-center shrink-0"
                         nz-tooltip
                         nzTooltipTitle="View Execution History"
                         aria-label="View Execution History"
@@ -175,7 +175,7 @@
                         nzType="text"
                         nzSize="small"
                         nzDanger
-                        class="!h-7 !w-7 !p-0 flex items-center justify-center text-rose-600 hover:text-rose-700 hover:bg-rose-50 rounded shrink-0 border border-transparent hover:border-rose-200"
+                        class="h-7 w-7 p-0 flex items-center justify-center text-rose-600 hover:text-rose-700 hover:bg-rose-50 rounded shrink-0 border border-transparent hover:border-rose-200"
                         nz-popconfirm
                         nzPopconfirmTitle="Permanently delete this scheduled job?"
                         nzOkText="Delete"
@@ -226,7 +226,7 @@
               <button
                 nz-button
                 nzSize="small"
-                class="wb-btn-secondary text-xs !h-7 !px-2.5 shrink-0 whitespace-nowrap"
+                class="wb-btn-secondary text-xs h-7 px-2.5 shrink-0 whitespace-nowrap"
                 (click)="quickScheduleTask(task)"
               >
                 + Schedule
@@ -260,7 +260,7 @@
           nz-input
           [formControl]="jobNameControl"
           placeholder="e.g. Nightly DHIS2 Sync & Data Mart Rebuild"
-          class="wb-input w-full text-xs !h-9 min-w-0"
+          class="wb-input w-full text-xs h-9 min-w-0"
         />
         @if (jobNameControl.invalid && jobNameControl.touched) {
           <div class="text-[11px] text-rose-600 mt-1">Please enter a valid job name (at least 3 characters).</div>
@@ -304,7 +304,7 @@
             [formControl]="intervalSecondsControl"
             [nzMin]="10"
             [nzStep]="60"
-            class="w-full !h-9"
+            class="w-full h-9"
           ></nz-input-number>
         </div>
       } @else {
@@ -316,7 +316,7 @@
             nz-input
             [formControl]="cronExpressionControl"
             placeholder="0 0 * * * (At midnight every day)"
-            class="wb-input w-full font-mono text-xs !h-9 min-w-0"
+            class="wb-input w-full font-mono text-xs h-9 min-w-0"
           />
         </div>
       }
@@ -329,7 +329,7 @@
           nz-input
           [formControl]="timezoneControl"
           placeholder="UTC"
-          class="wb-input w-full font-mono text-xs !h-9 min-w-0"
+          class="wb-input w-full font-mono text-xs h-9 min-w-0"
         />
       </div>
     </div>
