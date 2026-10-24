@@ -170,7 +170,7 @@
           <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-0">
             3. Value Columns to Standard Data Elements
           </h3>
-          <button nz-button (click)="addValueMapping()" class="wb-btn-secondary !h-7 !px-2.5 text-xs flex items-center gap-1">
+          <button nz-button (click)="addValueMapping()" class="wb-btn-secondary wb-btn-sm text-xs flex items-center gap-1.5">
             <span nz-icon nzType="plus"></span>
             <span>Add Column Mapping</span>
           </button>
@@ -207,8 +207,10 @@
                   nz-button
                   nzType="text"
                   nzDanger
+                  title="Remove mapping"
+                  aria-label="Remove mapping"
                   (click)="removeValueMapping(idx)"
-                  class="!p-1 !h-auto">
+                  class="wb-btn-icon-sm">
                   <span nz-icon nzType="close-circle"></span>
                 </button>
               </div>

@@ -1,7 +1,7 @@
 <div class="wb-page">
   <!-- Top Bar & Telemetry -->
   <div class="wb-page-header">
-    <div>
+    <div class="min-w-0">
       <div class="flex items-center gap-2.5 flex-wrap">
         <h1 class="wb-title">Facility Analytics Data Mart</h1>
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-slate-100 text-slate-700 border border-slate-200">
@@ -47,8 +47,35 @@
     </div>
   </div>
 
+  <!-- Telemetry KPI Summary Cards -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+    <div class="wb-card p-3 min-w-0">
+      <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Parquet Records</div>
+      <div class="text-xl font-bold text-slate-900 tabular-nums mt-1 truncate">{{ total().toLocaleString() }}</div>
+      <div class="text-[11px] text-slate-400 mt-0.5">Aggregated facility rows</div>
+    </div>
+    <div class="wb-card p-3 min-w-0">
+      <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Discovered Metrics</div>
+      <div class="text-xl font-bold text-indigo-600 tabular-nums mt-1 truncate">{{ dynamicMetricColumns().length }}</div>
+      <div class="text-[11px] text-slate-400 mt-0.5">Pivoted indicator columns</div>
+    </div>
+    <div class="wb-card p-3 min-w-0">
+      <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Hierarchy Dimensions</div>
+      <div class="text-xl font-bold text-emerald-600 tabular-nums mt-1 truncate">{{ standardColumns.length }}</div>
+      <div class="text-[11px] text-slate-400 mt-0.5">Facility, Ward, LGA, State</div>
+    </div>
+    <div class="wb-card p-3 min-w-0">
+      <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Mart Storage Engine</div>
+      <div class="text-xl font-bold text-purple-600 truncate mt-1 flex items-center gap-1.5">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>DuckDB</span>
+      </div>
+      <div class="text-[11px] text-slate-400 mt-0.5">data_full.parquet</div>
+    </div>
+  </div>
+
   <!-- High-Density Pivot Table Workbench -->
-  <div class="wb-panel overflow-hidden">
+  <div class="wb-panel overflow-hidden min-w-0">
     <!-- Filter & Search Toolbar -->
     <div class="wb-toolbar bg-slate-50 border-b border-slate-200 p-3 flex flex-col sm:flex-row items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 w-full sm:w-auto flex-1 max-w-md">
@@ -187,7 +214,7 @@
 <nz-drawer
   [nzVisible]="drawerVisible()"
   nzPlacement="right"
-  [nzWidth]="520"
+  [nzWidth]="drawerWidth()"
   [nzTitle]="drawerHeaderTemplate"
   (nzOnClose)="closeOrgUnitDrawer()"
 >

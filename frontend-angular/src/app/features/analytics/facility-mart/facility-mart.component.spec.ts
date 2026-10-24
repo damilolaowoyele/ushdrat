@@ -154,4 +154,9 @@ describe('FacilityMartComponent', () => {
     expect(component.orgUnitNodes()[0].title).toContain('Nigeria');
     expect(component.orgUnitNodes()[0].children?.length).toBe(1);
   });
+
+  it('should compute responsive drawerWidth', () => {
+    expect(component.drawerWidth()).toBeDefined();
+    expect(typeof component.drawerWidth()).toBe('string');
+  });
 });

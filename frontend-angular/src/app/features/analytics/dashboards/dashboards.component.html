@@ -71,7 +71,7 @@
                     nzCancelText="Cancel"
                     aria-label="Delete dashboard"
                     (nzOnConfirm)="dashboard.id && deleteDashboard(dashboard.id)"
-                    class="p-1 h-auto text-slate-400 hover:text-rose-600">
+                    class="wb-btn-icon-sm text-slate-400 hover:text-rose-600">
                     <span nz-icon nzType="delete"></span>
                   </button>
                 </div>
@@ -239,7 +239,7 @@
                       nzDanger
                       aria-label="Remove widget from dashboard"
                       (click)="removeWidget(widget.chart.id)"
-                      class="p-1 h-6 text-slate-400 hover:text-rose-600">
+                      class="wb-btn-icon-sm text-slate-400 hover:text-rose-600">
                       <span nz-icon nzType="delete"></span>
                     </button>
                   </div>

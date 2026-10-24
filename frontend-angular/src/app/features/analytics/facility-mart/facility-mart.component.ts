@@ -56,6 +56,11 @@ export class FacilityMartComponent implements OnInit {
   readonly orgUnitNodes = signal<NzTreeNodeOptions[]>([]);
   readonly orgUnitSearch = signal<string>('');
 
+  readonly drawerWidth = computed(() => {
+    if (typeof window === 'undefined') return 'min(520px, 100vw)';
+    return window.innerWidth < 640 ? '100vw' : 'min(520px, 100vw)';
+  });
+
   readonly standardColumns = [
     'facility_id',
     'facility_name',
