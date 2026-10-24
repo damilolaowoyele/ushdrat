@@ -125,9 +125,29 @@ describe('ProfileComponent', () => {
 
     expect(mockAuthService.createUserToken).toHaveBeenCalledWith({ name: 'Grafana Exporter' });
     expect(mockMessageService.success).toHaveBeenCalledWith('API Token created successfully.');
+    expect(component.newlyCreatedToken()).toEqual({ token: 'new-tok-456' });
+
+    component.dismissNewTokenBanner();
+    expect(component.newlyCreatedToken()).toBeNull();
 
     component.onDeleteToken(10);
     expect(mockAuthService.deleteUserToken).toHaveBeenCalledWith(10);
     expect(mockMessageService.success).toHaveBeenCalledWith('Token revoked.');
   });
+
+  it('should format token strings and dates correctly', () => {
+    expect(component.formatTokenDisplay('1234567890abcdef123456')).toBe('12345678••••••••••••123456');
+    expect(component.formatTokenDisplay('')).toBe('••••••••');
+    expect(component.formatTokenDisplay('short-token')).toBe('short-token');
+
+    expect(component.formatDate(null)).toBe('Recently Created');
+    expect(component.formatDate('2026-10-24T12:00:00Z')).toContain('2026');
+  });
+
+  it('should copy token and provide feedback', () => {
+    component.copyToken('test-token-string', 'token-1');
+    expect(component.copiedTokenId()).toBe('token-1');
+    expect(mockMessageService.success).toHaveBeenCalledWith('Token copied to clipboard.');
+  });
 });
+

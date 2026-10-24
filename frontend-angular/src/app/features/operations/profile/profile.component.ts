@@ -71,6 +71,33 @@ export class ProfileComponent implements OnInit {
   readonly isCreateTokenModalOpen = signal(false);
   readonly creatingToken = signal(false);
   readonly newTokenName = signal('');
+  readonly newlyCreatedToken = signal<UserToken | null>(null);
+  readonly copiedTokenId = signal<number | string | null>(null);
+
+  dismissNewTokenBanner(): void {
+    this.newlyCreatedToken.set(null);
+  }
+
+  formatDate(dateStr?: string | null): string {
+    if (!dateStr) return 'Recently Created';
+    try {
+      const d = new Date(dateStr);
+      if (isNaN(d.getTime())) return dateStr;
+      return d.toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+      });
+    } catch {
+      return dateStr;
+    }
+  }
+
+  formatTokenDisplay(token: string): string {
+    if (!token) return '••••••••';
+    if (token.length <= 16) return token;
+    return `${token.slice(0, 8)}••••••••••••${token.slice(-6)}`;
+  }
 
   ngOnInit(): void {
     const user = this.currentUser();
@@ -164,10 +191,11 @@ export class ProfileComponent implements OnInit {
 
     this.creatingToken.set(true);
     this.authService.createUserToken({ name }).subscribe({
-      next: () => {
+      next: (res) => {
         this.creatingToken.set(false);
         this.isCreateTokenModalOpen.set(false);
         this.newTokenName.set('');
+        this.newlyCreatedToken.set(res);
         this.message.success('API Token created successfully.');
         this.loadTokens();
       },
@@ -182,6 +210,9 @@ export class ProfileComponent implements OnInit {
     this.authService.deleteUserToken(id).subscribe({
       next: () => {
         this.message.success('Token revoked.');
+        if (this.newlyCreatedToken()?.id === id) {
+          this.newlyCreatedToken.set(null);
+        }
         this.loadTokens();
       },
       error: () => {
@@ -190,9 +221,18 @@ export class ProfileComponent implements OnInit {
     });
   }
 
-  copyToken(token: string): void {
+  copyToken(token: string, id?: number | string): void {
+    if (!token) return;
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       navigator.clipboard.writeText(token);
+    }
+    if (id !== undefined) {
+      this.copiedTokenId.set(id);
+      setTimeout(() => {
+        if (this.copiedTokenId() === id) {
+          this.copiedTokenId.set(null);
+        }
+      }, 2000);
     }
     this.message.success('Token copied to clipboard.');
   }

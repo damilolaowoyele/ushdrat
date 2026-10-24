@@ -1,3 +1,38 @@
 :host {
   display: block;
+  min-width: 0;
+  width: 100%;
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  min-width: 0;
+  width: 100%;
+}
+
+@container wb-page (min-width: 880px) {
+  .profile-layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+.profile-identity-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.profile-tokens-col {
+  min-width: 0;
+}
+
+.token-table-scroll-container {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }

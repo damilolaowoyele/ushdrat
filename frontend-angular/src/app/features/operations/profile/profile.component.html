@@ -1,8 +1,8 @@
 <div class="wb-page">
   <!-- Page Header -->
   <div class="wb-page-header">
-    <div>
-      <div class="flex items-center gap-2.5">
+    <div class="min-w-0">
+      <div class="flex items-center gap-2.5 flex-wrap">
         <h1 class="wb-title">Account & Security Settings</h1>
         <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-mono font-medium bg-slate-100 text-slate-700 border border-slate-200">
           User ID: #{{ currentUser()?.id || '—' }}
@@ -17,27 +17,27 @@
     </div>
   </div>
 
-  <!-- 2-Column Security & Identity Layout -->
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <!-- Container-Aware Security & Identity Layout -->
+  <div class="profile-layout">
     <!-- =================================================================== -->
-    <!-- LEFT COLUMN: Profile Card & Change Password (lg:col-span-5)         -->
+    <!-- LEFT COLUMN: Profile Card & Change Password                         -->
     <!-- =================================================================== -->
-    <div class="lg:col-span-5 space-y-6">
+    <div class="profile-identity-col">
       <!-- 1. Institutional Profile Card -->
       <div class="wb-panel p-6 space-y-4">
         <!-- Identity Header with Avatar -->
         <div class="flex items-center gap-3.5 pb-4 border-b border-slate-200">
-          <div class="w-12 h-12 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-sm shadow-sm shrink-0">
+          <div class="w-12 h-12 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-sm shadow-xs shrink-0">
             {{ getUserInitials() }}
           </div>
           <div class="min-w-0 flex-1">
             <h3 class="text-sm font-bold text-slate-900 truncate">
               {{ currentUser()?.firstName }} {{ currentUser()?.lastName }}
             </h3>
-            <p class="text-xs font-mono text-slate-500 truncate">
+            <p class="text-xs font-mono text-slate-500 truncate mt-0.5">
               {{ currentUser()?.email || currentUser()?.username }}
             </p>
-            <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+            <div class="flex flex-wrap items-center gap-1.5 mt-2">
               @for (role of currentUser()?.roles || []; track role.id) {
                 <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 uppercase">
                   {{ role.name }}
@@ -64,39 +64,43 @@
           ></nz-alert>
         }
 
-        <form [formGroup]="profileForm" (ngSubmit)="onSaveProfile()" class="space-y-3.5">
+        <form [formGroup]="profileForm" (ngSubmit)="onSaveProfile()" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="wb-label mb-1">First Name</label>
+              <label class="wb-label mb-1.5 block">First Name</label>
               <input
                 type="text"
                 nz-input
                 formControlName="first_name"
-                class="wb-input w-full text-xs"
+                placeholder="First name"
+                class="wb-input w-full text-xs h-9"
               />
             </div>
             <div>
-              <label class="wb-label mb-1">Last Name</label>
+              <label class="wb-label mb-1.5 block">Last Name</label>
               <input
                 type="text"
                 nz-input
                 formControlName="last_name"
-                class="wb-input w-full text-xs"
+                placeholder="Last name"
+                class="wb-input w-full text-xs h-9"
               />
             </div>
           </div>
 
           <div>
-            <label class="wb-label mb-1">Email Address</label>
+            <label class="wb-label mb-1.5 block">Email Address</label>
             <input
               type="email"
               nz-input
               formControlName="email"
-              class="wb-input w-full text-xs"
+              placeholder="e.g. user@organization.org"
+              class="wb-input w-full text-xs h-9"
             />
             @if (profileForm.get('email')?.touched && profileForm.get('email')?.invalid) {
-              <div class="text-xs text-rose-600 mt-1">
-                Please provide a valid email address.
+              <div class="text-xs text-rose-600 mt-1.5 flex items-center gap-1">
+                <span nz-icon nzType="close-circle"></span>
+                <span>Please provide a valid email address.</span>
               </div>
             }
           </div>
@@ -105,7 +109,7 @@
             <button
               nz-button
               nzType="primary"
-              class="wb-btn-primary w-full shadow-sm"
+              class="wb-btn-primary w-full h-9 px-4 font-medium shadow-xs"
               [nzLoading]="profileLoading()"
               [disabled]="profileForm.invalid || profileLoading()"
             >
@@ -119,7 +123,7 @@
       <div class="wb-panel p-6 space-y-4">
         <div class="pb-3 border-b border-slate-200">
           <h3 class="text-sm font-bold text-slate-900">Update Account Password</h3>
-          <p class="text-xs text-slate-500">Ensure a strong password with at least 6 characters.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Ensure a strong password with at least 6 characters.</p>
         </div>
 
         @if (passwordSuccessMessage()) {
@@ -139,30 +143,37 @@
           ></nz-alert>
         }
 
-        <form [formGroup]="passwordForm" (ngSubmit)="onChangePassword()" class="space-y-3.5">
+        <form [formGroup]="passwordForm" (ngSubmit)="onChangePassword()" class="space-y-4">
           <div>
-            <label class="wb-label mb-1">New Password</label>
+            <label class="wb-label mb-1.5 block">New Password</label>
             <input
               type="password"
               nz-input
               formControlName="newPassword"
               placeholder="Enter at least 6 characters"
-              class="wb-input w-full text-xs"
+              class="wb-input w-full text-xs h-9"
             />
+            @if (passwordForm.get('newPassword')?.touched && passwordForm.get('newPassword')?.errors?.['minlength']) {
+              <div class="text-xs text-rose-600 mt-1.5 flex items-center gap-1">
+                <span nz-icon nzType="close-circle"></span>
+                <span>Password must be at least 6 characters long.</span>
+              </div>
+            }
           </div>
 
           <div>
-            <label class="wb-label mb-1">Confirm New Password</label>
+            <label class="wb-label mb-1.5 block">Confirm New Password</label>
             <input
               type="password"
               nz-input
               formControlName="confirmPassword"
               placeholder="Re-enter new password"
-              class="wb-input w-full text-xs"
+              class="wb-input w-full text-xs h-9"
             />
             @if (passwordForm.errors?.['passwordMismatch'] && passwordForm.get('confirmPassword')?.touched) {
-              <div class="text-xs text-rose-600 mt-1">
-                Passwords do not match.
+              <div class="text-xs text-rose-600 mt-1.5 flex items-center gap-1">
+                <span nz-icon nzType="close-circle"></span>
+                <span>Passwords do not match.</span>
               </div>
             }
           </div>
@@ -171,7 +182,7 @@
             <button
               nz-button
               nzType="primary"
-              class="wb-btn-primary w-full shadow-sm"
+              class="wb-btn-primary w-full h-9 px-4 font-medium shadow-xs"
               [nzLoading]="passwordLoading()"
               [disabled]="passwordForm.invalid || passwordLoading()"
             >
@@ -183,34 +194,35 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- RIGHT COLUMN: Personal API Bearer Tokens Console (lg:col-span-7)   -->
+    <!-- RIGHT COLUMN: Personal API Bearer Tokens Console                   -->
     <!-- =================================================================== -->
-    <div class="lg:col-span-7 wb-panel p-6 space-y-5">
+    <div class="profile-tokens-col wb-panel p-6 space-y-5">
       <div class="pb-3 border-b border-slate-200">
         <h3 class="text-sm font-bold text-slate-900">Personal API Bearer Tokens Console</h3>
-        <p class="text-xs text-slate-500 mt-0.5">
-          Credentials for <code class="px-1 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">&#64;token_required</code> endpoints. Pass as <code class="px-1 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Authorization: Bearer &lt;token&gt;</code> in REST API requests.
+        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+          Credentials for <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">&#64;token_required</code> endpoints. Pass as <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Authorization: Bearer &lt;token&gt;</code> in REST API requests.
         </p>
       </div>
 
       <!-- Token Generation Bar -->
-      <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
-        <label class="wb-label">
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
+        <label class="wb-label block">
           Generate New API Token
         </label>
-        <div class="flex flex-col sm:flex-row gap-2">
+        <div class="flex flex-col sm:flex-row gap-2.5">
           <input
             type="text"
             nz-input
             [value]="newTokenName()"
             (input)="newTokenName.set($any($event.target).value)"
+            (keyup.enter)="onCreateToken()"
             placeholder="e.g. Ingestion Pipeline Worker, CLI Token"
-            class="wb-input flex-1 text-xs"
+            class="wb-input flex-1 min-w-0 text-xs h-9"
           />
           <button
             nz-button
             nzType="primary"
-            class="wb-btn-primary shrink-0 flex items-center gap-1.5 shadow-sm"
+            class="wb-btn-primary h-9 px-4 shrink-0 flex items-center justify-center gap-1.5 shadow-xs whitespace-nowrap"
             [nzLoading]="creatingToken()"
             [disabled]="!newTokenName().trim() || creatingToken()"
             (click)="onCreateToken()"
@@ -221,50 +233,111 @@
         </div>
       </div>
 
+      <!-- Newly Generated Token Notice -->
+      @if (newlyCreatedToken(); as newToken) {
+        <div class="p-4 rounded-lg bg-emerald-50/90 border border-emerald-300 space-y-3 min-w-0 shadow-xs">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span nz-icon nzType="check-circle" class="text-emerald-600 text-lg shrink-0 mt-0.5"></span>
+              <div class="min-w-0">
+                <h4 class="text-xs font-bold text-emerald-950 uppercase tracking-wider mb-0.5">
+                  Personal API Bearer Token Generated
+                </h4>
+                <p class="text-xs text-emerald-800 leading-relaxed">
+                  Make sure to copy your personal access token now. For security purposes, this full token value will not be shown again.
+                </p>
+              </div>
+            </div>
+            <button
+              nz-button
+              nzType="text"
+              nzSize="small"
+              (click)="dismissNewTokenBanner()"
+              title="Dismiss notice"
+              aria-label="Dismiss notice"
+              class="wb-btn-icon-sm text-emerald-700 hover:text-emerald-900 shrink-0"
+            >
+              <span nz-icon nzType="close"></span>
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 min-w-0">
+            <div class="flex-1 min-w-0 bg-white border border-emerald-300 rounded px-3 py-1.5 font-mono text-xs text-slate-800 break-all select-all shadow-xs">
+              {{ newToken.token }}
+            </div>
+            <button
+              nz-button
+              nzType="primary"
+              class="wb-btn-primary wb-btn-sm h-8 px-3.5 shrink-0 flex items-center justify-center gap-1.5 shadow-xs whitespace-nowrap font-medium text-xs"
+              (click)="copyToken(newToken.token, 'new')"
+            >
+              @if (copiedTokenId() === 'new') {
+                <span nz-icon nzType="check"></span>
+                <span>Copied!</span>
+              } @else {
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Copy Token</span>
+              }
+            </button>
+          </div>
+        </div>
+      }
+
       <!-- Tokens Table -->
-      <div class="overflow-x-auto">
+      <div class="token-table-scroll-container">
         <nz-table
           #tokenTable
           [nzData]="tokens()"
           [nzLoading]="tokensLoading()"
           [nzPageSize]="10"
           nzSize="small"
-          class="wb-table"
+          class="wb-table min-w-[540px]"
         >
           <thead>
             <tr class="text-xs font-semibold text-slate-700 bg-slate-100">
-              <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Token Name</th>
-              <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Bearer Token</th>
-              <th class="bg-slate-100 text-slate-700 border-b border-slate-200">Created Date</th>
-              <th class="bg-slate-100 text-slate-700 border-b border-slate-200 text-right">Actions</th>
+              <th class="bg-slate-100 text-slate-700 border-b border-slate-200" nzWidth="32%">Token Name</th>
+              <th class="bg-slate-100 text-slate-700 border-b border-slate-200" nzWidth="34%">Bearer Token</th>
+              <th class="bg-slate-100 text-slate-700 border-b border-slate-200" nzWidth="20%">Created Date</th>
+              <th class="bg-slate-100 text-slate-700 border-b border-slate-200 text-right" nzWidth="14%">Actions</th>
             </tr>
           </thead>
           <tbody class="text-xs text-slate-700 divide-y divide-slate-100">
             @for (token of tokenTable.data; track token.id) {
               <tr class="hover:bg-slate-50/80 transition-colors">
-                <td class="font-semibold text-xs text-slate-900">
-                  {{ token.name }}
+                <td class="font-semibold text-xs text-slate-900 min-w-0 max-w-[200px]">
+                  <div class="truncate" [title]="token.name">{{ token.name }}</div>
                 </td>
-                <td>
-                  <div class="inline-flex items-center gap-1.5 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
-                    <code class="text-xs font-mono text-slate-700">
-                      {{ token.token.slice(0, 8) }}••••••••••••{{ token.token.slice(-6) }}
+                <td class="min-w-0">
+                  <div class="inline-flex items-center gap-1.5 max-w-full bg-slate-100 px-2.5 py-1 rounded border border-slate-200 min-w-0">
+                    <code class="text-xs font-mono text-slate-700 truncate" [title]="token.token">
+                      {{ formatTokenDisplay(token.token) }}
                     </code>
                     <button
                       type="button"
                       nz-tooltip
-                      nzTooltipTitle="Copy Token String"
-                      class="text-slate-400 hover:text-indigo-600 transition-colors cursor-pointer"
-                      (click)="copyToken(token.token)"
+                      [nzTooltipTitle]="copiedTokenId() === token.id ? 'Copied!' : 'Copy Token'"
+                      class="text-slate-400 hover:text-indigo-600 transition-colors cursor-pointer shrink-0 p-0.5 inline-flex items-center"
+                      (click)="copyToken(token.token, token.id)"
+                      aria-label="Copy Token"
                     >
-                      <span nz-icon nzType="share-alt" class="text-xs"></span>
+                      @if (copiedTokenId() === token.id) {
+                        <span nz-icon nzType="check" class="text-emerald-600 text-xs"></span>
+                      } @else {
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                      }
                     </button>
                   </div>
                 </td>
-                <td class="font-mono text-xs text-slate-500 tabular-nums">
-                  {{ token.created_at || 'Recently Created' }}
+                <td class="font-mono text-xs text-slate-500 tabular-nums whitespace-nowrap">
+                  {{ formatDate(token.created_at) }}
                 </td>
-                <td class="text-right">
+                <td class="text-right whitespace-nowrap">
                   <button
                     nz-button
                     nzType="text"
@@ -272,19 +345,25 @@
                     nzSize="small"
                     nz-popconfirm
                     nzPopconfirmTitle="Are you sure you want to revoke this API token?"
+                    nzOkText="Revoke"
+                    nzCancelText="Cancel"
                     (nzOnConfirm)="onDeleteToken(token.id)"
-                    class="text-xs text-rose-600 hover:text-rose-700"
+                    class="wb-btn-secondary wb-btn-sm text-xs px-2.5 text-rose-600 hover:text-rose-700 hover:border-rose-300 inline-flex items-center gap-1"
                   >
                     <span nz-icon nzType="delete"></span>
-                    Revoke
+                    <span>Revoke</span>
                   </button>
                 </td>
               </tr>
             }
             @if (tokens().length === 0 && !tokensLoading()) {
               <tr>
-                <td colspan="4" class="text-center py-10 text-xs text-slate-500">
-                  No personal API bearer tokens generated yet. Use the bar above to create one.
+                <td colspan="4" class="text-center py-12 text-xs text-slate-500">
+                  <div class="max-w-xs mx-auto space-y-2">
+                    <span nz-icon nzType="key" class="text-2xl text-slate-300"></span>
+                    <p class="font-medium text-slate-600">No personal API bearer tokens generated yet.</p>
+                    <p class="text-slate-400 text-[11px]">Generate your first token above to authenticate REST API and ingestion daemon requests.</p>
+                  </div>
                 </td>
               </tr>
             }
