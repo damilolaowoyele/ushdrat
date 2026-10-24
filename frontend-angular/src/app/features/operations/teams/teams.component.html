@@ -51,11 +51,11 @@
     </div>
   } @else {
     <!-- Master-Detail Governance Layout -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="teams-workbench-layout">
       <!-- =================================================================== -->
-      <!-- LEFT TEAMS DIRECTORY (lg:col-span-4 wb-panel)                       -->
+      <!-- LEFT TEAMS DIRECTORY                                                -->
       <!-- =================================================================== -->
-      <div class="lg:col-span-4 wb-panel overflow-hidden">
+      <div class="teams-directory wb-panel overflow-hidden">
         <div class="p-4 border-b border-slate-200 bg-slate-50/70 flex items-center justify-between">
           <h3 class="text-sm font-bold text-slate-900">Teams Directory</h3>
           <span class="text-xs font-mono text-slate-500">
@@ -102,9 +102,9 @@
       </div>
 
       <!-- =================================================================== -->
-      <!-- RIGHT TEAM MEMBERS & RBAC INVITATIONS (lg:col-span-8 wb-panel)      -->
+      <!-- RIGHT TEAM MEMBERS & RBAC INVITATIONS                               -->
       <!-- =================================================================== -->
-      <div class="lg:col-span-8 wb-panel overflow-hidden">
+      <div class="teams-members wb-panel overflow-hidden">
         @if (selectedTeam(); as team) {
           <!-- Selected Team Header -->
           <div class="p-4 border-b border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -157,7 +157,7 @@
                 [nzData]="teamUsers()"
                 [nzPageSize]="10"
                 nzSize="small"
-                class="wb-table"
+                class="wb-table min-w-[500px]"
               >
                 <thead>
                   <tr class="text-xs font-semibold text-slate-700 bg-slate-100">

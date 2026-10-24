@@ -16,7 +16,7 @@
       </p>
     </div>
 
-    <div class="flex items-center gap-2.5">
+    <div class="flex items-center gap-2.5 flex-wrap">
       <button
         nz-button
         (click)="loadWorkspaceData()"
@@ -296,7 +296,7 @@
                       nz-button
                       nzSize="small"
                       [routerLink]="['/datasets', dataset.slug]"
-                      class="wb-btn-secondary !h-7 !px-2.5 text-xs shrink-0 flex items-center gap-1"
+                      class="wb-btn-secondary wb-btn-sm text-xs shrink-0 flex items-center gap-1.5 shadow-xs"
                     >
                       <span>Explore</span>
                       <span nz-icon nzType="arrow-right"></span>
@@ -359,7 +359,7 @@
                       nz-button
                       nzSize="small"
                       [routerLink]="['/analytics/charts', chart.id]"
-                      class="wb-btn-secondary !h-7 !px-2.5 text-xs shrink-0 flex items-center gap-1"
+                      class="wb-btn-secondary wb-btn-sm text-xs shrink-0 flex items-center gap-1.5 shadow-xs"
                     >
                       <span>Open</span>
                       <span nz-icon nzType="arrow-right"></span>

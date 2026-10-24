@@ -16,7 +16,7 @@
 
   <!-- Step Progress Indicator -->
   <div class="wb-panel p-5">
-    <nz-steps [nzCurrent]="currentStep()">
+    <nz-steps [nzCurrent]="currentStep()" class="file-upload-steps">
       <nz-step nzTitle="1. Upload Source File" nzDescription="Stage and validate local file"></nz-step>
       <nz-step nzTitle="2. Verify Column Schema" nzDescription="Review inferred column types"></nz-step>
       <nz-step nzTitle="3. Metadata & Publish" nzDescription="Configure access and publish"></nz-step>
@@ -113,7 +113,7 @@
 
       <!-- High-Density Schema Table -->
       <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-        <table class="w-full text-left border-collapse">
+        <table class="w-full text-left border-collapse min-w-[520px]">
           <thead>
             <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
               <th class="py-3 px-4 w-[30%]">Column Name</th>
@@ -146,7 +146,7 @@
         </table>
       </div>
 
-      <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
         <button nz-button (click)="goToStep(0)" class="wb-btn-secondary flex items-center gap-1.5">
           <span nz-icon nzType="arrow-left"></span>
           <span>Back to File</span>
@@ -267,7 +267,7 @@
       </div>
 
       <!-- Actions -->
-      <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
         <button nz-button (click)="goToStep(1)" class="wb-btn-secondary flex items-center gap-1.5">
           <span nz-icon nzType="arrow-left"></span>
           <span>Back to Schema</span>

@@ -25,9 +25,9 @@
   </div>
 
   <!-- 2-Pane Workbench Layout -->
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-    <!-- Left Pane: Saved Database Connections Registry (lg:col-span-4) -->
-    <div class="lg:col-span-4 space-y-4">
+  <div class="database-import-layout">
+    <!-- Left Pane: Saved Database Connections Registry -->
+    <div class="database-import-sidebar space-y-4">
       <div class="wb-panel p-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200">
           <div class="flex items-center gap-2">
@@ -48,7 +48,7 @@
               <button
                 nz-button
                 (click)="openNewConnectionModal()"
-                class="mt-3 wb-btn-secondary !h-8 !px-3 text-xs">
+                class="mt-3 wb-btn-secondary wb-btn-sm">
                 Add Connection
               </button>
             </div>
@@ -121,8 +121,8 @@
       }
     </div>
 
-    <!-- Right Pane: Table Introspection, Preview & Extraction Form (lg:col-span-8) -->
-    <div class="lg:col-span-8 space-y-4">
+    <!-- Right Pane: Table Introspection, Preview & Extraction Form -->
+    <div class="database-import-content space-y-4">
       @if (!selectedConnectionId()) {
         <div class="wb-panel p-12 text-center">
           <span nz-icon nzType="database" class="text-4xl text-slate-300 mb-2 block"></span>

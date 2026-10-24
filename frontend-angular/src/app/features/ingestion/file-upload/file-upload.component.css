@@ -1,3 +1,21 @@
 :host {
   display: block;
 }
+
+@container wb-page (max-width: 640px) {
+  :host ::ng-deep .file-upload-steps.ant-steps-horizontal {
+    flex-direction: column;
+  }
+  :host ::ng-deep .file-upload-steps .ant-steps-item {
+    padding-bottom: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  :host ::ng-deep .file-upload-steps.ant-steps-horizontal {
+    flex-direction: column;
+  }
+  :host ::ng-deep .file-upload-steps .ant-steps-item {
+    padding-bottom: 12px;
+  }
+}

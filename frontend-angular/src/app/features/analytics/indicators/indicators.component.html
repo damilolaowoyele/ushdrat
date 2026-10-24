@@ -26,11 +26,11 @@
   </div>
 
   <!-- Master-Detail Workbench Layout -->
-  <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+  <div class="indicators-workbench-layout">
     <!-- ===================================================================== -->
-    <!-- LEFT / TOP COMPOSER PANE (xl:col-span-7 wb-panel p-6 space-y-6)       -->
+    <!-- LEFT / TOP COMPOSER PANE                                              -->
     <!-- ===================================================================== -->
-    <div class="xl:col-span-7 wb-panel p-6 space-y-6">
+    <div class="indicators-composer wb-panel p-6 space-y-6">
       <!-- Composer Header -->
       <div class="flex items-center justify-between pb-4 border-b border-slate-200">
         <div>
@@ -222,16 +222,16 @@
             }
             @for (block of numeratorBlocks(); track $index) {
               <span
-                class="inline-flex items-center gap-1.5 transition-all"
+                class="inline-flex items-center gap-1.5 transition-all max-w-full min-w-0"
                 [class]="block.type === 'element' ? 'bg-indigo-50 text-indigo-800 border border-indigo-200 font-medium px-2.5 py-1 rounded-md text-xs' :
                          block.type === 'operator' ? 'bg-amber-50 text-amber-800 border border-amber-200 font-mono font-bold px-2 py-1 rounded-md text-xs' :
                          'bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono px-2.5 py-1 rounded-md text-xs'"
               >
-                <span>{{ block.label }}</span>
+                <span class="truncate max-w-[200px] sm:max-w-[280px]" [title]="block.label">{{ block.label }}</span>
                 <button
                   type="button"
                   aria-label="Remove token"
-                  class="text-slate-400 hover:text-rose-600 text-xs font-bold ml-0.5 cursor-pointer"
+                  class="text-slate-400 hover:text-rose-600 text-xs font-bold ml-0.5 cursor-pointer shrink-0"
                   (click)="removeBlock('numerator', $index); $event.stopPropagation()"
                 >
                   &times;
@@ -278,16 +278,16 @@
             }
             @for (block of denominatorBlocks(); track $index) {
               <span
-                class="inline-flex items-center gap-1.5 transition-all"
+                class="inline-flex items-center gap-1.5 transition-all max-w-full min-w-0"
                 [class]="block.type === 'element' ? 'bg-indigo-50 text-indigo-800 border border-indigo-200 font-medium px-2.5 py-1 rounded-md text-xs' :
                          block.type === 'operator' ? 'bg-amber-50 text-amber-800 border border-amber-200 font-mono font-bold px-2 py-1 rounded-md text-xs' :
                          'bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono px-2.5 py-1 rounded-md text-xs'"
               >
-                <span>{{ block.label }}</span>
+                <span class="truncate max-w-[200px] sm:max-w-[280px]" [title]="block.label">{{ block.label }}</span>
                 <button
                   type="button"
                   aria-label="Remove token"
-                  class="text-slate-400 hover:text-rose-600 text-xs font-bold ml-0.5 cursor-pointer"
+                  class="text-slate-400 hover:text-rose-600 text-xs font-bold ml-0.5 cursor-pointer shrink-0"
                   (click)="removeBlock('denominator', $index); $event.stopPropagation()"
                 >
                   &times;
@@ -387,9 +387,9 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- RIGHT / BOTTOM SAVED INDICATORS REGISTRY (xl:col-span-5 wb-panel)    -->
+    <!-- RIGHT / BOTTOM SAVED INDICATORS REGISTRY                             -->
     <!-- ===================================================================== -->
-    <div class="xl:col-span-5 wb-panel overflow-hidden">
+    <div class="indicators-registry wb-panel overflow-hidden">
       <!-- Registry Header & Search -->
       <div class="p-4 border-b border-slate-200 bg-slate-50/70 space-y-3">
         <div class="flex items-center justify-between">

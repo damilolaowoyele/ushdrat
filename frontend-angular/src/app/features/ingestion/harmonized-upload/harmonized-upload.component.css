@@ -1,3 +1,16 @@
 :host {
   display: block;
 }
+
+.harmonized-upload-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@container wb-page (min-width: 960px) {
+  .harmonized-upload-layout {
+    grid-template-columns: minmax(320px, 420px) 1fr;
+  }
+}

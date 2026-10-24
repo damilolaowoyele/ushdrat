@@ -1,3 +1,16 @@
 :host {
   display: block;
 }
+
+.chart-studio-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@container wb-page (min-width: 960px) {
+  .chart-studio-layout {
+    grid-template-columns: minmax(320px, 380px) 1fr;
+  }
+}

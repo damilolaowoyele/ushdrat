@@ -27,7 +27,7 @@
           </p>
         </div>
       </div>
-      <button nz-button (click)="resetForm()" class="wb-btn-secondary !h-8 !px-3 text-xs shrink-0">
+      <button nz-button (click)="resetForm()" class="wb-btn-secondary wb-btn-sm shrink-0">
         Upload Another File
       </button>
     </div>
@@ -42,10 +42,10 @@
     </nz-alert>
   }
 
-  <!-- Side-by-Side Ingestion & Configuration Grid (lg:grid-cols-12) -->
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-    <!-- Left 5 Columns: Source File & Master Registry Selection -->
-    <div class="lg:col-span-5 space-y-4">
+  <!-- Side-by-Side Ingestion & Configuration Grid -->
+  <div class="harmonized-upload-layout">
+    <!-- Left Pane: Source File & Master Registry Selection -->
+    <div class="harmonized-upload-source space-y-4">
       <div class="wb-panel p-5 space-y-4" [formGroup]="harmonizedForm">
         <div class="pb-3 border-b border-slate-200">
           <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-0">
@@ -99,8 +99,8 @@
       </div>
     </div>
 
-    <!-- Right 7 Columns: Facility Alignment & Data Element Mappings -->
-    <div class="lg:col-span-7 space-y-4">
+    <!-- Right Pane: Facility Alignment & Data Element Mappings -->
+    <div class="harmonized-upload-mappings space-y-4">
       <!-- Section 2: Hierarchy & Alignment Parameters -->
       <div class="wb-panel p-5 space-y-4" [formGroup]="harmonizedForm">
         <div class="pb-3 border-b border-slate-200">

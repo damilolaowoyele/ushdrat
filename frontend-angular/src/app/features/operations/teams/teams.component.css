@@ -1,3 +1,16 @@
 :host {
   display: block;
 }
+
+.teams-workbench-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@container wb-page (min-width: 900px) {
+  .teams-workbench-layout {
+    grid-template-columns: minmax(280px, 340px) 1fr;
+  }
+}

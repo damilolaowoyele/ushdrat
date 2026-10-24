@@ -1,3 +1,16 @@
 :host {
   display: block;
 }
+
+.database-import-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@container wb-page (min-width: 960px) {
+  .database-import-layout {
+    grid-template-columns: minmax(280px, 340px) 1fr;
+  }
+}

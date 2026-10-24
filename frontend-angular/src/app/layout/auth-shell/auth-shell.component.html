@@ -1,75 +1,77 @@
 <div class="min-h-screen flex flex-col lg:flex-row bg-slate-50 text-slate-900 font-sans">
   <!-- Left Brand Column (hidden on mobile, visible on lg+) -->
-  <div class="hidden lg:flex lg:w-5/12 xl:w-1/2 bg-[#0B0F19] text-white p-12 flex-col justify-between border-r border-slate-800 select-none relative overflow-hidden">
+  <div class="hidden lg:flex lg:w-5/12 xl:w-1/2 bg-[#0B0F19] text-white p-8 xl:p-12 flex-col justify-between border-r border-slate-800 select-none relative overflow-y-auto">
     <!-- Subtle Ambient Glows -->
-    <div class="absolute -top-32 -left-32 w-80 h-80 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -top-32 -left-32 w-80 h-80 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-32 -right-32 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-    <div class="relative z-10">
+    <div class="relative z-10 space-y-6">
       <!-- Brand Emblem & Title -->
-      <div class="flex items-center gap-3 mb-10">
-        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-indigo-600/25">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center text-white text-xl font-bold shadow-md shadow-indigo-600/30">
           <span nz-icon nzType="database"></span>
         </div>
         <div>
           <div class="font-bold text-lg tracking-tight text-white">USHDRAT</div>
-          <div class="text-[11px] text-slate-400 font-mono tracking-wider uppercase">DATA INTELLIGENCE WORKBENCH</div>
+          <div class="text-[11px] text-indigo-300/80 font-mono tracking-wider uppercase">DATA INTELLIGENCE WORKBENCH</div>
         </div>
       </div>
 
-      <!-- Institutional Headline -->
-      <h1 class="text-3xl xl:text-4xl font-extrabold text-white leading-tight tracking-tight mb-4">
-        Enterprise Health Data Harmonization & Analytics Engine
-      </h1>
-      <p class="text-slate-400 text-sm leading-relaxed mb-8 max-w-xl">
-        Centralized multi-source ETL pipelines, automated DHIS2 normalization, DuckDB Parquet storage, and composable business intelligence dashboards for public health decision systems.
-      </p>
+      <!-- Institutional Headline & Description -->
+      <div class="max-w-xl">
+        <h1 class="text-2xl xl:text-3xl font-extrabold text-white leading-tight tracking-tight mb-3">
+          Enterprise Health Data Harmonization & Analytics Engine
+        </h1>
+        <p class="text-slate-300 text-xs xl:text-sm leading-relaxed max-w-lg">
+          Centralized multi-source ETL pipelines, automated DHIS2 normalization, DuckDB Parquet storage, and composable business intelligence dashboards for public health decision systems.
+        </p>
+      </div>
 
       <!-- Core Capabilities Grid -->
-      <div class="space-y-3.5 max-w-xl">
-        <div class="flex items-start gap-3.5 bg-slate-900/80 border border-slate-800/80 rounded-xl p-3.5">
-          <div class="p-2 rounded-lg bg-indigo-500/10 text-indigo-400 text-base shrink-0 mt-0.5">
+      <div class="space-y-3 max-w-xl">
+        <div class="flex items-start gap-3.5 bg-slate-900/60 border border-slate-800/80 rounded-xl p-3.5">
+          <div class="p-2 rounded-lg bg-indigo-500/15 text-indigo-300 text-base shrink-0 mt-0.5 border border-indigo-500/20">
             <span nz-icon nzType="cloud-upload"></span>
           </div>
           <div>
-            <h4 class="text-xs font-semibold text-slate-200">Harmonized ETL & Parquet Vault</h4>
-            <p class="text-[11px] text-slate-400 mt-0.5 leading-normal">
+            <h4 class="text-xs font-semibold text-slate-100">Harmonized ETL & Parquet Vault</h4>
+            <p class="text-[11px] text-slate-300 mt-0.5 leading-normal">
               High-throughput columnar storage with automatic schema deduction and fast analytical extraction.
             </p>
           </div>
         </div>
 
-        <div class="flex items-start gap-3.5 bg-slate-900/80 border border-slate-800/80 rounded-xl p-3.5">
-          <div class="p-2 rounded-lg bg-indigo-500/10 text-indigo-400 text-base shrink-0 mt-0.5">
+        <div class="flex items-start gap-3.5 bg-slate-900/60 border border-slate-800/80 rounded-xl p-3.5">
+          <div class="p-2 rounded-lg bg-indigo-500/15 text-indigo-300 text-base shrink-0 mt-0.5 border border-indigo-500/20">
             <span nz-icon nzType="bar-chart"></span>
           </div>
           <div>
-            <h4 class="text-xs font-semibold text-slate-200">High-Performance ECharts BI</h4>
-            <p class="text-[11px] text-slate-400 mt-0.5 leading-normal">
+            <h4 class="text-xs font-semibold text-slate-100">High-Performance ECharts BI</h4>
+            <p class="text-[11px] text-slate-300 mt-0.5 leading-normal">
               Low-latency aggregated visualizations, multi-series cross-filtering, and dynamic dashboard canvases.
             </p>
           </div>
         </div>
 
-        <div class="flex items-start gap-3.5 bg-slate-900/80 border border-slate-800/80 rounded-xl p-3.5">
-          <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 text-base shrink-0 mt-0.5">
+        <div class="flex items-start gap-3.5 bg-slate-900/60 border border-slate-800/80 rounded-xl p-3.5">
+          <div class="p-2 rounded-lg bg-emerald-500/15 text-emerald-300 text-base shrink-0 mt-0.5 border border-emerald-500/20">
             <span nz-icon nzType="sync"></span>
           </div>
           <div>
-            <h4 class="text-xs font-semibold text-slate-200">DHIS2 Interoperability & Sync</h4>
-            <p class="text-[11px] text-slate-400 mt-0.5 leading-normal">
+            <h4 class="text-xs font-semibold text-slate-100">DHIS2 Interoperability & Sync</h4>
+            <p class="text-[11px] text-slate-300 mt-0.5 leading-normal">
               Standardized metadata alignment with Master Facility Lists and DHIS2 data elements.
             </p>
           </div>
         </div>
 
-        <div class="flex items-start gap-3.5 bg-slate-900/80 border border-slate-800/80 rounded-xl p-3.5">
-          <div class="p-2 rounded-lg bg-amber-500/10 text-amber-400 text-base shrink-0 mt-0.5">
+        <div class="flex items-start gap-3.5 bg-slate-900/60 border border-slate-800/80 rounded-xl p-3.5">
+          <div class="p-2 rounded-lg bg-amber-500/15 text-amber-300 text-base shrink-0 mt-0.5 border border-amber-500/20">
             <span nz-icon nzType="schedule"></span>
           </div>
           <div>
-            <h4 class="text-xs font-semibold text-slate-200">Automated Pipeline Governance</h4>
-            <p class="text-[11px] text-slate-400 mt-0.5 leading-normal">
+            <h4 class="text-xs font-semibold text-slate-100">Automated Pipeline Governance</h4>
+            <p class="text-[11px] text-slate-300 mt-0.5 leading-normal">
               Recurring scheduler workers, fine-grained team access controls, and audited API tokens.
             </p>
           </div>
@@ -78,20 +80,23 @@
     </div>
 
     <!-- Architecture & Security Footer -->
-    <div class="pt-8 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 relative z-10">
+    <div class="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 relative z-10">
       <span>Enterprise Health Architecture</span>
       <span class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
-        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        Platform Online
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        Platform Operational
       </span>
     </div>
   </div>
 
   <!-- Right Form Workspace -->
-  <div class="flex-1 flex flex-col justify-center items-center p-6 sm:p-12 bg-slate-50 text-slate-900 min-h-screen lg:min-h-0">
+  <div class="flex-1 flex flex-col justify-center items-center p-6 sm:p-10 bg-slate-50 text-slate-900 min-h-screen lg:min-h-0 overflow-y-auto">
     <!-- Mobile Brand Header (<1024px) -->
     <div class="lg:hidden flex items-center justify-center gap-2.5 mb-6">
-      <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white text-lg font-bold shadow-sm shadow-indigo-500/20">
+      <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white text-lg font-bold shadow-xs">
         <span nz-icon nzType="database"></span>
       </div>
       <div>
@@ -101,7 +106,7 @@
     </div>
 
     <!-- Centered Form Container -->
-    <div class="w-full max-w-md">
+    <div class="w-full max-w-md my-auto">
       <router-outlet></router-outlet>
     </div>
   </div>
