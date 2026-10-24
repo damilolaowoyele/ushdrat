@@ -848,5 +848,12 @@
     background-color: var(--border-subtle);
     margin: 4px 0;
   }
+
+  /* Popover, Tooltip & Dropdown Viewport Safety on Narrow Displays */
+  .ant-dropdown,
+  .ant-tooltip,
+  .ant-popover {
+    max-width: calc(100vw - 16px);
+  }
 }
 
