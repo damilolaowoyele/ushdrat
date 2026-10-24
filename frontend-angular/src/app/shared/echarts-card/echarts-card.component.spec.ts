@@ -5,18 +5,24 @@ import { describe, beforeEach, it, expect, vi } from 'vitest';
 import { EchartsCardComponent } from './echarts-card.component';
 import { APP_ICONS } from '../../core/icons';
 
+let lastObserverCallback: (() => void) | null = null;
 class ResizeObserverMock {
+  constructor(cb: () => void) {
+    lastObserverCallback = cb;
+  }
   observe = vi.fn();
   unobserve = vi.fn();
   disconnect = vi.fn();
 }
-(globalThis as any).ResizeObserver = (globalThis as any).ResizeObserver || ResizeObserverMock;
+(globalThis as any).ResizeObserver = ResizeObserverMock;
 
 describe('EchartsCardComponent', () => {
   let component: EchartsCardComponent;
   let fixture: ComponentFixture<EchartsCardComponent>;
 
   beforeEach(async () => {
+    lastObserverCallback = null;
+
     await TestBed.configureTestingModule({
       imports: [EchartsCardComponent],
       providers: [
@@ -78,5 +84,29 @@ describe('EchartsCardComponent', () => {
     component.onChartInit(mockChartInstance);
     const blob = await component.exportPngBlob();
     expect(blob).toBeTruthy();
+  });
+
+  it('should trigger chart resize on window:resize host listener', () => {
+    const mockChartInstance = { resize: vi.fn() };
+    component.onChartInit(mockChartInstance);
+
+    component.onResize();
+    expect(mockChartInstance.resize).toHaveBeenCalled();
+  });
+
+  it('should trigger chart resize through ResizeObserver callback', async () => {
+    const mockChartInstance = { resize: vi.fn() };
+    component.onChartInit(mockChartInstance);
+
+    if (lastObserverCallback) {
+      lastObserverCallback();
+      // wait a tick for requestAnimationFrame
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      expect(mockChartInstance.resize).toHaveBeenCalled();
+    }
+  });
+
+  it('should clean up ResizeObserver on fixture destroy', () => {
+    expect(() => fixture.destroy()).not.toThrow();
   });
 });

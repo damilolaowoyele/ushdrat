@@ -92,7 +92,7 @@
   [nzWidth]="'90vw'"
   [nzFooter]="null"
   (nzOnCancel)="toggleFullscreen()"
-  class="fullscreen-chart-modal">
+  [nzClassName]="'fullscreen-chart-modal'">
   <ng-container *nzModalContent>
     <div class="w-full h-[70vh] p-2 bg-white">
       @if (options() && hasData()) {

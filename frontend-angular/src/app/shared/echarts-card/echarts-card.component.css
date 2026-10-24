@@ -1,8 +1,6 @@
 :host {
   display: block;
   width: 100%;
+  min-width: 0;
 }
 
-.fullscreen-chart-modal .ant-modal-body {
-  padding: 12px;
-}

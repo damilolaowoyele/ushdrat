@@ -144,8 +144,8 @@ export function mapChartDataToEChartsOption(
       {
         name: firstMetric?.column_name || 'Value',
         type: 'pie',
-        radius: ['38%', '68%'],
-        center: ['50%', '52%'],
+        radius: ['36%', '64%'],
+        center: ['50%', '50%'],
         avoidLabelOverlap: true,
         itemStyle: {
           borderRadius: 6,
@@ -155,12 +155,19 @@ export function mapChartDataToEChartsOption(
         label: {
           show: true,
           color: textColor,
+          fontSize: 11,
+          overflow: 'truncate',
           formatter: '{b}: {d}%'
+        },
+        labelLine: {
+          length: 8,
+          length2: 10,
+          smooth: true
         },
         emphasis: {
           label: {
             show: true,
-            fontSize: 14,
+            fontSize: 13,
             fontWeight: 'bold'
           }
         },
@@ -172,10 +179,15 @@ export function mapChartDataToEChartsOption(
   }
 
   // CARTESIAN (Bar, Line, Area, Stack, Scatter) PATH
+  const hasRotatedLabels = categories.length > 6;
+  const gridBottom = optionsConfig.legendPosition === 'bottom' || !optionsConfig.legendPosition
+    ? (hasRotatedLabels ? (categories.length > 12 ? '22%' : '16%') : '12%')
+    : (hasRotatedLabels ? (categories.length > 12 ? '18%' : '14%') : '8%');
+
   option.grid = {
     left: '3%',
     right: '4%',
-    bottom: optionsConfig.legendPosition === 'bottom' || !optionsConfig.legendPosition ? '12%' : '8%',
+    bottom: gridBottom,
     top: optionsConfig.title ? '16%' : '10%',
     containLabel: true
   };
@@ -188,8 +200,12 @@ export function mapChartDataToEChartsOption(
     axisLine: { lineStyle: { color: axisLineColor } },
     axisLabel: {
       color: textColor,
-      interval: 0,
-      rotate: categories.length > 8 ? 30 : 0
+      interval: categories.length > 10 ? 'auto' : 0,
+      rotate: categories.length > 6 ? (categories.length > 12 ? 45 : 30) : 0,
+      overflow: 'truncate',
+      width: categories.length > 8 ? 64 : 96,
+      ellipsis: '...',
+      hideOverlap: true
     }
   };
 

@@ -1,7 +1,10 @@
 import {
   Component,
+  DestroyRef,
   ElementRef,
   HostListener,
+  afterNextRender,
+  inject,
   input,
   output,
   signal,
@@ -35,6 +38,8 @@ import { NzTooltipDirective } from 'ng-zorro-antd/tooltip';
   styleUrl: './echarts-card.component.css'
 })
 export class EchartsCardComponent {
+  private readonly destroyRef = inject(DestroyRef);
+
   readonly options = input<EChartsOption | null>(null);
   readonly loading = input<boolean>(false);
   readonly title = input<string>('');
@@ -49,6 +54,18 @@ export class EchartsCardComponent {
 
   readonly isFullscreen = signal<boolean>(false);
   private chartInstance: any = null;
+  private resizeObserver: ResizeObserver | null = null;
+  private resizeRafId: number | null = null;
+
+  constructor() {
+    afterNextRender(() => {
+      this.initResizeObserver();
+    });
+
+    this.destroyRef.onDestroy(() => {
+      this.teardownResizeObserver();
+    });
+  }
 
   @HostListener('window:resize')
   onResize(): void {
@@ -59,6 +76,9 @@ export class EchartsCardComponent {
 
   onChartInit(ec: any): void {
     this.chartInstance = ec;
+    if (!this.resizeObserver) {
+      this.initResizeObserver();
+    }
     setTimeout(() => {
       if (this.chartInstance) {
         this.chartInstance.resize();
@@ -119,4 +139,56 @@ export class EchartsCardComponent {
       return null;
     }
   }
+
+  private initResizeObserver(): void {
+    if (typeof window === 'undefined' || typeof ResizeObserver === 'undefined') {
+      return;
+    }
+
+    const element = this.chartContainer()?.nativeElement;
+    if (!element) {
+      return;
+    }
+
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+    }
+
+    const safeRaf = typeof requestAnimationFrame === 'function'
+      ? requestAnimationFrame
+      : (cb: FrameRequestCallback) => setTimeout(cb, 16) as unknown as number;
+
+    const safeCancelRaf = typeof cancelAnimationFrame === 'function'
+      ? cancelAnimationFrame
+      : (id: number) => clearTimeout(id);
+
+    this.resizeObserver = new ResizeObserver(() => {
+      if (this.resizeRafId !== null) {
+        safeCancelRaf(this.resizeRafId);
+      }
+      this.resizeRafId = safeRaf(() => {
+        if (this.chartInstance) {
+          this.chartInstance.resize();
+        }
+      });
+    });
+
+    this.resizeObserver.observe(element);
+  }
+
+  private teardownResizeObserver(): void {
+    const safeCancelRaf = typeof cancelAnimationFrame === 'function'
+      ? cancelAnimationFrame
+      : (id: number) => clearTimeout(id);
+
+    if (this.resizeRafId !== null) {
+      safeCancelRaf(this.resizeRafId);
+      this.resizeRafId = null;
+    }
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
+  }
 }
+

@@ -79,6 +79,32 @@ describe('mapChartDataToEChartsOption', () => {
     expect(series[0].type).toBe('scatter');
   });
 
+  it('should adapt X-axis labels and grid for large category counts (> 10 items)', () => {
+    const longLabels = Array.from({ length: 15 }, (_, i) => `Facility Area Code ${i + 1}`);
+    const largeResponse: ChartDataResponse = {
+      labels: [{ column_name: 'facility', values: longLabels }],
+      data: [{ column_name: 'Count', values: longLabels.map((_, i) => (i + 1) * 10), type: 'int' }]
+    };
+
+    const option = mapChartDataToEChartsOption(largeResponse, ['bar']);
+    const xAxis = option.xAxis as any;
+    expect(xAxis.axisLabel.interval).toBe('auto');
+    expect(xAxis.axisLabel.rotate).toBe(45);
+    expect(xAxis.axisLabel.hideOverlap).toBe(true);
+    expect(xAxis.axisLabel.overflow).toBe('truncate');
+    expect((option.grid as any).bottom).toBe('22%');
+  });
+
+  it('should configure container-aware pie chart radius, label overlap, and line styling', () => {
+    const pieOption = mapChartDataToEChartsOption(sampleResponse, ['pie']);
+    const pieSeries = (pieOption.series as any[])[0];
+
+    expect(pieSeries.radius).toEqual(['36%', '64%']);
+    expect(pieSeries.avoidLabelOverlap).toBe(true);
+    expect(pieSeries.label.overflow).toBe('truncate');
+    expect(pieSeries.labelLine.smooth).toBe(true);
+  });
+
   it('should gracefully handle empty or malformed data response', () => {
     const emptyResponse = { labels: [], data: [] } as ChartDataResponse;
     const option = mapChartDataToEChartsOption(emptyResponse, ['bar']);
