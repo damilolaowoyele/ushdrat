@@ -1,13 +1,15 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, HostListener, OnInit, computed, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { NzDropdownModule } from 'ng-zorro-antd/dropdown';
-import { NzAvatarComponent } from 'ng-zorro-antd/avatar';
 import { NzButtonComponent } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzBreadCrumbModule } from 'ng-zorro-antd/breadcrumb';
+import { NzTooltipModule } from 'ng-zorro-antd/tooltip';
 import { AuthService } from '../../core/auth/auth-service/auth.service';
 import { AppInfo } from '../../core/auth/auth.models';
+
+export const SIDEBAR_COLLAPSED_KEY = 'ushdrat_sidebar_collapsed';
 
 @Component({
   selector: 'app-shell',
@@ -16,10 +18,10 @@ import { AppInfo } from '../../core/auth/auth.models';
     RouterLink,
     RouterLinkActive,
     NzDropdownModule,
-    NzAvatarComponent,
     NzButtonComponent,
     NzIconModule,
     NzBreadCrumbModule,
+    NzTooltipModule,
   ],
   templateUrl: './app-shell.component.html',
   styleUrl: './app-shell.component.css',
@@ -28,7 +30,8 @@ export class AppShellComponent implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
 
-  readonly isCollapsed = signal<boolean>(false);
+  readonly isDesktop = signal<boolean>(this.checkIsDesktop());
+  readonly isCollapsed = signal<boolean>(this.readStoredCollapsedState());
   readonly mobileMenuOpen = signal<boolean>(false);
   readonly appInfo = signal<AppInfo | null>(null);
   readonly currentSection = signal<string>('Workspace Overview');
@@ -46,15 +49,73 @@ export class AppShellComponent implements OnInit {
     return this.authService.currentUser()?.email || '';
   });
 
-  readonly userInitials = computed(() => {
-    const name = this.userDisplayName();
-    if (!name) return 'U';
-    const parts = name.split(' ');
-    if (parts.length >= 2) {
-      return (parts[0][0] + parts[1][0]).toUpperCase();
-    }
-    return name.slice(0, 2).toUpperCase();
+  readonly userAvatarUrl = computed(() => {
+    const user = this.authService.currentUser() as (Record<string, unknown> | null);
+    return (user?.['avatarUrl'] as string) || (user?.['avatar_url'] as string) || null;
   });
+
+  readonly userInitials = computed(() => {
+    const user = this.authService.currentUser();
+    if (user?.firstName && user?.lastName) {
+      const f = user.firstName.trim();
+      const l = user.lastName.trim();
+      if (f && l) {
+        return (f[0] + l[0]).toUpperCase();
+      }
+    }
+
+    const name = this.userDisplayName()?.trim();
+    if (name && name !== 'User') {
+      const parts = name.split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+      }
+      if (parts.length === 1 && parts[0].length >= 2) {
+        return parts[0].slice(0, 2).toUpperCase();
+      }
+      if (parts.length === 1 && parts[0].length === 1) {
+        return parts[0].toUpperCase();
+      }
+    }
+
+    if (user?.email) {
+      const prefix = user.email.split('@')[0].trim();
+      if (prefix.length >= 2) {
+        return prefix.slice(0, 2).toUpperCase();
+      }
+      if (prefix.length === 1) {
+        return prefix.toUpperCase();
+      }
+    }
+
+    if (user?.username) {
+      const u = user.username.trim();
+      if (u.length >= 2) {
+        return u.slice(0, 2).toUpperCase();
+      }
+      if (u.length === 1) {
+        return u.toUpperCase();
+      }
+    }
+
+    return 'U';
+  });
+
+  @HostListener('window:resize')
+  onWindowResize(): void {
+    const desktop = this.checkIsDesktop();
+    this.isDesktop.set(desktop);
+    if (desktop && this.mobileMenuOpen()) {
+      this.mobileMenuOpen.set(false);
+    }
+  }
+
+  @HostListener('window:keydown.escape')
+  handleEscape(): void {
+    if (this.mobileMenuOpen()) {
+      this.closeMobileMenu();
+    }
+  }
 
   ngOnInit(): void {
     this.authService.getAppInfo().subscribe({
@@ -70,10 +131,14 @@ export class AppShellComponent implements OnInit {
   }
 
   toggleSidebar(): void {
-    if (window.innerWidth < 1024) {
+    if (!this.isDesktop()) {
       this.mobileMenuOpen.update((open) => !open);
     } else {
-      this.isCollapsed.update((collapsed) => !collapsed);
+      this.isCollapsed.update((collapsed) => {
+        const next = !collapsed;
+        this.persistCollapsedState(next);
+        return next;
+      });
     }
   }
 
@@ -83,6 +148,44 @@ export class AppShellComponent implements OnInit {
 
   onLogout(): void {
     this.authService.logout().subscribe();
+  }
+
+  private checkIsDesktop(): boolean {
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      try {
+        return window.matchMedia('(min-width: 1024px)').matches;
+      } catch {
+        return window.innerWidth >= 1024;
+      }
+    }
+    if (typeof window !== 'undefined') {
+      return window.innerWidth >= 1024;
+    }
+    return true;
+  }
+
+  private readStoredCollapsedState(): boolean {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      try {
+        const stored = localStorage.getItem(SIDEBAR_COLLAPSED_KEY);
+        if (stored !== null) {
+          return stored === 'true';
+        }
+      } catch {
+        // Fallback to default expanded
+      }
+    }
+    return false;
+  }
+
+  private persistCollapsedState(collapsed: boolean): void {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      try {
+        localStorage.setItem(SIDEBAR_COLLAPSED_KEY, String(collapsed));
+      } catch {
+        // Ignore storage write issues
+      }
+    }
   }
 
   private updateCurrentSection(url: string): void {

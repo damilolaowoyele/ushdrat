@@ -2,62 +2,80 @@
   <!-- Mobile Backdrop Overlay (<1024px) -->
   @if (mobileMenuOpen()) {
     <div
-      class="fixed inset-0 z-30 bg-slate-950/60 backdrop-blur-xs lg:hidden transition-opacity"
+      class="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-xs lg:hidden transition-opacity"
       (click)="closeMobileMenu()"
+      tabindex="-1"
+      aria-hidden="true"
     ></div>
   }
 
   <!-- Left Navigation Rail (#0B0F19 Obsidian) -->
   <aside
     [class]="
-      'fixed inset-y-0 left-0 z-40 flex flex-col bg-[#0B0F19] text-slate-400 border-r border-slate-800/80 transition-all duration-200 select-none lg:static ' +
-      (mobileMenuOpen() ? 'translate-x-0 w-64 shadow-2xl' : '-translate-x-full lg:translate-x-0 ') +
-      (isCollapsed() ? 'lg:w-16' : 'lg:w-64')
+      'fixed inset-y-0 left-0 z-50 flex flex-col bg-[#0b0f19] border-r border-slate-800/80 transition-all duration-200 select-none lg:static lg:z-auto shrink-0 ' +
+      (mobileMenuOpen() ? 'translate-x-0 w-64 shadow-2xl max-w-[min(280px,85vw)]' : '-translate-x-full lg:translate-x-0 ') +
+      (isCollapsed() ? 'lg:w-[72px]' : 'lg:w-64')
     "
+    aria-label="Main Navigation"
   >
     <!-- Brand Header -->
-    <div class="h-14 flex items-center px-4 border-b border-slate-800/80 gap-3 shrink-0">
+    <div
+      class="h-14 flex items-center border-b border-slate-800/80 shrink-0"
+      [class.px-4]="!isCollapsed() || mobileMenuOpen()"
+      [class.justify-center]="isCollapsed() && !mobileMenuOpen()"
+      [class.gap-3]="!isCollapsed() || mobileMenuOpen()"
+    >
       <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white text-base font-bold shadow-sm shadow-indigo-500/20 shrink-0">
         <span nz-icon nzType="database"></span>
       </div>
       @if (!isCollapsed() || mobileMenuOpen()) {
         <div class="overflow-hidden leading-tight">
           <div class="text-sm font-bold text-white tracking-tight truncate">USHDRAT</div>
-          <div class="text-[10px] text-slate-400 font-mono tracking-wider uppercase truncate">DATA WORKBENCH</div>
+          <div class="text-[10px] text-[var(--text-nav-secondary)] font-mono tracking-wider uppercase truncate">DATA WORKBENCH</div>
         </div>
       }
     </div>
 
     <!-- Navigation Scroll Container -->
-    <nav class="flex-1 overflow-y-auto py-3 space-y-4">
+    <nav class="flex-1 overflow-y-auto py-3 space-y-4" [class.px-2]="isCollapsed() && !mobileMenuOpen()" [class.px-3]="!isCollapsed() || mobileMenuOpen()">
       <!-- 1. OVERVIEW & CATALOG -->
       <div>
         @if (!isCollapsed() || mobileMenuOpen()) {
-          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 px-3 pb-1">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-nav-secondary)] px-3 pb-1">
             Overview & Catalog
           </div>
         } @else {
-          <div class="my-1 border-t border-slate-800/60 mx-3"></div>
+          <div class="my-2 border-t border-slate-800/60 mx-2"></div>
         }
         <div class="space-y-0.5">
           <a
             routerLink="/workspace"
-            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
-            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
-            [title]="isCollapsed() ? 'Workspace' : ''"
+            routerLinkActive="wb-nav-item-active"
+            class="wb-nav-item"
+            [class.justify-center]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-0]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-3]="!isCollapsed() || mobileMenuOpen()"
+            nz-tooltip
+            [nzTooltipTitle]="isCollapsed() && !mobileMenuOpen() ? 'Workspace Overview' : null"
+            nzTooltipPlacement="right"
           >
-            <span nz-icon nzType="dashboard" class="text-sm shrink-0"></span>
+            <span nz-icon nzType="dashboard" class="wb-nav-icon"></span>
             @if (!isCollapsed() || mobileMenuOpen()) {
               <span class="truncate">Workspace</span>
             }
           </a>
           <a
             routerLink="/datasets"
-            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
-            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
-            [title]="isCollapsed() ? 'Dataset Catalog' : ''"
+            routerLinkActive="wb-nav-item-active"
+            class="wb-nav-item"
+            [class.justify-center]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-0]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-3]="!isCollapsed() || mobileMenuOpen()"
+            nz-tooltip
+            [nzTooltipTitle]="isCollapsed() && !mobileMenuOpen() ? 'Dataset Catalog' : null"
+            nzTooltipPlacement="right"
           >
-            <span nz-icon nzType="database" class="text-sm shrink-0"></span>
+            <span nz-icon nzType="database" class="wb-nav-icon"></span>
             @if (!isCollapsed() || mobileMenuOpen()) {
               <span class="truncate">Dataset Catalog</span>
             }
@@ -68,64 +86,89 @@
       <!-- 2. INGESTION PIPELINES -->
       <div>
         @if (!isCollapsed() || mobileMenuOpen()) {
-          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 px-3 pb-1">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-nav-secondary)] px-3 pb-1">
             Ingestion Pipelines
           </div>
         } @else {
-          <div class="my-1 border-t border-slate-800/60 mx-3"></div>
+          <div class="my-2 border-t border-slate-800/60 mx-2"></div>
         }
         <div class="space-y-0.5">
           <a
             routerLink="/ingestion/file-upload"
-            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
-            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
-            [title]="isCollapsed() ? 'File Ingest Wizard' : ''"
+            routerLinkActive="wb-nav-item-active"
+            class="wb-nav-item"
+            [class.justify-center]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-0]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-3]="!isCollapsed() || mobileMenuOpen()"
+            nz-tooltip
+            [nzTooltipTitle]="isCollapsed() && !mobileMenuOpen() ? 'File Ingest Wizard' : null"
+            nzTooltipPlacement="right"
           >
-            <span nz-icon nzType="cloud-upload" class="text-sm shrink-0"></span>
+            <span nz-icon nzType="cloud-upload" class="wb-nav-icon"></span>
             @if (!isCollapsed() || mobileMenuOpen()) {
               <span class="truncate">File Ingest Wizard</span>
             }
           </a>
           <a
             routerLink="/ingestion/database"
-            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
-            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
-            [title]="isCollapsed() ? 'Database Import' : ''"
+            routerLinkActive="wb-nav-item-active"
+            class="wb-nav-item"
+            [class.justify-center]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-0]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-3]="!isCollapsed() || mobileMenuOpen()"
+            nz-tooltip
+            [nzTooltipTitle]="isCollapsed() && !mobileMenuOpen() ? 'Database Import' : null"
+            nzTooltipPlacement="right"
           >
-            <span nz-icon nzType="database" class="text-sm shrink-0"></span>
+            <span nz-icon nzType="database" class="wb-nav-icon"></span>
             @if (!isCollapsed() || mobileMenuOpen()) {
               <span class="truncate">Database Import</span>
             }
           </a>
           <a
             routerLink="/ingestion/dhis2"
-            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
-            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
-            [title]="isCollapsed() ? 'DHIS2 & Health Sync' : ''"
+            routerLinkActive="wb-nav-item-active"
+            class="wb-nav-item"
+            [class.justify-center]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-0]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-3]="!isCollapsed() || mobileMenuOpen()"
+            nz-tooltip
+            [nzTooltipTitle]="isCollapsed() && !mobileMenuOpen() ? 'DHIS2 & Health Sync' : null"
+            nzTooltipPlacement="right"
           >
-            <span nz-icon nzType="sync" class="text-sm shrink-0"></span>
+            <span nz-icon nzType="sync" class="wb-nav-icon"></span>
             @if (!isCollapsed() || mobileMenuOpen()) {
               <span class="truncate">DHIS2 & Health Sync</span>
             }
           </a>
           <a
             routerLink="/ingestion/facility-mapping"
-            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
-            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
-            [title]="isCollapsed() ? 'Facility Mapping' : ''"
+            routerLinkActive="wb-nav-item-active"
+            class="wb-nav-item"
+            [class.justify-center]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-0]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-3]="!isCollapsed() || mobileMenuOpen()"
+            nz-tooltip
+            [nzTooltipTitle]="isCollapsed() && !mobileMenuOpen() ? 'Facility Mapping' : null"
+            nzTooltipPlacement="right"
           >
-            <span nz-icon nzType="apartment" class="text-sm shrink-0"></span>
+            <span nz-icon nzType="apartment" class="wb-nav-icon"></span>
             @if (!isCollapsed() || mobileMenuOpen()) {
               <span class="truncate">Facility Mapping</span>
             }
           </a>
           <a
             routerLink="/ingestion/harmonized-upload"
-            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
-            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
-            [title]="isCollapsed() ? 'Harmonized Upload' : ''"
+            routerLinkActive="wb-nav-item-active"
+            class="wb-nav-item"
+            [class.justify-center]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-0]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-3]="!isCollapsed() || mobileMenuOpen()"
+            nz-tooltip
+            [nzTooltipTitle]="isCollapsed() && !mobileMenuOpen() ? 'Harmonized Upload' : null"
+            nzTooltipPlacement="right"
           >
-            <span nz-icon nzType="table" class="text-sm shrink-0"></span>
+            <span nz-icon nzType="table" class="wb-nav-icon"></span>
             @if (!isCollapsed() || mobileMenuOpen()) {
               <span class="truncate">Harmonized Upload</span>
             }
@@ -136,53 +179,73 @@
       <!-- 3. ANALYTICS & BI -->
       <div>
         @if (!isCollapsed() || mobileMenuOpen()) {
-          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 px-3 pb-1">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-nav-secondary)] px-3 pb-1">
             Analytics & BI
           </div>
         } @else {
-          <div class="my-1 border-t border-slate-800/60 mx-3"></div>
+          <div class="my-2 border-t border-slate-800/60 mx-2"></div>
         }
         <div class="space-y-0.5">
           <a
             routerLink="/analytics/charts"
-            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
-            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
-            [title]="isCollapsed() ? 'Chart Studio' : ''"
+            routerLinkActive="wb-nav-item-active"
+            class="wb-nav-item"
+            [class.justify-center]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-0]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-3]="!isCollapsed() || mobileMenuOpen()"
+            nz-tooltip
+            [nzTooltipTitle]="isCollapsed() && !mobileMenuOpen() ? 'Chart Studio' : null"
+            nzTooltipPlacement="right"
           >
-            <span nz-icon nzType="line-chart" class="text-sm shrink-0"></span>
+            <span nz-icon nzType="line-chart" class="wb-nav-icon"></span>
             @if (!isCollapsed() || mobileMenuOpen()) {
               <span class="truncate">Chart Studio</span>
             }
           </a>
           <a
             routerLink="/analytics/dashboards"
-            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
-            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
-            [title]="isCollapsed() ? 'Dashboards' : ''"
+            routerLinkActive="wb-nav-item-active"
+            class="wb-nav-item"
+            [class.justify-center]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-0]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-3]="!isCollapsed() || mobileMenuOpen()"
+            nz-tooltip
+            [nzTooltipTitle]="isCollapsed() && !mobileMenuOpen() ? 'Dashboards' : null"
+            nzTooltipPlacement="right"
           >
-            <span nz-icon nzType="appstore" class="text-sm shrink-0"></span>
+            <span nz-icon nzType="appstore" class="wb-nav-icon"></span>
             @if (!isCollapsed() || mobileMenuOpen()) {
               <span class="truncate">Dashboards</span>
             }
           </a>
           <a
             routerLink="/analytics/indicators"
-            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
-            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
-            [title]="isCollapsed() ? 'Health Indicators' : ''"
+            routerLinkActive="wb-nav-item-active"
+            class="wb-nav-item"
+            [class.justify-center]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-0]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-3]="!isCollapsed() || mobileMenuOpen()"
+            nz-tooltip
+            [nzTooltipTitle]="isCollapsed() && !mobileMenuOpen() ? 'Health Indicators' : null"
+            nzTooltipPlacement="right"
           >
-            <span nz-icon nzType="pie-chart" class="text-sm shrink-0"></span>
+            <span nz-icon nzType="pie-chart" class="wb-nav-icon"></span>
             @if (!isCollapsed() || mobileMenuOpen()) {
               <span class="truncate">Health Indicators</span>
             }
           </a>
           <a
             routerLink="/analytics/facility-mart"
-            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
-            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
-            [title]="isCollapsed() ? 'Facility Analytics Mart' : ''"
+            routerLinkActive="wb-nav-item-active"
+            class="wb-nav-item"
+            [class.justify-center]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-0]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-3]="!isCollapsed() || mobileMenuOpen()"
+            nz-tooltip
+            [nzTooltipTitle]="isCollapsed() && !mobileMenuOpen() ? 'Facility Analytics Mart' : null"
+            nzTooltipPlacement="right"
           >
-            <span nz-icon nzType="bar-chart" class="text-sm shrink-0"></span>
+            <span nz-icon nzType="bar-chart" class="wb-nav-icon"></span>
             @if (!isCollapsed() || mobileMenuOpen()) {
               <span class="truncate">Facility Analytics Mart</span>
             }
@@ -193,42 +256,57 @@
       <!-- 4. OPERATIONS & GOVERNANCE -->
       <div>
         @if (!isCollapsed() || mobileMenuOpen()) {
-          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 px-3 pb-1">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-nav-secondary)] px-3 pb-1">
             Operations & Governance
           </div>
         } @else {
-          <div class="my-1 border-t border-slate-800/60 mx-3"></div>
+          <div class="my-2 border-t border-slate-800/60 mx-2"></div>
         }
         <div class="space-y-0.5">
           <a
             routerLink="/operations/scheduler"
-            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
-            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
-            [title]="isCollapsed() ? 'Job Scheduler' : ''"
+            routerLinkActive="wb-nav-item-active"
+            class="wb-nav-item"
+            [class.justify-center]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-0]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-3]="!isCollapsed() || mobileMenuOpen()"
+            nz-tooltip
+            [nzTooltipTitle]="isCollapsed() && !mobileMenuOpen() ? 'Job Scheduler' : null"
+            nzTooltipPlacement="right"
           >
-            <span nz-icon nzType="schedule" class="text-sm shrink-0"></span>
+            <span nz-icon nzType="schedule" class="wb-nav-icon"></span>
             @if (!isCollapsed() || mobileMenuOpen()) {
               <span class="truncate">Job Scheduler</span>
             }
           </a>
           <a
             routerLink="/settings/teams"
-            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
-            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
-            [title]="isCollapsed() ? 'Teams & Access' : ''"
+            routerLinkActive="wb-nav-item-active"
+            class="wb-nav-item"
+            [class.justify-center]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-0]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-3]="!isCollapsed() || mobileMenuOpen()"
+            nz-tooltip
+            [nzTooltipTitle]="isCollapsed() && !mobileMenuOpen() ? 'Teams & Access' : null"
+            nzTooltipPlacement="right"
           >
-            <span nz-icon nzType="team" class="text-sm shrink-0"></span>
+            <span nz-icon nzType="team" class="wb-nav-icon"></span>
             @if (!isCollapsed() || mobileMenuOpen()) {
               <span class="truncate">Teams & Access</span>
             }
           </a>
           <a
             routerLink="/settings/profile"
-            routerLinkActive="bg-indigo-600/20 text-white font-medium !border-indigo-500"
-            class="flex items-center gap-3 px-3 h-9 rounded-md text-xs font-normal text-slate-400 hover:text-slate-100 hover:bg-slate-900 border-l-[3px] border-transparent transition-colors group"
-            [title]="isCollapsed() ? 'Profile & API Tokens' : ''"
+            routerLinkActive="wb-nav-item-active"
+            class="wb-nav-item"
+            [class.justify-center]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-0]="isCollapsed() && !mobileMenuOpen()"
+            [class.px-3]="!isCollapsed() || mobileMenuOpen()"
+            nz-tooltip
+            [nzTooltipTitle]="isCollapsed() && !mobileMenuOpen() ? 'Profile & API Tokens' : null"
+            nzTooltipPlacement="right"
           >
-            <span nz-icon nzType="key" class="text-sm shrink-0"></span>
+            <span nz-icon nzType="key" class="wb-nav-icon"></span>
             @if (!isCollapsed() || mobileMenuOpen()) {
               <span class="truncate">Profile & API Tokens</span>
             }
@@ -238,9 +316,13 @@
     </nav>
 
     <!-- Sidebar Footer / System Status -->
-    <div class="p-3 border-t border-slate-800/80 shrink-0">
+    <div
+      class="p-3 border-t border-slate-800/80 shrink-0"
+      [class.flex]="true"
+      [class.justify-center]="isCollapsed() && !mobileMenuOpen()"
+    >
       @if (!isCollapsed() || mobileMenuOpen()) {
-        <div class="flex items-center justify-between text-[11px] text-slate-400">
+        <div class="flex items-center justify-between text-[11px] text-[var(--text-nav-secondary)] w-full">
           <div class="flex items-center gap-2 truncate">
             <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
             <span class="truncate">{{ appInfo()?.name || 'USHDRAT' }}</span>
@@ -248,45 +330,45 @@
           <span class="font-mono text-[10px] text-slate-500">v{{ appInfo()?.version || '0.1.0' }}</span>
         </div>
       } @else {
-        <div class="flex justify-center">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <div class="flex justify-center" nz-tooltip nzTooltipTitle="USHDRAT Platform Online" nzTooltipPlacement="right">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
         </div>
       }
     </div>
   </aside>
 
-  <!-- Main Layout Body -->
-  <div class="flex flex-1 flex-col min-w-0 overflow-hidden">
+  <!-- Main Layout Body (True Content-Width Calculation & Containment) -->
+  <div class="flex flex-1 flex-col min-w-0 h-full overflow-hidden" style="flex: 1 1 0%;">
     <!-- Top Context Header -->
     <header class="h-14 bg-white/95 backdrop-blur border-b border-slate-200 px-4 lg:px-6 flex items-center justify-between sticky top-0 z-20 shrink-0">
       <!-- Left: Sidebar Toggle & Context Breadcrumb -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-3 min-w-0">
         <button
           nz-button
           nzType="text"
           (click)="toggleSidebar()"
-          aria-label="Toggle navigation"
-          class="!w-9 !h-9 !rounded-md !text-slate-600 hover:!text-slate-900 hover:!bg-slate-100 flex items-center justify-center text-base"
+          [attr.aria-label]="isCollapsed() ? 'Expand navigation sidebar' : 'Collapse navigation sidebar'"
+          class="!w-9 !h-9 !rounded-md !text-slate-600 hover:!text-slate-900 hover:!bg-slate-100 flex items-center justify-center text-base shrink-0"
         >
-          <span nz-icon nzType="menu"></span>
+          <span nz-icon [nzType]="!isDesktop() ? 'menu' : (isCollapsed() ? 'menu-unfold' : 'menu-fold')"></span>
         </button>
 
-        <div class="h-4 w-px bg-slate-200 hidden sm:block"></div>
+        <div class="h-4 w-px bg-slate-200 hidden sm:block shrink-0"></div>
 
-        <nz-breadcrumb class="text-xs text-slate-500">
+        <nz-breadcrumb class="text-xs text-slate-500 truncate min-w-0">
           <nz-breadcrumb-item>
             <a routerLink="/workspace" class="text-slate-500 hover:text-indigo-600 transition-colors font-medium">
               USHDRAT
             </a>
           </nz-breadcrumb-item>
           <nz-breadcrumb-item>
-            <span class="text-slate-900 font-semibold">{{ currentSection() }}</span>
+            <span class="text-slate-900 font-semibold truncate">{{ currentSection() }}</span>
           </nz-breadcrumb-item>
         </nz-breadcrumb>
       </div>
 
       <!-- Right: Action Button & User Profile Dropdown -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-3 shrink-0">
         <a
           nz-button
           nzType="primary"
@@ -304,18 +386,21 @@
           nz-dropdown
           [nzDropdownMenu]="userMenu"
           nzPlacement="bottomRight"
-          class="flex items-center gap-2 py-1 px-2 rounded-md hover:bg-slate-100 transition-colors cursor-pointer select-none"
+          class="flex items-center gap-2.5 py-1 px-2 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer select-none"
+          aria-label="User account menu"
         >
-          <nz-avatar
-            [nzText]="userInitials()"
-            class="!bg-indigo-600 !text-white text-xs font-semibold"
-            nzSize="small"
-          ></nz-avatar>
-          <div class="hidden md:block text-left leading-tight">
-            <div class="text-xs font-semibold text-slate-800 truncate max-w-[130px]">{{ userDisplayName() }}</div>
-            <div class="text-[10px] text-slate-500 truncate max-w-[130px]">{{ userEmail() }}</div>
+          <div class="wb-avatar bg-indigo-600 text-white shrink-0 shadow-xs" aria-hidden="true">
+            @if (userAvatarUrl()) {
+              <img [src]="userAvatarUrl()!" [alt]="userDisplayName()" class="w-full h-full rounded-full object-cover" />
+            } @else {
+              <span>{{ userInitials() }}</span>
+            }
           </div>
-          <span nz-icon nzType="down" class="text-[10px] text-slate-400"></span>
+          <div class="hidden md:block text-left leading-tight min-w-0 max-w-[130px]">
+            <div class="text-xs font-semibold text-slate-800 truncate">{{ userDisplayName() }}</div>
+            <div class="text-[10px] text-slate-500 truncate">{{ userEmail() }}</div>
+          </div>
+          <span nz-icon nzType="down" class="text-[10px] text-slate-400 shrink-0 ml-0.5"></span>
         </a>
 
         <!-- User Dropdown Menu -->
@@ -341,7 +426,7 @@
     </header>
 
     <!-- Main Dynamic Page Content Outlet -->
-    <main class="flex-1 overflow-y-auto p-6 lg:p-8 bg-[var(--bg-canvas)] text-slate-900">
+    <main class="flex-1 min-w-0 overflow-y-auto p-6 lg:p-8 bg-[var(--bg-canvas)] text-slate-900">
       <router-outlet></router-outlet>
     </main>
   </div>

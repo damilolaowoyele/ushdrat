@@ -56,6 +56,14 @@
   --border-strong: #cbd5e1;
   --border-nav: #1e293b;
 
+  /* Navigation Tokens (Obsidian Rail) */
+  --text-nav-primary: #e2e8f0;
+  --text-nav-secondary: #94a3b8;
+  --text-nav-active: #ffffff;
+  --icon-nav-active: #818cf8;
+  --bg-nav-active: rgba(79, 70, 229, 0.22);
+  --border-nav-active: #6366f1;
+
   /* Feedback Colors */
   --success: #059669;
   --success-subtle: #ecfdf5;
@@ -199,6 +207,71 @@
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  /* 2.1 Geometric Avatar Primitive */
+  .wb-avatar {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 0;
+    flex-shrink: 0;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+
+  /* 2.2 Navigation Rail Item Primitives */
+  .wb-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 2.25rem;
+    border-radius: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--text-nav-primary);
+    border-left: 3px solid transparent;
+    transition: all 0.15s ease-in-out;
+    text-decoration: none;
+    outline: none;
+  }
+
+  .wb-nav-item:hover {
+    color: #ffffff;
+    background-color: var(--bg-nav-hover);
+  }
+
+  .wb-nav-item:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--brand-primary);
+  }
+
+  .wb-nav-item-active {
+    background-color: var(--bg-nav-active);
+    color: var(--text-nav-active) !important;
+    font-weight: 500;
+    border-left-color: var(--border-nav-active) !important;
+  }
+
+  .wb-nav-item-active .wb-nav-icon {
+    color: var(--icon-nav-active) !important;
+  }
+
+  .wb-nav-icon {
+    font-size: 0.9375rem;
+    color: var(--text-nav-secondary);
+    flex-shrink: 0;
+    transition: color 0.15s ease-in-out;
+  }
+
+  .wb-nav-item:hover .wb-nav-icon {
+    color: #ffffff;
   }
 
   /* 3. Action Buttons (.wb-btn-*) */
