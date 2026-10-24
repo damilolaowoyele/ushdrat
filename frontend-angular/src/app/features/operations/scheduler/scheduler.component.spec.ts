@@ -153,4 +153,16 @@ describe('SchedulerComponent', () => {
     expect(component.executions().length).toBe(1);
     expect(component.executions()[0].status).toBe('success');
   });
+
+  it('should compute responsive drawer width', () => {
+    expect(component.drawerWidth()).toBeTruthy();
+    expect(typeof component.drawerWidth()).toBe('string');
+  });
+
+  it('should format json and schedule config properly', () => {
+    expect(component.formatJson({ ok: true })).toBe('{\n  "ok": true\n}');
+    expect(component.formatJson(null)).toBe('');
+    expect(component.formatScheduleConfig({ seconds: 300 })).toBe('Every 300s');
+    expect(component.formatScheduleConfig({ cron: '0 0 * * *' })).toBe('Cron: 0 0 * * *');
+  });
 });

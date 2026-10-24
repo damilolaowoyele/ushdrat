@@ -1,3 +1,78 @@
 :host {
   display: block;
+  min-width: 0;
+  width: 100%;
+}
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  min-width: 0;
+  width: 100%;
+}
+
+@container wb-page (min-width: 960px) {
+  .catalog-layout {
+    grid-template-columns: minmax(220px, 1fr) minmax(0, 3fr);
+  }
+}
+
+@container wb-page (min-width: 1200px) {
+  .catalog-layout {
+    grid-template-columns: minmax(250px, 1fr) minmax(0, 3.5fr);
+  }
+}
+
+.catalog-tree-panel,
+.catalog-content-panel {
+  min-width: 0;
+  width: 100%;
+}
+
+.catalog-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.catalog-search-box {
+  flex: 1 1 240px;
+  min-width: 200px;
+}
+
+.catalog-category-select {
+  flex: 0 1 180px;
+  min-width: 150px;
+}
+
+.catalog-visibility-select {
+  flex: 0 1 140px;
+  min-width: 120px;
+}
+
+.catalog-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.catalog-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.catalog-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
 }

@@ -83,6 +83,12 @@ export class SchedulerComponent implements OnInit {
   readonly loadingExecutions = signal<boolean>(false);
   readonly selectedJob = signal<ScheduledJob | null>(null);
   readonly executions = signal<JobExecution[]>([]);
+  readonly drawerWidth = computed(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 640) {
+      return '100vw';
+    }
+    return 'min(560px, 100vw)';
+  });
 
   ngOnInit(): void {
     this.loadData();
@@ -231,5 +237,15 @@ export class SchedulerComponent implements OnInit {
     if (config['seconds']) return `Every ${config['seconds']}s`;
     if (config['cron']) return `Cron: ${config['cron']}`;
     return JSON.stringify(config);
+  }
+
+  formatJson(val: unknown): string {
+    if (val === null || val === undefined) return '';
+    if (typeof val === 'string') return val;
+    try {
+      return JSON.stringify(val, null, 2);
+    } catch {
+      return String(val);
+    }
   }
 }

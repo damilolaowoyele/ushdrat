@@ -14,6 +14,7 @@ import { NzModalModule } from 'ng-zorro-antd/modal';
 import { NzSkeletonModule } from 'ng-zorro-antd/skeleton';
 import { NzEmptyModule } from 'ng-zorro-antd/empty';
 import { NzAlertModule } from 'ng-zorro-antd/alert';
+import { NzPaginationModule } from 'ng-zorro-antd/pagination';
 import { DatasetApiService } from '../../../core/services/dataset-api-service/dataset-api.service';
 import { Category, Dataset, FolderTreeNode } from '../../../core/api/models';
 
@@ -35,6 +36,7 @@ import { Category, Dataset, FolderTreeNode } from '../../../core/api/models';
     NzSkeletonModule,
     NzEmptyModule,
     NzAlertModule,
+    NzPaginationModule,
   ],
   templateUrl: './dataset-catalog.component.html',
   styleUrl: './dataset-catalog.component.css',

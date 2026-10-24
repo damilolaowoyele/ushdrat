@@ -98,4 +98,28 @@ describe('DatasetCatalogComponent', () => {
     component.viewMode.set('table');
     expect(component.viewMode()).toBe('table');
   });
+
+  it('should handle pagination changes', () => {
+    component.onPageChange(2);
+    expect(component.currentPage).toBe(2);
+    expect(mockDatasetApi.getDatasets).toHaveBeenCalledWith(
+      expect.objectContaining({
+        page: 2,
+        pagesize: 12,
+      })
+    );
+  });
+
+  it('should clear all filters', () => {
+    component.searchControl.setValue('test');
+    component.categoryControl.setValue(1);
+    component.visibilityControl.setValue('true');
+
+    component.clearAllFilters();
+
+    expect(component.searchControl.value).toBe('');
+    expect(component.categoryControl.value).toBeNull();
+    expect(component.visibilityControl.value).toBe('');
+    expect(mockDatasetApi.getDatasets).toHaveBeenCalled();
+  });
 });
