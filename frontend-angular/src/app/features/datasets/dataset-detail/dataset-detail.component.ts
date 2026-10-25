@@ -80,6 +80,7 @@ export class DatasetDetailComponent implements OnInit {
 
   // Tab 1: Data Explorer Grid State
   readonly gridLoading = signal<boolean>(false);
+  readonly gridError = signal<string | null>(null);
   readonly gridData = signal<Record<string, unknown>[]>([]);
   readonly gridColumns = signal<string[]>([]);
   readonly totalRows = signal<number>(0);
@@ -170,6 +171,7 @@ export class DatasetDetailComponent implements OnInit {
     if (!currentSlug) return;
 
     this.gridLoading.set(true);
+    this.gridError.set(null);
 
     const filterConditions: DatasetFilterCondition[] = this.activeFilterRows()
       .filter((f) => f.field.value && f.value.value.trim() !== '')
@@ -184,14 +186,16 @@ export class DatasetDetailComponent implements OnInit {
         version: this.selectedVersion() || undefined,
         page: this.pageIndex,
         page_size: this.pageSizeControl.value,
-        shuffle: this.shuffleControl.value,
+        shuffle: this.shuffleControl.value ? 'true' : 'false',
         filters: filterConditions.length > 0 ? filterConditions : undefined,
       })
       .subscribe({
         next: (res) => {
+          this.gridError.set(null);
           const rows = res.data || [];
           this.gridData.set(rows);
-          this.totalRows.set(res.rows || rows.length);
+          const total = Math.max(res.total_records ?? 0, res.rows ?? 0, rows.length);
+          this.totalRows.set(total);
 
           if (res.columns && res.columns.length > 0) {
             this.gridColumns.set(res.columns);
@@ -202,8 +206,12 @@ export class DatasetDetailComponent implements OnInit {
           }
           this.gridLoading.set(false);
         },
-        error: () => {
+        error: (err) => {
           this.gridLoading.set(false);
+          this.gridData.set([]);
+          const errorMsg =
+            err?.error?.message || err?.message || 'Failed to retrieve data preview records.';
+          this.gridError.set(errorMsg);
         },
       });
   }

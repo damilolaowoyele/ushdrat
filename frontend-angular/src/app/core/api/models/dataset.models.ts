@@ -103,7 +103,7 @@ export interface DatasetDataPageRequest {
   version?: string;
   page_size?: number;
   page?: number;
-  shuffle?: boolean;
+  shuffle?: boolean | string;
   filters?: DatasetFilterCondition[];
 }
 
@@ -111,6 +111,8 @@ export interface DatasetDataPageResponse {
   status?: string;
   data?: Record<string, unknown>[];
   rows?: number;
+  total_records?: number;
+  total_pages?: number;
   page?: number;
   page_size?: number;
   columns?: string[];

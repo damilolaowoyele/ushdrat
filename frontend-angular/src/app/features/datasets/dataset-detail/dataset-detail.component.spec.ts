@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 import { provideNzIcons } from 'ng-zorro-antd/icon';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { describe, beforeEach, it, expect, vi } from 'vitest';
 import { DatasetDetailComponent } from './dataset-detail.component';
 import { DatasetApiService } from '../../../core/services/dataset-api-service/dataset-api.service';
@@ -144,5 +144,113 @@ describe('DatasetDetailComponent', () => {
       shared_with_users: [{ user_id: 5, item_id: 1, item_type: 'dataset', role: 1 }],
       shared_with_teams: []
     });
+  });
+
+  it('should serialize shuffle parameter as string in getDataPage request', () => {
+    mockDatasetApi.getDataPage.mockClear();
+    component.shuffleControl.setValue(false);
+    component.loadDataExplorerPage();
+    expect(mockDatasetApi.getDataPage).toHaveBeenCalledWith(
+      'clinical-indicators',
+      expect.objectContaining({
+        shuffle: 'false',
+        page: 1,
+        page_size: 20
+      })
+    );
+
+    component.shuffleControl.setValue(true);
+    component.loadDataExplorerPage();
+    expect(mockDatasetApi.getDataPage).toHaveBeenCalledWith(
+      'clinical-indicators',
+      expect.objectContaining({
+        shuffle: 'true'
+      })
+    );
+  });
+
+  it('should populate grid data and derive total count from total_records in actual API response', () => {
+    mockDatasetApi.getDataPage.mockReturnValue(
+      of({
+        data: [
+          { state: 'Bauchi', facility_count: 12 },
+          { state: 'Gombe', facility_count: 8 }
+        ],
+        columns: ['state', 'facility_count'],
+        total_records: 20,
+        total_pages: 1,
+        page: 1,
+        page_size: 20
+      })
+    );
+
+    component.loadDataExplorerPage();
+
+    expect(component.gridData().length).toBe(2);
+    expect(component.gridColumns()).toEqual(['state', 'facility_count']);
+    expect(component.totalRows()).toBe(20);
+    expect(component.gridError()).toBeNull();
+  });
+
+  it('should safely handle missing or mismatched pagination metadata without fabricating counts', () => {
+    // If backend returns data exceeding total_records metadata (e.g. 30 items returned, total_records: 20)
+    const thirtyItems = Array.from({ length: 30 }, (_, i) => ({ id: i + 1 }));
+    mockDatasetApi.getDataPage.mockReturnValue(
+      of({
+        data: thirtyItems,
+        total_records: 20,
+        page: 1,
+        page_size: 50
+      })
+    );
+
+    component.loadDataExplorerPage();
+
+    expect(component.gridData().length).toBe(30);
+    expect(component.totalRows()).toBe(30);
+
+    // If both total_records and rows are undefined, falls back safely to returned data length
+    mockDatasetApi.getDataPage.mockReturnValue(
+      of({
+        data: [{ id: 1 }],
+        page: 1,
+        page_size: 20
+      })
+    );
+
+    component.loadDataExplorerPage();
+    expect(component.totalRows()).toBe(1);
+  });
+
+  it('should reset page index and request new page size on onPageSizeChange', () => {
+    mockDatasetApi.getDataPage.mockClear();
+    component.pageIndex = 3;
+
+    component.onPageSizeChange(50);
+
+    expect(component.pageIndex).toBe(1);
+    expect(component.pageSizeControl.value).toBe(50);
+    expect(mockDatasetApi.getDataPage).toHaveBeenCalledWith(
+      'clinical-indicators',
+      expect.objectContaining({
+        page: 1,
+        page_size: 50
+      })
+    );
+  });
+
+  it('should handle HTTP error without masquerading as an ordinary empty dataset', () => {
+    mockDatasetApi.getDataPage.mockReturnValue(
+      throwError(() => ({
+        error: { message: 'Internal Server Error' },
+        status: 500
+      }))
+    );
+
+    component.loadDataExplorerPage();
+
+    expect(component.gridLoading()).toBe(false);
+    expect(component.gridData()).toEqual([]);
+    expect(component.gridError()).toBe('Internal Server Error');
   });
 });

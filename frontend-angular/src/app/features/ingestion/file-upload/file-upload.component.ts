@@ -249,8 +249,7 @@ export class FileUploadComponent implements OnInit {
       file_name: staged.file_path,
       rows: this.rowCount(),
       version_code: this.versionCode || 'v1',
-      columns: this.columns(),
-      tags: []
+      columns: this.columns()
     };
 
     this.datasetApi.createDataset(payload).subscribe({

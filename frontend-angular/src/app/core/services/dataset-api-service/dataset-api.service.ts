@@ -124,7 +124,15 @@ export class DatasetApiService {
    * Paginates, filters, and slices tabular parquet data via POST /hub_api/<slug>/data
    */
   getDataPage(slug: string, req?: DatasetDataPageRequest): Observable<DatasetDataPageResponse> {
-    return this.http.post<DatasetDataPageResponse>(`/hub_api/${slug}/data`, req ?? {});
+    const payload = req
+      ? {
+          ...req,
+          ...(req.shuffle !== undefined
+            ? { shuffle: typeof req.shuffle === 'boolean' ? (req.shuffle ? 'true' : 'false') : String(req.shuffle) }
+            : {})
+        }
+      : {};
+    return this.http.post<DatasetDataPageResponse>(`/hub_api/${slug}/data`, payload);
   }
 
   /**

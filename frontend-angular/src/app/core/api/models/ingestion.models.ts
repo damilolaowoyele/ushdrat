@@ -20,7 +20,8 @@ export interface CreateFileDatasetPayload {
   rows: number;
   version_code?: string;
   columns: DatasetColumn[];
-  tags?: string[];
+  // Note: 'tags' is intentionally omitted because POST /hub_api unpacks the payload directly
+  // into the SQLAlchemy Dataset model, which has no 'tags' column (tags are managed via /api/v1/dataset_tags).
 }
 
 export interface DatabaseConnection {

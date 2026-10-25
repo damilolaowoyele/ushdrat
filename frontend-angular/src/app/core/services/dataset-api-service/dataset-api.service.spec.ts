@@ -190,8 +190,23 @@ describe('DatasetApiService', () => {
     service.getDataPage('clinical-indicators', pageReq).subscribe();
     const req = httpMock.expectOne('/hub_api/clinical-indicators/data');
     expect(req.request.method).toBe('POST');
-    expect(req.request.body).toEqual(pageReq);
+    expect(req.request.body).toEqual({
+      ...pageReq,
+      shuffle: 'false'
+    });
     req.flush({ data: [], rows: 0 });
+  });
+
+  it('should stringify boolean shuffle to "true" or "false" in getDataPage POST', () => {
+    service.getDataPage('clinical-indicators', { shuffle: true }).subscribe();
+    const req1 = httpMock.expectOne('/hub_api/clinical-indicators/data');
+    expect(req1.request.body.shuffle).toBe('true');
+    req1.flush({ data: [], rows: 0 });
+
+    service.getDataPage('clinical-indicators', { shuffle: false }).subscribe();
+    const req2 = httpMock.expectOne('/hub_api/clinical-indicators/data');
+    expect(req2.request.body.shuffle).toBe('false');
+    req2.flush({ data: [], rows: 0 });
   });
 
   it('should GET /hub_api/<slug>/data with query params', () => {

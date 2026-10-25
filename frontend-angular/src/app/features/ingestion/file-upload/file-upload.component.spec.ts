@@ -152,6 +152,7 @@ describe('FileUploadComponent', () => {
     expect(passedPayload.is_public).toBe('true');
     expect(passedPayload.file_name).toBe('/tmp/staged_data.parquet');
     expect(passedPayload.rows).toBe(1500);
+    expect('tags' in passedPayload).toBe(false);
     expect(router.navigate).toHaveBeenCalledWith(['/datasets', 'facility-survey-2024']);
   });
 });
