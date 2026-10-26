@@ -1,6 +1,6 @@
 # USHDRAT Data Intelligence Platform: UI/UX Audit & Redesign Specification
 **Specification Document: Phase 0 — Design Systems & UI Architecture**  
-**Author:** Frontend Quality Lead & Principal Angular 22 Design-Systems Engineer  
+**Author:** Taofeeq Owoyele
 **Target:** `frontend-angular/`  
 **Status:** Approved for Implementation (Read-Only Baseline Phase)  
 **Date:** October 2026  

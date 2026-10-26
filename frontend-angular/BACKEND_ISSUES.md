@@ -1,6 +1,6 @@
 # Backend API Issues, Bugs & Remediation Guide
 
-**Author:** Senior Angular 22 Architect  
+**Author:** Taofeeq Owoyele  
 **Audience:** Backend Engineering Team / Flask Maintainers  
 **Repository:** `ushdrat` (`backend/`)  
 **Date:** October 2026  
