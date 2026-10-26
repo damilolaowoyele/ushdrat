@@ -253,4 +253,48 @@ describe('DatasetDetailComponent', () => {
     expect(component.gridData()).toEqual([]);
     expect(component.gridError()).toBe('Internal Server Error');
   });
+
+  it('should display specific error message for HTTP 401 authentication error', () => {
+    const errorMsg = component.formatHttpError({ status: 401 }, 'Unable to retrieve dataset details.');
+    expect(errorMsg).toBe('Authentication required. Please sign in to access this dataset.');
+  });
+
+  it('should display specific error message for HTTP 403 access denied error', () => {
+    const errorMsg = component.formatHttpError({ status: 403 }, 'Unable to retrieve dataset details.');
+    expect(errorMsg).toBe('Access denied. You do not have permission to access this dataset.');
+  });
+
+  it('should display specific error message for HTTP 404 dataset not found error', () => {
+    const errorMsg = component.formatHttpError({ status: 404 }, 'Unable to retrieve dataset details.');
+    expect(errorMsg).toBe('Dataset not found. The requested dataset does not exist or may have been removed.');
+  });
+
+  it('should sanitize and display server error message when backend returns HTTP 500 HTML error page', () => {
+    const htmlError = {
+      status: 500,
+      error: '<!doctype html><html lang=en><title>500 Internal Server Error</title><h1>Internal Server Error</h1></html>'
+    };
+    const errorMsg = component.formatHttpError(htmlError, 'Unable to retrieve dataset details.');
+    expect(errorMsg).toBe('Server error (500): The server encountered an internal error while processing the request.');
+    expect(errorMsg).not.toContain('<html');
+  });
+
+  it('should display network error message when status is 0', () => {
+    const errorMsg = component.formatHttpError({ status: 0 }, 'Unable to retrieve dataset details.');
+    expect(errorMsg).toBe('Network error: Unable to reach the server. Please check your network connection.');
+  });
+
+  it('should update main component error signal on loadDatasetDetail failure with formatted message', () => {
+    mockDatasetApi.getDatasetDetail.mockReturnValue(
+      throwError(() => ({
+        status: 500,
+        error: '<!doctype html><h1>AttributeError</h1>'
+      }))
+    );
+
+    component.loadDatasetDetail();
+
+    expect(component.loading()).toBe(false);
+    expect(component.error()).toBe('Server error (500): The server encountered an internal error while processing the request.');
+  });
 });

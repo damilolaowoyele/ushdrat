@@ -150,7 +150,7 @@ export class DatasetDetailComponent implements OnInit {
         this.loadDataExplorerPage();
       },
       error: (err) => {
-        this.error.set(err?.error?.message || 'Unable to retrieve dataset details.');
+        this.error.set(this.formatHttpError(err, 'Unable to retrieve dataset details.'));
         this.loading.set(false);
       },
     });
@@ -209,11 +209,51 @@ export class DatasetDetailComponent implements OnInit {
         error: (err) => {
           this.gridLoading.set(false);
           this.gridData.set([]);
-          const errorMsg =
-            err?.error?.message || err?.message || 'Failed to retrieve data preview records.';
-          this.gridError.set(errorMsg);
+          this.gridError.set(this.formatHttpError(err, 'Failed to retrieve data preview records.'));
         },
       });
+  }
+
+  formatHttpError(err: any, fallbackMessage: string): string {
+    if (!err) {
+      return fallbackMessage;
+    }
+
+    const rawMsg = err?.error?.message;
+    const hasCleanApiMessage =
+      typeof rawMsg === 'string' &&
+      rawMsg.trim().length > 0 &&
+      !rawMsg.trim().startsWith('<') &&
+      !rawMsg.trim().toLowerCase().includes('<!doctype') &&
+      !rawMsg.trim().toLowerCase().includes('<html');
+
+    if (hasCleanApiMessage) {
+      return rawMsg.trim();
+    }
+
+    const status = err.status;
+
+    if (status === 0 || err.name === 'TimeoutError') {
+      return 'Network error: Unable to reach the server. Please check your network connection.';
+    }
+
+    if (status === 401) {
+      return 'Authentication required. Please sign in to access this dataset.';
+    }
+
+    if (status === 403) {
+      return 'Access denied. You do not have permission to access this dataset.';
+    }
+
+    if (status === 404) {
+      return 'Dataset not found. The requested dataset does not exist or may have been removed.';
+    }
+
+    if (status >= 500 && status < 600) {
+      return `Server error (${status}): The server encountered an internal error while processing the request.`;
+    }
+
+    return fallbackMessage;
   }
 
   addFilterRow(): void {

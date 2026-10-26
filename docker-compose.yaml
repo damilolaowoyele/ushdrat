@@ -38,6 +38,8 @@ services:
       # Exclude venv and __pycache__ from volume mount
       - /app/venv
       - /app/__pycache__
+      - parquet_vaults:/app/app/vaults
+      - backend_uploads:/app/app/uploads
 
 
   redis:
@@ -65,6 +67,8 @@ volumes:
   p_gdata:
   mg_data: 
   node_modules:
+  parquet_vaults:
+  backend_uploads:
 
 networks:
   app_network:

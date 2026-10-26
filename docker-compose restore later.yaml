@@ -1,0 +1,71 @@
+services:
+  db:
+      image: postgres:13
+      environment:
+        POSTGRES_USER: repository_backend
+        POSTGRES_PASSWORD: repository_backend
+        POSTGRES_DB: repository_backend
+      healthcheck:
+        test: ["CMD-SHELL", "pg_isready -U repository_backend -d repository_backend"]
+        interval: 5s
+        timeout: 5s
+        retries: 10
+      # ports:
+      #   - "${DB_PORT:-5432}:${DB_PORT:-5432}"
+      volumes:
+        - p_gdata:/var/lib/postgresql/data
+      networks:
+        - app_network
+        
+  repository_backend:
+    image: repository_backend
+    env_file: my_env.env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    build:
+      context: ./backend
+      dockerfile: Dockerfile_dev
+    ports:
+      - 5080:5080
+    networks:
+      - app_network
+    volumes:
+      # Mount source code for hot reload
+      # - ./backend:/app
+      # Exclude venv and __pycache__ from volume mount
+      - /app/venv
+      - /app/__pycache__
+
+
+  redis:
+    image: redis:6
+    # ports:
+    #   - "${REDIS_PORT:-6379}:${REDIS_PORT:-6379}"
+    networks:
+      - app_network
+
+  frontend:
+    build:
+      context: ./frontend
+      # dockerfile: Dockerfile
+      dockerfile: Dockerfile
+    ports:
+      # - "3000:80"
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - node_modules:/app/node_modules
+    networks:
+      - app_network
+
+volumes:
+  p_gdata:
+  mg_data: 
+  node_modules:
+
+networks:
+  app_network:
+    driver: bridge
