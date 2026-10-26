@@ -14,7 +14,7 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { NzTagModule } from 'ng-zorro-antd/tag';
 import { NzTooltipModule } from 'ng-zorro-antd/tooltip';
-import { Dashboard, SavedChart } from '../../../core/api/models';
+import { ChartDataRequestMetric, Dashboard, SavedChart } from '../../../core/api/models';
 import { AnalyticsApiService } from '../../../core/services/analytics-api-service/analytics-api.service';
 import { EchartsCardComponent } from '../../../shared/echarts-card/echarts-card.component';
 import { mapChartDataToEChartsOption } from '../../../shared/echarts-mapper/echarts-mapper.util';
@@ -245,11 +245,20 @@ export class DashboardsComponent implements OnInit {
     widget.loading = true;
     widget.error = null;
 
+    const requestMetrics: ChartDataRequestMetric[] = (chart.metrics || []).map((m, idx) => ({
+      column: m.column || m.value || '',
+      value: m.value || m.column || '',
+      name: m.name || m.column || `metric_${idx + 1}`,
+      aggregation: m.aggregation || 'sum',
+      chart_type: m.chart_type || 'bar',
+      label: m.label || `${m.aggregation || 'sum'}(${m.column || m.value || ''})`
+    }));
+
     this.analyticsApi
       .queryChartData({
         dataset_id: chart.dataset_id,
         columns: chart.dimensions || [],
-        metrics: chart.metrics || [],
+        metrics: requestMetrics,
         filters: chart.filters || [],
       })
       .subscribe({

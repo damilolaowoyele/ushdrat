@@ -44,7 +44,7 @@ describe('AnalyticsApiService', () => {
     const chartReq: ChartDataRequest = {
       dataset_id: 10,
       columns: ['state'],
-      metrics: [{ column: 'cases', chart_type: 'bar', aggregation: 'sum' }]
+      metrics: [{ column: 'cases', value: 'cases', name: 'cases', chart_type: 'bar', aggregation: 'sum' }]
     };
 
     const mockResponse: ChartDataResponse = {

@@ -1,9 +1,17 @@
 export interface ChartMetric {
   column: string;
+  value?: string;
+  name?: string;
   aggregation?: string;
   chart_type: string;
   color?: string;
   label?: string;
+}
+
+export interface ChartDataRequestMetric extends ChartMetric {
+  value: string;
+  name: string;
+  aggregation: string;
 }
 
 export interface FilterOption {
@@ -15,7 +23,7 @@ export interface FilterOption {
 export interface ChartDataRequest {
   dataset_id: number;
   columns: string[];
-  metrics: ChartMetric[];
+  metrics: ChartDataRequestMetric[];
   filters?: FilterOption[];
   version?: string;
   data?: Record<string, unknown>[];

@@ -2,6 +2,7 @@ import { Component, inject, OnInit, signal, viewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UpperCasePipe } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzInputModule } from 'ng-zorro-antd/input';
@@ -22,6 +23,7 @@ import { AnalyticsApiService } from '../../../core/services/analytics-api-servic
 import { DatasetApiService } from '../../../core/services/dataset-api-service/dataset-api.service';
 import {
   ChartDataRequest,
+  ChartDataRequestMetric,
   ChartDataResponse,
   ChartMetric,
   Dataset,
@@ -108,6 +110,7 @@ export class ChartStudioComponent implements OnInit {
   readonly datasetColumns = signal<string[]>([]);
   readonly datasetVersions = signal<string[]>([]);
   readonly loadingDatasetInfo = signal<boolean>(false);
+  readonly schemaError = signal<string | null>(null);
 
   // Live Query / Canvas State
   readonly isQuerying = signal<boolean>(false);
@@ -223,6 +226,11 @@ export class ChartStudioComponent implements OnInit {
     return 'Custom metric visualization';
   }
 
+  getDatasetOptionLabel(ds: Dataset): string {
+    const visibility = ds.is_public ? 'Public' : 'Private';
+    return `${ds.name} (${ds.slug} · ${visibility})`;
+  }
+
   loadAvailableDatasets(): void {
     this.datasetApi.getDatasets({ paging: 'false' }).subscribe({
       next: (res: PaginatedResponse<Dataset>) => {
@@ -238,22 +246,30 @@ export class ChartStudioComponent implements OnInit {
     if (!datasetId) {
       this.datasetColumns.set([]);
       this.datasetVersions.set([]);
+      this.schemaError.set(null);
       return;
     }
 
     const ds = this.availableDatasets().find((d) => d.id === datasetId);
-    if (!ds) return;
+    if (!ds) {
+      this.datasetColumns.set([]);
+      this.datasetVersions.set([]);
+      this.schemaError.set(`Dataset with ID ${datasetId} was not found in catalog.`);
+      return;
+    }
 
+    this.schemaError.set(null);
     this.loadingDatasetInfo.set(true);
     const slug = ds.slug || String(ds.id);
 
     this.datasetApi.getDatasetDetail(slug).subscribe({
       next: (detail: any) => {
         this.loadingDatasetInfo.set(false);
-        if (detail?.columns && Array.isArray(detail.columns)) {
+        if (detail?.columns && Array.isArray(detail.columns) && detail.columns.length > 0) {
           this.datasetColumns.set(detail.columns.map((c: any) => c.name));
         } else {
           this.datasetColumns.set([]);
+          this.schemaError.set(`No columns found for dataset '${ds.name}'.`);
         }
 
         if (detail?.versions && Array.isArray(detail.versions)) {
@@ -267,8 +283,26 @@ export class ChartStudioComponent implements OnInit {
           this.addMetric(this.datasetColumns()[0], 'sum', 'bar');
         }
       },
-      error: () => {
+      error: (err: HttpErrorResponse | any) => {
         this.loadingDatasetInfo.set(false);
+        this.datasetColumns.set([]);
+        this.datasetVersions.set([]);
+        let errorMsg = 'Failed to load dataset columns and schema';
+        if (err?.status === 401) {
+          errorMsg = 'Authentication required. Please sign in to access this dataset.';
+        } else if (err?.status === 403) {
+          errorMsg = `Access denied: You do not have permission to view '${ds.name}' (${ds.slug}).`;
+        } else if (err?.status === 404) {
+          errorMsg = `Dataset not found: '${slug}' could not be located on the server.`;
+        } else if (err?.status >= 500) {
+          errorMsg = 'Server error occurred while loading dataset schema. Please try again later.';
+        } else if (err?.status === 0) {
+          errorMsg = 'Network error: Unable to reach the server. Please check your connection.';
+        } else if (err?.error?.message && typeof err.error.message === 'string') {
+          errorMsg = err.error.message;
+        }
+        this.schemaError.set(errorMsg);
+        this.message.error(errorMsg);
       }
     });
   }
@@ -360,12 +394,22 @@ export class ChartStudioComponent implements OnInit {
         value: f.value.value
       }));
 
-    const metricPayload: ChartMetric[] = activeMetrics.map((m) => ({
-      column: m.column.value,
-      aggregation: m.aggregation.value,
-      chart_type: m.chart_type.value,
-      label: `${m.aggregation.value}(${m.column.value})`
-    }));
+    const metricPayload: ChartDataRequestMetric[] = activeMetrics.map((m) => {
+      const col = m.column.value;
+      const agg = m.aggregation.value || 'sum';
+      const type = m.chart_type.value || 'bar';
+      const isColUnique = activeMetrics.filter((other) => other.column.value === col).length === 1;
+      const alias = isColUnique ? col : `${col}_${agg}`;
+
+      return {
+        column: col,
+        value: col,
+        name: alias,
+        aggregation: agg,
+        chart_type: type,
+        label: `${agg}(${col})`
+      };
+    });
 
     const req: ChartDataRequest = {
       dataset_id: datasetId,
@@ -378,18 +422,53 @@ export class ChartStudioComponent implements OnInit {
     this.analyticsApi.queryChartData(req).subscribe({
       next: (res) => {
         this.isQuerying.set(false);
+        const hasData = res && res.data && res.data.length > 0 && res.data.some((d) => d.values && d.values.length > 0);
         this.chartDataResult.set(res);
-        this.renderEChartsOption(res);
         this.buildDataTable(res);
-        this.message.success('Chart query executed successfully');
+
+        if (!hasData) {
+          this.chartOption.set(null);
+          this.queryError.set('Query executed successfully, but returned no data records.');
+        } else {
+          this.queryError.set(null);
+          this.renderEChartsOption(res);
+          this.message.success('Chart query executed successfully');
+        }
       },
-      error: (err) => {
+      error: (err: HttpErrorResponse | any) => {
         this.isQuerying.set(false);
-        const msg = err?.error?.message || err?.message || 'Failed to query chart data';
+        const msg = this.formatQueryErrorMessage(err);
         this.queryError.set(msg);
         this.chartOption.set(null);
       }
     });
+  }
+
+  formatQueryErrorMessage(err: HttpErrorResponse | any): string {
+    if (!err) return 'Failed to query chart data';
+    if (err.status === 401) {
+      return 'Authentication required to execute chart query.';
+    }
+    if (err.status === 403) {
+      return 'Access denied: You do not have permission to query this dataset.';
+    }
+    if (err.status === 404) {
+      const serverMsg = typeof err.error?.message === 'string' ? err.error.message : '';
+      return serverMsg || 'Dataset or Parquet file not found on server.';
+    }
+    if (err.status >= 500) {
+      const serverMsg = typeof err.error?.message === 'string' ? err.error.message : '';
+      return serverMsg
+        ? `Backend query execution failed: ${serverMsg}`
+        : `Backend error (HTTP ${err.status}): Query execution failed in DuckDB engine.`;
+    }
+    if (err.status === 0) {
+      return 'Network connection error: Unable to reach the analytics query endpoint.';
+    }
+    if (err.error?.message && typeof err.error.message === 'string') {
+      return err.error.message;
+    }
+    return err.message || 'Failed to query chart data';
   }
 
   private renderEChartsOption(data: ChartDataResponse): void {
@@ -460,17 +539,29 @@ export class ChartStudioComponent implements OnInit {
     const formVals = this.chartForm.getRawValue();
     const primaryType = this.metrics()[0]?.chart_type.value || 'bar';
 
+    const savedMetrics: ChartMetric[] = this.metrics().map((m) => {
+      const col = m.column.value;
+      const agg = m.aggregation.value || 'sum';
+      const type = m.chart_type.value || 'bar';
+      const isColUnique = this.metrics().filter((other) => other.column.value === col).length === 1;
+      const name = isColUnique ? col : `${col}_${agg}`;
+      return {
+        column: col,
+        value: col,
+        name: name,
+        aggregation: agg,
+        chart_type: type,
+        label: `${agg}(${col})`
+      };
+    });
+
     const savedChartPayload: SavedChart = {
       id: this.editingChartId() ?? undefined,
       name: formVals.name,
       dataset_id: formVals.datasetId!,
       dimensions: this.dimensionControl.value,
-      metrics: this.metrics().map((m) => ({
-        column: m.column.value,
-        aggregation: m.aggregation.value,
-        chart_type: m.chart_type.value,
-        label: `${m.aggregation.value}(${m.column.value})`
-      })),
+      metrics: savedMetrics,
+      data: (this.chartDataResult()?.data as Record<string, unknown>[]) || [],
       filters: this.filterRows()
         .filter((f) => f.column.value && f.value.value !== '' && f.value.value !== null)
         .map((f) => ({
@@ -535,7 +626,7 @@ export class ChartStudioComponent implements OnInit {
         if (chart.metrics && chart.metrics.length > 0) {
           this.metrics.set(
             chart.metrics.map((m) => ({
-              column: new FormControl(m.column, { nonNullable: true }),
+              column: new FormControl(m.column || m.value || '', { nonNullable: true }),
               aggregation: new FormControl(m.aggregation || 'sum', { nonNullable: true }),
               chart_type: new FormControl(m.chart_type || 'bar', { nonNullable: true })
             }))
@@ -577,6 +668,7 @@ export class ChartStudioComponent implements OnInit {
     this.chartDataResult.set(null);
     this.chartOption.set(null);
     this.queryError.set(null);
+    this.schemaError.set(null);
     this.tableHeaders.set([]);
     this.tableRows.set([]);
   }

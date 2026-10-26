@@ -202,9 +202,26 @@
                   nzShowSearch
                   class="w-full text-xs">
                   @for (ds of availableDatasets(); track ds.id) {
-                    <nz-option [nzValue]="ds.id" [nzLabel]="ds.name"></nz-option>
+                    <nz-option [nzValue]="ds.id" [nzLabel]="getDatasetOptionLabel(ds)"></nz-option>
                   }
                 </nz-select>
+                @if (loadingDatasetInfo()) {
+                  <div class="text-[11px] text-slate-500 flex items-center gap-1.5 mt-1">
+                    <nz-spin nzSimple nzSize="small"></nz-spin>
+                    <span>Loading dataset schema...</span>
+                  </div>
+                } @else if (schemaError()) {
+                  <nz-alert
+                    nzType="error"
+                    nzShowIcon
+                    [nzMessage]="schemaError()!"
+                    class="mt-1.5 text-xs">
+                  </nz-alert>
+                } @else if (datasetColumns().length > 0) {
+                  <div class="text-[10px] text-slate-400 mt-1">
+                    {{ datasetColumns().length }} columns available
+                  </div>
+                }
               </div>
 
               <div>
