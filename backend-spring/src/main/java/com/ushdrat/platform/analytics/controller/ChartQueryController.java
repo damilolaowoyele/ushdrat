@@ -134,3 +134,4 @@ public class ChartQueryController {
         return Paths.get(vaultsBasePath, "default", dataset.getSlug() + ".parquet");
     }
 }
+

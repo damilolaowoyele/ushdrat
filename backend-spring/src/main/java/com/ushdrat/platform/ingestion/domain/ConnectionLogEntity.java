@@ -57,3 +57,4 @@ public class ConnectionLogEntity {
         updatedAt = LocalDateTime.now();
     }
 }
+

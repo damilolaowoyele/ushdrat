@@ -104,3 +104,4 @@ public class IndicatorEntity {
         updatedAt = LocalDateTime.now();
     }
 }
+

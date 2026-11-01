@@ -49,3 +49,4 @@ public class OrganisationUnitDto {
     public String getLevelOfCare() { return levelOfCare; }
     public void setLevelOfCare(String levelOfCare) { this.levelOfCare = levelOfCare; }
 }
+

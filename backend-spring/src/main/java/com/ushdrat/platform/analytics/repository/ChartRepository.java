@@ -12,3 +12,4 @@ public interface ChartRepository extends JpaRepository<ChartEntity, Long>, JpaSp
     List<ChartEntity> findByDatasetId(Long datasetId);
     List<ChartEntity> findByUserId(Long userId);
 }
+

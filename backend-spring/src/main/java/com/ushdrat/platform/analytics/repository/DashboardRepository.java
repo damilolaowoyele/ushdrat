@@ -11,3 +11,4 @@ import java.util.List;
 public interface DashboardRepository extends JpaRepository<DashboardEntity, Long>, JpaSpecificationExecutor<DashboardEntity> {
     List<DashboardEntity> findByUserId(Long userId);
 }
+

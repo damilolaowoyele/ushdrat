@@ -100,3 +100,4 @@ public class DatabaseConnectionEntity {
         updatedAt = LocalDateTime.now();
     }
 }
+

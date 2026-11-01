@@ -41,3 +41,4 @@ public class PeriodTypeController {
         return ResponseEntity.ok(PaginatedResponseDto.of(dtos, pageResult.getTotalElements(), query.page(), size));
     }
 }
+

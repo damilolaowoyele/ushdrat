@@ -11,3 +11,4 @@ import java.util.List;
 public interface JobExecutionRepository extends JpaRepository<JobExecutionEntity, Long>, JpaSpecificationExecutor<JobExecutionEntity> {
     List<JobExecutionEntity> findByScheduledJobIdOrderByStartedAtDesc(Long scheduledJobId);
 }
+

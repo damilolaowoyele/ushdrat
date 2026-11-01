@@ -44,3 +44,4 @@ class BulkFacilityResolverTest {
         assertEquals(103L, resolver.resolveFacilityId("NEW_FAC_003"));
     }
 }
+

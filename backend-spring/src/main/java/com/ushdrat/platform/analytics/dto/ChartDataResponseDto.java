@@ -26,3 +26,4 @@ public class ChartDataResponseDto {
     public String getSql() { return sql; }
     public void setSql(String sql) { this.sql = sql; }
 }
+

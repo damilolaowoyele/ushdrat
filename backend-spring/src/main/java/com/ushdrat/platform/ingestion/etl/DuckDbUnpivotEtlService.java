@@ -190,3 +190,4 @@ public class DuckDbUnpivotEtlService {
         return LocalDate.now().withDayOfMonth(1);
     }
 }
+

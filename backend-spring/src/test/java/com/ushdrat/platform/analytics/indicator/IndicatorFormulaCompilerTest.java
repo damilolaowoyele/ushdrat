@@ -62,3 +62,4 @@ class IndicatorFormulaCompilerTest {
         assertTrue(expr.contains("COALESCE(\"elem_expected_pregnancies\", 0.0)"));
     }
 }
+

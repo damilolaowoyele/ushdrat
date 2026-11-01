@@ -12,3 +12,4 @@ public interface DataElementRepository extends JpaRepository<DataElementEntity, 
     Optional<DataElementEntity> findByCode(String code);
     Optional<DataElementEntity> findByNameIgnoreCase(String name);
 }
+

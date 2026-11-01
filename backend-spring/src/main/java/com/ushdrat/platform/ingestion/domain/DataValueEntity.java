@@ -82,3 +82,4 @@ public class DataValueEntity {
         updatedAt = LocalDateTime.now();
     }
 }
+

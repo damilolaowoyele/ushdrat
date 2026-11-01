@@ -114,3 +114,4 @@ public class IndicatorController {
         return dto;
     }
 }
+

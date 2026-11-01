@@ -12,3 +12,4 @@ public interface DatabaseConnectionRepository extends JpaRepository<DatabaseConn
     List<DatabaseConnectionEntity> findByOrganisationId(Long organisationId);
     List<DatabaseConnectionEntity> findByIsActiveTrue();
 }
+

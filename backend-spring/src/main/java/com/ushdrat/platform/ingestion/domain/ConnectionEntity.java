@@ -111,3 +111,4 @@ public class ConnectionEntity {
         updatedAt = LocalDateTime.now();
     }
 }
+

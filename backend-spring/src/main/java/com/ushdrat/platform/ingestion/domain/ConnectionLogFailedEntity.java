@@ -62,3 +62,4 @@ public class ConnectionLogFailedEntity {
         updatedAt = LocalDateTime.now();
     }
 }
+

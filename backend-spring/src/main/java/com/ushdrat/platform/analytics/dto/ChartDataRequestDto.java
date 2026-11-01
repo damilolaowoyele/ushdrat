@@ -38,3 +38,4 @@ public class ChartDataRequestDto {
     public Integer getLimit() { return limit; }
     public void setLimit(Integer limit) { this.limit = limit; }
 }
+

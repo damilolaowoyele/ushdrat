@@ -87,3 +87,4 @@ public class DashboardEntity {
         updatedAt = LocalDateTime.now();
     }
 }
+

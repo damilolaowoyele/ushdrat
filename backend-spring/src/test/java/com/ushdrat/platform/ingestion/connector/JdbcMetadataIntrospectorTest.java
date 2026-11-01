@@ -46,3 +46,4 @@ class JdbcMetadataIntrospectorTest {
         assertThrows(IllegalArgumentException.class, () -> introspector.buildJdbcUrl(99, "host", 1234, "db", "u", "p"));
     }
 }
+

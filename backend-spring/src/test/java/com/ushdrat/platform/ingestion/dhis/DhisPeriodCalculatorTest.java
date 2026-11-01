@@ -46,3 +46,4 @@ class DhisPeriodCalculatorTest {
         assertEquals(List.of("2022", "2023", "2024"), yearly);
     }
 }
+

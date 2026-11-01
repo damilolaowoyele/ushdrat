@@ -16,3 +16,4 @@ public interface DataValueRepository extends JpaRepository<DataValueEntity, Long
     );
     List<DataValueEntity> findByOrganisationUnitId(Long organisationUnitId);
 }
+

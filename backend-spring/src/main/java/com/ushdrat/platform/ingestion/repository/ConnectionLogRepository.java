@@ -11,3 +11,4 @@ import java.util.List;
 public interface ConnectionLogRepository extends JpaRepository<ConnectionLogEntity, Long>, JpaSpecificationExecutor<ConnectionLogEntity> {
     List<ConnectionLogEntity> findByConnectionIdOrderByCreatedAtDesc(Long connectionId);
 }
+

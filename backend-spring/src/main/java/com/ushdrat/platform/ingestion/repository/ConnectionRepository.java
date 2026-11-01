@@ -12,3 +12,4 @@ public interface ConnectionRepository extends JpaRepository<ConnectionEntity, Lo
     List<ConnectionEntity> findByOrganisationId(Long organisationId);
     List<ConnectionEntity> findByIsActiveTrue();
 }
+

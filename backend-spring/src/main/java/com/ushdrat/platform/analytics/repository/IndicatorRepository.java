@@ -12,3 +12,4 @@ public interface IndicatorRepository extends JpaRepository<IndicatorEntity, Long
     List<IndicatorEntity> findByIsActiveTrue();
     List<IndicatorEntity> findByCategoryId(Long categoryId);
 }
+

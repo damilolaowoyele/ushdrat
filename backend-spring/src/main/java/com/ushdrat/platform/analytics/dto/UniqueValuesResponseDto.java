@@ -15,3 +15,4 @@ public class UniqueValuesResponseDto {
     public List<Object> getValues() { return values; }
     public void setValues(List<Object> values) { this.values = values; }
 }
+
