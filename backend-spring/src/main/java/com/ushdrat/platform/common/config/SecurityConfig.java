@@ -1,8 +1,10 @@
 package com.ushdrat.platform.common.config;
 
 import com.ushdrat.platform.common.crypto.WerkzeugScryptPasswordEncoder;
+import com.ushdrat.platform.identity.security.UnifiedAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -10,6 +12,7 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -21,6 +24,12 @@ import java.util.List;
 @EnableMethodSecurity
 public class SecurityConfig {
 
+    private final UnifiedAuthenticationFilter unifiedAuthenticationFilter;
+
+    public SecurityConfig(UnifiedAuthenticationFilter unifiedAuthenticationFilter) {
+        this.unifiedAuthenticationFilter = unifiedAuthenticationFilter;
+    }
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new WerkzeugScryptPasswordEncoder();
@@ -31,11 +40,18 @@ public class SecurityConfig {
         http
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .csrf(AbstractHttpConfigurer::disable)
-            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
             .authorizeHttpRequests(auth -> auth
-                // Allow all endpoints in Slice 1; Slice 2 will enforce UnifiedAuthenticationFilter and RBAC
-                .anyRequest().permitAll()
-            );
+                // Public auth endpoints
+                .requestMatchers(HttpMethod.POST, "/login", "/signUp", "/forgot-password", "/reset-password").permitAll()
+                // Public system metadata
+                .requestMatchers(HttpMethod.GET, "/api/app-info").permitAll()
+                // Telemetry & Documentation
+                .requestMatchers("/actuator/**", "/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
+                // All other business endpoints require authentication
+                .anyRequest().authenticated()
+            )
+            .addFilterBefore(unifiedAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
@@ -54,4 +70,3 @@ public class SecurityConfig {
         return source;
     }
 }
-

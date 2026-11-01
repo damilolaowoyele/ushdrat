@@ -1,0 +1,75 @@
+package com.ushdrat.platform.identity.security;
+
+import com.ushdrat.platform.identity.domain.TeamShareEntity;
+import com.ushdrat.platform.identity.domain.UserShareEntity;
+import com.ushdrat.platform.identity.repository.TeamShareRepository;
+import com.ushdrat.platform.identity.repository.UserShareRepository;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Component;
+
+import java.util.Optional;
+
+@Component("accessEvaluator")
+public class ResourceAccessEvaluator {
+
+    private final UserShareRepository userShareRepository;
+    private final TeamShareRepository teamShareRepository;
+
+    public ResourceAccessEvaluator(UserShareRepository userShareRepository, TeamShareRepository teamShareRepository) {
+        this.userShareRepository = userShareRepository;
+        this.teamShareRepository = teamShareRepository;
+    }
+
+    public boolean canAccess(Long resourceId, String resourceType, String requiredRole) {
+        return canAccess(SecurityContextHolder.getContext().getAuthentication(), resourceId, resourceType, requiredRole);
+    }
+
+    public boolean canAccess(Authentication auth, Long resourceId, String resourceType, String requiredRole) {
+        if (auth == null || !auth.isAuthenticated()) {
+            return false;
+        }
+
+        Object principalObj = auth.getPrincipal();
+        if (!(principalObj instanceof UshdratUserPrincipal principal)) {
+            return false;
+        }
+
+        // 1. Superuser Administrator full bypass
+        for (GrantedAuthority ga : principal.getAuthorities()) {
+            if ("ROLE_ADMIN".equalsIgnoreCase(ga.getAuthority())) {
+                return true;
+            }
+        }
+
+        int minRoleLevel = switch (requiredRole.toUpperCase()) {
+            case "READ", "VIEW" -> 1;
+            case "WRITE", "EDIT" -> 2;
+            case "ADMIN", "DELETE" -> 3;
+            default -> 1;
+        };
+
+        // 2. Direct User Share evaluation
+        Optional<UserShareEntity> userShare = userShareRepository.findByItemIdAndItemTypeAndUserId(
+                resourceId, resourceType, principal.userId()
+        );
+        if (userShare.isPresent() && userShare.get().getRole() >= minRoleLevel) {
+            return true;
+        }
+
+        // 3. Team Share evaluation
+        if (principal.teamIds() != null && !principal.teamIds().isEmpty()) {
+            for (Long teamId : principal.teamIds()) {
+                Optional<TeamShareEntity> teamShare = teamShareRepository.findByItemIdAndItemTypeAndTeamId(
+                        resourceId, resourceType, teamId
+                );
+                if (teamShare.isPresent() && teamShare.get().getRole() >= minRoleLevel) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+}
