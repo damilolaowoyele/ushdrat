@@ -42,8 +42,7 @@ class TransactionalIngestionManagerTest {
                 datasetRepository,
                 datasetFileRepository,
                 columnRepository,
-                eventPublisher
-        );
+                eventPublisher);
     }
 
     @Test
