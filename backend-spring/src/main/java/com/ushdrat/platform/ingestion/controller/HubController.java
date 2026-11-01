@@ -1,5 +1,6 @@
 package com.ushdrat.platform.ingestion.controller;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ushdrat.platform.analytics.service.DuckDbQueryService;
 import com.ushdrat.platform.catalog.domain.*;
@@ -12,8 +13,13 @@ import com.ushdrat.platform.identity.repository.UserRepository;
 import com.ushdrat.platform.identity.security.ResourceAccessEvaluator;
 import com.ushdrat.platform.identity.security.UshdratUserPrincipal;
 import com.ushdrat.platform.identity.service.AuthService;
+import com.ushdrat.platform.ingestion.connector.JdbcMetadataIntrospector;
+import com.ushdrat.platform.ingestion.connector.StreamingJdbcExtractor;
+import com.ushdrat.platform.ingestion.domain.DatabaseConnectionEntity;
 import com.ushdrat.platform.ingestion.dto.*;
 import com.ushdrat.platform.ingestion.etl.ParquetMaterializer;
+import com.ushdrat.platform.ingestion.repository.DatabaseConnectionRepository;
+import com.ushdrat.platform.ingestion.service.DhisSyncService;
 import com.ushdrat.platform.ingestion.service.FileIngestionService;
 import com.ushdrat.platform.ingestion.service.TransactionalIngestionManager;
 import com.ushdrat.platform.workspace.domain.FolderItemEntity;
@@ -50,6 +56,10 @@ public class HubController {
     private final FolderItemRepository folderItemRepository;
     private final ResourceAccessEvaluator accessEvaluator;
     private final ObjectMapper objectMapper;
+    private final StreamingJdbcExtractor streamingJdbcExtractor;
+    private final JdbcMetadataIntrospector jdbcIntrospector;
+    private final DatabaseConnectionRepository dbConnectionRepository;
+    private final DhisSyncService dhisSyncService;
 
     public HubController(
             FileIngestionService fileIngestionService,
@@ -66,7 +76,11 @@ public class HubController {
             AuthService authService,
             FolderItemRepository folderItemRepository,
             ResourceAccessEvaluator accessEvaluator,
-            ObjectMapper objectMapper) {
+            ObjectMapper objectMapper,
+            StreamingJdbcExtractor streamingJdbcExtractor,
+            JdbcMetadataIntrospector jdbcIntrospector,
+            DatabaseConnectionRepository dbConnectionRepository,
+            DhisSyncService dhisSyncService) {
         this.fileIngestionService = fileIngestionService;
         this.parquetMaterializer = parquetMaterializer;
         this.ingestionManager = ingestionManager;
@@ -82,6 +96,10 @@ public class HubController {
         this.folderItemRepository = folderItemRepository;
         this.accessEvaluator = accessEvaluator;
         this.objectMapper = objectMapper;
+        this.streamingJdbcExtractor = streamingJdbcExtractor;
+        this.jdbcIntrospector = jdbcIntrospector;
+        this.dbConnectionRepository = dbConnectionRepository;
+        this.dhisSyncService = dhisSyncService;
     }
 
     @PostMapping(value = "/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -344,6 +362,72 @@ public class HubController {
                 .toList();
 
         return ResponseEntity.ok(versionDtos);
+    }
+
+    @PostMapping("/post_db")
+    public ResponseEntity<DatasetDto> createFromDb(
+            @RequestParam("json") String jsonPayload,
+            @AuthenticationPrincipal UshdratUserPrincipal principal) throws Exception {
+
+        JsonNode jsonNode = objectMapper.readTree(jsonPayload);
+        long connectionId = jsonNode.path("connection_id").asLong();
+        String tableName = jsonNode.path("table_name").asText();
+        String datasetName = jsonNode.path("name").asText(jsonNode.path("dataset_name").asText(tableName));
+
+        DatabaseConnectionEntity connEntity = dbConnectionRepository.findById(connectionId)
+                .orElseThrow(() -> new IllegalArgumentException("Connection not found with id: " + connectionId));
+
+        String jdbcUrl = jdbcIntrospector.buildJdbcUrl(
+                connEntity.getDbType(),
+                connEntity.getHost(),
+                connEntity.getPort(),
+                connEntity.getDatabase(),
+                connEntity.getUsername(),
+                connEntity.getPassword()
+        );
+
+        String slug = datasetCatalogService.generateUniqueSlug(datasetName);
+        Path targetParquet = fileIngestionService.getVaultsDir().resolve(slug + ".parquet");
+
+        long rows = streamingJdbcExtractor.extractTableToParquet(jdbcUrl, connEntity.getDbType(), tableName, targetParquet);
+
+        DatasetEntity dataset = new DatasetEntity();
+        dataset.setName(datasetName);
+        dataset.setSlug(slug);
+        dataset.setDescription("Ingested from database table: " + tableName);
+        dataset.setTableName(tableName);
+        dataset.setConnectionId(connectionId);
+        dataset.setDataSourceTypeId(34L); // Database
+        dataset.setCreatedBy(principal != null ? principal.getUserId() : null);
+        dataset.setUserId(principal != null ? principal.getUserId() : null);
+        dataset.setIsPublic(false);
+        dataset.setVersionCode("v1");
+        dataset.setRows(rows);
+        dataset.setFilePath(targetParquet.toString());
+        DatasetEntity savedDataset = datasetRepository.save(dataset);
+
+        DatasetFileEntity fileEntity = new DatasetFileEntity();
+        fileEntity.setDatasetId(savedDataset.getId());
+        fileEntity.setFilePath(targetParquet.toString());
+        fileEntity.setVersionCode("v1");
+        fileEntity.setRows(rows);
+        datasetFileRepository.save(fileEntity);
+
+        DatasetDto dto = datasetCatalogService.toDatasetDto(savedDataset);
+        return ResponseEntity.status(HttpStatus.CREATED).body(dto);
+    }
+
+    @PostMapping("/post_dhis")
+    public ResponseEntity<DatasetDto> createFromDhis(
+            @RequestParam("json") String jsonPayload,
+            @AuthenticationPrincipal UshdratUserPrincipal principal) throws Exception {
+
+        JsonNode jsonNode = objectMapper.readTree(jsonPayload);
+        Long currentUserId = principal != null ? principal.getUserId() : null;
+        Long orgUnitId = principal != null ? principal.getOrgUnitId() : null;
+
+        DatasetDto dto = dhisSyncService.createDatasetFromDhis(jsonNode, currentUserId, orgUnitId);
+        return ResponseEntity.status(HttpStatus.CREATED).body(dto);
     }
 
     private void validateAccess(DatasetEntity dataset, UshdratUserPrincipal principal) {

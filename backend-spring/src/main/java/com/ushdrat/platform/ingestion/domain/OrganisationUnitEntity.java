@@ -67,6 +67,9 @@ public class OrganisationUnitEntity {
     public String getOrganisationUnitCode() { return organisationUnitCode; }
     public void setOrganisationUnitCode(String code) { this.organisationUnitCode = code; }
 
+    public String getCode() { return organisationUnitCode; }
+    public void setCode(String code) { this.organisationUnitCode = code; }
+
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
 

@@ -1,0 +1,155 @@
+package com.ushdrat.platform.scheduler.controller;
+
+import com.ushdrat.platform.common.exception.ResourceNotFoundException;
+import com.ushdrat.platform.identity.security.UshdratUserPrincipal;
+import com.ushdrat.platform.scheduler.domain.JobExecutionEntity;
+import com.ushdrat.platform.scheduler.domain.ScheduledJobEntity;
+import com.ushdrat.platform.scheduler.dto.CreateScheduledJobDto;
+import com.ushdrat.platform.scheduler.dto.JobExecutionDto;
+import com.ushdrat.platform.scheduler.dto.ScheduledJobDto;
+import com.ushdrat.platform.scheduler.engine.SpringTaskSchedulerManager;
+import com.ushdrat.platform.scheduler.repository.JobExecutionRepository;
+import com.ushdrat.platform.scheduler.repository.ScheduledJobRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/v1/scheduler")
+public class SchedulerAdminController {
+
+    private final ScheduledJobRepository jobRepository;
+    private final JobExecutionRepository executionRepository;
+    private final SpringTaskSchedulerManager schedulerManager;
+
+    private static final List<String> AVAILABLE_TASKS = List.of(
+            "sync_dhis2_data",
+            "run_analytics_table",
+            "refresh_database_connections"
+    );
+
+    public SchedulerAdminController(
+            ScheduledJobRepository jobRepository,
+            JobExecutionRepository executionRepository,
+            SpringTaskSchedulerManager schedulerManager) {
+        this.jobRepository = jobRepository;
+        this.executionRepository = executionRepository;
+        this.schedulerManager = schedulerManager;
+    }
+
+    @GetMapping("/tasks")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Map<String, List<String>>> getAvailableTasks() {
+        return ResponseEntity.ok(Map.of("tasks", AVAILABLE_TASKS));
+    }
+
+    @GetMapping("/jobs")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Map<String, List<ScheduledJobDto>>> getJobs() {
+        List<ScheduledJobDto> dtos = jobRepository.findAll().stream().map(this::toJobDto).toList();
+        return ResponseEntity.ok(Map.of("jobs", dtos));
+    }
+
+    @PostMapping("/jobs")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Map<String, Object>> createJob(
+            @RequestBody CreateScheduledJobDto dto,
+            @AuthenticationPrincipal UshdratUserPrincipal principal) {
+
+        ScheduledJobEntity entity = new ScheduledJobEntity();
+        entity.setTaskName(dto.getTaskName());
+        entity.setTriggerType(dto.getTriggerType() != null ? dto.getTriggerType() : "cron");
+        entity.setCronExpression(dto.getCronExpression());
+        entity.setIntervalSeconds(dto.getIntervalSeconds());
+        entity.setRunAtDate(dto.getRunAtDate());
+        entity.setScheduleConfig(dto.getScheduleConfig());
+        entity.setIsActive(dto.getIsActive() != null ? dto.getIsActive() : true);
+        if (principal != null) {
+            entity.setCreatedBy(principal.getUserId());
+        }
+
+        ScheduledJobEntity saved = jobRepository.save(entity);
+        schedulerManager.registerJob(saved);
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("message", "Job created and registered successfully");
+        response.put("job", toJobDto(saved));
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @PostMapping("/jobs/{id}/pause")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Map<String, String>> pauseJob(@PathVariable Long id) {
+        if (!jobRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Scheduled job not found with id: " + id);
+        }
+        schedulerManager.pauseJob(id);
+        return ResponseEntity.ok(Map.of("message", "Job paused successfully"));
+    }
+
+    @PostMapping("/jobs/{id}/resume")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Map<String, String>> resumeJob(@PathVariable Long id) {
+        if (!jobRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Scheduled job not found with id: " + id);
+        }
+        schedulerManager.resumeJob(id);
+        return ResponseEntity.ok(Map.of("message", "Job resumed successfully"));
+    }
+
+    @DeleteMapping("/jobs/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Map<String, String>> deleteJob(@PathVariable Long id) {
+        if (!jobRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Scheduled job not found with id: " + id);
+        }
+        schedulerManager.cancelJob(id);
+        jobRepository.deleteById(id);
+        return ResponseEntity.ok(Map.of("message", "Job deleted successfully"));
+    }
+
+    @GetMapping("/jobs/{id}/executions")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Map<String, List<JobExecutionDto>>> getExecutions(@PathVariable Long id) {
+        List<JobExecutionDto> dtos = executionRepository.findByScheduledJobIdOrderByStartedAtDesc(id)
+                .stream()
+                .map(this::toExecutionDto)
+                .toList();
+
+        return ResponseEntity.ok(Map.of("executions", dtos));
+    }
+
+    private ScheduledJobDto toJobDto(ScheduledJobEntity entity) {
+        ScheduledJobDto dto = new ScheduledJobDto();
+        dto.setId(entity.getId());
+        dto.setTaskName(entity.getTaskName());
+        dto.setTriggerType(entity.getTriggerType());
+        dto.setCronExpression(entity.getCronExpression());
+        dto.setIntervalSeconds(entity.getIntervalSeconds());
+        dto.setRunAtDate(entity.getRunAtDate());
+        dto.setScheduleConfig(entity.getScheduleConfig());
+        dto.setIsActive(entity.getIsActive());
+        dto.setCreatedAt(entity.getCreatedAt());
+        return dto;
+    }
+
+    private JobExecutionDto toExecutionDto(JobExecutionEntity entity) {
+        JobExecutionDto dto = new JobExecutionDto();
+        dto.setId(entity.getId());
+        dto.setScheduledJobId(entity.getScheduledJobId());
+        dto.setStartedAt(entity.getStartedAt());
+        dto.setFinishedAt(entity.getFinishedAt());
+        dto.setStatus(entity.getStatus());
+        dto.setDurationMs(entity.getDurationMs());
+        dto.setResult(entity.getResult());
+        dto.setStackTrace(entity.getStackTrace());
+        dto.setCreatedAt(entity.getCreatedAt());
+        return dto;
+    }
+}

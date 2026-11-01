@@ -82,5 +82,20 @@ public class FileIngestionService {
                 result.rowCount()
         );
     }
+
+    public Path stageUploadedFile(MultipartFile file) throws IOException {
+        if (file == null || file.isEmpty()) {
+            throw new IllegalArgumentException("Upload file cannot be empty");
+        }
+        String originalFilename = file.getOriginalFilename();
+        if (originalFilename == null || originalFilename.isBlank()) {
+            originalFilename = "upload_" + System.currentTimeMillis();
+        }
+        String safeName = Paths.get(originalFilename).getFileName().toString().replaceAll("[^a-zA-Z0-9._-]", "_");
+        String stagingName = UUID.randomUUID().toString() + "_" + safeName;
+        Path targetUploadPath = getUploadsDir().resolve(stagingName);
+        file.transferTo(targetUploadPath);
+        return targetUploadPath;
+    }
 }
 

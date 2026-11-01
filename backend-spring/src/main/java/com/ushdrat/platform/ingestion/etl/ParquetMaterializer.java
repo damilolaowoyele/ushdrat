@@ -31,6 +31,10 @@ public class ParquetMaterializer {
         this.duckDbTemplate = duckDbTemplate;
     }
 
+    public MaterializationResult materializeToParquet(Path sourceFile, Path destinationParquetPath) throws IOException {
+        return materialize(sourceFile, destinationParquetPath);
+    }
+
     public MaterializationResult materialize(Path sourceFile, Path destinationParquetPath) throws IOException {
         String fileName = sourceFile.getFileName().toString().toLowerCase();
         Files.createDirectories(destinationParquetPath.getParent());
