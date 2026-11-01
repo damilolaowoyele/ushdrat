@@ -56,7 +56,8 @@ public class SpringTaskSchedulerManager {
     public synchronized void registerJob(ScheduledJobEntity job) {
         cancelJob(job.getId());
 
-        if (!Boolean.TRUE.equals(job.getIsActive())) return;
+        if (!Boolean.TRUE.equals(job.getIsActive()))
+            return;
 
         Runnable task = () -> orchestrator.executeJob(job.getId());
 
@@ -64,12 +65,15 @@ public class SpringTaskSchedulerManager {
             ScheduledFuture<?> future = switch (job.getTriggerType().toLowerCase()) {
                 case "cron" -> taskScheduler.schedule(task, new CronTrigger(job.getCronExpression()));
                 case "interval" -> {
-                    int sec = (job.getIntervalSeconds() != null && job.getIntervalSeconds() > 0) ? job.getIntervalSeconds() : 3600;
+                    int sec = (job.getIntervalSeconds() != null && job.getIntervalSeconds() > 0)
+                            ? job.getIntervalSeconds()
+                            : 3600;
                     yield taskScheduler.scheduleWithFixedDelay(task, Duration.ofSeconds(sec));
                 }
                 case "date" -> {
                     if (job.getRunAtDate() != null) {
-                        yield taskScheduler.schedule(task, job.getRunAtDate().atZone(ZoneId.systemDefault()).toInstant());
+                        yield taskScheduler.schedule(task,
+                                job.getRunAtDate().atZone(ZoneId.systemDefault()).toInstant());
                     } else {
                         yield taskScheduler.schedule(task, new CronTrigger("0 0 0 * * ?"));
                     }

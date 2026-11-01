@@ -92,7 +92,8 @@ public class PlatformBootstrapRunner implements ApplicationRunner {
     private void seedOrder1Identity() {
         // 1. Roles
         RoleEntity adminRole = roleRepository.findByName("admin")
-                .orElseGet(() -> roleRepository.save(new RoleEntity("admin", "Superuser Administrator with Full Access")));
+                .orElseGet(
+                        () -> roleRepository.save(new RoleEntity("admin", "Superuser Administrator with Full Access")));
         RoleEntity userRole = roleRepository.findByName("user")
                 .orElseGet(() -> roleRepository.save(new RoleEntity("user", "Standard Platform User")));
 
@@ -111,12 +112,14 @@ public class PlatformBootstrapRunner implements ApplicationRunner {
 
         // 4. Organisation
         OrganisationEntity defaultOrg = organisationRepository.findByName("Health Commission")
-                .orElseGet(() -> organisationRepository.save(new OrganisationEntity("Health Commission", "State Health Commission & Data Repository")));
+                .orElseGet(() -> organisationRepository.save(
+                        new OrganisationEntity("Health Commission", "State Health Commission & Data Repository")));
 
         // 5. Default Team
         teamRepository.findByNameAndOrganisationId("Default", defaultOrg.getId())
                 .orElseGet(() -> {
-                    TeamEntity team = teamRepository.save(new TeamEntity(defaultOrg.getId(), "Default", "Default Primary Collaboration Team", adminUser.getId()));
+                    TeamEntity team = teamRepository.save(new TeamEntity(defaultOrg.getId(), "Default",
+                            "Default Primary Collaboration Team", adminUser.getId()));
                     teamUserRepository.save(new TeamUserEntity(team.getId(), adminUser.getId(), 1)); // 1=Admin
                     return team;
                 });
@@ -146,8 +149,7 @@ public class PlatformBootstrapRunner implements ApplicationRunner {
                 "Infectious & Communicable Diseases",
                 "Health Systems, Human Resources & Financing",
                 "Pharmaceuticals & Supply Chain Management",
-                "Immunization & Vaccine-Preventable Diseases"
-        );
+                "Immunization & Vaccine-Preventable Diseases");
         for (String cat : categories) {
             if (!categoryRepository.existsByName(cat)) {
                 categoryRepository.save(new CategoryEntity(cat, "Public Health Domain: " + cat));
@@ -155,7 +157,8 @@ public class PlatformBootstrapRunner implements ApplicationRunner {
         }
 
         // DataTypes
-        List<String> dataTypes = List.of("Integer", "Decimal", "String", "Text", "Date", "DateTime", "Boolean", "JSON", "Binary");
+        List<String> dataTypes = List.of("Integer", "Decimal", "String", "Text", "Date", "DateTime", "Boolean", "JSON",
+                "Binary");
         for (String dt : dataTypes) {
             if (!dataTypeRepository.existsByName(dt)) {
                 dataTypeRepository.save(new DataTypeEntity(dt));
@@ -170,7 +173,8 @@ public class PlatformBootstrapRunner implements ApplicationRunner {
     }
 
     private void seedOrder3HealthMetadata() {
-        // Period Types (1=Daily, 2=Weekly, 3=Monthly, 4=Quarterly, 5=Yearly, 6=SixMonthly, 7=Bimonthly)
+        // Period Types (1=Daily, 2=Weekly, 3=Monthly, 4=Quarterly, 5=Yearly,
+        // 6=SixMonthly, 7=Bimonthly)
         seedPeriodTypeIfMissing(1L, "Daily");
         seedPeriodTypeIfMissing(2L, "Weekly");
         seedPeriodTypeIfMissing(3L, "Monthly");
@@ -198,15 +202,13 @@ public class PlatformBootstrapRunner implements ApplicationRunner {
             organisationMappingRepository.save(new OrganisationMappingEntity(
                     "NHDARS HIV Facility Crosswalk",
                     "nhdars_hiv_matched_facility_list.parquet",
-                    "{\"source_col\":\"dataset3_facility\",\"master_col\":\"master_hf_id\"}"
-            ));
+                    "{\"source_col\":\"dataset3_facility\",\"master_col\":\"master_hf_id\"}"));
         }
         if (!organisationMappingRepository.existsByName("NHMIS DHIS2 Facility Crosswalk")) {
             organisationMappingRepository.save(new OrganisationMappingEntity(
                     "NHMIS DHIS2 Facility Crosswalk",
                     "nhmis_dhis2_matched_facility_list.parquet",
-                    "{\"source_col\":\"dataset4_orgunitlevel4\",\"master_col\":\"master_hf_id\"}"
-            ));
+                    "{\"source_col\":\"dataset4_orgunitlevel4\",\"master_col\":\"master_hf_id\"}"));
         }
     }
 
@@ -228,11 +230,9 @@ public class PlatformBootstrapRunner implements ApplicationRunner {
                     "Data Refresh [Daily]",
                     "cron",
                     "0 0 8 * * ?", // Daily at 08:00 UTC
-                    true
-            );
+                    true);
             job.setScheduleConfig("{\"action\":\"run_analytics_table\"}");
             scheduledJobRepository.save(job);
         }
     }
 }
-
