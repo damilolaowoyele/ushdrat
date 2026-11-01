@@ -44,8 +44,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // Public auth endpoints
                 .requestMatchers(HttpMethod.POST, "/login", "/signUp", "/forgot-password", "/reset-password").permitAll()
-                // Public system metadata
-                .requestMatchers(HttpMethod.GET, "/api/app-info").permitAll()
+                // Public system metadata and tags (REQ-CAT-02)
+                .requestMatchers(HttpMethod.GET, "/api/app-info", "/api/v1/tags", "/api/v1/tags/**").permitAll()
                 // Telemetry & Documentation
                 .requestMatchers("/actuator/**", "/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
                 // All other business endpoints require authentication
