@@ -1,0 +1,52 @@
+services:
+  db-spring:
+    image: postgres:16-alpine
+    container_name: ushdrat-db-spring
+    environment:
+      POSTGRES_USER: ushdrat
+      POSTGRES_PASSWORD: ushdrat_password
+      POSTGRES_DB: ushdrat_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - spring_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ushdrat -d ushdrat_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - ushdrat_spring_network
+
+  backend-spring:
+    image: ushdrat-backend-spring:latest
+    container_name: ushdrat-backend-spring
+    build:
+      context: ./backend-spring
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: db-spring
+      DB_PORT: 5432
+      DB_NAME: ushdrat_db
+      DB_USER: ushdrat
+      DB_PASSWORD: ushdrat_password
+      SECRET_KEY: "8WoHInO02yvGgYUYWCLQAY0Giowa_ww628JoVow7kDE="
+      VAULTS_PATH: "/application/vaults"
+      UPLOADS_PATH: "/application/uploads"
+    volumes:
+      - ./backend/app/vaults:/application/vaults
+      - ./backend/app/uploads:/application/uploads
+    depends_on:
+      db-spring:
+        condition: service_healthy
+    networks:
+      - ushdrat_spring_network
+
+volumes:
+  spring_pgdata:
+
+networks:
+  ushdrat_spring_network:
+
