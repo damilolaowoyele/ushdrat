@@ -10,7 +10,11 @@ import java.time.LocalDateTime;
 public class DashboardDto {
 
     private Long id;
-    private String name;
+
+    @JsonProperty("title")
+    @JsonAlias({"name", "title"})
+    private String title;
+
     private String description;
     private Object charts;
     private Object extra;
@@ -37,8 +41,11 @@ public class DashboardDto {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+
+    public String getName() { return title; }
+    public void setName(String name) { this.title = name; }
 
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }

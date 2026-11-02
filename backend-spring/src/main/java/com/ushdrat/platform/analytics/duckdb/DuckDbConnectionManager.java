@@ -16,13 +16,13 @@ import java.sql.Statement;
 public class DuckDbConnectionManager {
 
     @Value("${ushdrat.duckdb.memory-limit:2GB}")
-    private String memoryLimit;
+    private String memoryLimit = "2GB";
 
     @Value("${ushdrat.duckdb.threads:4}")
-    private int maxThreads;
+    private int maxThreads = 4;
 
     @Value("${ushdrat.duckdb.temp-dir:/tmp/duckdb_spill}")
-    private String tempDirectory;
+    private String tempDirectory = "/tmp/duckdb_spill";
 
     private DuckDBConnection sharedReadOnlyConnection;
 

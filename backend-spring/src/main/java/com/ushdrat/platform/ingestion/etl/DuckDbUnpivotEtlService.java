@@ -49,13 +49,40 @@ public class DuckDbUnpivotEtlService {
         this.dataElementRepository = dataElementRepository;
     }
 
+    public record ValueColumnMapping(String sourceColumnName, Long dataElementId) {}
+
+    public record HarmonizeRequest(
+            Path stagingParquetPath,
+            Path crosswalkParquetPath,
+            String dataFileOrgColumn,
+            String mappingOrgColumn,
+            String masterFacilityIdColumn,
+            String periodColumn,
+            List<ValueColumnMapping> mappings,
+            List<String> dimensionColumns,
+            Long currentUserId
+    ) {}
+
     public int unpivotAndHarmonize(
             Path stagingParquetPath,
             Path crosswalkParquetPath,
             List<String> dimensionColumns,
             Long currentUserId) {
+        return unpivotAndHarmonize(new HarmonizeRequest(
+                stagingParquetPath,
+                crosswalkParquetPath,
+                "facility_code",
+                "dhis2_uid",
+                "master_hf_id",
+                "period",
+                Collections.emptyList(),
+                dimensionColumns,
+                currentUserId
+        ));
+    }
 
-        log.info("Starting wide-to-long UNPIVOT ETL on {}", stagingParquetPath);
+    public int unpivotAndHarmonize(HarmonizeRequest request) {
+        log.info("Starting wide-to-long UNPIVOT ETL on {}", request.stagingParquetPath());
 
         // Preload existing DataElements into cache
         dataElementRepository.findAll().forEach(de -> {
@@ -63,50 +90,84 @@ public class DuckDbUnpivotEtlService {
             if (de.getCode() != null) dataElementCache.put(de.getCode().toLowerCase().trim(), de.getId());
         });
 
-        String excludeCols = String.join(", ", dimensionColumns.stream().map(c -> "\"" + c + "\"").toList());
-        boolean hasCrosswalk = crosswalkParquetPath != null && Files.exists(crosswalkParquetPath);
+        Map<String, Long> mappedElementIds = new HashMap<>();
+        if (request.mappings() != null && !request.mappings().isEmpty()) {
+            for (ValueColumnMapping m : request.mappings()) {
+                if (m.sourceColumnName() == null || m.sourceColumnName().isBlank()) continue;
+                Long deId = m.dataElementId();
+                if (deId == null || deId <= 0) {
+                    deId = resolveOrProvisionDataElement(m.sourceColumnName(), request.currentUserId());
+                }
+                mappedElementIds.put(m.sourceColumnName().toLowerCase().trim(), deId);
+            }
+        }
+
+        boolean hasCrosswalk = request.crosswalkParquetPath() != null && Files.exists(request.crosswalkParquetPath());
+        String dataFileOrg = (request.dataFileOrgColumn() != null && !request.dataFileOrgColumn().isBlank()) ? request.dataFileOrgColumn() : "facility_code";
+        String mappingOrg = (request.mappingOrgColumn() != null && !request.mappingOrgColumn().isBlank()) ? request.mappingOrgColumn() : "dhis2_uid";
+        String masterFac = (request.masterFacilityIdColumn() != null && !request.masterFacilityIdColumn().isBlank()) ? request.masterFacilityIdColumn() : "master_hf_id";
+        String periodCol = (request.periodColumn() != null && !request.periodColumn().isBlank()) ? request.periodColumn() : "period";
+
+        String onClause;
+        if (!mappedElementIds.isEmpty()) {
+            List<String> quotedCols = request.mappings().stream()
+                    .map(m -> "\"" + m.sourceColumnName().replace("\"", "\"\"") + "\"")
+                    .toList();
+            onClause = String.join(", ", quotedCols);
+        } else {
+            List<String> dims = (request.dimensionColumns() != null && !request.dimensionColumns().isEmpty())
+                    ? request.dimensionColumns()
+                    : List.of("facility_name", "facility", "state", "lga", "ward", "organisation_unit_code", "facility_code");
+            String excludeCols = String.join(", ", dims.stream().map(c -> "\"" + c.replace("\"", "\"\"") + "\"").toList());
+            onClause = "COLUMNS(* EXCLUDE (" + excludeCols + "))";
+        }
 
         String unpivotQuery;
         if (hasCrosswalk) {
             unpivotQuery = String.format("""
                 SELECT 
-                    COALESCE(b.standard_org_unit_code, unpivoted.facility_code, unpivoted.facility_name) AS org_code,
-                    unpivoted.raw_period,
+                    COALESCE(cast(m."%s" as varchar), cast(unpivoted."%s" as varchar)) AS org_code,
+                    cast(unpivoted."%s" as varchar) AS raw_period,
                     unpivoted.indicator_name,
                     TRY_CAST(unpivoted.observation_value AS VARCHAR) AS raw_val
                 FROM (
                     UNPIVOT read_parquet('%s')
-                    ON COLUMNS(* EXCLUDE (%s))
+                    ON %s
                     INTO
-                        NAME raw_period
+                        NAME indicator_name
                         VALUE observation_value
                 ) unpivoted
-                LEFT JOIN read_parquet('%s') b
-                    ON lower(trim(unpivoted.facility_name)) = lower(trim(b.source_facility_name))
+                LEFT JOIN read_parquet('%s') m
+                    ON lower(trim(cast(unpivoted."%s" as varchar))) = lower(trim(cast(m."%s" as varchar)))
                 WHERE unpivoted.observation_value IS NOT NULL;
                 """,
-                    stagingParquetPath.toAbsolutePath(),
-                    excludeCols,
-                    crosswalkParquetPath.toAbsolutePath()
+                    masterFac, dataFileOrg,
+                    periodCol,
+                    request.stagingParquetPath().toAbsolutePath(),
+                    onClause,
+                    request.crosswalkParquetPath().toAbsolutePath(),
+                    dataFileOrg, mappingOrg
             );
         } else {
             unpivotQuery = String.format("""
                 SELECT 
-                    COALESCE(facility_code, facility_name) AS org_code,
-                    raw_period,
-                    indicator_name,
-                    TRY_CAST(observation_value AS VARCHAR) AS raw_val
+                    cast(unpivoted."%s" as varchar) AS org_code,
+                    cast(unpivoted."%s" as varchar) AS raw_period,
+                    unpivoted.indicator_name,
+                    TRY_CAST(unpivoted.observation_value AS VARCHAR) AS raw_val
                 FROM (
                     UNPIVOT read_parquet('%s')
-                    ON COLUMNS(* EXCLUDE (%s))
+                    ON %s
                     INTO
-                        NAME raw_period
+                        NAME indicator_name
                         VALUE observation_value
                 ) unpivoted
-                WHERE observation_value IS NOT NULL;
+                WHERE unpivoted.observation_value IS NOT NULL;
                 """,
-                    stagingParquetPath.toAbsolutePath(),
-                    excludeCols
+                    dataFileOrg,
+                    periodCol,
+                    request.stagingParquetPath().toAbsolutePath(),
+                    onClause
             );
         }
 
@@ -123,14 +184,17 @@ public class DuckDbUnpivotEtlService {
 
                 Long orgUnitId = bulkFacilityResolver.resolveFacilityId(orgCode.trim());
                 if (orgUnitId == null) {
-                    // Try case-insensitive or clean code lookup
                     orgUnitId = bulkFacilityResolver.resolveFacilityId(orgCode.trim().toUpperCase());
                 }
                 if (orgUnitId == null) {
                     continue; // Unmapped facility
                 }
 
-                Long dataElementId = resolveOrProvisionDataElement(indicatorName, currentUserId);
+                Long dataElementId = mappedElementIds.get(indicatorName.toLowerCase().trim());
+                if (dataElementId == null) {
+                    dataElementId = resolveOrProvisionDataElement(indicatorName, request.currentUserId());
+                }
+
                 LocalDate reportDate = parseFlexibleDate(rawPeriod);
 
                 recordsToUpsert.add(new BulkFacilityResolver.DataValueRecord(
@@ -138,7 +202,7 @@ public class DuckDbUnpivotEtlService {
                         orgUnitId,
                         reportDate,
                         rawVal.trim(),
-                        currentUserId != null ? currentUserId.toString() : null
+                        request.currentUserId() != null ? request.currentUserId().toString() : null
                 ));
             }
             return null;

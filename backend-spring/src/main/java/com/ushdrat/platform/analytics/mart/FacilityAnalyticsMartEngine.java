@@ -168,8 +168,8 @@ public class FacilityAnalyticsMartEngine {
 
             for (IndicatorEntity ind : activeIndicators) {
                 try {
-                    JsonNode numNode = (ind.getNumerator() != null) ? objectMapper.valueToTree(ind.getNumerator()) : null;
-                    JsonNode denNode = (ind.getDenominator() != null) ? objectMapper.valueToTree(ind.getDenominator()) : null;
+                    JsonNode numNode = parseJsonNode(ind.getNumerator());
+                    JsonNode denNode = parseJsonNode(ind.getDenominator());
                     Double mult = (ind.getFactor() != null && ind.getFactor() > 0) ? ind.getFactor() : 100.0;
 
                     String compiledExpr = formulaCompiler.compileIndicatorExpression(numNode, denNode, mult, "elem_");
@@ -219,7 +219,7 @@ public class FacilityAnalyticsMartEngine {
             // Atomic move to permanent vault path
             Files.move(tempMartPath, finalMartPath, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
 
-            String countSql = String.format("SELECT COUNT(*) AS total FROM parquet_file_metadata('%s');", finalMartPath.toAbsolutePath());
+            String countSql = String.format("SELECT COALESCE(SUM(num_rows), 0)::BIGINT AS total FROM parquet_file_metadata('%s');", finalMartPath.toAbsolutePath());
             Long totalRows = duckDbTemplate.query(countSql, rs -> rs.next() ? rs.getLong("total") : 0L);
             long rows = totalRows != null ? totalRows : 0L;
 
@@ -259,6 +259,21 @@ public class FacilityAnalyticsMartEngine {
             try { Files.deleteIfExists(tempOrgCsv); } catch (Exception ignored) {}
             try { Files.deleteIfExists(tempMartPath); } catch (Exception ignored) {}
         }
+    }
+
+    private JsonNode parseJsonNode(Object obj) {
+        if (obj == null) return null;
+        if (obj instanceof String s) {
+            String trimmed = s.trim();
+            if (trimmed.isEmpty()) return null;
+            try {
+                return objectMapper.readTree(trimmed);
+            } catch (Exception e) {
+                log.warn("Failed to parse indicator formula string as JSON: {}", s);
+                return null;
+            }
+        }
+        return objectMapper.valueToTree(obj);
     }
 }
 

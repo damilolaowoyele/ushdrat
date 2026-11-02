@@ -28,7 +28,8 @@ public class IndicatorFormulaCompiler {
             try {
                 return String.valueOf(Double.parseDouble(text));
             } catch (NumberFormatException e) {
-                String col = columnPrefix + text.replaceAll("[^a-zA-Z0-9_]", "_");
+                String cleanVal = text.replaceAll("[^a-zA-Z0-9_]", "_");
+                String col = (columnPrefix != null && !cleanVal.startsWith(columnPrefix)) ? columnPrefix + cleanVal : cleanVal;
                 return "COALESCE(\"" + col + "\", 0.0)";
             }
         }
@@ -48,7 +49,8 @@ public class IndicatorFormulaCompiler {
                         double num = Double.parseDouble(val);
                         sql.append(" ").append(num).append(" ");
                     } catch (NumberFormatException e) {
-                        String col = columnPrefix + val.replaceAll("[^a-zA-Z0-9_]", "_");
+                        String cleanVal = val.replaceAll("[^a-zA-Z0-9_]", "_");
+                        String col = (columnPrefix != null && !cleanVal.startsWith(columnPrefix)) ? columnPrefix + cleanVal : cleanVal;
                         sql.append(" COALESCE(\"").append(col).append("\", 0.0) ");
                     }
                 }
@@ -60,7 +62,8 @@ public class IndicatorFormulaCompiler {
 
             switch (type.toLowerCase()) {
                 case "element" -> {
-                    String columnName = columnPrefix + value.replaceAll("[^a-zA-Z0-9_]", "_");
+                    String cleanVal = value.replaceAll("[^a-zA-Z0-9_]", "_");
+                    String columnName = (columnPrefix != null && !cleanVal.startsWith(columnPrefix)) ? columnPrefix + cleanVal : cleanVal;
                     sql.append(" COALESCE(\"").append(columnName).append("\", 0.0) ");
                 }
                 case "operator" -> {
@@ -79,7 +82,8 @@ public class IndicatorFormulaCompiler {
                     }
                 }
                 default -> {
-                    String col = columnPrefix + value.replaceAll("[^a-zA-Z0-9_]", "_");
+                    String cleanVal = value.replaceAll("[^a-zA-Z0-9_]", "_");
+                    String col = (columnPrefix != null && !cleanVal.startsWith(columnPrefix)) ? columnPrefix + cleanVal : cleanVal;
                     sql.append(" COALESCE(\"").append(col).append("\", 0.0) ");
                 }
             }

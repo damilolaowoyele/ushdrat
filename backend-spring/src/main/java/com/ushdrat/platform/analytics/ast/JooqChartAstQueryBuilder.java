@@ -1,5 +1,7 @@
 package com.ushdrat.platform.analytics.ast;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.jooq.*;
 import org.jooq.conf.ParamType;
 import org.jooq.impl.DSL;
@@ -22,8 +24,28 @@ public class JooqChartAstQueryBuilder {
             Integer limit
     ) {}
 
-    public record MetricDefinition(String column, String aggregation, String alias) {}
-    public record FilterDefinition(String column, String operator, Object value) {}
+    public record MetricDefinition(
+            @JsonProperty("column") @JsonAlias({"column", "value"}) String column,
+            @JsonProperty("aggregation") String aggregation,
+            @JsonProperty("alias") @JsonAlias({"alias", "name"}) String alias,
+            @JsonProperty("chart_type") @JsonAlias({"chart_type", "chartType", "type"}) String chartType
+    ) {
+        public MetricDefinition {
+            if (chartType == null || chartType.isBlank()) {
+                chartType = "bar";
+            }
+        }
+
+        public MetricDefinition(String column, String aggregation, String alias) {
+            this(column, aggregation, alias, "bar");
+        }
+    }
+
+    public record FilterDefinition(
+            @JsonProperty("column") String column,
+            @JsonProperty("operator") String operator,
+            @JsonProperty("value") Object value
+    ) {}
 
     public String compileChartSql(ChartQueryRequest request) {
         String cleanPath = request.parquetFilePath() != null ? request.parquetFilePath().replace("'", "''") : "";
@@ -88,13 +110,14 @@ public class JooqChartAstQueryBuilder {
         for (FilterDefinition f : filters) {
             if (f.column() == null || f.operator() == null) continue;
             Field<Object> field = DSL.field(DSL.name(f.column()));
-            condition = switch (f.operator().toLowerCase()) {
-                case "eq" -> condition.and(field.eq(f.value()));
-                case "neq" -> condition.and(field.ne(f.value()));
-                case "gt" -> condition.and(field.gt(f.value()));
-                case "gte" -> condition.and(field.ge(f.value()));
-                case "lt" -> condition.and(field.lt(f.value()));
-                case "lte" -> condition.and(field.le(f.value()));
+            String op = f.operator().trim().toLowerCase();
+            condition = switch (op) {
+                case "eq", "=" -> condition.and(field.eq(f.value()));
+                case "neq", "!=", "<>" -> condition.and(field.ne(f.value()));
+                case "gt", ">" -> condition.and(field.gt(f.value()));
+                case "gte", ">=" -> condition.and(field.ge(f.value()));
+                case "lt", "<" -> condition.and(field.lt(f.value()));
+                case "lte", "<=" -> condition.and(field.le(f.value()));
                 case "in" -> (f.value() instanceof Collection<?> col) ? condition.and(field.in(col)) : condition.and(field.eq(f.value()));
                 case "like" -> condition.and(field.like("%" + f.value() + "%"));
                 default -> condition;

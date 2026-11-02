@@ -56,10 +56,13 @@ public class ChartQueryController {
     public ResponseEntity<ChartDataResponseDto> queryChartData(@RequestBody ChartDataRequestDto request) {
         Path parquetPath = resolveDatasetParquet(request.getDatasetId(), request.getVersion());
 
+        List<String> dims = request.getDimensions() != null ? request.getDimensions() : Collections.emptyList();
+        List<JooqChartAstQueryBuilder.MetricDefinition> metrics = request.getMetrics() != null ? request.getMetrics() : Collections.emptyList();
+
         JooqChartAstQueryBuilder.ChartQueryRequest astReq = new JooqChartAstQueryBuilder.ChartQueryRequest(
                 parquetPath.toAbsolutePath().toString(),
-                request.getDimensions(),
-                request.getMetrics(),
+                dims,
+                metrics,
                 request.getFilters(),
                 request.getLimit()
         );
@@ -74,15 +77,41 @@ public class ChartQueryController {
                 columnNames.add(meta.getColumnLabel(i));
             }
 
-            List<Map<String, Object>> data = new ArrayList<>();
-            while (rs.next()) {
-                Map<String, Object> row = new LinkedHashMap<>();
-                for (int i = 1; i <= colCount; i++) {
-                    row.put(columnNames.get(i - 1), rs.getObject(i));
-                }
-                data.add(row);
+            Map<String, List<Object>> colValuesMap = new LinkedHashMap<>();
+            for (String c : columnNames) {
+                colValuesMap.put(c, new ArrayList<>());
             }
-            return new ChartDataResponseDto(columnNames, data, compiledSql);
+
+            while (rs.next()) {
+                for (int i = 1; i <= colCount; i++) {
+                    colValuesMap.get(columnNames.get(i - 1)).add(rs.getObject(i));
+                }
+            }
+
+            List<ChartDataResponseDto.ColumnLabelDto> labelList = new ArrayList<>();
+            Set<String> dimSet = new LinkedHashSet<>(dims);
+            for (String dim : dims) {
+                if (colValuesMap.containsKey(dim)) {
+                    labelList.add(new ChartDataResponseDto.ColumnLabelDto(dim, colValuesMap.get(dim)));
+                }
+            }
+
+            List<ChartDataResponseDto.ColumnDataDto> dataList = new ArrayList<>();
+            List<String> metricCols = columnNames.stream().filter(c -> !dimSet.contains(c)).toList();
+
+            for (int i = 0; i < metricCols.size(); i++) {
+                String col = metricCols.get(i);
+                String chartType = "bar";
+                if (i < metrics.size()) {
+                    String mType = metrics.get(i).chartType();
+                    if (mType != null && !mType.isBlank()) {
+                        chartType = mType;
+                    }
+                }
+                dataList.add(new ChartDataResponseDto.ColumnDataDto(col, colValuesMap.get(col), chartType));
+            }
+
+            return new ChartDataResponseDto(labelList, dataList, columnNames, compiledSql);
         });
 
         return ResponseEntity.ok(response);

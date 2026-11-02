@@ -26,16 +26,29 @@ public class BulkFacilityResolver {
 
     public BulkFacilityResolver(JdbcTemplate jdbcTemplate, OrganisationUnitRepository orgUnitRepo) {
         this.jdbcTemplate = jdbcTemplate;
+        refreshCache(orgUnitRepo);
+    }
+
+    public void refreshCache(OrganisationUnitRepository orgUnitRepo) {
+        if (orgUnitRepo == null) return;
         orgUnitRepo.findAll().forEach(ou -> {
-            if (ou.getCode() != null) {
-                orgUnitCodeToIdCache.put(ou.getCode(), ou.getId());
+            if (ou.getCode() != null && !ou.getCode().isBlank()) {
+                orgUnitCodeToIdCache.put(ou.getCode().trim(), ou.getId());
             }
         });
     }
 
     public Long resolveFacilityId(String orgUnitCode) {
         if (orgUnitCode == null) return null;
-        return orgUnitCodeToIdCache.get(orgUnitCode);
+        String trimmed = orgUnitCode.trim();
+        Long id = orgUnitCodeToIdCache.get(trimmed);
+        if (id != null) return id;
+        id = orgUnitCodeToIdCache.get(trimmed.toUpperCase());
+        if (id != null) return id;
+        try {
+            return Long.parseLong(trimmed);
+        } catch (NumberFormatException ignored) {}
+        return null;
     }
 
     public void putFacility(String code, Long id) {

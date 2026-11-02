@@ -1,0 +1,845 @@
+id,name,description,parent_id,level,ownership,level_of_care,organisation_unit_code
+1,Bauchi,Bauchi State,,1,,,
+2,Alkaleri,"Alkaleri Local Government Area, Bauchi State",1,2,,,
+3,Bauchi,"Bauchi Local Government Area, Bauchi State",1,2,,,
+4,Bogoro,"Bogoro Local Government Area, Bauchi State",1,2,,,
+5,Dambam,"Dambam Local Government Area, Bauchi State",1,2,,,
+6,Darazo,"Darazo Local Government Area, Bauchi State",1,2,,,
+7,Dass,"Dass Local Government Area, Bauchi State",1,2,,,
+8,Gamawa,"Gamawa Local Government Area, Bauchi State",1,2,,,
+9,Ganjuwa,"Ganjuwa Local Government Area, Bauchi State",1,2,,,
+10,Giade,"Giade Local Government Area, Bauchi State",1,2,,,
+11,Itas Gadau,"Itas Gadau Local Government Area, Bauchi State",1,2,,,
+12,Jama'are,"Jama'are Local Government Area, Bauchi State",1,2,,,
+13,Katagum,"Katagum Local Government Area, Bauchi State",1,2,,,
+14,Kirfi,"Kirfi Local Government Area, Bauchi State",1,2,,,
+15,Misau,"Misau Local Government Area, Bauchi State",1,2,,,
+16,Ningi,"Ningi Local Government Area, Bauchi State",1,2,,,
+17,Shira,"Shira Local Government Area, Bauchi State",1,2,,,
+18,Tafawa-Balewa,"Tafawa-Balewa Local Government Area, Bauchi State",1,2,,,
+19,Toro,"Toro Local Government Area, Bauchi State",1,2,,,
+20,Warji,"Warji Local Government Area, Bauchi State",1,2,,,
+21,Zaki,"Zaki Local Government Area, Bauchi State",1,2,,,
+22,Alkaleri East Ward,"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+23,Alkaleri West Ward,"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+24,Birim/Gigyara Ward,"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+25,Dan Ward,"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+26,Futuk East Ward,"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+27,Futuk West Ward,"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+28,Gar Ward,"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+29,Gwana Ward,"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+30,Gwaram A Ward,"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+31,Gwaram B Ward,"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+32,Kungibar Ward,"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+33,Lim Kundak Ward,"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+34,Maimadi Ward,"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+35,Mansur Ward,"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+36,Pali East Ward,"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+37,Pali West Ward,"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+38,Yalo 1 Ward,"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+39,Yalo 2 Ward,"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+40,Yuli Ward (Alkaleri),"Ward in Alkaleri LGA, Bauchi State",2,3,,,
+41,Birshi,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+42,Dan'amar A,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+43,Dan'amar B,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+44,Dan'iya,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+45,Dandango,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+46,Dawaki,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+47,Galambi,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+48,Gwaskwaram,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+49,Hardo,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+50,Kangere,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+51,Kundu Durum,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+52,Liman Katagum,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+53,Makama A,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+54,Makama B,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+55,Miri,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+56,Mun Munsal,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+57,Tirwun,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+58,Yamrat,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+59,Zungur,"Ward in Bauchi LGA, Bauchi State",3,3,,,
+60,Badagari Ward,"Ward in Bogoro LGA, Bauchi State",4,3,,,
+61,Bar Ward,"Ward in Bogoro LGA, Bauchi State",4,3,,,
+62,Bogoro Ward,"Ward in Bogoro LGA, Bauchi State",4,3,,,
+63,Boi Ward,"Ward in Bogoro LGA, Bauchi State",4,3,,,
+64,Bugun Ward,"Ward in Bogoro LGA, Bauchi State",4,3,,,
+65,Dutsen Lawan Ward,"Ward in Bogoro LGA, Bauchi State",4,3,,,
+66,Gambar Ward,"Ward in Bogoro LGA, Bauchi State",4,3,,,
+67,Gobbiya Ward,"Ward in Bogoro LGA, Bauchi State",4,3,,,
+68,Gyara Ward,"Ward in Bogoro LGA, Bauchi State",4,3,,,
+69,Lusa Ward,"Ward in Bogoro LGA, Bauchi State",4,3,,,
+70,Mwari Ward,"Ward in Bogoro LGA, Bauchi State",4,3,,,
+71,Project Ward,"Ward in Bogoro LGA, Bauchi State",4,3,,,
+72,Dagauda Ward,"Ward in Dambam LGA, Bauchi State",5,3,,,
+73,Dambam A Ward,"Ward in Dambam LGA, Bauchi State",5,3,,,
+74,Dambam B Ward,"Ward in Dambam LGA, Bauchi State",5,3,,,
+75,Fagam Ward,"Ward in Dambam LGA, Bauchi State",5,3,,,
+76,Gargawa Ward,"Ward in Dambam LGA, Bauchi State",5,3,,,
+77,Garuza Ward,"Ward in Dambam LGA, Bauchi State",5,3,,,
+78,Gurbana Ward,"Ward in Dambam LGA, Bauchi State",5,3,,,
+79,Jalam Ward,"Ward in Dambam LGA, Bauchi State",5,3,,,
+80,Janda Ward,"Ward in Dambam LGA, Bauchi State",5,3,,,
+81,Minchika Ward,"Ward in Dambam LGA, Bauchi State",5,3,,,
+82,Yame Ward,"Ward in Dambam LGA, Bauchi State",5,3,,,
+83,Yanda Ward,"Ward in Dambam LGA, Bauchi State",5,3,,,
+84,Zaura Ward,"Ward in Dambam LGA, Bauchi State",5,3,,,
+85,Darazo East Ward,"Ward in Darazo LGA, Bauchi State",6,3,,,
+86,Darazo West Ward,"Ward in Darazo LGA, Bauchi State",6,3,,,
+87,Gabarin East Ward,"Ward in Darazo LGA, Bauchi State",6,3,,,
+88,Gabarin West Ward,"Ward in Darazo LGA, Bauchi State",6,3,,,
+89,Konkiyel Ward,"Ward in Darazo LGA, Bauchi State",6,3,,,
+90,Lago Ward,"Ward in Darazo LGA, Bauchi State",6,3,,,
+91,Lanzai East Ward,"Ward in Darazo LGA, Bauchi State",6,3,,,
+92,Lanzai West Ward,"Ward in Darazo LGA, Bauchi State",6,3,,,
+93,Papa North Ward,"Ward in Darazo LGA, Bauchi State",6,3,,,
+94,Papa South Ward,"Ward in Darazo LGA, Bauchi State",6,3,,,
+95,Sade East Ward,"Ward in Darazo LGA, Bauchi State",6,3,,,
+96,Sade West Ward,"Ward in Darazo LGA, Bauchi State",6,3,,,
+97,Tauya East Ward,"Ward in Darazo LGA, Bauchi State",6,3,,,
+98,Tauya West Ward,"Ward in Darazo LGA, Bauchi State",6,3,,,
+99,Wahu Ward,"Ward in Darazo LGA, Bauchi State",6,3,,,
+100,Yautare Ward,"Ward in Darazo LGA, Bauchi State",6,3,,,
+101,Bajar/Bagel Ward,"Ward in Dass LGA, Bauchi State",7,3,,,
+102,Bundot Ward,"Ward in Dass LGA, Bauchi State",7,3,,,
+103,Bunun South Ward,"Ward in Dass LGA, Bauchi State",7,3,,,
+104,Bununu Centre Ward,"Ward in Dass LGA, Bauchi State",7,3,,,
+105,Bununu East Ward,"Ward in Dass LGA, Bauchi State",7,3,,,
+106,Bununu West Ward,"Ward in Dass LGA, Bauchi State",7,3,,,
+107,Dott Ward,"Ward in Dass LGA, Bauchi State",7,3,,,
+108,Durr Ward,"Ward in Dass LGA, Bauchi State",7,3,,,
+109,Lukshi Ward,"Ward in Dass LGA, Bauchi State",7,3,,,
+110,Polchi Ward,"Ward in Dass LGA, Bauchi State",7,3,,,
+111,Wandi Ward,"Ward in Dass LGA, Bauchi State",7,3,,,
+112,Zumbul Ward,"Ward in Dass LGA, Bauchi State",7,3,,,
+113,Alagarno Ward,"Ward in Gamawa LGA, Bauchi State",8,3,,,
+114,Gadia Ward,"Ward in Gamawa LGA, Bauchi State",8,3,,,
+115,Gamawa North Ward,"Ward in Gamawa LGA, Bauchi State",8,3,,,
+116,Gamawa South Ward,"Ward in Gamawa LGA, Bauchi State",8,3,,,
+117,Gololo South Ward,"Ward in Gamawa LGA, Bauchi State",8,3,,,
+118,Jadori Ward,"Ward in Gamawa LGA, Bauchi State",8,3,,,
+119,Kafiromi Ward,"Ward in Gamawa LGA, Bauchi State",8,3,,,
+120,Kore Ward,"Ward in Gamawa LGA, Bauchi State",8,3,,,
+121,Kubdiya Ward,"Ward in Gamawa LGA, Bauchi State",8,3,,,
+122,Marana Ward,"Ward in Gamawa LGA, Bauchi State",8,3,,,
+123,Raga Ward,"Ward in Gamawa LGA, Bauchi State",8,3,,,
+124,Taranka Ward,"Ward in Gamawa LGA, Bauchi State",8,3,,,
+125,Tarmasuwa Ward,"Ward in Gamawa LGA, Bauchi State",8,3,,,
+126,Tumbi Ward,"Ward in Gamawa LGA, Bauchi State",8,3,,,
+127,Udubo Central Ward,"Ward in Gamawa LGA, Bauchi State",8,3,,,
+128,Udubo North East Ward,"Ward in Gamawa LGA, Bauchi State",8,3,,,
+129,Zindiwa Ward,"Ward in Gamawa LGA, Bauchi State",8,3,,,
+130,Ganjuwa A Ward,"Ward in Ganjuwa LGA, Bauchi State",9,3,,,
+131,Ganjuwa B Ward,"Ward in Ganjuwa LGA, Bauchi State",9,3,,,
+132,Gungura A Ward,"Ward in Ganjuwa LGA, Bauchi State",9,3,,,
+133,Gungura B Ward,"Ward in Ganjuwa LGA, Bauchi State",9,3,,,
+134,Kafin Madaki A Ward,"Ward in Ganjuwa LGA, Bauchi State",9,3,,,
+135,Kafin Madaki B Ward,"Ward in Ganjuwa LGA, Bauchi State",9,3,,,
+136,Kariya A Ward,"Ward in Ganjuwa LGA, Bauchi State",9,3,,,
+137,Kariya B Ward,"Ward in Ganjuwa LGA, Bauchi State",9,3,,,
+138,Kubi A Ward,"Ward in Ganjuwa LGA, Bauchi State",9,3,,,
+139,Kubi B Ward,"Ward in Ganjuwa LGA, Bauchi State",9,3,,,
+140,Miya A Ward,"Ward in Ganjuwa LGA, Bauchi State",9,3,,,
+141,Miya B Ward,"Ward in Ganjuwa LGA, Bauchi State",9,3,,,
+142,Miya C Ward,"Ward in Ganjuwa LGA, Bauchi State",9,3,,,
+143,Nassarawa A Ward,"Ward in Ganjuwa LGA, Bauchi State",9,3,,,
+144,Nassarawa B Ward,"Ward in Ganjuwa LGA, Bauchi State",9,3,,,
+145,Yali Ward,"Ward in Ganjuwa LGA, Bauchi State",9,3,,,
+146,Chinkani Ward,"Ward in Giade LGA, Bauchi State",10,3,,,
+147,Doguwa Ward,"Ward in Giade LGA, Bauchi State",10,3,,,
+148,Giade A Ward,"Ward in Giade LGA, Bauchi State",10,3,,,
+149,Isawa Ward,"Ward in Giade LGA, Bauchi State",10,3,,,
+150,Jugudu Ward,"Ward in Giade LGA, Bauchi State",10,3,,,
+151,Kurba Ward,"Ward in Giade LGA, Bauchi State",10,3,,,
+152,Sabon Sara A Ward,"Ward in Giade LGA, Bauchi State",10,3,,,
+153,Sabon Sara B Ward,"Ward in Giade LGA, Bauchi State",10,3,,,
+154,Uzum Ward,"Ward in Giade LGA, Bauchi State",10,3,,,
+155,Zabi Ward,"Ward in Giade LGA, Bauchi State",10,3,,,
+156,Zirami Ward,"Ward in Giade LGA, Bauchi State",10,3,,,
+157,Abdallawa,"Ward in Itas Gadau LGA, Bauchi State",11,3,,,
+158,Atafowa,"Ward in Itas Gadau LGA, Bauchi State",11,3,,,
+159,Bambal,"Ward in Itas Gadau LGA, Bauchi State",11,3,,,
+160,Bilkicheri,"Ward in Itas Gadau LGA, Bauchi State",11,3,,,
+161,Buzuwa,"Ward in Itas Gadau LGA, Bauchi State",11,3,,,
+162,Diga,"Ward in Itas Gadau LGA, Bauchi State",11,3,,,
+163,Gadau,"Ward in Itas Gadau LGA, Bauchi State",11,3,,,
+164,Gijina,"Ward in Itas Gadau LGA, Bauchi State",11,3,,,
+165,Gyara,"Ward in Itas Gadau LGA, Bauchi State",11,3,,,
+166,Itas,"Ward in Itas Gadau LGA, Bauchi State",11,3,,,
+167,Kashuri,"Ward in Itas Gadau LGA, Bauchi State",11,3,,,
+168,Magarya,"Ward in Itas Gadau LGA, Bauchi State",11,3,,,
+169,Mashema,"Ward in Itas Gadau LGA, Bauchi State",11,3,,,
+170,Melendige,"Ward in Itas Gadau LGA, Bauchi State",11,3,,,
+171,Zubuki,"Ward in Itas Gadau LGA, Bauchi State",11,3,,,
+172,Dogon Jeji A Ward,"Ward in Jama'are LGA, Bauchi State",12,3,,,
+173,Dogon Jeji B Ward,"Ward in Jama'are LGA, Bauchi State",12,3,,,
+174,Dogon Jeji C Ward,"Ward in Jama'are LGA, Bauchi State",12,3,,,
+175,Galdimari Ward,"Ward in Jama'are LGA, Bauchi State",12,3,,,
+176,Hanafari Ward,"Ward in Jama'are LGA, Bauchi State",12,3,,,
+177,"Jama""are B Ward","Ward in Jama'are LGA, Bauchi State",12,3,,,
+178,"Jamaa""re C Ward","Ward in Jama'are LGA, Bauchi State",12,3,,,
+179,Jamaare A Ward,"Ward in Jama'are LGA, Bauchi State",12,3,,,
+180,Jamaare D Ward,"Ward in Jama'are LGA, Bauchi State",12,3,,,
+181,Jurara Ward,"Ward in Jama'are LGA, Bauchi State",12,3,,,
+182,Lariye Ward,"Ward in Jama'are LGA, Bauchi State",12,3,,,
+183,Yangamai Ward,"Ward in Jama'are LGA, Bauchi State",12,3,,,
+184,Yola ward,"Ward in Jama'are LGA, Bauchi State",12,3,,,
+185,Bakin Kasuwa Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+186,Bulkachuwa Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+187,Buskuri Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+188,Chinade Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+189,Dagaro Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+190,Gambaki Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+191,Gangai Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+192,Kafin Kuka Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+193,Kasuwar Kaji Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+194,Madachi Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+195,Madangala Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+196,Madara Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+197,Magwanshi Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+198,Matsango Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+199,Nasarawa A Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+200,Nasarawa B Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+201,Ragwam Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+202,Tsakuwa Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+203,Yayu Ward,"Ward in Katagum LGA, Bauchi State",13,3,,,
+204,Baba Ward,"Ward in Kirfi LGA, Bauchi State",14,3,,,
+205,Badara Ward (Kirfi),"Ward in Kirfi LGA, Bauchi State",14,3,,,
+206,Bara Ward,"Ward in Kirfi LGA, Bauchi State",14,3,,,
+207,Beni Ward,"Ward in Kirfi LGA, Bauchi State",14,3,,,
+208,Dewu Ward,"Ward in Kirfi LGA, Bauchi State",14,3,,,
+209,Guyaba Ward,"Ward in Kirfi LGA, Bauchi State",14,3,,,
+210,Kafin Iya Ward,"Ward in Kirfi LGA, Bauchi State",14,3,,,
+211,Kirfi Ward,"Ward in Kirfi LGA, Bauchi State",14,3,,,
+212,Kwagal Ward,"Ward in Kirfi LGA, Bauchi State",14,3,,,
+213,Lariski Ward,"Ward in Kirfi LGA, Bauchi State",14,3,,,
+214,Shongo Ward,"Ward in Kirfi LGA, Bauchi State",14,3,,,
+215,Tubule Ward,"Ward in Kirfi LGA, Bauchi State",14,3,,,
+216,Wanka Ward,"Ward in Kirfi LGA, Bauchi State",14,3,,,
+217,Ajili Ward,"Ward in Misau LGA, Bauchi State",15,3,,,
+218,Akuyam Ward,"Ward in Misau LGA, Bauchi State",15,3,,,
+219,Beti Ward,"Ward in Misau LGA, Bauchi State",15,3,,,
+220,Dunkurmi Ward,"Ward in Misau LGA, Bauchi State",15,3,,,
+221,Gugulin Ward,"Ward in Misau LGA, Bauchi State",15,3,,,
+222,Gwaram Ward (Misau),"Ward in Misau LGA, Bauchi State",15,3,,,
+223,Hardawa Ward,"Ward in Misau LGA, Bauchi State",15,3,,,
+224,Jarkasa Ward,"Ward in Misau LGA, Bauchi State",15,3,,,
+225,Kafin Sule Ward,"Ward in Misau LGA, Bauchi State",15,3,,,
+226,Kukadi A Ward,"Ward in Misau LGA, Bauchi State",15,3,,,
+227,Kukadi B Ward,"Ward in Misau LGA, Bauchi State",15,3,,,
+228,Sarma Ward,"Ward in Misau LGA, Bauchi State",15,3,,,
+229,Sirko Ward,"Ward in Misau LGA, Bauchi State",15,3,,,
+230,Tofu Ward,"Ward in Misau LGA, Bauchi State",15,3,,,
+231,Zadawa Ward,"Ward in Misau LGA, Bauchi State",15,3,,,
+232,Ari Ward,"Ward in Ningi LGA, Bauchi State",16,3,,,
+233,Balma Ward,"Ward in Ningi LGA, Bauchi State",16,3,,,
+234,Bashe Ward,"Ward in Ningi LGA, Bauchi State",16,3,,,
+235,Burra Ward,"Ward in Ningi LGA, Bauchi State",16,3,,,
+236,Dingis Ward,"Ward in Ningi LGA, Bauchi State",16,3,,,
+237,GudaWard,"Ward in Ningi LGA, Bauchi State",16,3,,,
+238,Jangu Ward,"Ward in Ningi LGA, Bauchi State",16,3,,,
+239,Kafin Lemo Ward,"Ward in Ningi LGA, Bauchi State",16,3,,,
+240,Kudu Yamma Ward,"Ward in Ningi LGA, Bauchi State",16,3,,,
+241,Kurmi Ward,"Ward in Ningi LGA, Bauchi State",16,3,,,
+242,Kyata Ward,"Ward in Ningi LGA, Bauchi State",16,3,,,
+243,Nasaru A Ward,"Ward in Ningi LGA, Bauchi State",16,3,,,
+244,Nasaru B Ward,"Ward in Ningi LGA, Bauchi State",16,3,,,
+245,Ningi East,"Ward in Ningi LGA, Bauchi State",16,3,,,
+246,Ningi West Ward,"Ward in Ningi LGA, Bauchi State",16,3,,,
+247,Sama Ward,"Ward in Ningi LGA, Bauchi State",16,3,,,
+248,Tiffi Ward,"Ward in Ningi LGA, Bauchi State",16,3,,,
+249,Yuwa Ward,"Ward in Ningi LGA, Bauchi State",16,3,,,
+250,Andubun Ward,"Ward in Shira LGA, Bauchi State",17,3,,,
+251,Bangire Ward,"Ward in Shira LGA, Bauchi State",17,3,,,
+252,Beli Ward,"Ward in Shira LGA, Bauchi State",17,3,,,
+253,Bukul Ward,"Ward in Shira LGA, Bauchi State",17,3,,,
+254,Dango Ward,"Ward in Shira LGA, Bauchi State",17,3,,,
+255,Disina A Ward,"Ward in Shira LGA, Bauchi State",17,3,,,
+256,Disina B Ward,"Ward in Shira LGA, Bauchi State",17,3,,,
+257,Faggo A Ward,"Ward in Shira LGA, Bauchi State",17,3,,,
+258,Faggo B Ward,"Ward in Shira LGA, Bauchi State",17,3,,,
+259,Gagidiba Ward,"Ward in Shira LGA, Bauchi State",17,3,,,
+260,Kilbori A Ward,"Ward in Shira LGA, Bauchi State",17,3,,,
+261,Kilbori B Ward,"Ward in Shira LGA, Bauchi State",17,3,,,
+262,Sambawal Ward,"Ward in Shira LGA, Bauchi State",17,3,,,
+263,Shira Ward,"Ward in Shira LGA, Bauchi State",17,3,,,
+264,Tsafi Ward,"Ward in Shira LGA, Bauchi State",17,3,,,
+265,Tumfafi Ward,"Ward in Shira LGA, Bauchi State",17,3,,,
+266,Yana Ward,"Ward in Shira LGA, Bauchi State",17,3,,,
+267,Zubo Ward,"Ward in Shira LGA, Bauchi State",17,3,,,
+268,Bula A Ward,"Ward in Tafawa-Balewa LGA, Bauchi State",18,3,,,
+269,Bula B Ward,"Ward in Tafawa-Balewa LGA, Bauchi State",18,3,,,
+270,Bununu A Ward,"Ward in Tafawa-Balewa LGA, Bauchi State",18,3,,,
+271,Dajin Ward,"Ward in Tafawa-Balewa LGA, Bauchi State",18,3,,,
+272,Dull B Ward,"Ward in Tafawa-Balewa LGA, Bauchi State",18,3,,,
+273,Kardam A Ward,"Ward in Tafawa-Balewa LGA, Bauchi State",18,3,,,
+274,Kardam B Ward,"Ward in Tafawa-Balewa LGA, Bauchi State",18,3,,,
+275,Kardam C Ward,"Ward in Tafawa-Balewa LGA, Bauchi State",18,3,,,
+276,Lere North Ward,"Ward in Tafawa-Balewa LGA, Bauchi State",18,3,,,
+277,Lere South Ward,"Ward in Tafawa-Balewa LGA, Bauchi State",18,3,,,
+278,Mball Ward,"Ward in Tafawa-Balewa LGA, Bauchi State",18,3,,,
+279,Tapshin Ward,"Ward in Tafawa-Balewa LGA, Bauchi State",18,3,,,
+280,Wai A Ward,"Ward in Tafawa-Balewa LGA, Bauchi State",18,3,,,
+281,Wai B Ward,"Ward in Tafawa-Balewa LGA, Bauchi State",18,3,,,
+282,Toro Ward,"Ward in Toro LGA, Bauchi State",19,3,,,
+283,Tulai Ward,"Ward in Toro LGA, Bauchi State",19,3,,,
+284,Dagu Ward,"Ward in Warji LGA, Bauchi State",20,3,,,
+285,Gabanga A Ward,"Ward in Warji LGA, Bauchi State",20,3,,,
+286,Gabanga B Ward,"Ward in Warji LGA, Bauchi State",20,3,,,
+287,Katanga Ward,"Ward in Warji LGA, Bauchi State",20,3,,,
+288,Ranga A Ward,"Ward in Warji LGA, Bauchi State",20,3,,,
+289,Ranga B Ward,"Ward in Warji LGA, Bauchi State",20,3,,,
+290,Tiyin A Ward,"Ward in Warji LGA, Bauchi State",20,3,,,
+291,Tiyin B Ward,"Ward in Warji LGA, Bauchi State",20,3,,,
+292,Tudun Wada Ward,"Ward in Warji LGA, Bauchi State",20,3,,,
+293,Wando Ward,"Ward in Warji LGA, Bauchi State",20,3,,,
+294,Alangawari Ward,"Ward in Zaki LGA, Bauchi State",21,3,,,
+295,Amarmari Ward,"Ward in Zaki LGA, Bauchi State",21,3,,,
+296,Bursali Ward,"Ward in Zaki LGA, Bauchi State",21,3,,,
+297,Gadai Ward,"Ward in Zaki LGA, Bauchi State",21,3,,,
+298,Gumai Ward,"Ward in Zaki LGA, Bauchi State",21,3,,,
+299,Kafin Larabawa Ward,"Ward in Zaki LGA, Bauchi State",21,3,,,
+300,Katagum Ward,"Ward in Zaki LGA, Bauchi State",21,3,,,
+301,Lodiyo Ward,"Ward in Zaki LGA, Bauchi State",21,3,,,
+302,Madufa Ward,"Ward in Zaki LGA, Bauchi State",21,3,,,
+303,Mainako North Ward,"Ward in Zaki LGA, Bauchi State",21,3,,,
+304,Mainako South Ward,"Ward in Zaki LGA, Bauchi State",21,3,,,
+305,Maiwa Ward,"Ward in Zaki LGA, Bauchi State",21,3,,,
+306,Makawa Ward,"Ward in Zaki LGA, Bauchi State",21,3,,,
+307,Mur Mur North Ward,"Ward in Zaki LGA, Bauchi State",21,3,,,
+308,Mur Mur South Ward,"Ward in Zaki LGA, Bauchi State",21,3,,,
+309,Sakwa Ward,"Ward in Zaki LGA, Bauchi State",21,3,,,
+310,Tarbuwa Ward,"Ward in Zaki LGA, Bauchi State",21,3,,,
+311,Tashena Ward,"Ward in Zaki LGA, Bauchi State",21,3,,,
+312,Gorondo Primary Health Center,"Health facility in Alkaleri East Ward, Alkaleri LGA, Bauchi State",22,4,Public,PHC,BAU-HF-000980
+313,Alkaleri General Hospital,"Health facility in Alkaleri West Ward, Alkaleri LGA, Bauchi State",23,4,Public,PHC,BAU-HF-000944
+314,Alkaleri Town Maternal & Child Health Clinic,"Health facility in Alkaleri West Ward, Alkaleri LGA, Bauchi State",23,4,Public,PHC,BAU-HF-000947
+315,Bajama Primary Health Care centre,"Health facility in Birim/Gigyara Ward, Alkaleri LGA, Bauchi State",24,4,Public,PHC,BAU-HF-000952
+316,Gigyara Health Centre,"Health facility in Birim/Gigyara Ward, Alkaleri LGA, Bauchi State",24,4,Public,PHC,BAU-HF-000977
+317,Dan Primary Health Centre,"Health facility in Dan Ward, Alkaleri LGA, Bauchi State",25,4,Public,PHC,BAU-HF-000958
+318,Yelwan Duguri Model Primary Health Center,"Health facility in Dan Ward, Alkaleri LGA, Bauchi State",25,4,Public,PHC,BAU-HF-001008
+319,Futuk Primary Health Care Center,"Health facility in Futuk East Ward, Alkaleri LGA, Bauchi State",26,4,Public,PHC,BAU-HF-000965
+320,Garin Hamza Primary Health Care Center,"Health facility in Futuk West Ward, Alkaleri LGA, Bauchi State",27,4,Public,PHC,BAU-HF-000974
+321,Badakoshi Primary Health Clinic,"Health facility in Gar Ward, Alkaleri LGA, Bauchi State",28,4,Public,PHC,BAU-HF-000949
+322,Fanti Primary Health Clinic,"Health facility in Gar Ward, Alkaleri LGA, Bauchi State",28,4,Public,PHC,BAU-HF-000964
+323,Gangar Primary Health Clinic,"Health facility in Gar Ward, Alkaleri LGA, Bauchi State",28,4,Public,PHC,BAU-HF-000972
+324,Gar Primary Health Care Center,"Health facility in Gar Ward, Alkaleri LGA, Bauchi State",28,4,Public,PHC,BAU-HF-000973
+325,Gobirawa Primary Health Clinic,"Health facility in Gwana Ward, Alkaleri LGA, Bauchi State",29,4,Public,PHC,BAU-HF-000978
+326,Gwana Primary Health Care Center,"Health facility in Gwana Ward, Alkaleri LGA, Bauchi State",29,4,Public,PHC,BAU-HF-000983
+327,Gwaram Primary Health Care Center,"Health facility in Gwaram A Ward, Alkaleri LGA, Bauchi State",30,4,Public,PHC,BAU-HF-000984
+328,Gokaru Primary Health Care Center,"Health facility in Gwaram B Ward, Alkaleri LGA, Bauchi State",31,4,Public,PHC,BAU-HF-000979
+329,Guma Health Clinic,"Health facility in Gwaram B Ward, Alkaleri LGA, Bauchi State",31,4,Public,PHC,BAU-HF-000981
+330,Galen Duguri Primary Health Clinic,"Health facility in Kungibar Ward, Alkaleri LGA, Bauchi State",32,4,Public,PHC,BAU-HF-000968
+331,Shira Primary Health Care Center,"Health facility in Kungibar Ward, Alkaleri LGA, Bauchi State",32,4,Public,PHC,BAU-HF-001003
+332,Gamu Primary Health Clinic,"Health facility in Lim Kundak Ward, Alkaleri LGA, Bauchi State",33,4,Public,PHC,BAU-HF-000971
+333,Kumbala Primary Health Clinic,"Health facility in Lim Kundak Ward, Alkaleri LGA, Bauchi State",33,4,Public,PHC,BAU-HF-000990
+334,Kundak Primary Health Care Center,"Health facility in Lim Kundak Ward, Alkaleri LGA, Bauchi State",33,4,Public,PHC,BAU-HF-000991
+335,Mundamiyo Primary Health Clinic,"Health facility in Lim Kundak Ward, Alkaleri LGA, Bauchi State",33,4,Public,PHC,BAU-HF-000999
+336,Kwaimawa Primary Health Clinic,"Health facility in Maimadi Ward, Alkaleri LGA, Bauchi State",34,4,Public,PHC,BAU-HF-000994
+337,Mai-Ari primary health Clinic,"Health facility in Maimadi Ward, Alkaleri LGA, Bauchi State",34,4,Public,PHC,BAU-HF-000995
+338,Maimadi Primary Health Care Center,"Health facility in Maimadi Ward, Alkaleri LGA, Bauchi State",34,4,Public,PHC,BAU-HF-000996
+339,Galen Mansur Primary Health Clinic,"Health facility in Mansur Ward, Alkaleri LGA, Bauchi State",35,4,Public,PHC,BAU-HF-000970
+340,Mansur Primary Health Care Center,"Health facility in Mansur Ward, Alkaleri LGA, Bauchi State",35,4,Public,PHC,BAU-HF-000998
+341,Garin Na Allah Primary Health Clinic,"Health facility in Pali East Ward, Alkaleri LGA, Bauchi State",36,4,Public,PHC,BAU-HF-000975
+342,Katarko Primary Health Clinc,"Health facility in Pali East Ward, Alkaleri LGA, Bauchi State",36,4,Public,PHC,BAU-HF-000988
+343,Pali Primary Health Care Centre,"Health facility in Pali East Ward, Alkaleri LGA, Bauchi State",36,4,Public,PHC,BAU-HF-001000
+344,Bakin Kogi Model Primary Health Care Centre,"Health facility in Pali West Ward, Alkaleri LGA, Bauchi State",37,4,Public,PHC,BAU-HF-000953
+345,Yalo Primary Health Care Center,"Health facility in Yalo 1 Ward, Alkaleri LGA, Bauchi State",38,4,Public,PHC,BAU-HF-001005
+346,Alkalerin Digare Primary Health Clinic,"Health facility in Yalo 2 Ward, Alkaleri LGA, Bauchi State",39,4,Public,PHC,BAU-HF-000948
+347,Digare Primary Health Care Center,"Health facility in Yalo 2 Ward, Alkaleri LGA, Bauchi State",39,4,Public,PHC,BAU-HF-000959
+348,Duguri Primary Health Care Centre,"Health facility in Yuli Ward (Alkaleri), Alkaleri LGA, Bauchi State",40,4,Public,PHC,BAU-HF-000963
+349,Gaji Prmary Health Clinic,"Health facility in Yuli Ward (Alkaleri), Alkaleri LGA, Bauchi State",40,4,Public,PHC,BAU-HF-000967
+350,Bayara General Hospital,"Health facility in Birshi, Bauchi LGA, Bauchi State",41,4,Public,Secondary,BAU-HF-000003
+351,Bayara Infectious Diseases Hospital,"Health facility in Birshi, Bauchi LGA, Bauchi State",41,4,Public,Secondary,BAU-HF-000004
+352,Yalwa Domiciliary Maternal and Child Health Clinic,"Health facility in Birshi, Bauchi LGA, Bauchi State",41,4,Public,PHC,BAU-HF-000011
+353,Yalwan Kagadama Primary Health Centre,"Health facility in Birshi, Bauchi LGA, Bauchi State",41,4,Public,PHC,BAU-HF-000012
+354,Bayan Fada Primary Health Care Centre,"Health facility in Dan'amar A, Bauchi LGA, Bauchi State",42,4,Public,PHC,BAU-HF-000015
+355,Doya Primary Health Care Centre,"Health facility in Dan'amar A, Bauchi LGA, Bauchi State",42,4,Public,PHC,BAU-HF-000016
+356,Fada Primary Health Clinic,"Health facility in Dan'amar A, Bauchi LGA, Bauchi State",42,4,Public,PHC,BAU-HF-000017
+357,Kandahar Primary Health Care Centre,"Health facility in Dan'amar B, Bauchi LGA, Bauchi State",43,4,Public,PHC,BAU-HF-000018
+358,Kofar Dumi Primary Health Care Centre,"Health facility in Dan'amar B, Bauchi LGA, Bauchi State",43,4,Public,PHC,BAU-HF-000019
+359,Unguwar Mahaukata Health Clinic,"Health facility in Dan'amar B, Bauchi LGA, Bauchi State",43,4,Public,PHC,BAU-HF-000020
+360,33 Army Brigade Clinic,"Health facility in Dan'iya, Bauchi LGA, Bauchi State",44,4,Public,Secondary,BAU-HF-000021
+361,ATBU Teaching Hospital Bauchi,"Health facility in Dan'iya, Bauchi LGA, Bauchi State",44,4,Public,Tertiary,BAU-HF-000028
+362,Apple Clinic,"Health facility in Dan'iya, Bauchi LGA, Bauchi State",44,4,Private,Secondary,BAU-HF-000027
+363,Bauchi Specialist Hospital,"Health facility in Dan'iya, Bauchi LGA, Bauchi State",44,4,Public,Secondary,BAU-HF-000029
+364,Federal Low Cost Primary Health Centre,"Health facility in Dan'iya, Bauchi LGA, Bauchi State",44,4,Public,PHC,BAU-HF-000031
+365,Ni'ima Consultant Hospital,"Health facility in Dan'iya, Bauchi LGA, Bauchi State",44,4,Private,Secondary,BAU-HF-000036
+366,Pahlicom Clinic,"Health facility in Dan'iya, Bauchi LGA, Bauchi State",44,4,Private,Secondary,BAU-HF-000037
+367,Reemee Clinic,"Health facility in Dan'iya, Bauchi LGA, Bauchi State",44,4,Private,Secondary,BAU-HF-000040
+368,State Low-Cost Primary Health Care Centre,"Health facility in Dan'iya, Bauchi LGA, Bauchi State",44,4,Public,PHC,BAU-HF-000041
+369,Gudum Primary Health Care Centre,"Health facility in Dandango, Bauchi LGA, Bauchi State",45,4,Public,PHC,BAU-HF-000045
+370,Kir Primary Health Centre,"Health facility in Dandango, Bauchi LGA, Bauchi State",45,4,Public,PHC,BAU-HF-000047
+371,Dawaki Primary Health Center,"Health facility in Dawaki, Bauchi LGA, Bauchi State",46,4,Public,PHC,BAU-HF-000050
+372,Kofan Ran Primary Health Centre,"Health facility in Dawaki, Bauchi LGA, Bauchi State",46,4,Public,PHC,BAU-HF-000052
+373,Badakoshi Primary Health Centre,"Health facility in Galambi, Bauchi LGA, Bauchi State",47,4,Public,PHC,BAU-HF-000053
+374,Shafa Primary Health Clinic,"Health facility in Galambi, Bauchi LGA, Bauchi State",47,4,Public,PHC,BAU-HF-000060
+375,Tudun Gambo Primary Health Care Centre,"Health facility in Galambi, Bauchi LGA, Bauchi State",47,4,Public,PHC,BAU-HF-000061
+376,Gwaskwaram Primary Health Centre,"Health facility in Gwaskwaram, Bauchi LGA, Bauchi State",48,4,Public,PHC,BAU-HF-000063
+377,Kobi PHC,"Health facility in Hardo, Bauchi LGA, Bauchi State",49,4,Public,PHC,BAU-HF-000066
+378,Bishi Primary Health Centre,"Health facility in Kangere, Bauchi LGA, Bauchi State",50,4,Public,PHC,BAU-HF-000071
+379,Kangere Primary Health Care Centre,"Health facility in Kangere, Bauchi LGA, Bauchi State",50,4,Public,PHC,BAU-HF-000072
+380,Durum Primary Health Center,"Health facility in Kundu Durum, Bauchi LGA, Bauchi State",51,4,Public,PHC,BAU-HF-000074
+381,Kundum Primary Health Centre,"Health facility in Kundu Durum, Bauchi LGA, Bauchi State",51,4,Public,PHC,BAU-HF-000076
+382,Kusi Primary Health Centre,"Health facility in Kundu Durum, Bauchi LGA, Bauchi State",51,4,Public,PHC,BAU-HF-000077
+383,Summu Primary Health Centre,"Health facility in Kundu Durum, Bauchi LGA, Bauchi State",51,4,Public,PHC,BAU-HF-000079
+384,Liman Katagum Primary Health Care Centre,"Health facility in Liman Katagum, Bauchi LGA, Bauchi State",52,4,Public,PHC,BAU-HF-000083
+385,Mararraban Liman Katagum Primary Health Care Centre,"Health facility in Liman Katagum, Bauchi LGA, Bauchi State",52,4,Public,PHC,BAU-HF-000084
+386,Jahun Under Five Health Clinic,"Health facility in Makama A, Bauchi LGA, Bauchi State",53,4,Public,PHC,BAU-HF-000089
+387,Ungwar Gajuwa Primary Health Centre,"Health facility in Makama A, Bauchi LGA, Bauchi State",53,4,Public,PHC,BAU-HF-000091
+388,Nasarawa Jahun Primary Health Care Centre,"Health facility in Makama B, Bauchi LGA, Bauchi State",54,4,Public,PHC,BAU-HF-000094
+389,Buzaye Primary Health Care Centre,"Health facility in Miri, Bauchi LGA, Bauchi State",55,4,Public,PHC,BAU-HF-000100
+390,Miri Primary Health Center,"Health facility in Miri, Bauchi LGA, Bauchi State",55,4,Public,PHC,BAU-HF-000102
+391,Wuntin Dada Primary Health Care Centre,"Health facility in Miri, Bauchi LGA, Bauchi State",55,4,Public,PHC,BAU-HF-000106
+392,Munsal Primary Health Centre,"Health facility in Mun Munsal, Bauchi LGA, Bauchi State",56,4,Public,PHC,BAU-HF-000112
+393,Wuro Jamel Primary Health Centre,"Health facility in Mun Munsal, Bauchi LGA, Bauchi State",56,4,Public,PHC,BAU-HF-000113
+394,Yuguda Cottage Hospital,"Health facility in Mun Munsal, Bauchi LGA, Bauchi State",56,4,Public,Secondary,BAU-HF-000115
+395,Dumi Primary Health Centre,"Health facility in Tirwun, Bauchi LGA, Bauchi State",57,4,Public,PHC,BAU-HF-000117
+396,Inkil Primary Health Centre,"Health facility in Tirwun, Bauchi LGA, Bauchi State",57,4,Public,PHC,BAU-HF-000124
+397,Tirwun Primary Health Centre,"Health facility in Tirwun, Bauchi LGA, Bauchi State",57,4,Public,PHC,BAU-HF-000125
+398,Lekka Primary Health Centre,"Health facility in Yamrat, Bauchi LGA, Bauchi State",58,4,Public,PHC,BAU-HF-000128
+399,Sabon Garin Garkuwa Primary Health Centre,"Health facility in Zungur, Bauchi LGA, Bauchi State",59,4,Public,PHC,BAU-HF-000134
+400,Ungwar Falke Health Post,"Health facility in Zungur, Bauchi LGA, Bauchi State",59,4,Public,PHC,BAU-HF-000135
+401,Zungur Primary Health Centre,"Health facility in Zungur, Bauchi LGA, Bauchi State",59,4,Public,PHC,BAU-HF-000136
+402,Datsang Primary Health Care Centre,"Health facility in Badagari Ward, Bogoro LGA, Bauchi State",60,4,Public,PHC,BAU-HF-000914
+403,Bar Primary Health Clinic,"Health facility in Bar Ward, Bogoro LGA, Bauchi State",61,4,Public,PHC,BAU-HF-000902
+404,Lafiyan Sara Primary Health Care Centre,"Health facility in Bar Ward, Bogoro LGA, Bauchi State",61,4,Public,PHC,BAU-HF-000928
+405,Bogoro General Hospital,"Health facility in Bogoro Ward, Bogoro LGA, Bauchi State",62,4,Public,Secondary,BAU-HF-000905
+406,Bogoro Primary Health Care Centre,"Health facility in Bogoro Ward, Bogoro LGA, Bauchi State",62,4,Public,PHC,BAU-HF-000906
+407,Kurum Primary Health Centre,"Health facility in Bogoro Ward, Bogoro LGA, Bauchi State",62,4,Public,PHC,BAU-HF-000926
+408,Boi Cocin Primary Health Clinic,"Health facility in Boi Ward, Bogoro LGA, Bauchi State",63,4,Private,PHC,BAU-HF-000907
+409,Boi Primary Health Centre,"Health facility in Boi Ward, Bogoro LGA, Bauchi State",63,4,Public,PHC,BAU-HF-000908
+410,Bugun Primary Health Care Centre,"Health facility in Bugun Ward, Bogoro LGA, Bauchi State",64,4,Public,PHC,BAU-HF-000910
+411,Dutsen Lawan Health Care Centre,"Health facility in Dutsen Lawan Ward, Bogoro LGA, Bauchi State",65,4,Public,PHC,BAU-HF-000917
+412,Gambar Primary Health Centre,"Health facility in Gambar Ward, Bogoro LGA, Bauchi State",66,4,Public,PHC,BAU-HF-000920
+413,Gobbiya Model Primary Health Care,"Health facility in Gobbiya Ward, Bogoro LGA, Bauchi State",67,4,Public,PHC,BAU-HF-000924
+414,Gyara Primary Health Care Centre,"Health facility in Gyara Ward, Bogoro LGA, Bauchi State",68,4,Public,PHC,BAU-HF-000925
+415,Lusa Primary Health Care Centre,"Health facility in Lusa Ward, Bogoro LGA, Bauchi State",69,4,Public,PHC,BAU-HF-000929
+416,Dalangah Primary Health Clinic,"Health facility in Mwari Ward, Bogoro LGA, Bauchi State",70,4,Public,PHC,BAU-HF-000911
+417,Mwari Primary Health Care Centre,"Health facility in Mwari Ward, Bogoro LGA, Bauchi State",70,4,Public,PHC,BAU-HF-000935
+418,Tadnum Primary Health Care Centre,"Health facility in Project Ward, Bogoro LGA, Bauchi State",71,4,Public,PHC,BAU-HF-000936
+419,Dagauda Health Post,"Health facility in Dagauda Ward, Dambam LGA, Bauchi State",72,4,Public,PHC,BAU-HF-000141
+420,Dagauda Primary Health Centre,"Health facility in Dagauda Ward, Dambam LGA, Bauchi State",72,4,Public,PHC,BAU-HF-000142
+421,Dambam Primary Health Center,"Health facility in Dambam A Ward, Dambam LGA, Bauchi State",73,4,Public,PHC,BAU-HF-000146
+422,Dambam B Primary Health Centre,"Health facility in Dambam B Ward, Dambam LGA, Bauchi State",74,4,Public,PHC,BAU-HF-000144
+423,Dambam General Hospital,"Health facility in Dambam B Ward, Dambam LGA, Bauchi State",74,4,Public,Secondary,BAU-HF-000145
+424,Fagam Primary Health Centre,"Health facility in Fagam Ward, Dambam LGA, Bauchi State",75,4,Public,PHC,BAU-HF-000149
+425,Luchambi Primary Health Centre,"Health facility in Gargawa Ward, Dambam LGA, Bauchi State",76,4,Public,PHC,BAU-HF-000165
+426,Garuza Primary Health Centre,"Health facility in Garuza Ward, Dambam LGA, Bauchi State",77,4,Public,PHC,BAU-HF-000156
+427,Gurbana Primary Health Centre,"Health facility in Gurbana Ward, Dambam LGA, Bauchi State",78,4,Public,PHC,BAU-HF-000157
+428,Jalam Model Primary Health Centre,"Health facility in Jalam Ward, Dambam LGA, Bauchi State",79,4,Public,PHC,BAU-HF-000159
+429,Garin Jarmai Primary Health Centre,"Health facility in Janda Ward, Dambam LGA, Bauchi State",80,4,Public,PHC,BAU-HF-000154
+430,Janda Health Post,"Health facility in Janda Ward, Dambam LGA, Bauchi State",80,4,Public,PHC,BAU-HF-000160
+431,Tale Health Clinic,"Health facility in Minchika Ward, Dambam LGA, Bauchi State",81,4,Public,PHC,BAU-HF-000173
+432,Gwarmawa Health Post,"Health facility in Yame Ward, Dambam LGA, Bauchi State",82,4,Public,PHC,BAU-HF-000158
+433,Yame Model Primary Healthcare Centre,"Health facility in Yame Ward, Dambam LGA, Bauchi State",82,4,Public,PHC,BAU-HF-000177
+434,Yanda Primary Health Center,"Health facility in Yanda Ward, Dambam LGA, Bauchi State",83,4,Public,PHC,BAU-HF-000178
+435,Ngaima Health Clinic,"Health facility in Zaura Ward, Dambam LGA, Bauchi State",84,4,Public,PHC,BAU-HF-000171
+436,Tayyu Maina Health Post,"Health facility in Zaura Ward, Dambam LGA, Bauchi State",84,4,Public,PHC,BAU-HF-000174
+437,Zaura Primary Health Center,"Health facility in Zaura Ward, Dambam LGA, Bauchi State",84,4,Public,PHC,BAU-HF-000181
+438,Aisha Isa Yuguda Under 5 Clinic Darazo,"Health facility in Darazo East Ward, Darazo LGA, Bauchi State",85,4,Public,PHC,BAU-HF-000183
+439,Darazo Primary Health Clinic,"Health facility in Darazo East Ward, Darazo LGA, Bauchi State",85,4,Public,PHC,BAU-HF-000192
+440,Tsamiya Health Clinic,"Health facility in Darazo East Ward, Darazo LGA, Bauchi State",85,4,Public,PHC,BAU-HF-000239
+441,Darazo General Hospital,"Health facility in Darazo West Ward, Darazo LGA, Bauchi State",86,4,Public,Secondary,BAU-HF-000190
+442,Darazo Medical Centre,"Health facility in Darazo West Ward, Darazo LGA, Bauchi State",86,4,Private,Secondary,BAU-HF-000191
+443,Kanya Primary Health Centre,"Health facility in Darazo West Ward, Darazo LGA, Bauchi State",86,4,Public,PHC,BAU-HF-000209
+444,Gabarin Primary Health Center,"Health facility in Gabarin East Ward, Darazo LGA, Bauchi State",87,4,Public,PHC,BAU-HF-000196
+445,Gangalawai Primary Health Center,"Health facility in Gabarin West Ward, Darazo LGA, Bauchi State",88,4,Public,PHC,BAU-HF-000200
+446,Gakulan Audi Primary Health Centre,"Health facility in Konkiyel Ward, Darazo LGA, Bauchi State",89,4,Public,PHC,BAU-HF-000198
+447,Konkiyel Primary Health Centre,"Health facility in Konkiyel Ward, Darazo LGA, Bauchi State",89,4,Public,PHC,BAU-HF-000215
+448,Kwattuje Primary Health Centre,"Health facility in Konkiyel Ward, Darazo LGA, Bauchi State",89,4,Public,PHC,BAU-HF-000218
+449,Kari Primary Health Centre,"Health facility in Lago Ward, Darazo LGA, Bauchi State",90,4,Public,PHC,BAU-HF-000210
+450,Lago Health Clinic,"Health facility in Lago Ward, Darazo LGA, Bauchi State",90,4,Public,PHC,BAU-HF-000219
+451,Yolawa Primary Health Clinic,"Health facility in Lago Ward, Darazo LGA, Bauchi State",90,4,Public,PHC,BAU-HF-000245
+452,Lanzai Primary Health Center,"Health facility in Lanzai East Ward, Darazo LGA, Bauchi State",91,4,Public,PHC,BAU-HF-000223
+453,Sabon Layin Kaugama Primary Health Center,"Health facility in Lanzai West Ward, Darazo LGA, Bauchi State",92,4,Public,PHC,BAU-HF-000234
+454,Garin Abare Health Clinic,"Health facility in Papa North Ward, Darazo LGA, Bauchi State",93,4,Public,PHC,BAU-HF-000202
+455,Papa Model Primary Health Center,"Health facility in Papa North Ward, Darazo LGA, Bauchi State",93,4,Public,PHC,BAU-HF-000231
+456,Sabon Gari Papa Primary Health Clinic,"Health facility in Papa North Ward, Darazo LGA, Bauchi State",93,4,Public,PHC,BAU-HF-000232
+457,Aliya Health Post,"Health facility in Papa South Ward, Darazo LGA, Bauchi State",94,4,Public,PHC,BAU-HF-000184
+458,Mailafiya Primary Health Clinic,"Health facility in Papa South Ward, Darazo LGA, Bauchi State",94,4,Public,PHC,BAU-HF-000226
+459,Lemari Health Clinic,"Health facility in Sade East Ward, Darazo LGA, Bauchi State",95,4,Public,PHC,BAU-HF-000224
+460,Nana Kashim Shetima Pediatric Hospital Sade,"Health facility in Sade East Ward, Darazo LGA, Bauchi State",95,4,Public,PHC,BAU-HF-000230
+461,Nahutan Sade Primary Health Centre,"Health facility in Sade West Ward, Darazo LGA, Bauchi State",96,4,Public,PHC,BAU-HF-000229
+462,Yunbunga Primary Health Center,"Health facility in Sade West Ward, Darazo LGA, Bauchi State",96,4,Public,PHC,BAU-HF-000246
+463,Duwo Primary Health Clinic,"Health facility in Tauya East Ward, Darazo LGA, Bauchi State",97,4,Public,PHC,BAU-HF-000195
+464,Tauya Primary Health Centre,"Health facility in Tauya East Ward, Darazo LGA, Bauchi State",97,4,Public,PHC,BAU-HF-000238
+465,Nahutan Darazo Primary Health Center,"Health facility in Tauya West Ward, Darazo LGA, Bauchi State",98,4,Public,PHC,BAU-HF-000228
+466,Yalwan Darazo Health Center,"Health facility in Tauya West Ward, Darazo LGA, Bauchi State",98,4,Public,PHC,BAU-HF-000242
+467,Baguba Primary Health Clinic,"Health facility in Wahu Ward, Darazo LGA, Bauchi State",99,4,Public,PHC,BAU-HF-000185
+468,Wahu Primary Health Center,"Health facility in Wahu Ward, Darazo LGA, Bauchi State",99,4,Public,PHC,BAU-HF-000240
+469,Yautare Primary Health Center,"Health facility in Yautare Ward, Darazo LGA, Bauchi State",100,4,Public,PHC,BAU-HF-000244
+470,Galagan Dutse Health Post,"Health facility in Bajar/Bagel Ward, Dass LGA, Bauchi State",101,4,Public,PHC,BAU-HF-000309
+471,Lirr Maternity,"Health facility in Bajar/Bagel Ward, Dass LGA, Bauchi State",101,4,Public,PHC,BAU-HF-000315
+472,Dabardak Primary Health Care Center,"Health facility in Bundot Ward, Dass LGA, Bauchi State",102,4,Public,PHC,BAU-HF-000296
+473,Dass General Hospital,"Health facility in Bundot Ward, Dass LGA, Bauchi State",102,4,Public,Secondary,BAU-HF-000297
+474,Butur Health Post,"Health facility in Bunun South Ward, Dass LGA, Bauchi State",103,4,Public,PHC,BAU-HF-000295
+475,Yalwa Primary Health Care Centre,"Health facility in Bunun South Ward, Dass LGA, Bauchi State",103,4,Public,PHC,BAU-HF-000324
+476,Bununu Town Dispensary,"Health facility in Bununu Centre Ward, Dass LGA, Bauchi State",104,4,Public,PHC,BAU-HF-000294
+477,Garam Health Post,"Health facility in Bununu East Ward, Dass LGA, Bauchi State",105,4,Public,PHC,BAU-HF-000311
+478,Pegin Doka Primary Health Centre,"Health facility in Bununu East Ward, Dass LGA, Bauchi State",105,4,Public,PHC,BAU-HF-000318
+479,Sabon Gari Burgel Primary Health Care Centre,"Health facility in Bununu East Ward, Dass LGA, Bauchi State",105,4,Public,PHC,BAU-HF-000320
+480,Shallgwantar Health Post,"Health facility in Bununu East Ward, Dass LGA, Bauchi State",105,4,Public,PHC,BAU-HF-000321
+481,Bunjan Health Clinic,"Health facility in Bununu West Ward, Dass LGA, Bauchi State",106,4,Public,PHC,BAU-HF-000293
+482,Dott Babba Maternal And Child Health Clinic,"Health facility in Dott Ward, Dass LGA, Bauchi State",107,4,Public,PHC,BAU-HF-000301
+483,Dott Primary Health Care Centre,"Health facility in Dott Ward, Dass LGA, Bauchi State",107,4,Public,PHC,BAU-HF-000302
+484,Kagadama Health Clinic,"Health facility in Dott Ward, Dass LGA, Bauchi State",107,4,Public,PHC,BAU-HF-000314
+485,Durr Model Primary Health Care Centre,"Health facility in Durr Ward, Dass LGA, Bauchi State",108,4,Public,PHC,BAU-HF-000304
+486,Tsohon Garin Lukshi Health Centre,"Health facility in Lukshi Ward, Dass LGA, Bauchi State",109,4,Public,PHC,BAU-HF-000322
+487,Polchi Primary Health Care Centre,"Health facility in Polchi Ward, Dass LGA, Bauchi State",110,4,Public,PHC,BAU-HF-000319
+488,Gwaltukurwa Health Post,"Health facility in Wandi Ward, Dass LGA, Bauchi State",111,4,Public,PHC,BAU-HF-000312
+489,Zumbul Maternal And Child Health Clinic,"Health facility in Zumbul Ward, Dass LGA, Bauchi State",112,4,Public,PHC,BAU-HF-000327
+490,Alagano Primary Health Centre,"Health facility in Alagarno Ward, Gamawa LGA, Bauchi State",113,4,Public,PHC,BAU-HF-001177
+491,Kekeno Primary Health Clinic,"Health facility in Alagarno Ward, Gamawa LGA, Bauchi State",113,4,Public,PHC,BAU-HF-001209
+492,Gadiya Primary Health Centre,"Health facility in Gadia Ward, Gamawa LGA, Bauchi State",114,4,Public,PHC,BAU-HF-001186
+493,Gamawa General Hospital,"Health facility in Gamawa North Ward, Gamawa LGA, Bauchi State",115,4,Public,Secondary,BAU-HF-001187
+494,Sabayo Maternity Clinic,"Health facility in Gamawa North Ward, Gamawa LGA, Bauchi State",115,4,Public,PHC,BAU-HF-001220
+495,Gamawa Primary Health Centre,"Health facility in Gamawa South Ward, Gamawa LGA, Bauchi State",116,4,Public,PHC,BAU-HF-001188
+496,Gololo Primary Health Centre,"Health facility in Gololo South Ward, Gamawa LGA, Bauchi State",117,4,Public,PHC,BAU-HF-001199
+497,Bundu Jaru Primary Health Centre,"Health facility in Jadori Ward, Gamawa LGA, Bauchi State",118,4,Public,PHC,BAU-HF-001182
+498,Amarchiyari Primary Health Clinic,"Health facility in Kafiromi Ward, Gamawa LGA, Bauchi State",119,4,Public,PHC,BAU-HF-001178
+499,Kafi Romi Primary Health Centre,"Health facility in Kafiromi Ward, Gamawa LGA, Bauchi State",119,4,Public,PHC,BAU-HF-001204
+500,Gangawa Primary Health Clinic,"Health facility in Kore Ward, Gamawa LGA, Bauchi State",120,4,Public,PHC,BAU-HF-001189
+501,Kore Primary Health Centre,"Health facility in Kore Ward, Gamawa LGA, Bauchi State",120,4,Public,PHC,BAU-HF-001212
+502,Kubdiya Primary Health Centre,"Health facility in Kubdiya Ward, Gamawa LGA, Bauchi State",121,4,Public,PHC,BAU-HF-001214
+503,Nainawa Primary Health Centre,"Health facility in Kubdiya Ward, Gamawa LGA, Bauchi State",121,4,Public,PHC,BAU-HF-001217
+504,Marana Primary Health Centre,"Health facility in Marana Ward, Gamawa LGA, Bauchi State",122,4,Public,PHC,BAU-HF-001216
+505,Aido Primary Health Clinic,"Health facility in Raga Ward, Gamawa LGA, Bauchi State",123,4,Public,PHC,BAU-HF-001176
+506,Raga Primary Health Centre,"Health facility in Raga Ward, Gamawa LGA, Bauchi State",123,4,Public,PHC,BAU-HF-001219
+507,Taranka Primary Health Centre,"Health facility in Taranka Ward, Gamawa LGA, Bauchi State",124,4,Public,PHC,BAU-HF-001225
+508,Tarmasuwa Primary Health Centre,"Health facility in Tarmasuwa Ward, Gamawa LGA, Bauchi State",125,4,Public,PHC,BAU-HF-001227
+509,Tumbi Primary Health Centre,"Health facility in Tumbi Ward, Gamawa LGA, Bauchi State",126,4,Public,PHC,BAU-HF-001228
+510,Udubo Primary Health Centre,"Health facility in Udubo Central Ward, Gamawa LGA, Bauchi State",127,4,Public,PHC,BAU-HF-001230
+511,Garin Bara Primary Health Clinic,"Health facility in Udubo North East Ward, Gamawa LGA, Bauchi State",128,4,Public,PHC,BAU-HF-001190
+512,Kesa Primary Health Clinic,"Health facility in Udubo North East Ward, Gamawa LGA, Bauchi State",128,4,Public,PHC,BAU-HF-001210
+513,Wabu Primary Health Centre,"Health facility in Udubo North East Ward, Gamawa LGA, Bauchi State",128,4,Public,PHC,BAU-HF-001231
+514,Yaba Primary Health Clinic,"Health facility in Udubo North East Ward, Gamawa LGA, Bauchi State",128,4,Public,PHC,BAU-HF-001232
+515,Kaigamari Primary Health Clinic,"Health facility in Zindiwa Ward, Gamawa LGA, Bauchi State",129,4,Public,PHC,BAU-HF-001205
+516,Zindiwa Primary Health Clinic,"Health facility in Zindiwa Ward, Gamawa LGA, Bauchi State",129,4,Public,PHC,BAU-HF-001234
+517,Digawan Primary Health Centre,"Health facility in Ganjuwa A Ward, Ganjuwa LGA, Bauchi State",130,4,Public,PHC,BAU-HF-001022
+518,Ganjuwa Primary Health Centre,"Health facility in Ganjuwa A Ward, Ganjuwa LGA, Bauchi State",130,4,Public,PHC,BAU-HF-001030
+519,Nabayi Primary Health Centre,"Health facility in Ganjuwa A Ward, Ganjuwa LGA, Bauchi State",130,4,Public,PHC,BAU-HF-001061
+520,Soro Primary Health Care Centre,"Health facility in Ganjuwa B Ward, Ganjuwa LGA, Bauchi State",131,4,Public,PHC,BAU-HF-001076
+521,Gabi Primary Health Centre,"Health facility in Gungura A Ward, Ganjuwa LGA, Bauchi State",132,4,Public,PHC,BAU-HF-001027
+522,Gungura Health Clinic,"Health facility in Gungura A Ward, Ganjuwa LGA, Bauchi State",132,4,Public,PHC,BAU-HF-001033
+523,Dauduwo Primary Health Centre,"Health facility in Gungura B Ward, Ganjuwa LGA, Bauchi State",133,4,Public,PHC,BAU-HF-001020
+524,K/Madaki General Hospital,"Health facility in Kafin Madaki A Ward, Ganjuwa LGA, Bauchi State",134,4,Public,Secondary,BAU-HF-001039
+525,Kafin Madaki Primary Health Centre,"Health facility in Kafin Madaki A Ward, Ganjuwa LGA, Bauchi State",134,4,Public,PHC,BAU-HF-001041
+526,Kafin Liman Primary Health Centre,"Health facility in Kafin Madaki B Ward, Ganjuwa LGA, Bauchi State",135,4,Public,PHC,BAU-HF-001040
+527,Sabuwar Karia Primary Health Centre,"Health facility in Kariya A Ward, Ganjuwa LGA, Bauchi State",136,4,Public,PHC,BAU-HF-001069
+528,Tsohuwar Kariya Primary Health Clinic,"Health facility in Kariya A Ward, Ganjuwa LGA, Bauchi State",136,4,Public,PHC,BAU-HF-001081
+529,Wushi Primary Health Clinic,"Health facility in Kariya A Ward, Ganjuwa LGA, Bauchi State",136,4,Public,PHC,BAU-HF-001083
+530,Kawarin Gatsina Primary Health Clinic,"Health facility in Kariya B Ward, Ganjuwa LGA, Bauchi State",137,4,Public,PHC,BAU-HF-001045
+531,Kubi Primary Health Centre,"Health facility in Kubi A Ward, Ganjuwa LGA, Bauchi State",138,4,Public,PHC,BAU-HF-001047
+532,Masuwa Primary Health Clinic,"Health facility in Kubi A Ward, Ganjuwa LGA, Bauchi State",138,4,Public,PHC,BAU-HF-001056
+533,Shila Primary Health Clinic,"Health facility in Kubi A Ward, Ganjuwa LGA, Bauchi State",138,4,Public,PHC,BAU-HF-001071
+534,Wailo Primary Health Center,"Health facility in Kubi B Ward, Ganjuwa LGA, Bauchi State",139,4,Public,PHC,BAU-HF-001082
+535,Zalanga Primary Health Centre,"Health facility in Kubi B Ward, Ganjuwa LGA, Bauchi State",139,4,Public,PHC,BAU-HF-001088
+536,Gala Primary Health Clinic,"Health facility in Miya A Ward, Ganjuwa LGA, Bauchi State",140,4,Public,PHC,BAU-HF-001028
+537,Mingila Nursing Home,"Health facility in Miya A Ward, Ganjuwa LGA, Bauchi State",140,4,Private,PHC,BAU-HF-001057
+538,Miya Model Primary Health Centre,"Health facility in Miya A Ward, Ganjuwa LGA, Bauchi State",140,4,Public,PHC,BAU-HF-001059
+539,Gorondo Primary Health Clinic,"Health facility in Miya B Ward, Ganjuwa LGA, Bauchi State",141,4,Public,PHC,BAU-HF-001032
+540,Zara Primary Health Centre,"Health facility in Miya B Ward, Ganjuwa LGA, Bauchi State",141,4,Public,PHC,BAU-HF-001089
+541,Gameru Primary Health Centre,"Health facility in Miya C Ward, Ganjuwa LGA, Bauchi State",142,4,Public,PHC,BAU-HF-001029
+542,Nassarawa Primary Health Centre,"Health facility in Nassarawa A Ward, Ganjuwa LGA, Bauchi State",143,4,Public,PHC,BAU-HF-001063
+543,Dabe Primary Health Centre,"Health facility in Nassarawa B Ward, Ganjuwa LGA, Bauchi State",144,4,Public,PHC,BAU-HF-001017
+544,Gilliri Primary Health Clinic,"Health facility in Nassarawa B Ward, Ganjuwa LGA, Bauchi State",144,4,Public,PHC,BAU-HF-001031
+545,Barkaya Primary Health Centre,"Health facility in Yali Ward, Ganjuwa LGA, Bauchi State",145,4,Public,PHC,BAU-HF-001011
+546,Firo Primary Health Clinic,"Health facility in Yali Ward, Ganjuwa LGA, Bauchi State",145,4,Public,PHC,BAU-HF-001026
+547,Rudu yausa Primary Health Clinic,"Health facility in Yali Ward, Ganjuwa LGA, Bauchi State",145,4,Public,PHC,BAU-HF-001066
+548,Yali Primary Health Centre,"Health facility in Yali Ward, Ganjuwa LGA, Bauchi State",145,4,Public,PHC,BAU-HF-001085
+549,Chinkani Primary Health Centre,"Health facility in Chinkani Ward, Giade LGA, Bauchi State",146,4,Public,PHC,BAU-HF-000253
+550,Jarmawo West Health Clinic,"Health facility in Chinkani Ward, Giade LGA, Bauchi State",146,4,Public,PHC,BAU-HF-000264
+551,Wuronange Primry Health Centre,"Health facility in Chinkani Ward, Giade LGA, Bauchi State",146,4,Public,PHC,BAU-HF-000285
+552,Zankan Health Clinic,"Health facility in Chinkani Ward, Giade LGA, Bauchi State",146,4,Public,PHC,BAU-HF-000290
+553,Gulbun Health Post,"Health facility in Doguwa Ward, Giade LGA, Bauchi State",147,4,Public,PHC,BAU-HF-000260
+554,PHCC Doguwa,"Health facility in Doguwa Ward, Giade LGA, Bauchi State",147,4,Public,PHC,BAU-HF-000278
+555,Giade General Hospital,"Health facility in Giade A Ward, Giade LGA, Bauchi State",148,4,Public,Secondary,BAU-HF-000258
+556,Giade Primary Health Centre,"Health facility in Giade A Ward, Giade LGA, Bauchi State",148,4,Public,PHC,BAU-HF-000259
+557,Isawa Primary Health Centre,"Health facility in Isawa Ward, Giade LGA, Bauchi State",149,4,Public,PHC,BAU-HF-000261
+558,Jawo Primary Health Clinic,"Health facility in Isawa Ward, Giade LGA, Bauchi State",149,4,Public,PHC,BAU-HF-000265
+559,Margiri Primary Health Clinic,"Health facility in Isawa Ward, Giade LGA, Bauchi State",149,4,Public,PHC,BAU-HF-000276
+560,Garande Health Clinic,"Health facility in Jugudu Ward, Giade LGA, Bauchi State",150,4,Public,PHC,BAU-HF-000257
+561,PHCC Jugudu,"Health facility in Jugudu Ward, Giade LGA, Bauchi State",150,4,Public,PHC,BAU-HF-000279
+562,Kayakaya Health Clinic,"Health facility in Kurba Ward, Giade LGA, Bauchi State",151,4,Public,PHC,BAU-HF-000267
+563,Kurba Primary Health Centre,"Health facility in Kurba Ward, Giade LGA, Bauchi State",151,4,Public,PHC,BAU-HF-000271
+564,Ligada Primary Health Clinic,"Health facility in Kurba Ward, Giade LGA, Bauchi State",151,4,Public,PHC,BAU-HF-000273
+565,Yalwa Primary Health Centre,"Health facility in Kurba Ward, Giade LGA, Bauchi State",151,4,Public,PHC,BAU-HF-000286
+566,Sabon-Sara Primary Health Centre,"Health facility in Sabon Sara A Ward, Giade LGA, Bauchi State",152,4,Public,PHC,BAU-HF-000281
+567,Abunari Health Clinic,"Health facility in Sabon Sara B Ward, Giade LGA, Bauchi State",153,4,Public,PHC,BAU-HF-000250
+568,Koyanti Primary Health Centre,"Health facility in Sabon Sara B Ward, Giade LGA, Bauchi State",153,4,Public,PHC,BAU-HF-000270
+569,Jahuri Health Post,"Health facility in Uzum Ward, Giade LGA, Bauchi State",154,4,Public,PHC,BAU-HF-000262
+570,Uzum Primary Health Centre,"Health facility in Uzum Ward, Giade LGA, Bauchi State",154,4,Public,PHC,BAU-HF-000284
+571,Zabi Model Primary Health Centre,"Health facility in Zabi Ward, Giade LGA, Bauchi State",155,4,Public,PHC,BAU-HF-000289
+572,Jarmawo East Health Clinic,"Health facility in Zirami Ward, Giade LGA, Bauchi State",156,4,Public,PHC,BAU-HF-000263
+573,Zirami Primary Health Centre,"Health facility in Zirami Ward, Giade LGA, Bauchi State",156,4,Public,PHC,BAU-HF-000292
+574,Abdallawa Primary Health Centre,"Health facility in Abdallawa, Itas Gadau LGA, Bauchi State",157,4,Public,PHC,BAU-HF-001093
+575,Atafowa Primary Health Centre,"Health facility in Atafowa, Itas Gadau LGA, Bauchi State",158,4,Public,PHC,BAU-HF-001094
+576,Bambal Primary Health Centre,"Health facility in Bambal, Itas Gadau LGA, Bauchi State",159,4,Public,PHC,BAU-HF-001097
+577,Bilkicheri Primary Health Centre,"Health facility in Bilkicheri, Itas Gadau LGA, Bauchi State",160,4,Public,PHC,BAU-HF-001098
+578,Buzawa Primary Health Centre,"Health facility in Buzuwa, Itas Gadau LGA, Bauchi State",161,4,Public,PHC,BAU-HF-001099
+579,Gidan Ganji Primary Health Centre,"Health facility in Buzuwa, Itas Gadau LGA, Bauchi State",161,4,Public,PHC,BAU-HF-001108
+580,Nasarawo Primary Health Centre,"Health facility in Diga, Itas Gadau LGA, Bauchi State",162,4,Public,PHC,BAU-HF-001127
+581,Abbari Health Clinic,"Health facility in Gadau, Itas Gadau LGA, Bauchi State",163,4,Public,PHC,BAU-HF-001092
+582,Gadau Primary Health Centre,"Health facility in Gadau, Itas Gadau LGA, Bauchi State",163,4,Public,PHC,BAU-HF-001102
+583,Kafata Primary Health Centre,"Health facility in Gijina, Itas Gadau LGA, Bauchi State",164,4,Public,PHC,BAU-HF-001117
+584,Gyara Primary Health Centre,"Health facility in Gyara, Itas Gadau LGA, Bauchi State",165,4,Public,PHC,BAU-HF-001113
+585,Itas General Hospital,"Health facility in Itas, Itas Gadau LGA, Bauchi State",166,4,Public,PHC,BAU-HF-001115
+586,Itas Primary Health Centre,"Health facility in Itas, Itas Gadau LGA, Bauchi State",166,4,Public,PHC,BAU-HF-001116
+587,Kashuri Primary health Centre,"Health facility in Kashuri, Itas Gadau LGA, Bauchi State",167,4,Public,PHC,BAU-HF-001118
+588,Magarya Model Primary Health Center,"Health facility in Magarya, Itas Gadau LGA, Bauchi State",168,4,Public,PHC,BAU-HF-001122
+589,Majiya Health Clinic,"Health facility in Mashema, Itas Gadau LGA, Bauchi State",169,4,Public,PHC,BAU-HF-001123
+590,Mashema Primary Health Centre,"Health facility in Mashema, Itas Gadau LGA, Bauchi State",169,4,Public,PHC,BAU-HF-001124
+591,Melendige Primary Health Center,"Health facility in Melendige, Itas Gadau LGA, Bauchi State",170,4,Public,PHC,BAU-HF-001126
+592,Gulmo Primary Health Centre,"Health facility in Zubuki, Itas Gadau LGA, Bauchi State",171,4,Public,PHC,BAU-HF-001110
+593,Dogon Jeji Primary Health Centre,"Health facility in Dogon Jeji A Ward, Jama'are LGA, Bauchi State",172,4,Public,PHC,BAU-HF-001243
+594,Nasara Health Clinic,"Health facility in Dogon Jeji A Ward, Jama'are LGA, Bauchi State",172,4,Private,PHC,BAU-HF-001262
+595,Mabai Primary Health Clinic,"Health facility in Dogon Jeji B Ward, Jama'are LGA, Bauchi State",173,4,Public,PHC,BAU-HF-001259
+596,Marmanji Primary Health Clinic,"Health facility in Dogon Jeji B Ward, Jama'are LGA, Bauchi State",173,4,Public,PHC,BAU-HF-001261
+597,Sabon Kafi Primary Health Centre,"Health facility in Dogon Jeji B Ward, Jama'are LGA, Bauchi State",173,4,Public,PHC,BAU-HF-001265
+598,Ahmadu Wabi Primary Health Center,"Health facility in Dogon Jeji C Ward, Jama'are LGA, Bauchi State",174,4,Public,PHC,BAU-HF-001236
+599,Arawa Health Post,"Health facility in Dogon Jeji C Ward, Jama'are LGA, Bauchi State",174,4,Public,PHC,BAU-HF-001239
+600,Gongo Primary Health Centre,"Health facility in Dogon Jeji C Ward, Jama'are LGA, Bauchi State",174,4,Public,PHC,BAU-HF-001247
+601,Changamawa Primary Health Centre,"Health facility in Galdimari Ward, Jama'are LGA, Bauchi State",175,4,Public,PHC,BAU-HF-001242
+602,Galdimari Primary Health Centre,"Health facility in Galdimari Ward, Jama'are LGA, Bauchi State",175,4,Public,PHC,BAU-HF-001245
+603,Majabun Primary Health Clinic,"Health facility in Galdimari Ward, Jama'are LGA, Bauchi State",175,4,Public,PHC,BAU-HF-001260
+604,Bodinga Primary Health Clinic,"Health facility in Hanafari Ward, Jama'are LGA, Bauchi State",176,4,Public,PHC,BAU-HF-001241
+605,Guda Primary Health Clinic,"Health facility in Hanafari Ward, Jama'are LGA, Bauchi State",176,4,Public,PHC,BAU-HF-001248
+606,Hanafari Model Primary Health Centre,"Health facility in Hanafari Ward, Jama'are LGA, Bauchi State",176,4,Public,PHC,BAU-HF-001249
+607,Under Five Primary Health Centre,"Health facility in Jama""are B Ward, Jama'are LGA, Bauchi State",177,4,Public,PHC,BAU-HF-001268
+608,Jama'Are General Hospital,"Health facility in Jamaa""re C Ward, Jama'are LGA, Bauchi State",178,4,Public,Secondary,BAU-HF-001250
+609,Jama'are Town Primary Health Center,"Health facility in Jamaare A Ward, Jama'are LGA, Bauchi State",179,4,Public,PHC,BAU-HF-001251
+610,Abuja Primary Health Center,"Health facility in Jamaare D Ward, Jama'are LGA, Bauchi State",180,4,Public,PHC,BAU-HF-001235
+611,Nasarawa Primary Health Centre,"Health facility in Jamaare D Ward, Jama'are LGA, Bauchi State",180,4,Public,PHC,BAU-HF-001263
+612,Fetere Health Post,"Health facility in Jurara Ward, Jama'are LGA, Bauchi State",181,4,Public,PHC,BAU-HF-001244
+613,Jurara Primary Health Centre,"Health facility in Jurara Ward, Jama'are LGA, Bauchi State",181,4,Public,PHC,BAU-HF-001253
+614,Kesowo Primary Health Centre,"Health facility in Jurara Ward, Jama'are LGA, Bauchi State",181,4,Public,PHC,BAU-HF-001255
+615,Rarum Primary Health Clinic,"Health facility in Jurara Ward, Jama'are LGA, Bauchi State",181,4,Public,PHC,BAU-HF-001264
+616,Talba Model Primary Health Centre,"Health facility in Jurara Ward, Jama'are LGA, Bauchi State",181,4,Public,PHC,BAU-HF-001267
+617,Kamaku Primary Health Clinic,"Health facility in Lariye Ward, Jama'are LGA, Bauchi State",182,4,Public,PHC,BAU-HF-001254
+618,Lariye Primary Health Center,"Health facility in Lariye Ward, Jama'are LGA, Bauchi State",182,4,Public,PHC,BAU-HF-001258
+619,Yangamai Primary Healthcare Centre,"Health facility in Yangamai Ward, Jama'are LGA, Bauchi State",183,4,Public,PHC,BAU-HF-001270
+620,Jobbori Primary Health Centre,"Health facility in Yola ward, Jama'are LGA, Bauchi State",184,4,Public,PHC,BAU-HF-001252
+621,Yola Primary Health Clinic,"Health facility in Yola ward, Jama'are LGA, Bauchi State",184,4,Public,PHC,BAU-HF-001271
+622,Azare General Hospital,"Health facility in Bakin Kasuwa Ward, Katagum LGA, Bauchi State",185,4,Public,Secondary,BAU-HF-000334
+623,Kofar Fada Primary Health Center,"Health facility in Bakin Kasuwa Ward, Katagum LGA, Bauchi State",185,4,Public,PHC,BAU-HF-000357
+624,Busuri Primary Health Clinic,"Health facility in Bulkachuwa Ward, Katagum LGA, Bauchi State",186,4,Public,PHC,BAU-HF-000340
+625,Buskuri Primary Health Center,"Health facility in Buskuri Ward, Katagum LGA, Bauchi State",187,4,Public,PHC,BAU-HF-000339
+626,Malori Health Clinic,"Health facility in Buskuri Ward, Katagum LGA, Bauchi State",187,4,,,BAU-HF-000368
+627,Chinade Health Clinic,"Health facility in Chinade Ward, Katagum LGA, Bauchi State",188,4,Public,PHC,BAU-HF-000342
+628,Chinade Primary Health Centre,"Health facility in Chinade Ward, Katagum LGA, Bauchi State",188,4,Public,PHC,BAU-HF-000343
+629,Dagaro Primary Health Center,"Health facility in Dagaro Ward, Katagum LGA, Bauchi State",189,4,Public,PHC,BAU-HF-000344
+630,Gambaki Primary Health Center,"Health facility in Gambaki Ward, Katagum LGA, Bauchi State",190,4,Public,PHC,BAU-HF-000346
+631,Gangai Primary Health Center,"Health facility in Gangai Ward, Katagum LGA, Bauchi State",191,4,Public,PHC,BAU-HF-000347
+632,Makara Huta Primary Health Center,"Health facility in Kafin Kuka Ward, Katagum LGA, Bauchi State",192,4,Public,PHC,BAU-HF-000367
+633,Kasuwar Kaji Urban Primary Health Center,"Health facility in Kasuwar Kaji Ward, Katagum LGA, Bauchi State",193,4,Public,PHC,BAU-HF-000354
+634,Katsalle Health Clinic,"Health facility in Kasuwar Kaji Ward, Katagum LGA, Bauchi State",193,4,Public,PHC,BAU-HF-000356
+635,Madachi Primary Health Center,"Health facility in Madachi Ward, Katagum LGA, Bauchi State",194,4,Public,PHC,BAU-HF-000362
+636,Kujuru Health Clinic,"Health facility in Madangala Ward, Katagum LGA, Bauchi State",195,4,Public,PHC,BAU-HF-000358
+637,Madangala Primary Health center,"Health facility in Madangala Ward, Katagum LGA, Bauchi State",195,4,Public,PHC,BAU-HF-000363
+638,Jimberi Health Clinic,"Health facility in Madara Ward, Katagum LGA, Bauchi State",196,4,Public,PHC,BAU-HF-000352
+639,Madara Health Clinic,"Health facility in Madara Ward, Katagum LGA, Bauchi State",196,4,Public,PHC,BAU-HF-000364
+640,Madara Primary Health Centre,"Health facility in Madara Ward, Katagum LGA, Bauchi State",196,4,Public,PHC,BAU-HF-000365
+641,Magwanshi Primary Health Centre,"Health facility in Magwanshi Ward, Katagum LGA, Bauchi State",197,4,Public,PHC,BAU-HF-000366
+642,Gursoli Health Clinic,"Health facility in Matsango Ward, Katagum LGA, Bauchi State",198,4,Public,PHC,BAU-HF-000349
+643,Matsango Primary Health center,"Health facility in Matsango Ward, Katagum LGA, Bauchi State",198,4,Public,PHC,BAU-HF-000371
+644,Azare Aminu Saleh Primary Health Center,"Health facility in Nasarawa A Ward, Katagum LGA, Bauchi State",199,4,Public,PHC,BAU-HF-000332
+645,Azare Federal Medical Centre,"Health facility in Nasarawa A Ward, Katagum LGA, Bauchi State",199,4,Public,Tertiary,BAU-HF-000333
+646,Nasarawa A Primary Health Center,"Health facility in Nasarawa A Ward, Katagum LGA, Bauchi State",199,4,Public,PHC,BAU-HF-000372
+647,Nasarawa B Primary Health Center,"Health facility in Nasarawa B Ward, Katagum LGA, Bauchi State",200,4,Public,PHC,BAU-HF-000373
+648,Gwashamai Primary Health Centre,"Health facility in Ragwam Ward, Katagum LGA, Bauchi State",201,4,Public,PHC,BAU-HF-000350
+649,Ragwam Health Clinic,"Health facility in Ragwam Ward, Katagum LGA, Bauchi State",201,4,Public,PHC,BAU-HF-000375
+650,Tatari Ali Maternity,"Health facility in Tsakuwa Ward, Katagum LGA, Bauchi State",202,4,Public,PHC,BAU-HF-000377
+651,Yayu Model Primary Health Centre,"Health facility in Yayu Ward, Katagum LGA, Bauchi State",203,4,Public,PHC,BAU-HF-000379
+652,Baba Primary Health Centre,"Health facility in Baba Ward, Kirfi LGA, Bauchi State",204,4,Public,PHC,BAU-HF-001135
+653,Badara Primary Health Centre,"Health facility in Badara Ward (Kirfi), Kirfi LGA, Bauchi State",205,4,Public,PHC,BAU-HF-001136
+654,Dembori Health Clinic,"Health facility in Badara Ward (Kirfi), Kirfi LGA, Bauchi State",205,4,Public,PHC,BAU-HF-001142
+655,Kafin Maigari Health Clinic,"Health facility in Badara Ward (Kirfi), Kirfi LGA, Bauchi State",205,4,Public,PHC,BAU-HF-001152
+656,Bara Primary Health Centre,"Health facility in Bara Ward, Kirfi LGA, Bauchi State",206,4,Public,PHC,BAU-HF-001139
+657,Garin Sale Maimaciji Primary Health Clinic,"Health facility in Bara Ward, Kirfi LGA, Bauchi State",206,4,Public,PHC,BAU-HF-001147
+658,Kalajanga Health Clinic,"Health facility in Bara Ward, Kirfi LGA, Bauchi State",206,4,Public,PHC,BAU-HF-001154
+659,Papan maliki Health Clinic,"Health facility in Bara Ward, Kirfi LGA, Bauchi State",206,4,Public,PHC,BAU-HF-001164
+660,Tashan Turmi Primary Health center,"Health facility in Bara Ward, Kirfi LGA, Bauchi State",206,4,Public,PHC,BAU-HF-001170
+661,Balan Kanawa Health Clinic,"Health facility in Beni Ward, Kirfi LGA, Bauchi State",207,4,Public,PHC,BAU-HF-001137
+662,Beni Primary Health Centre,"Health facility in Beni Ward, Kirfi LGA, Bauchi State",207,4,Public,PHC,BAU-HF-001140
+663,Dewu Primary Health Centre,"Health facility in Dewu Ward, Kirfi LGA, Bauchi State",208,4,Public,PHC,BAU-HF-001143
+664,Riban Garmu Primary Health Clinic,"Health facility in Dewu Ward, Kirfi LGA, Bauchi State",208,4,Public,PHC,BAU-HF-001165
+665,Guyaba Primary Health Centre,"Health facility in Guyaba Ward, Kirfi LGA, Bauchi State",209,4,Public,PHC,BAU-HF-001150
+666,Golo primary health care clinic,"Health facility in Kafin Iya Ward, Kirfi LGA, Bauchi State",210,4,Public,PHC,BAU-HF-001148
+667,Kafin-Iya Primary Health Centre,"Health facility in Kafin Iya Ward, Kirfi LGA, Bauchi State",210,4,Public,PHC,BAU-HF-001153
+668,Kirfi Town Primary Health Centre,"Health facility in Kirfi Ward, Kirfi LGA, Bauchi State",211,4,Public,PHC,BAU-HF-001158
+669,Kaloma Health Clinic,"Health facility in Kwagal Ward, Kirfi LGA, Bauchi State",212,4,Public,PHC,BAU-HF-001155
+670,Kwagal Primary Health Centre,"Health facility in Kwagal Ward, Kirfi LGA, Bauchi State",212,4,Public,PHC,BAU-HF-001161
+671,Sharfuri Primary Health Clinic,"Health facility in Kwagal Ward, Kirfi LGA, Bauchi State",212,4,Public,PHC,BAU-HF-001168
+672,Bani Health Clinic,"Health facility in Lariski Ward, Kirfi LGA, Bauchi State",213,4,Public,PHC,BAU-HF-001138
+673,Lariski Primary Health Centre,"Health facility in Lariski Ward, Kirfi LGA, Bauchi State",213,4,Public,PHC,BAU-HF-001162
+674,Lomi Health Clinic,"Health facility in Lariski Ward, Kirfi LGA, Bauchi State",213,4,Public,PHC,BAU-HF-001163
+675,Bure Health Clinic,"Health facility in Shongo Ward, Kirfi LGA, Bauchi State",214,4,Public,PHC,BAU-HF-001141
+676,Shongo Primary Health Centre,"Health facility in Shongo Ward, Kirfi LGA, Bauchi State",214,4,Public,PHC,BAU-HF-001169
+677,Tubule Primary Health Centre,"Health facility in Tubule Ward, Kirfi LGA, Bauchi State",215,4,Public,PHC,BAU-HF-001172
+678,Kirfi General Hospital,"Health facility in Wanka Ward, Kirfi LGA, Bauchi State",216,4,Public,Secondary,BAU-HF-001156
+679,Wanka Primary Health Centre,"Health facility in Wanka Ward, Kirfi LGA, Bauchi State",216,4,Public,PHC,BAU-HF-001173
+680,Dunkui Kasuwa Primary Health Centre,"Health facility in Ajili Ward, Misau LGA, Bauchi State",217,4,Public,PHC,BAU-HF-000397
+681,Mainari Primary Health Centre,"Health facility in Ajili Ward, Misau LGA, Bauchi State",217,4,Public,PHC,BAU-HF-000420
+682,Zindi Primary Health Clinic,"Health facility in Ajili Ward, Misau LGA, Bauchi State",217,4,Public,PHC,BAU-HF-000436
+683,Akuyam Primary Health Centre,"Health facility in Akuyam Ward, Misau LGA, Bauchi State",218,4,Public,PHC,BAU-HF-000384
+684,Isheni Primary Health Clinic,"Health facility in Akuyam Ward, Misau LGA, Bauchi State",218,4,Public,PHC,BAU-HF-000410
+685,Beti Primary Health Centre,"Health facility in Beti Ward, Misau LGA, Bauchi State",219,4,Public,PHC,BAU-HF-000391
+686,Koftara Primary Health Clinic,"Health facility in Beti Ward, Misau LGA, Bauchi State",219,4,Public,PHC,BAU-HF-000418
+687,Madakiri Primary Health Centre,"Health facility in Beti Ward, Misau LGA, Bauchi State",219,4,Public,PHC,BAU-HF-000419
+688,Shelon Primary Health Clinic,"Health facility in Beti Ward, Misau LGA, Bauchi State",219,4,Public,PHC,BAU-HF-000430
+689,Dunkurmi Primary Health Care Center,"Health facility in Dunkurmi Ward, Misau LGA, Bauchi State",220,4,Public,PHC,BAU-HF-000398
+690,Gainan Fulani Primary Healthcare Centre,"Health facility in Gugulin Ward, Misau LGA, Bauchi State",221,4,Public,PHC,BAU-HF-000401
+691,Gwaram Primary Health Centre,"Health facility in Gwaram Ward (Misau), Misau LGA, Bauchi State",222,4,Public,PHC,BAU-HF-000405
+692,RigarGanji Primary Health Clinic,"Health facility in Gwaram Ward (Misau), Misau LGA, Bauchi State",222,4,Public,PHC,BAU-HF-000427
+693,Hardawa Primary Health Centre,"Health facility in Hardawa Ward, Misau LGA, Bauchi State",223,4,Public,PHC,BAU-HF-000406
+694,Jarkasa Primary Health Clinic,"Health facility in Jarkasa Ward, Misau LGA, Bauchi State",224,4,Public,PHC,BAU-HF-000413
+695,Kafin Sule Primary Health Center,"Health facility in Kafin Sule Ward, Misau LGA, Bauchi State",225,4,Public,PHC,BAU-HF-000416
+696,Misau General Hospital,"Health facility in Kukadi A Ward, Misau LGA, Bauchi State",226,4,Public,Secondary,BAU-HF-000422
+697,Misau North Primary Health Center,"Health facility in Kukadi A Ward, Misau LGA, Bauchi State",226,4,Public,PHC,BAU-HF-000423
+698,Misau Town Primary Health Centre,"Health facility in Kukadi B Ward, Misau LGA, Bauchi State",227,4,Public,PHC,BAU-HF-000424
+699,Dabigi Primary Health Clinic,"Health facility in Sarma Ward, Misau LGA, Bauchi State",228,4,Public,PHC,BAU-HF-000393
+700,Sarma Primary Health Centre,"Health facility in Sarma Ward, Misau LGA, Bauchi State",228,4,Public,PHC,BAU-HF-000428
+701,Yalwan Sarma Health Primary Health Clinic,"Health facility in Sarma Ward, Misau LGA, Bauchi State",228,4,Public,PHC,BAU-HF-000434
+702,Sirko Primary Health Clinic,"Health facility in Sirko Ward, Misau LGA, Bauchi State",229,4,Public,PHC,BAU-HF-000431
+703,JabalyaPrimary Health Clinic,"Health facility in Tofu Ward, Misau LGA, Bauchi State",230,4,Public,PHC,BAU-HF-000411
+704,Sebore Primary Health Centre,"Health facility in Tofu Ward, Misau LGA, Bauchi State",230,4,Public,PHC,BAU-HF-000429
+705,Zadawa Primary Health Centre,"Health facility in Zadawa Ward, Misau LGA, Bauchi State",231,4,Public,PHC,BAU-HF-000435
+706,Ari Health Centre,"Health facility in Ari Ward, Ningi LGA, Bauchi State",232,4,Public,PHC,BAU-HF-000439
+707,Tsangaya Model Primary Health Clinic,"Health facility in Ari Ward, Ningi LGA, Bauchi State",232,4,Public,PHC,BAU-HF-000502
+708,Balma Primary Health C,"Health facility in Balma Ward, Ningi LGA, Bauchi State",233,4,Public,PHC,BAU-HF-000441
+709,Bashe Health Centre,"Health facility in Bashe Ward, Ningi LGA, Bauchi State",234,4,Public,PHC,BAU-HF-000442
+710,Burra General Hospital,"Health facility in Burra Ward, Ningi LGA, Bauchi State",235,4,Public,PHC,BAU-HF-000444
+711,Burra Primary Health Centre,"Health facility in Burra Ward, Ningi LGA, Bauchi State",235,4,Public,PHC,BAU-HF-000445
+712,Dingis Health Clinic,"Health facility in Dingis Ward, Ningi LGA, Bauchi State",236,4,Public,PHC,BAU-HF-000450
+713,Gwam Health Clinic,"Health facility in Dingis Ward, Ningi LGA, Bauchi State",236,4,Public,PHC,BAU-HF-000461
+714,Katsinawa Primary Health Care Center,"Health facility in Dingis Ward, Ningi LGA, Bauchi State",236,4,Public,PHC,BAU-HF-000471
+715,Tashar Maje Health Clinic,"Health facility in GudaWard, Ningi LGA, Bauchi State",237,4,Public,PHC,BAU-HF-000500
+716,Gadarmaiwa Health Centre,"Health facility in Jangu Ward, Ningi LGA, Bauchi State",238,4,Public,PHC,BAU-HF-000455
+717,Kujera Primary Heath Clinic,"Health facility in Jangu Ward, Ningi LGA, Bauchi State",238,4,Public,PHC,BAU-HF-000475
+718,Zakara Health Post,"Health facility in Jangu Ward, Ningi LGA, Bauchi State",238,4,Public,PHC,BAU-HF-000512
+719,Agwarmaji Health Clinic,"Health facility in Kafin Lemo Ward, Ningi LGA, Bauchi State",239,4,Public,PHC,BAU-HF-000437
+720,Kafin Lemo Health Center,"Health facility in Kafin Lemo Ward, Ningi LGA, Bauchi State",239,4,Public,PHC,BAU-HF-000468
+721,Masussuka Health Clinic,"Health facility in Kafin Lemo Ward, Ningi LGA, Bauchi State",239,4,Public,PHC,BAU-HF-000484
+722,Batu Health Clinic,"Health facility in Kudu Yamma Ward, Ningi LGA, Bauchi State",240,4,Public,PHC,BAU-HF-000443
+723,Jimi Primary Health Center,"Health facility in Kudu Yamma Ward, Ningi LGA, Bauchi State",240,4,Public,PHC,BAU-HF-000466
+724,Lumbu Health Clinic,"Health facility in Kudu Yamma Ward, Ningi LGA, Bauchi State",240,4,Public,PHC,BAU-HF-000482
+725,Rafin Chiyawa Health Clinic,"Health facility in Kudu Yamma Ward, Ningi LGA, Bauchi State",240,4,Public,PHC,BAU-HF-000490
+726,Ganji Health Clinic,"Health facility in Kurmi Ward, Ningi LGA, Bauchi State",241,4,Public,PHC,BAU-HF-000456
+727,Kurmi Primary Health Centre,"Health facility in Kurmi Ward, Ningi LGA, Bauchi State",241,4,Public,PHC,BAU-HF-000477
+728,Tipchi Primary Health Centre,"Health facility in Kyata Ward, Ningi LGA, Bauchi State",242,4,Public,PHC,BAU-HF-000501
+729,Model Primary Health Centre Nasaru,"Health facility in Nasaru A Ward, Ningi LGA, Bauchi State",243,4,Public,PHC,BAU-HF-000485
+730,Gidan Baki Heath Centre,"Health facility in Nasaru B Ward, Ningi LGA, Bauchi State",244,4,Public,PHC,BAU-HF-000458
+731,Ningi College of Health Technology clinic,"Health facility in Ningi East, Ningi LGA, Bauchi State",245,4,Public,PHC,BAU-HF-000486
+732,Ningi Town Health Center,"Health facility in Ningi West Ward, Ningi LGA, Bauchi State",246,4,Public,PHC,BAU-HF-000488
+733,Kwamgi Primary Health Centre,"Health facility in Sama Ward, Ningi LGA, Bauchi State",247,4,Public,PHC,BAU-HF-000479
+734,Yadagungume Primary Health Care Centre,"Health facility in Sama Ward, Ningi LGA, Bauchi State",247,4,Public,PHC,BAU-HF-000510
+735,General Hospital Ningi,"Health facility in Tiffi Ward, Ningi LGA, Bauchi State",248,4,Public,PHC,BAU-HF-000457
+736,Gwada Primary Health Centre,"Health facility in Tiffi Ward, Ningi LGA, Bauchi State",248,4,Public,PHC,BAU-HF-000460
+737,Kajala Primary Health Center,"Health facility in Yuwa Ward, Ningi LGA, Bauchi State",249,4,Public,PHC,BAU-HF-000469
+738,Andubun Primary Health Centre,"Health facility in Andubun Ward, Shira LGA, Bauchi State",250,4,Public,PHC,BAU-HF-000514
+739,Isore Primary Health Clinic,"Health facility in Andubun Ward, Shira LGA, Bauchi State",250,4,Public,PHC,BAU-HF-000515
+740,Ka'el Primary Health Clinic,"Health facility in Andubun Ward, Shira LGA, Bauchi State",250,4,Public,PHC,BAU-HF-000516
+741,Bangire Primary Health Centre,"Health facility in Bangire Ward, Shira LGA, Bauchi State",251,4,Public,PHC,BAU-HF-000517
+742,Beli Primary Health Centre,"Health facility in Beli Ward, Shira LGA, Bauchi State",252,4,Public,PHC,BAU-HF-000522
+743,Bukul Primary Health Centre,"Health facility in Bukul Ward, Shira LGA, Bauchi State",253,4,Public,PHC,BAU-HF-000525
+744,Gallamari Primary Health Clinic,"Health facility in Bukul Ward, Shira LGA, Bauchi State",253,4,Public,PHC,BAU-HF-000526
+745,Gotal Primary Health Clinic,"Health facility in Bukul Ward, Shira LGA, Bauchi State",253,4,Public,PHC,BAU-HF-000527
+746,Malaji Primary Health Clinic,"Health facility in Bukul Ward, Shira LGA, Bauchi State",253,4,Public,PHC,BAU-HF-000528
+747,Dango Primary Health Centre,"Health facility in Dango Ward, Shira LGA, Bauchi State",254,4,Public,PHC,BAU-HF-000529
+748,Rimi Primary Health Clinic,"Health facility in Dango Ward, Shira LGA, Bauchi State",254,4,Public,PHC,BAU-HF-000531
+749,Tsumba Primary Health Clinic,"Health facility in Dango Ward, Shira LGA, Bauchi State",254,4,Public,PHC,BAU-HF-000532
+750,Disina Primary Health Centre,"Health facility in Disina A Ward, Shira LGA, Bauchi State",255,4,Public,PHC,BAU-HF-000533
+751,Adamami Primary Health Clinic,"Health facility in Disina B Ward, Shira LGA, Bauchi State",256,4,Public,PHC,BAU-HF-000535
+752,Sawi Primary Health Centre,"Health facility in Disina B Ward, Shira LGA, Bauchi State",256,4,Public,PHC,BAU-HF-000536
+753,Faggo Primary health Centre,"Health facility in Faggo A Ward, Shira LGA, Bauchi State",257,4,Public,PHC,BAU-HF-000537
+754,Nahuce Primary Healthcare Clinic,"Health facility in Faggo A Ward, Shira LGA, Bauchi State",257,4,Public,PHC,BAU-HF-000538
+755,Ajangara Primary Health Clinic,"Health facility in Faggo B Ward, Shira LGA, Bauchi State",258,4,Public,PHC,BAU-HF-000539
+756,Guddu Primary Health Clinic,"Health facility in Faggo B Ward, Shira LGA, Bauchi State",258,4,Public,PHC,BAU-HF-000540
+757,Zigau Primary Healthcare Centre,"Health facility in Faggo B Ward, Shira LGA, Bauchi State",258,4,Public,PHC,BAU-HF-000542
+758,Bono Primary Health Centre,"Health facility in Gagidiba Ward, Shira LGA, Bauchi State",259,4,Public,PHC,BAU-HF-000543
+759,Dalli Primary Health Clinic,"Health facility in Kilbori A Ward, Shira LGA, Bauchi State",260,4,Public,PHC,BAU-HF-000546
+760,Kilbori Primary Health Centre,"Health facility in Kilbori A Ward, Shira LGA, Bauchi State",260,4,Public,PHC,BAU-HF-000548
+761,Jama'a Primary Health Centre,"Health facility in Kilbori B Ward, Shira LGA, Bauchi State",261,4,Public,PHC,BAU-HF-000549
+762,Katabarwa Primary Health Center,"Health facility in Sambawal Ward, Shira LGA, Bauchi State",262,4,Public,PHC,BAU-HF-000554
+763,Shira Primary Health Center (Shira),"Health facility in Shira Ward, Shira LGA, Bauchi State",263,4,Public,PHC,BAU-HF-000558
+764,Jaka Primary Health Clinic,"Health facility in Tsafi Ward, Shira LGA, Bauchi State",264,4,Public,PHC,BAU-HF-000560
+765,Tarawo Primary Health Clinic,"Health facility in Tsafi Ward, Shira LGA, Bauchi State",264,4,Public,PHC,BAU-HF-000563
+766,Tsafi Primary Health Center,"Health facility in Tsafi Ward, Shira LGA, Bauchi State",264,4,Public,PHC,BAU-HF-000565
+767,Zainabari Primary Health Clinic,"Health facility in Tsafi Ward, Shira LGA, Bauchi State",264,4,Public,PHC,BAU-HF-000566
+768,Tumfafi Primary Health Center,"Health facility in Tumfafi Ward, Shira LGA, Bauchi State",265,4,Public,PHC,BAU-HF-000571
+769,Shira Yana General Hospital,"Health facility in Yana Ward, Shira LGA, Bauchi State",266,4,Public,PHC,BAU-HF-000573
+770,Yana Primary Health Center,"Health facility in Yana Ward, Shira LGA, Bauchi State",266,4,Public,PHC,BAU-HF-000574
+771,Madobi Primary Health Clinic,"Health facility in Zubo Ward, Shira LGA, Bauchi State",267,4,Public,PHC,BAU-HF-000578
+772,Zubo Primary Health Centre,"Health facility in Zubo Ward, Shira LGA, Bauchi State",267,4,Public,PHC,BAU-HF-000579
+773,Bulan Gawo Primary Health Centre,"Health facility in Bula A Ward, Tafawa-Balewa LGA, Bauchi State",268,4,Public,PHC,BAU-HF-000589
+774,Wuro Jiban Primary Health Clinic,"Health facility in Bula A Ward, Tafawa-Balewa LGA, Bauchi State",268,4,Public,PHC,BAU-HF-000674
+775,Gital Primary Health Centre,"Health facility in Bula B Ward, Tafawa-Balewa LGA, Bauchi State",269,4,Public,PHC,BAU-HF-000615
+776,Bununu Cottage Hospital,"Health facility in Bununu A Ward, Tafawa-Balewa LGA, Bauchi State",270,4,Public,Secondary,BAU-HF-000590
+777,Bununu Primary Health Centre,"Health facility in Bununu A Ward, Tafawa-Balewa LGA, Bauchi State",270,4,Public,PHC,BAU-HF-000591
+778,Bununu Town Primary Health Centre,"Health facility in Bununu A Ward, Tafawa-Balewa LGA, Bauchi State",270,4,Public,PHC,BAU-HF-000592
+779,Dajin Primary Health Centre,"Health facility in Dajin Ward, Tafawa-Balewa LGA, Bauchi State",271,4,Public,PHC,BAU-HF-000601
+780,Katsinawa Primary Health Clinic,"Health facility in Dajin Ward, Tafawa-Balewa LGA, Bauchi State",271,4,Public,PHC,BAU-HF-000624
+781,Nadabo Primary Health Clinic,"Health facility in Dajin Ward, Tafawa-Balewa LGA, Bauchi State",271,4,Public,PHC,BAU-HF-000645
+782,Burga Primary Health Centre,"Health facility in Dull B Ward, Tafawa-Balewa LGA, Bauchi State",272,4,Public,PHC,BAU-HF-000593
+783,Wurno Primary Health Clinic,"Health facility in Dull B Ward, Tafawa-Balewa LGA, Bauchi State",272,4,Public,PHC,BAU-HF-000673
+784,Kardam Primary Health Centre,"Health facility in Kardam A Ward, Tafawa-Balewa LGA, Bauchi State",273,4,Public,PHC,BAU-HF-000622
+785,Kundum Primary Health Clinic,"Health facility in Kardam A Ward, Tafawa-Balewa LGA, Bauchi State",273,4,Public,PHC,BAU-HF-000626
+786,Allah Daya Health Clinic,"Health facility in Kardam B Ward, Tafawa-Balewa LGA, Bauchi State",274,4,Private,,BAU-HF-000582
+787,Boto Health Clinic,"Health facility in Kardam B Ward, Tafawa-Balewa LGA, Bauchi State",274,4,,,BAU-HF-000588
+788,Daranji Primary Health Centre,"Health facility in Kardam C Ward, Tafawa-Balewa LGA, Bauchi State",275,4,Public,PHC,BAU-HF-000602
+789,Zari Priamry Health Clinic,"Health facility in Kardam C Ward, Tafawa-Balewa LGA, Bauchi State",275,4,Public,PHC,BAU-HF-000681
+790,Jigi Primary Health Clinic,"Health facility in Lere North Ward, Tafawa-Balewa LGA, Bauchi State",276,4,Public,PHC,BAU-HF-000620
+791,Lere Primary Health Centre,"Health facility in Lere North Ward, Tafawa-Balewa LGA, Bauchi State",276,4,Public,PHC,BAU-HF-000629
+792,Tungri Primary Health Clinic,"Health facility in Lere North Ward, Tafawa-Balewa LGA, Bauchi State",276,4,Public,PHC,BAU-HF-000670
+793,Sara Primary Health Centre,"Health facility in Lere South Ward, Tafawa-Balewa LGA, Bauchi State",277,4,Public,PHC,BAU-HF-000657
+794,Al-Amin Nursing Home & Maternity Clinic,"Health facility in Mball Ward, Tafawa-Balewa LGA, Bauchi State",278,4,Private,,BAU-HF-000580
+795,Sakare Health Clinic,"Health facility in Mball Ward, Tafawa-Balewa LGA, Bauchi State",278,4,Public,PHC,BAU-HF-000655
+796,Duklin Bauchi Primary Health Clinic,"Health facility in Tapshin Ward, Tafawa-Balewa LGA, Bauchi State",279,4,Public,PHC,BAU-HF-000606
+797,Emmanuel Health Clinic,"Health facility in Tapshin Ward, Tafawa-Balewa LGA, Bauchi State",279,4,Private,,BAU-HF-000609
+798,Tapshin Primary Health Centre,"Health facility in Tapshin Ward, Tafawa-Balewa LGA, Bauchi State",279,4,Public,PHC,BAU-HF-000668
+799,Gwashe Primary Health Clinic,"Health facility in Wai A Ward, Tafawa-Balewa LGA, Bauchi State",280,4,Public,PHC,BAU-HF-000618
+800,Zango Primary Health Clinic,"Health facility in Wai A Ward, Tafawa-Balewa LGA, Bauchi State",280,4,Public,PHC,BAU-HF-000680
+801,Zwall Primary Health Centre,"Health facility in Wai A Ward, Tafawa-Balewa LGA, Bauchi State",280,4,Public,PHC,BAU-HF-000683
+802,COCIN Primary Health Clinic Tafawa Balewa,"Health facility in Wai B Ward, Tafawa-Balewa LGA, Bauchi State",281,4,Private,,BAU-HF-000599
+803,Tafawa Balewa Town Primary Health Centre,"Health facility in Wai B Ward, Tafawa-Balewa LGA, Bauchi State",281,4,Public,PHC,BAU-HF-000665
+804,Tafawa-Balewa General Hospital,"Health facility in Wai B Ward, Tafawa-Balewa LGA, Bauchi State",281,4,Public,Secondary,BAU-HF-000666
+805,Toro General Hospital,"Health facility in Toro Ward, Toro LGA, Bauchi State",282,4,Public,Secondary,BAU-HF-000790
+806,Balarabe Primary Health Clinic,"Health facility in Tulai Ward, Toro LGA, Bauchi State",283,4,Public,PHC,BAU-HF-000695
+807,Badiyeso Primary Health Clinic,"Health facility in Dagu Ward, Warji LGA, Bauchi State",284,4,Public,PHC,BAU-HF-000813
+808,Bunga Health Clinic,"Health facility in Dagu Ward, Warji LGA, Bauchi State",284,4,Public,PHC,BAU-HF-000815
+809,Gabanga Health Clinic,"Health facility in Gabanga A Ward, Warji LGA, Bauchi State",285,4,Public,PHC,BAU-HF-000820
+810,Bura Primary Health Centre,"Health facility in Gabanga B Ward, Warji LGA, Bauchi State",286,4,Public,PHC,BAU-HF-000816
+811,Katanga Primary Health Centre,"Health facility in Katanga Ward, Warji LGA, Bauchi State",287,4,Public,PHC,BAU-HF-000830
+812,Jawa/Lasau Primary Health centre,"Health facility in Ranga A Ward, Warji LGA, Bauchi State",288,4,Public,PHC,BAU-HF-000826
+813,Warji General Hospital (Ranga),"Health facility in Ranga A Ward, Warji LGA, Bauchi State",288,4,Public,Secondary,BAU-HF-000823
+814,Burarana Primary Health Centre,"Health facility in Ranga B Ward, Warji LGA, Bauchi State",289,4,Public,PHC,BAU-HF-000817
+815,Aru Primary Health Centre,"Health facility in Tiyin A Ward, Warji LGA, Bauchi State",290,4,Public,PHC,BAU-HF-000812
+816,Bujala Primary Health centre,"Health facility in Tiyin A Ward, Warji LGA, Bauchi State",290,4,Public,PHC,BAU-HF-000814
+817,Kankare Health Clinic,"Health facility in Tiyin A Ward, Warji LGA, Bauchi State",290,4,Public,PHC,BAU-HF-000828
+818,Tiyin Model Primary Health Centre,"Health facility in Tiyin B Ward, Warji LGA, Bauchi State",291,4,Public,PHC,BAU-HF-000833
+819,Tudun Wada Primary Health Centre,"Health facility in Tudun Wada Ward, Warji LGA, Bauchi State",292,4,Public,PHC,BAU-HF-000834
+820,Yayari Health Clinic,"Health facility in Tudun Wada Ward, Warji LGA, Bauchi State",292,4,Public,PHC,BAU-HF-000838
+821,Ganji Primary Health Centre,"Health facility in Wando Ward, Warji LGA, Bauchi State",293,4,Public,PHC,BAU-HF-000821
+822,Alangawari Primary Health Centre,"Health facility in Alangawari Ward, Zaki LGA, Bauchi State",294,4,Public,PHC,BAU-HF-000841
+823,Kameme Health Post,"Health facility in Amarmari Ward, Zaki LGA, Bauchi State",295,4,Public,PHC,BAU-HF-000868
+824,Bursali Primary Health Centre,"Health facility in Bursali Ward, Zaki LGA, Bauchi State",296,4,Public,PHC,BAU-HF-000851
+825,Gadai primary health care centre,"Health facility in Gadai Ward, Zaki LGA, Bauchi State",297,4,Public,PHC,BAU-HF-000856
+826,Gumai Primary Health Care Centre,"Health facility in Gumai Ward, Zaki LGA, Bauchi State",298,4,Public,PHC,BAU-HF-000860
+827,Kafi Larabawa Primary Health Centre,"Health facility in Kafin Larabawa Ward, Zaki LGA, Bauchi State",299,4,Public,PHC,BAU-HF-000866
+828,Katagum General Hospital,"Health facility in Katagum Ward, Zaki LGA, Bauchi State",300,4,Public,PHC,BAU-HF-000870
+829,Katagum primary Health Care center,"Health facility in Katagum Ward, Zaki LGA, Bauchi State",300,4,Public,PHC,BAU-HF-000871
+830,Lodiyo Primary Health Centre,"Health facility in Lodiyo Ward, Zaki LGA, Bauchi State",301,4,Public,PHC,BAU-HF-000875
+831,Chacharam Health Clinic,"Health facility in Madufa Ward, Zaki LGA, Bauchi State",302,4,Public,PHC,BAU-HF-000852
+832,Madufa primary Health Care center,"Health facility in Madufa Ward, Zaki LGA, Bauchi State",302,4,Public,PHC,BAU-HF-000876
+833,Ariri Primary Health Centre,"Health facility in Mainako North Ward, Zaki LGA, Bauchi State",303,4,Public,PHC,BAU-HF-000844
+834,Mainako primary Health care center,"Health facility in Mainako South Ward, Zaki LGA, Bauchi State",304,4,Public,PHC,BAU-HF-000878
+835,Gurka Primary Health Centre,"Health facility in Maiwa Ward, Zaki LGA, Bauchi State",305,4,Public,PHC,BAU-HF-000862
+836,Makawa Primary Health Centre,"Health facility in Makawa Ward, Zaki LGA, Bauchi State",306,4,Public,PHC,BAU-HF-000880
+837,Murmur Primary Health Centre,"Health facility in Mur Mur North Ward, Zaki LGA, Bauchi State",307,4,Public,PHC,BAU-HF-000884
+838,Bura Health Centre,"Health facility in Mur Mur South Ward, Zaki LGA, Bauchi State",308,4,Public,PHC,BAU-HF-000849
+839,Chibiyayi Health Clinic,"Health facility in Mur Mur South Ward, Zaki LGA, Bauchi State",308,4,Public,PHC,BAU-HF-000853
+840,Sakwa Primary Health Centre,"Health facility in Sakwa Ward, Zaki LGA, Bauchi State",309,4,Public,PHC,BAU-HF-000889
+841,Tarbuwa Primary Health Centre,"Health facility in Tarbuwa Ward, Zaki LGA, Bauchi State",310,4,Public,PHC,BAU-HF-000895
+842,Barneyasu Primary Health Centre,"Health facility in Tashena Ward, Zaki LGA, Bauchi State",311,4,Public,PHC,BAU-HF-000847
+843,Garingami Health Clinic,"Health facility in Tashena Ward, Zaki LGA, Bauchi State",311,4,Public,PHC,BAU-HF-000858
+844,Tashena Model Primary Health Centre,"Health facility in Tashena Ward, Zaki LGA, Bauchi State",311,4,Public,PHC,BAU-HF-000896

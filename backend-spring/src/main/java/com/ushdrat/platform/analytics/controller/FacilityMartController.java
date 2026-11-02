@@ -34,22 +34,33 @@ public class FacilityMartController {
     @PreAuthorize("isAuthenticated()")
     public ResponseEntity<Map<String, Object>> getData(
             @RequestParam(value = "page", defaultValue = "1") int page,
-            @RequestParam(value = "pageSize", defaultValue = "20") int pageSize) {
+            @RequestParam(value = "pageSize", required = false) Integer pageSizeParam,
+            @RequestParam(value = "page_size", required = false) Integer pageSizeSnake) {
 
+        int pageSize = pageSizeParam != null ? pageSizeParam : (pageSizeSnake != null ? pageSizeSnake : 20);
         Path martPath = Paths.get(vaultsBasePath, "default", "data_full.parquet").toAbsolutePath().normalize();
         Map<String, Object> response = new HashMap<>();
 
         if (!Files.exists(martPath)) {
-            response.put("total", 0);
+            response.put("total", 0L);
             response.put("page", page);
             response.put("columns", Collections.emptyList());
             response.put("data", Collections.emptyList());
+
+            Map<String, Object> emptyPagination = new LinkedHashMap<>();
+            emptyPagination.put("page", page);
+            emptyPagination.put("page_size", pageSize);
+            emptyPagination.put("total", 0L);
+            emptyPagination.put("total_pages", 0);
+            response.put("pagination", emptyPagination);
+
             return ResponseEntity.ok(response);
         }
 
         int offset = Math.max(0, page - 1) * pageSize;
-        String countSql = String.format("SELECT COUNT(*) AS total FROM parquet_file_metadata('%s');", martPath);
+        String countSql = String.format("SELECT COALESCE(SUM(num_rows), 0)::BIGINT AS total FROM parquet_file_metadata('%s');", martPath);
         Long total = duckDbTemplate.query(countSql, rs -> rs.next() ? rs.getLong("total") : 0L);
+        long totalVal = total != null ? total : 0L;
 
         String querySql = String.format("SELECT * FROM read_parquet('%s') LIMIT %d OFFSET %d;", martPath, pageSize, offset);
         Map<String, Object> pageData = duckDbTemplate.query(querySql, rs -> {
@@ -75,10 +86,18 @@ public class FacilityMartController {
             return res;
         });
 
-        response.put("total", total != null ? total : 0L);
+        int totalPages = pageSize > 0 ? (int) Math.ceil((double) totalVal / pageSize) : 0;
+        Map<String, Object> pagination = new LinkedHashMap<>();
+        pagination.put("page", page);
+        pagination.put("page_size", pageSize);
+        pagination.put("total", totalVal);
+        pagination.put("total_pages", totalPages);
+
+        response.put("total", totalVal);
         response.put("page", page);
         response.put("columns", pageData.get("columns"));
         response.put("data", pageData.get("data"));
+        response.put("pagination", pagination);
         return ResponseEntity.ok(response);
     }
 

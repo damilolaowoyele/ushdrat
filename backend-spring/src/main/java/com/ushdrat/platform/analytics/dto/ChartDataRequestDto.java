@@ -13,7 +13,11 @@ public class ChartDataRequestDto {
     private Long datasetId;
 
     private String version;
-    private List<String> dimensions;
+
+    @JsonProperty("columns")
+    @JsonAlias({"dimensions", "columns"})
+    private List<String> columns;
+
     private List<JooqChartAstQueryBuilder.MetricDefinition> metrics;
     private List<JooqChartAstQueryBuilder.FilterDefinition> filters;
     private Integer limit;
@@ -26,8 +30,11 @@ public class ChartDataRequestDto {
     public String getVersion() { return version; }
     public void setVersion(String version) { this.version = version; }
 
-    public List<String> getDimensions() { return dimensions; }
-    public void setDimensions(List<String> dimensions) { this.dimensions = dimensions; }
+    public List<String> getColumns() { return columns; }
+    public void setColumns(List<String> columns) { this.columns = columns; }
+
+    public List<String> getDimensions() { return columns; }
+    public void setDimensions(List<String> dimensions) { this.columns = dimensions; }
 
     public List<JooqChartAstQueryBuilder.MetricDefinition> getMetrics() { return metrics; }
     public void setMetrics(List<JooqChartAstQueryBuilder.MetricDefinition> metrics) { this.metrics = metrics; }
@@ -38,4 +45,5 @@ public class ChartDataRequestDto {
     public Integer getLimit() { return limit; }
     public void setLimit(Integer limit) { this.limit = limit; }
 }
+
 

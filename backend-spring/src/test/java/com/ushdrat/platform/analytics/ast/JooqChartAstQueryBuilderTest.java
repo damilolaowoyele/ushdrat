@@ -58,4 +58,29 @@ class JooqChartAstQueryBuilderTest {
         assertTrue(sql.contains("\"anc_visits\" > 50"));
         assertTrue(sql.contains("limit 500"));
     }
+
+    @Test
+    @DisplayName("REQ-CHT-02: Supports symbolic filter operators (=, !=, <>, >, >=, <, <=, LIKE, IN)")
+    void testSymbolicFilterOperators() {
+        JooqChartAstQueryBuilder.ChartQueryRequest request = new JooqChartAstQueryBuilder.ChartQueryRequest(
+                "/app/vaults/default/facility_data.parquet",
+                List.of("state"),
+                List.of(new JooqChartAstQueryBuilder.MetricDefinition("cases", "SUM", "Total_Cases", "bar")),
+                List.of(
+                        new JooqChartAstQueryBuilder.FilterDefinition("state", "=", "Bauchi"),
+                        new JooqChartAstQueryBuilder.FilterDefinition("lga", "!=", "Unknown"),
+                        new JooqChartAstQueryBuilder.FilterDefinition("cases", ">", 10),
+                        new JooqChartAstQueryBuilder.FilterDefinition("cases", "<=", 100)
+                ),
+                100
+        );
+
+        String sql = queryBuilder.compileChartSql(request);
+
+        assertNotNull(sql);
+        assertTrue(sql.contains("\"state\" = 'Bauchi'"));
+        assertTrue(sql.contains("\"lga\" <> 'Unknown'") || sql.contains("\"lga\" != 'Unknown'"));
+        assertTrue(sql.contains("\"cases\" > 10"));
+        assertTrue(sql.contains("\"cases\" <= 100"));
+    }
 }

@@ -46,6 +46,8 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/login", "/signUp", "/forgot-password", "/reset-password").permitAll()
                 // Public system metadata and tags (REQ-CAT-02)
                 .requestMatchers(HttpMethod.GET, "/api/app-info", "/api/v1/tags", "/api/v1/tags/**").permitAll()
+                // Public thumbnails for charts and dashboards
+                .requestMatchers(HttpMethod.GET, "/charts/thumbnail/**", "/dashboards/thumbnail/**", "/api/v1/charts/thumbnail/**", "/api/v1/dashboards/thumbnail/**").permitAll()
                 // Telemetry & Documentation
                 .requestMatchers("/actuator/**", "/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
                 // All other business endpoints require authentication

@@ -74,7 +74,10 @@ public class FileDatasourceController {
 
             // Locate crosswalk file if mapping_id specified
             Path crosswalkParquet = null;
-            long mappingId = jsonNode.path("mapping_id").asLong(jsonNode.path("organisation_mapping_id").asLong(0L));
+            long mappingId = jsonNode.path("org_mapping_id").asLong(
+                    jsonNode.path("mapping_id").asLong(
+                            jsonNode.path("organisation_mapping_id").asLong(0L)));
+
             if (mappingId > 0) {
                 Optional<OrganisationMappingEntity> mappingOpt = mappingRepository.findById(mappingId);
                 if (mappingOpt.isPresent()) {
@@ -82,6 +85,22 @@ public class FileDatasourceController {
                     Path candidate = Paths.get(vaultsBasePath, "default", fileName).toAbsolutePath().normalize();
                     if (Files.exists(candidate)) {
                         crosswalkParquet = candidate;
+                    }
+                }
+            }
+
+            String dataFileOrgCol = jsonNode.path("data_file_org_column").asText("facility_code");
+            String mappingOrgCol = jsonNode.path("mapping_org_column").asText("dhis2_uid");
+            String masterFacilityIdCol = jsonNode.path("master_facility_id_column").asText("master_hf_id");
+            String periodCol = jsonNode.path("period_column").asText("month");
+
+            List<DuckDbUnpivotEtlService.ValueColumnMapping> valueMappings = new ArrayList<>();
+            if (jsonNode.has("mappings") && jsonNode.path("mappings").isArray()) {
+                for (JsonNode m : jsonNode.path("mappings")) {
+                    String srcCol = m.path("source_column_name").asText();
+                    Long deId = m.hasNonNull("data_element") ? m.path("data_element").asLong() : null;
+                    if (srcCol != null && !srcCol.isBlank()) {
+                        valueMappings.add(new DuckDbUnpivotEtlService.ValueColumnMapping(srcCol, deId));
                     }
                 }
             }
@@ -99,10 +118,17 @@ public class FileDatasourceController {
 
             Long currentUserId = principal != null ? principal.getUserId() : null;
             int count = unpivotEtlService.unpivotAndHarmonize(
-                    tempStagingParquet,
-                    crosswalkParquet,
-                    dimensionCols,
-                    currentUserId
+                    new DuckDbUnpivotEtlService.HarmonizeRequest(
+                            tempStagingParquet,
+                            crosswalkParquet,
+                            dataFileOrgCol,
+                            mappingOrgCol,
+                            masterFacilityIdCol,
+                            periodCol,
+                            valueMappings,
+                            dimensionCols,
+                            currentUserId
+                    )
             );
 
             Map<String, Object> response = new HashMap<>();

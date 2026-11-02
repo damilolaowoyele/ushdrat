@@ -18,7 +18,7 @@ public class OrganisationMappingDto {
 
     @JsonProperty("column_definitions")
     @JsonAlias({"columnDefinitions", "column_definitions"})
-    private String columnDefinitions;
+    private Object columnDefinitions;
 
     @JsonProperty("is_active")
     @JsonAlias({"isActive", "is_active"})
@@ -43,8 +43,8 @@ public class OrganisationMappingDto {
     public String getFileName() { return fileName; }
     public void setFileName(String fileName) { this.fileName = fileName; }
 
-    public String getColumnDefinitions() { return columnDefinitions; }
-    public void setColumnDefinitions(String columnDefinitions) { this.columnDefinitions = columnDefinitions; }
+    public Object getColumnDefinitions() { return columnDefinitions; }
+    public void setColumnDefinitions(Object columnDefinitions) { this.columnDefinitions = columnDefinitions; }
 
     public Boolean getIsActive() { return isActive; }
     public void setIsActive(Boolean isActive) { this.isActive = isActive; }

@@ -84,12 +84,19 @@ public class OrganisationMappingController {
         Files.createDirectories(vaultDir);
         Path targetParquet = vaultDir.resolve("mapping_" + safeName + "_" + System.currentTimeMillis() + ".parquet");
 
-        parquetMaterializer.materializeToParquet(stagedFile, targetParquet);
+        ParquetMaterializer.MaterializationResult matResult = parquetMaterializer.materializeToParquet(stagedFile, targetParquet);
 
         OrganisationMappingEntity entity = new OrganisationMappingEntity();
         entity.setName(name);
         entity.setFileName(targetParquet.getFileName().toString());
-        entity.setColumnDefinitions(jsonNode.path("column_definitions").toString());
+
+        String colDefs;
+        if (jsonNode.hasNonNull("column_definitions") && !jsonNode.path("column_definitions").isEmpty()) {
+            colDefs = jsonNode.path("column_definitions").toString();
+        } else {
+            colDefs = objectMapper.writeValueAsString(matResult.columns());
+        }
+        entity.setColumnDefinitions(colDefs);
         entity.setIsActive(true);
         if (principal != null) {
             entity.setCreatedBy(principal.getUserId());
@@ -104,7 +111,13 @@ public class OrganisationMappingController {
         dto.setId(entity.getId());
         dto.setName(entity.getName());
         dto.setFileName(entity.getFileName());
-        dto.setColumnDefinitions(entity.getColumnDefinitions());
+        if (entity.getColumnDefinitions() != null && !entity.getColumnDefinitions().isBlank()) {
+            try {
+                dto.setColumnDefinitions(objectMapper.readTree(entity.getColumnDefinitions()));
+            } catch (Exception e) {
+                dto.setColumnDefinitions(entity.getColumnDefinitions());
+            }
+        }
         dto.setIsActive(entity.getIsActive());
         dto.setCreatedBy(entity.getCreatedBy());
         dto.setCreatedAt(entity.getCreatedAt());

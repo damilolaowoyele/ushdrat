@@ -80,5 +80,15 @@ public class ConnectionTesterController {
             return ResponseEntity.badRequest().body(result);
         }
     }
+
+    @DeleteMapping("/{id}")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<Void> deleteConnection(@PathVariable Long id) {
+        if (!dbConnectionRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Connection not found with id: " + id);
+        }
+        dbConnectionRepository.deleteById(id);
+        return ResponseEntity.noContent().build();
+    }
 }
 

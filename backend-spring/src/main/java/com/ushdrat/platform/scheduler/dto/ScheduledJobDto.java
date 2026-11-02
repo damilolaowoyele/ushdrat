@@ -11,6 +11,9 @@ public class ScheduledJobDto {
 
     private Long id;
 
+    @JsonProperty("name")
+    private String name;
+
     @JsonProperty("task_name")
     @JsonAlias({"taskName", "task_name"})
     private String taskName;
@@ -33,11 +36,21 @@ public class ScheduledJobDto {
 
     @JsonProperty("schedule_config")
     @JsonAlias({"scheduleConfig", "schedule_config"})
-    private String scheduleConfig;
+    private Object scheduleConfig;
 
-    @JsonProperty("is_active")
-    @JsonAlias({"isActive", "is_active"})
-    private Boolean isActive;
+    @JsonProperty("enabled")
+    @JsonAlias({"enabled", "is_active", "isActive"})
+    private Boolean enabled = true;
+
+    @JsonProperty("timezone")
+    private String timezone = "UTC";
+
+    @JsonProperty("next_run_time")
+    @JsonAlias({"nextRunTime", "next_run_time"})
+    private String nextRunTime;
+
+    @JsonProperty("arguments")
+    private Object arguments;
 
     @JsonProperty("created_at")
     @JsonAlias({"createdAt", "created_at"})
@@ -47,6 +60,9 @@ public class ScheduledJobDto {
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
+
+    public String getName() { return name != null ? name : taskName; }
+    public void setName(String name) { this.name = name; }
 
     public String getTaskName() { return taskName; }
     public void setTaskName(String taskName) { this.taskName = taskName; }
@@ -63,13 +79,24 @@ public class ScheduledJobDto {
     public LocalDateTime getRunAtDate() { return runAtDate; }
     public void setRunAtDate(LocalDateTime runAtDate) { this.runAtDate = runAtDate; }
 
-    public String getScheduleConfig() { return scheduleConfig; }
-    public void setScheduleConfig(String scheduleConfig) { this.scheduleConfig = scheduleConfig; }
+    public Object getScheduleConfig() { return scheduleConfig; }
+    public void setScheduleConfig(Object scheduleConfig) { this.scheduleConfig = scheduleConfig; }
 
-    public Boolean getIsActive() { return isActive; }
-    public void setIsActive(Boolean isActive) { this.isActive = isActive; }
+    public Boolean getEnabled() { return enabled; }
+    public void setEnabled(Boolean enabled) { this.enabled = enabled; }
+
+    public Boolean getIsActive() { return enabled; }
+    public void setIsActive(Boolean isActive) { this.enabled = isActive; }
+
+    public String getTimezone() { return timezone; }
+    public void setTimezone(String timezone) { this.timezone = timezone; }
+
+    public String getNextRunTime() { return nextRunTime; }
+    public void setNextRunTime(String nextRunTime) { this.nextRunTime = nextRunTime; }
+
+    public Object getArguments() { return arguments; }
+    public void setArguments(Object arguments) { this.arguments = arguments; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }
-

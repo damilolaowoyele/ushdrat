@@ -63,7 +63,13 @@ public class SpringTaskSchedulerManager {
 
         try {
             ScheduledFuture<?> future = switch (job.getTriggerType().toLowerCase()) {
-                case "cron" -> taskScheduler.schedule(task, new CronTrigger(job.getCronExpression()));
+                case "cron" -> {
+                    String cron = job.getCronExpression();
+                    if (cron == null || cron.isBlank()) {
+                        cron = extractCronFromConfig(job.getScheduleConfig());
+                    }
+                    yield taskScheduler.schedule(task, new CronTrigger(cron));
+                }
                 case "interval" -> {
                     int sec = (job.getIntervalSeconds() != null && job.getIntervalSeconds() > 0)
                             ? job.getIntervalSeconds()
@@ -116,5 +122,16 @@ public class SpringTaskSchedulerManager {
     public void shutdown() {
         activeTasks.values().forEach(f -> f.cancel(false));
         taskScheduler.shutdown();
+    }
+
+    private String extractCronFromConfig(String configJson) {
+        if (configJson != null && !configJson.isBlank()) {
+            try {
+                com.fasterxml.jackson.databind.JsonNode node = new com.fasterxml.jackson.databind.ObjectMapper().readTree(configJson);
+                if (node.hasNonNull("cron")) return node.get("cron").asText();
+                if (node.hasNonNull("cron_expression")) return node.get("cron_expression").asText();
+            } catch (Exception ignored) {}
+        }
+        return "0 0 8 * * ?";
     }
 }

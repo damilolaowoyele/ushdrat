@@ -11,16 +11,29 @@ import com.ushdrat.platform.identity.domain.*;
 import com.ushdrat.platform.identity.repository.*;
 import com.ushdrat.platform.ingestion.domain.*;
 import com.ushdrat.platform.ingestion.repository.*;
+import com.ushdrat.platform.ingestion.service.BulkFacilityResolver;
 import com.ushdrat.platform.scheduler.domain.ScheduledJobEntity;
 import com.ushdrat.platform.scheduler.repository.ScheduledJobRepository;
+import de.siegmar.fastcsv.reader.CsvReader;
+import de.siegmar.fastcsv.reader.CsvRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.core.annotation.Order;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
 
 @Component
@@ -42,8 +55,11 @@ public class PlatformBootstrapRunner implements ApplicationRunner {
     private final OrgUnitLevelRepository orgUnitLevelRepository;
     private final OrgUnitAttributeRepository orgUnitAttributeRepository;
     private final OrganisationMappingRepository organisationMappingRepository;
+    private final OrganisationUnitRepository organisationUnitRepository;
     private final ScheduledJobRepository scheduledJobRepository;
     private final WerkzeugScryptPasswordEncoder passwordEncoder;
+    private final JdbcTemplate jdbcTemplate;
+    private final BulkFacilityResolver bulkFacilityResolver;
 
     public PlatformBootstrapRunner(
             UserRepository userRepository,
@@ -59,8 +75,11 @@ public class PlatformBootstrapRunner implements ApplicationRunner {
             OrgUnitLevelRepository orgUnitLevelRepository,
             OrgUnitAttributeRepository orgUnitAttributeRepository,
             OrganisationMappingRepository organisationMappingRepository,
+            OrganisationUnitRepository organisationUnitRepository,
             ScheduledJobRepository scheduledJobRepository,
-            WerkzeugScryptPasswordEncoder passwordEncoder) {
+            WerkzeugScryptPasswordEncoder passwordEncoder,
+            JdbcTemplate jdbcTemplate,
+            BulkFacilityResolver bulkFacilityResolver) {
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.userRoleRepository = userRoleRepository;
@@ -74,8 +93,11 @@ public class PlatformBootstrapRunner implements ApplicationRunner {
         this.orgUnitLevelRepository = orgUnitLevelRepository;
         this.orgUnitAttributeRepository = orgUnitAttributeRepository;
         this.organisationMappingRepository = organisationMappingRepository;
+        this.organisationUnitRepository = organisationUnitRepository;
         this.scheduledJobRepository = scheduledJobRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jdbcTemplate = jdbcTemplate;
+        this.bulkFacilityResolver = bulkFacilityResolver;
     }
 
     @Override
@@ -197,18 +219,131 @@ public class PlatformBootstrapRunner implements ApplicationRunner {
             orgUnitAttributeRepository.save(new OrgUnitAttributeEntity(2L, "Facility Type"));
         }
 
+        // Seed 844 Bauchi Organisation Hierarchy rows if empty (REQ-SEED-04)
+        seedBauchiOrganisationHierarchy();
+
         // Organisation Mappings (REQ-SEED-04)
-        if (!organisationMappingRepository.existsByName("NHDARS HIV Facility Crosswalk")) {
-            organisationMappingRepository.save(new OrganisationMappingEntity(
-                    "NHDARS HIV Facility Crosswalk",
-                    "nhdars_hiv_matched_facility_list.parquet",
-                    "{\"source_col\":\"dataset3_facility\",\"master_col\":\"master_hf_id\"}"));
+        String nhdarsColDefs = "[{\"name\":\"master_hf_id\",\"data_type\":\"BIGINT\"},{\"name\":\"master_hf_name\",\"data_type\":\"VARCHAR\"},{\"name\":\"master_lga\",\"data_type\":\"VARCHAR\"},{\"name\":\"master_ward\",\"data_type\":\"VARCHAR\"},{\"name\":\"master_level_of_care\",\"data_type\":\"VARCHAR\"},{\"name\":\"master_ownership\",\"data_type\":\"VARCHAR\"},{\"name\":\"dataset3_state\",\"data_type\":\"VARCHAR\"},{\"name\":\"dataset3_lga\",\"data_type\":\"VARCHAR\"},{\"name\":\"dataset3_ward\",\"data_type\":\"VARCHAR\"},{\"name\":\"dataset3_facility\",\"data_type\":\"VARCHAR\"}]";
+
+        String nhmisColDefs = "[{\"name\":\"master_hf_id\",\"data_type\":\"BIGINT\"},{\"name\":\"master_hf_name\",\"data_type\":\"VARCHAR\"},{\"name\":\"master_lga\",\"data_type\":\"VARCHAR\"},{\"name\":\"master_ward\",\"data_type\":\"VARCHAR\"},{\"name\":\"master_level_of_care\",\"data_type\":\"VARCHAR\"},{\"name\":\"master_ownership\",\"data_type\":\"VARCHAR\"},{\"name\":\"dataset4_orgunitlevel1\",\"data_type\":\"VARCHAR\"},{\"name\":\"dataset4_orgunitlevel2\",\"data_type\":\"VARCHAR\"},{\"name\":\"dataset4_orgunitlevel3\",\"data_type\":\"VARCHAR\"},{\"name\":\"dataset4_orgunitlevel4\",\"data_type\":\"VARCHAR\"},{\"name\":\"dhis2_uid\",\"data_type\":\"VARCHAR\"}]";
+
+        organisationMappingRepository.findByName("NHDARS HIV Facility Crosswalk").ifPresentOrElse(
+                m -> {
+                    m.setColumnDefinitions(nhdarsColDefs);
+                    organisationMappingRepository.save(m);
+                },
+                () -> organisationMappingRepository.save(new OrganisationMappingEntity(
+                        "NHDARS HIV Facility Crosswalk",
+                        "nhdars_hiv_matched_facility_list.parquet",
+                        nhdarsColDefs))
+        );
+
+        organisationMappingRepository.findByName("NHMIS DHIS2 Facility Crosswalk").ifPresentOrElse(
+                m -> {
+                    m.setColumnDefinitions(nhmisColDefs);
+                    organisationMappingRepository.save(m);
+                },
+                () -> organisationMappingRepository.save(new OrganisationMappingEntity(
+                        "NHMIS DHIS2 Facility Crosswalk",
+                        "nhmis_dhis2_matched_facility_list.parquet",
+                        nhmisColDefs))
+        );
+    }
+
+    private void seedBauchiOrganisationHierarchy() {
+        if (organisationUnitRepository.count() > 0) {
+            log.info("Organisation units already seeded (count={}). Skipping.", organisationUnitRepository.count());
+            return;
         }
-        if (!organisationMappingRepository.existsByName("NHMIS DHIS2 Facility Crosswalk")) {
-            organisationMappingRepository.save(new OrganisationMappingEntity(
-                    "NHMIS DHIS2 Facility Crosswalk",
-                    "nhmis_dhis2_matched_facility_list.parquet",
-                    "{\"source_col\":\"dataset4_orgunitlevel4\",\"master_col\":\"master_hf_id\"}"));
+
+        log.info("Seeding 844 Bauchi OrganisationUnit records from bauchi_organisation_hierarchy.csv (REQ-SEED-04)...");
+        InputStream is = getClass().getResourceAsStream("/seed/bauchi_organisation_hierarchy.csv");
+        if (is == null) {
+            Path fallbackPath = Paths.get("../backend/app/uploads/bauchi_organisation_hierarchy.csv");
+            if (Files.exists(fallbackPath)) {
+                try {
+                    is = Files.newInputStream(fallbackPath);
+                } catch (IOException ignored) {}
+            }
+        }
+
+        if (is == null) {
+            log.warn("bauchi_organisation_hierarchy.csv could not be found on classpath or filesystem!");
+            return;
+        }
+
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
+             CsvReader<CsvRecord> csvReader = CsvReader.builder().ofCsvRecord(reader)) {
+
+            String insertSql = """
+                INSERT INTO organisation_unit (
+                    id, name, description, parent_id, level, ownership, level_of_care, 
+                    organisation_unit_code, is_active, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, true, NOW(), NOW())
+                ON CONFLICT (id) DO UPDATE SET
+                    name = EXCLUDED.name,
+                    description = EXCLUDED.description,
+                    parent_id = EXCLUDED.parent_id,
+                    level = EXCLUDED.level,
+                    ownership = EXCLUDED.ownership,
+                    level_of_care = EXCLUDED.level_of_care,
+                    organisation_unit_code = EXCLUDED.organisation_unit_code;
+                """;
+
+            List<Object[]> batchArgs = new ArrayList<>();
+            boolean isHeader = true;
+
+            for (CsvRecord record : csvReader) {
+                if (isHeader) {
+                    isHeader = false;
+                    continue;
+                }
+                if (record.getFieldCount() < 8) continue;
+
+                Long id = parseLongOrNull(record.getField(0));
+                String name = record.getField(1);
+                String desc = record.getField(2);
+                Long parentId = parseLongOrNull(record.getField(3));
+                Long level = parseLongOrNull(record.getField(4));
+                String ownership = record.getField(5);
+                String levelOfCare = record.getField(6);
+                String orgCode = record.getField(7);
+
+                batchArgs.add(new Object[]{
+                        id,
+                        name != null && !name.isBlank() ? name.trim() : "Unknown",
+                        desc != null && !desc.isBlank() ? desc.trim() : null,
+                        parentId,
+                        level != null ? level : 4L,
+                        ownership != null && !ownership.isBlank() ? ownership.trim() : null,
+                        levelOfCare != null && !levelOfCare.isBlank() ? levelOfCare.trim() : null,
+                        orgCode != null && !orgCode.isBlank() ? orgCode.trim() : null
+                });
+            }
+
+            if (!batchArgs.isEmpty()) {
+                jdbcTemplate.batchUpdate(insertSql, batchArgs);
+
+                try {
+                    jdbcTemplate.execute("SELECT setval(pg_get_serial_sequence('organisation_unit', 'id'), COALESCE((SELECT MAX(id) FROM organisation_unit), 1));");
+                } catch (Exception e) {
+                    log.debug("Sequence reset skipped or unsupported: {}", e.getMessage());
+                }
+
+                bulkFacilityResolver.refreshCache(organisationUnitRepository);
+                log.info("Successfully seeded {} organisation unit records into PostgreSQL.", batchArgs.size());
+            }
+        } catch (Exception e) {
+            log.error("Failed to seed bauchi organisation hierarchy: {}", e.getMessage(), e);
+        }
+    }
+
+    private static Long parseLongOrNull(String val) {
+        if (val == null || val.isBlank()) return null;
+        try {
+            return Long.parseLong(val.trim());
+        } catch (NumberFormatException e) {
+            return null;
         }
     }
 
