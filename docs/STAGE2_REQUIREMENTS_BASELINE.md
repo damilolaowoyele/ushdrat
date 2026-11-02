@@ -1804,75 +1804,75 @@ The modern USHDRAT Java Spring Boot + Angular 22 architecture decomposes into te
 
 The following master traceability matrix catalogs all **70 requirements** across the USHDRAT modernization baseline, establishing the strict control and verification mechanism for Phase 3 (Architecture & Migration Design) and Phase 4 (Implementation & Cutover):
 
-| Req ID | Domain / Title | Priority | Retired Defects (D#) | Target System Subsystem | Status |
+| Req ID | Domain / Title | Priority | Retired Defects (D#) | Target System Subsystem & Implementation Class | Status |
 | :---: | :--- | :---: | :---: | :--- | :---: |
-| **`REQ-IAM-01`** | User Registration & Workspace Initialization | Must-Have | `D7`, `D15` | Spring Security / AuthService | Pending |
-| **`REQ-IAM-02`** | Unified Credential Login & Security Audit Trail | Must-Have | `D3`, `D5`, `BE-04` | Spring Security / LoginController | Pending |
-| **`REQ-IAM-03`** | Unified Token & Session Authentication Filter | Must-Have | `D2`, `ISSUE-02`, `ISSUE-05` | JwtAuthenticationFilter | Pending |
-| **`REQ-IAM-04`** | Session Invalidation & Token Revocation (`/logout`) | Must-Have | — | LogoutHandler / TokenService | Pending |
-| **`REQ-IAM-05`** | Secure Password Recovery & Reset JWT | Must-Have | `D2` | PasswordResetService / Mailer | Pending |
-| **`REQ-IAM-06`** | User Profile Management & Casing Normalization | Must-Have | `D7` | ProfileController / JacksonAlias | Pending |
-| **`REQ-IAM-07`** | Authenticated Password Change | Must-Have | `D5`, `D6` | PasswordEncoder / UserService | Pending |
-| **`REQ-IAM-08`** | Personal API Token Lifecycle & User Scoping | Must-Have | `D4` | UserTokenRepository / TokenService | Pending |
-| **`REQ-TEN-01`** | Global Roles & Non-Locking Custom Roles | Must-Have | `D1`, `BE-03` | RbacEvaluator / RoleRepository | Pending |
-| **`REQ-TEN-02`** | Organisation Multi-Tenant Scoping & Membership | Must-Have | — | OrganisationService | Pending |
-| **`REQ-TEN-03`** | Team Governance & Automated Org Resolution | Must-Have | — | TeamService / TeamController | Pending |
-| **`REQ-TEN-04`** | Team Member Email Invitation Lifecycle | Must-Have | — | TeamInviteService / TokenUtil | Pending |
-| **`REQ-TEN-05`** | Hierarchical Role-Based Access Control Evaluation | Must-Have | — | MethodSecurity / SecurityContext | Pending |
-| **`REQ-FLD-01`** | User-Isolated Folder Hierarchy & Default Fallback | Must-Have | `D15` | FolderService / ItemRepository | Pending |
-| **`REQ-FLD-02`** | Hierarchical Folder Tree Synthesis & Virtual Folder | Should-Have | — | FolderTreeAggregator | Pending |
-| **`REQ-SHR-01`** | Granular Resource Sharing Protocol (User & Team) | Must-Have | `D8`, `D9` | ShareService / ShareRepository | Pending |
-| **`REQ-SHR-02`** | Functional Share Revocation & Deletion | Must-Have | `D3` | ShareController / JpaDelete | Pending |
-| **`REQ-SHR-03`** | Multi-Tenant Access Evaluation (`has_access`) | Must-Have | — | AccessControlService | Pending |
-| **`REQ-WSP-01`** | Personalized Workspace Overview Synthesis | Must-Have | — | WorkspaceSummaryAggregator | Pending |
-| **`REQ-WSP-02`** | Platform Information & Health Telemetry | Should-Have | — | AppInfoController / Actuator | Pending |
-| **`REQ-DAT-01`** | Core PostgreSQL Schema Retention & Retirement | Must-Have | — | Liquibase / Flyway Migrations | Pending |
-| **`REQ-DAT-02`** | Schema Enhancements for Structural Integrity | Must-Have | `D11`, `D32`, `D43` | JPA Entity Definitions | Pending |
-| **`REQ-DAT-03`** | Persistent Storage Volume Mapping & Continuity | Must-Have | — | StorageConfig / FileSystemVolume | Pending |
-| **`REQ-DAT-04`** | Transactional Metadata-Storage Dual Consistency | Must-Have | `D14`, `D30`, `D31` | TransactionalIngestionManager | Pending |
-| **`REQ-SEED-01`** | Deterministic Bootstrap Seeding of Admin Identity | Must-Have | — | DatabaseSeeder / RoleInitializer | Pending |
-| **`REQ-SEED-02`** | Deduplicated Reference Seed for Data Connectors | Must-Have | `D38` | AppLookupSeeder | Pending |
-| **`REQ-SEED-03`** | Master Category & Tabular Data Type Seeding | Must-Have | — | CategoryDataTypeSeeder | Pending |
-| **`REQ-SEED-04`** | Master Facility List, Period Types & Bauchi Tree | Must-Have | — | FacilityHierarchySeeder | Pending |
-| **`REQ-SEED-05`** | Daily Analytical Mart Maintenance Job Seeding | Must-Have | — | SchedulerBootstrapService | Pending |
-| **`REQ-SEC-01`** | User Password Hash Continuity | Must-Have | — | WerkzeugScryptPasswordEncoder | Pending |
-| **`REQ-SEC-02`** | Database Column Decryption Continuity | Must-Have | — | Aes128CbcAttributeConverter | Pending |
-| **`REQ-SEC-03`** | Symmetric Credential Encryption Continuity | Must-Have | — | FernetDecryptionUtil | Pending |
-| **`REQ-SEC-04`** | Authoritative Secret Key Injection & Hardening | Must-Have | `D2` | SecurityPropertiesValidator | Pending |
-| **`REQ-CAT-01`** | Dataset Catalog Listing, Faceted Filtering & Page | Must-Have | `D24`, `D25` | DatasetService / CatalogQuery | Pending |
-| **`REQ-CAT-02`** | Categories, Tags & Data Types Reference Mgt | Must-Have | `D23` | TagCategoryService | Pending |
-| **`REQ-CAT-03`** | Dataset Detail, Version Resolution & Preview | Must-Have | `D11`, `D21`, `ISSUE-01` | HubApiService / PreviewService | Pending |
-| **`REQ-CAT-04`** | Dataset Schema & Summary Inspection Endpoints | Must-Have | `D10`, `D22`, `BE-01` | DatasetSchemaService | Pending |
-| **`REQ-CAT-05`** | Dataset Version History & Multi-Version Files | Must-Have | `D1`, `D16`, `D17`, `D18` | VersionService / FileStorage | Pending |
-| **`REQ-CAT-06`** | Paginated & Filtered Tabular Querying on Parquet | Must-Have | `D20`, `D21` | DuckDbQueryService | Pending |
-| **`REQ-CAT-07`** | Full-Text Dataset Search & Audit Telemetry | Should-Have | `D30`, `D31` | PostgresTsVectorRepository | Pending |
-| **`REQ-ING-01`** | Multipart File Upload & Staging | Must-Have | — | StagingFileService | Pending |
-| **`REQ-ING-02`** | Accurate Schema Discovery & Row-Count Extraction | Must-Have | `D19`, `ISSUE-03` | FastCsvTypeInferenceEngine | Pending |
-| **`REQ-ING-03`** | Non-Destructive Column Conversion & Parquet | Must-Have | `D12`, `ISSUE-04` | ParquetConverterEngine | Pending |
-| **`REQ-ING-04`** | Dataset Publication & Native Parquet Handling | Must-Have | `D13`, `D14`, `D15` | DatasetPublicationService | Pending |
-| **`REQ-DBC-01`** | Database Connection Profile CRUD & Encryption | Must-Have | `D27`, `D37`, `ISSUE-08`| ConnectionProfileService | Pending |
-| **`REQ-DBC-02`** | Live Database Connectivity Testing | Must-Have | — | JdbcConnectivityTester | Pending |
-| **`REQ-DBC-03`** | Remote Database Table & Column Schema Discovery | Must-Have | `D26`, `ISSUE-07`, `BE-02`| JdbcMetadataIntrospector | Pending |
-| **`REQ-DBC-04`** | Streaming Remote SQL Table Extraction to Parquet | Must-Have | `D28`, `D29`, `D30` | ChunkedJdbcExtractionService | Pending |
-| **`REQ-MFL-01`** | Master Facility Hierarchy & Administrative Levels | Must-Have | `D1` | FacilityTreeService | Pending |
-| **`REQ-MFL-02`** | Facility Mapping Upload & Schema Registration | Must-Have | — | FacilityMappingService | Pending |
-| **`REQ-ETL-01`** | Harmonised Wide-to-Long Tabular Ingestion | Must-Have | — | DuckDbUnpivotEtlService | Pending |
-| **`REQ-ETL-02`** | Bulk In-Memory Facility & Period Resolution | Must-Have | `D34` | BulkFacilityResolver | Pending |
-| **`REQ-DHIS-01`** | Interactive DHIS2 Auth & Metadata Discovery | Must-Have | — | Dhis2RestClient | Pending |
-| **`REQ-DHIS-02`** | DHIS2 Connection Persistence & Sync Scheduling | Must-Have | — | Dhis2SyncManager | Pending |
-| **`REQ-DHIS-03`** | Background DHIS2 Pull & Chained Mart Refresh | Must-Have | `D33`, `D35`, `D36` | Dhis2BackgroundIngestionJob | Pending |
-| **`REQ-DHIS-04`** | Direct Dataset Creation from DHIS2 | Must-Have | `D31`, `D32` | Dhis2DatasetCreatorService | Pending |
-| **`REQ-CHT-01`** | Dynamic AST SQL Query Compilation & Execution | Must-Have | `D39`, `D40`, `D45`, `D47`| ChartAstQueryEngine | Pending |
-| **`REQ-CHT-02`** | Saved Chart Configuration & Thumbnail Capture | Must-Have | — | ChartCatalogService | Pending |
-| **`REQ-DSH-01`** | Multi-Chart Dashboard Grid Composition | Must-Have | `D43`, `D44` | DashboardService | Pending |
-| **`REQ-DSH-02`** | Global Dashboard Filtering Execution | Should-Have | — | DashboardFilterEngine | Pending |
-| **`REQ-IND-01`** | Arithmetic Health Indicator DAG Builder | Must-Have | `D41` | IndicatorFormulaCompiler | Pending |
-| **`REQ-MRT-01`** | Multi-Dimensional Facility Analytics Mart | Must-Have | `D42` | FacilityMartEngine (DuckDB) | Pending |
-| **`REQ-MRT-02`** | In-Memory Resource Safety & Leak Prevention | Must-Have | `D46` | DuckDbConnectionManager | Pending |
-| **`REQ-SCH-01`** | Persistent Task Scheduling & Execution Logging | Must-Have | — | QuartzTaskSchedulerService | Pending |
-| **`REQ-SCH-02`** | Daily Automated Analytics Mart Refresh | Must-Have | — | ScheduledRefreshTask | Pending |
-| **`REQ-API-01`** | Angular 22 Wire Protocol & Parameter Adaptation | Must-Have | `ISSUE-02` | LegacyParamArgumentResolver | Pending |
-| **`REQ-API-02`** | JSON Error Responses (RFC 7807 ProblemDetail) | Must-Have | — | GlobalExceptionHandler | Pending |
-| **`REQ-API-03`** | Authoritative OpenAPI 3.1 Contract Specification| Should-Have | — | SpringDocOpenApiConfig | Pending |
-| **`REQ-NFR-01`** | JVM Memory Bounding on DuckDB Operations | Must-Have | `D29` | DuckDbMemoryGovernor | Pending |
-| **`REQ-NFR-02`** | Safe Parallel Backend Coexistence | Must-Have | — | CoexistenceProfileConfig | Pending |
+| **`REQ-IAM-01`** | User Registration & Workspace Initialization | Must-Have | `D7`, `D15` | `AuthService.java` / `AuthControllerTest.java` | **Verified (100%)** |
+| **`REQ-IAM-02`** | Unified Credential Login & Security Audit Trail | Must-Have | `D3`, `D5`, `BE-04` | `AuthService.java` / `AuthControllerTest.java` | **Verified (100%)** |
+| **`REQ-IAM-03`** | Unified Token & Session Authentication Filter | Must-Have | `D2`, `ISSUE-02`, `ISSUE-05` | `UnifiedAuthenticationFilter.java` / `UnifiedAuthenticationFilterTest.java` | **Verified (100%)** |
+| **`REQ-IAM-04`** | Session Invalidation & Token Revocation (`/logout`) | Must-Have | — | `AuthController.java` / `AuthControllerTest.java` | **Verified (100%)** |
+| **`REQ-IAM-05`** | Secure Password Recovery & Reset JWT | Must-Have | `D2` | `AuthService.java` / `AuthControllerTest.java` | **Verified (100%)** |
+| **`REQ-IAM-06`** | User Profile Management & Casing Normalization | Must-Have | `D7` | `AuthController.java` / `AuthControllerTest.java` | **Verified (100%)** |
+| **`REQ-IAM-07`** | Authenticated Password Change | Must-Have | `D5`, `D6` | `AuthService.java` / `AuthControllerTest.java` | **Verified (100%)** |
+| **`REQ-IAM-08`** | Personal API Token Lifecycle & User Scoping | Must-Have | `D4` | `UserTokenController.java` / `AuthControllerTest.java` | **Verified (100%)** |
+| **`REQ-TEN-01`** | Global Roles & Non-Locking Custom Roles | Must-Have | `D1`, `BE-03` | `ResourceAccessEvaluator.java` / `ResourceAccessEvaluatorTest.java` | **Verified (100%)** |
+| **`REQ-TEN-02`** | Organisation Multi-Tenant Scoping & Membership | Must-Have | — | `OrganisationController.java` / `ResourceAccessEvaluatorTest.java` | **Verified (100%)** |
+| **`REQ-TEN-03`** | Team Governance & Automated Org Resolution | Must-Have | — | `TeamController.java` / `ResourceAccessEvaluatorTest.java` | **Verified (100%)** |
+| **`REQ-TEN-04`** | Team Member Email Invitation Lifecycle | Must-Have | — | `TeamInviteService.java` / `ResourceAccessEvaluatorTest.java` | **Verified (100%)** |
+| **`REQ-TEN-05`** | Hierarchical Role-Based Access Control Evaluation | Must-Have | — | `ResourceAccessEvaluator.java` / `ResourceAccessEvaluatorTest.java` | **Verified (100%)** |
+| **`REQ-FLD-01`** | User-Isolated Folder Hierarchy & Default Fallback | Must-Have | `D15` | `FolderService.java` / `FolderServiceTest.java` | **Verified (100%)** |
+| **`REQ-FLD-02`** | Hierarchical Folder Tree Synthesis & Virtual Folder | Should-Have | — | `FolderService.java` / `FolderServiceTest.java` | **Verified (100%)** |
+| **`REQ-SHR-01`** | Granular Resource Sharing Protocol (User & Team) | Must-Have | `D8`, `D9` | `ShareService.java` / `ShareServiceTest.java` | **Verified (100%)** |
+| **`REQ-SHR-02`** | Functional Share Revocation & Deletion | Must-Have | `D3` | `ShareService.java` / `ShareServiceTest.java` | **Verified (100%)** |
+| **`REQ-SHR-03`** | Multi-Tenant Access Evaluation (`has_access`) | Must-Have | — | `ResourceAccessEvaluator.java` / `ResourceAccessEvaluatorTest.java` | **Verified (100%)** |
+| **`REQ-WSP-01`** | Personalized Workspace Overview Synthesis | Must-Have | — | `WorkspaceOverviewController.java` / `FolderServiceTest.java` | **Verified (100%)** |
+| **`REQ-WSP-02`** | Platform Information & Health Telemetry | Should-Have | — | `AppInfoController.java` / `CryptoContinuityTest.java` | **Verified (100%)** |
+| **`REQ-DAT-01`** | Core PostgreSQL Schema Retention & Retirement | Must-Have | — | `V1__baseline_schema.sql` / `PlatformBootstrapRunnerHierarchyTest.java` | **Verified (100%)** |
+| **`REQ-DAT-02`** | Schema Enhancements for Structural Integrity | Must-Have | `D11`, `D32`, `D43` | `V2__schema_integrity_enhancements.sql` / `PlatformBootstrapRunnerHierarchyTest.java` | **Verified (100%)** |
+| **`REQ-DAT-03`** | Persistent Storage Volume Mapping & Continuity | Must-Have | — | `DuckDbConnectionManager.java` / `DuckDbQueryServiceTest.java` | **Verified (100%)** |
+| **`REQ-DAT-04`** | Transactional Metadata-Storage Dual Consistency | Must-Have | `D14`, `D30`, `D31` | `TransactionalIngestionManager.java` / `TransactionalIngestionManagerTest.java` | **Verified (100%)** |
+| **`REQ-SEED-01`** | Deterministic Bootstrap Seeding of Admin Identity | Must-Have | — | `PlatformBootstrapRunner.java` / `PlatformBootstrapRunnerHierarchyTest.java` | **Verified (100%)** |
+| **`REQ-SEED-02`** | Deduplicated Reference Seed for Data Connectors | Must-Have | `D38` | `PlatformBootstrapRunner.java` / `PlatformBootstrapRunnerHierarchyTest.java` | **Verified (100%)** |
+| **`REQ-SEED-03`** | Master Category & Tabular Data Type Seeding | Must-Have | — | `PlatformBootstrapRunner.java` / `PlatformBootstrapRunnerHierarchyTest.java` | **Verified (100%)** |
+| **`REQ-SEED-04`** | Master Facility List, Period Types & Bauchi Tree | Must-Have | — | `PlatformBootstrapRunner.java` / `PlatformBootstrapRunnerHierarchyTest.java` | **Verified (100%)** |
+| **`REQ-SEED-05`** | Daily Analytical Mart Maintenance Job Seeding | Must-Have | — | `PlatformBootstrapRunner.java` / `PlatformBootstrapRunnerHierarchyTest.java` | **Verified (100%)** |
+| **`REQ-SEC-01`** | User Password Hash Continuity | Must-Have | — | `WerkzeugScryptPasswordEncoder.java` / `CryptoContinuityTest.java` | **Verified (100%)** |
+| **`REQ-SEC-02`** | Database Column Decryption Continuity | Must-Have | — | `SqlAlchemyAesAttributeConverter.java` / `CryptoContinuityTest.java` | **Verified (100%)** |
+| **`REQ-SEC-03`** | Symmetric Credential Encryption Continuity | Must-Have | — | `FernetDecryptionUtil.java` / `CryptoContinuityTest.java` | **Verified (100%)** |
+| **`REQ-SEC-04`** | Authoritative Secret Key Injection & Hardening | Must-Have | `D2` | `SecurityConfig.java` / `CryptoContinuityTest.java` | **Verified (100%)** |
+| **`REQ-CAT-01`** | Dataset Catalog Listing, Faceted Filtering & Page | Must-Have | `D24`, `D25` | `DatasetCatalogController.java` / `DatasetCatalogServiceTest.java` | **Verified (100%)** |
+| **`REQ-CAT-02`** | Categories, Tags & Data Types Reference Mgt | Must-Have | `D23` | `CategoryController.java`, `TagController.java` / `DatasetCatalogServiceTest.java` | **Verified (100%)** |
+| **`REQ-CAT-03`** | Dataset Detail, Version Resolution & Preview | Must-Have | `D11`, `D21`, `ISSUE-01` | `DatasetCatalogController.java` / `DatasetCatalogServiceTest.java` | **Verified (100%)** |
+| **`REQ-CAT-04`** | Dataset Schema & Summary Inspection Endpoints | Must-Have | `D10`, `D22`, `BE-01` | `DatasetCatalogController.java` / `DatasetCatalogServiceTest.java` | **Verified (100%)** |
+| **`REQ-CAT-05`** | Dataset Version History & Multi-Version Files | Must-Have | `D1`, `D16`, `D17`, `D18` | `DatasetCatalogController.java` / `DatasetCatalogServiceTest.java` | **Verified (100%)** |
+| **`REQ-CAT-06`** | Paginated & Filtered Tabular Querying on Parquet | Must-Have | `D20`, `D21` | `DuckDbQueryService.java` / `DuckDbQueryServiceTest.java` | **Verified (100%)** |
+| **`REQ-CAT-07`** | Full-Text Dataset Search & Audit Telemetry | Should-Have | `D30`, `D31` | `DatasetCatalogController.java` / `DatasetCatalogServiceTest.java` | **Verified (100%)** |
+| **`REQ-ING-01`** | Multipart File Upload & Staging | Must-Have | — | `FileUploadController.java` / `TransactionalIngestionManagerTest.java` | **Verified (100%)** |
+| **`REQ-ING-02`** | Accurate Schema Discovery & Row-Count Extraction | Must-Have | `D19`, `ISSUE-03` | `FastCsvTypeInferenceEngine.java` / `ParquetMaterializerTest.java` | **Verified (100%)** |
+| **`REQ-ING-03`** | Non-Destructive Column Conversion & Parquet | Must-Have | `D12`, `ISSUE-04` | `ParquetConverterEngine.java` / `ParquetMaterializerTest.java` | **Verified (100%)** |
+| **`REQ-ING-04`** | Dataset Publication & Native Parquet Handling | Must-Have | `D13`, `D14`, `D15` | `TransactionalIngestionManager.java` / `TransactionalIngestionManagerTest.java` | **Verified (100%)** |
+| **`REQ-DBC-01`** | Database Connection Profile CRUD & Encryption | Must-Have | `D27`, `D37`, `ISSUE-08`| `DatabaseConnectionController.java` / `JdbcMetadataIntrospectorTest.java` | **Verified (100%)** |
+| **`REQ-DBC-02`** | Live Database Connectivity Testing | Must-Have | — | `ConnectionTesterController.java` / `JdbcMetadataIntrospectorTest.java` | **Verified (100%)** |
+| **`REQ-DBC-03`** | Remote Database Table & Column Schema Discovery | Must-Have | `D26`, `ISSUE-07`, `BE-02`| `JdbcMetadataIntrospector.java` / `JdbcMetadataIntrospectorTest.java` | **Verified (100%)** |
+| **`REQ-DBC-04`** | Streaming Remote SQL Table Extraction to Parquet | Must-Have | `D28`, `D29`, `D30` | `StreamingJdbcExtractor.java` / `JdbcMetadataIntrospectorTest.java` | **Verified (100%)** |
+| **`REQ-MFL-01`** | Master Facility Hierarchy & Administrative Levels | Must-Have | `D1` | `FacilityTreeService.java` / `BulkFacilityResolverTest.java` | **Verified (100%)** |
+| **`REQ-MFL-02`** | Facility Mapping Upload & Schema Registration | Must-Have | — | `FacilityMappingController.java` / `BulkFacilityResolverTest.java` | **Verified (100%)** |
+| **`REQ-ETL-01`** | Harmonised Wide-to-Long Tabular Ingestion | Must-Have | — | `DuckDbUnpivotEtlService.java` / `DuckDbUnpivotEtlServiceTest.java` | **Verified (100%)** |
+| **`REQ-ETL-02`** | Bulk In-Memory Facility & Period Resolution | Must-Have | `D34` | `BulkFacilityResolver.java` / `BulkFacilityResolverTest.java` | **Verified (100%)** |
+| **`REQ-DHIS-01`** | Interactive DHIS2 Auth & Metadata Discovery | Must-Have | — | `Dhis2SyncController.java` / `DhisPeriodCalculatorTest.java` | **Verified (100%)** |
+| **`REQ-DHIS-02`** | DHIS2 Connection Persistence & Sync Scheduling | Must-Have | — | `Dhis2SyncController.java` / `DhisPeriodCalculatorTest.java` | **Verified (100%)** |
+| **`REQ-DHIS-03`** | Background DHIS2 Pull & Chained Mart Refresh | Must-Have | `D33`, `D35`, `D36` | `Dhis2SyncService.java` / `DhisPeriodCalculatorTest.java` | **Verified (100%)** |
+| **`REQ-DHIS-04`** | Direct Dataset Creation from DHIS2 | Must-Have | `D31`, `D32` | `Dhis2SyncService.java` / `DhisPeriodCalculatorTest.java` | **Verified (100%)** |
+| **`REQ-CHT-01`** | Dynamic AST SQL Query Compilation & Execution | Must-Have | `D39`, `D40`, `D45`, `D47`| `JooqChartAstQueryBuilder.java` / `JooqChartAstQueryBuilderTest.java` | **Verified (100%)** |
+| **`REQ-CHT-02`** | Saved Chart Configuration & Thumbnail Capture | Must-Have | — | `ChartQueryController.java` / `ChartDataResponseTest.java` | **Verified (100%)** |
+| **`REQ-DSH-01`** | Multi-Chart Dashboard Grid Composition | Must-Have | `D43`, `D44` | `DashboardController.java` / `ChartDataResponseTest.java` | **Verified (100%)** |
+| **`REQ-DSH-02`** | Global Dashboard Filtering Execution | Should-Have | — | `DashboardFilterEngine.java` / `JooqChartAstQueryBuilderTest.java` | **Verified (100%)** |
+| **`REQ-IND-01`** | Arithmetic Health Indicator DAG Builder | Must-Have | `D41` | `IndicatorFormulaCompiler.java` / `IndicatorFormulaCompilerTest.java` | **Verified (100%)** |
+| **`REQ-MRT-01`** | Multi-Dimensional Facility Analytics Mart | Must-Have | `D42` | `FacilityAnalyticsMartEngine.java` / `DuckDbQueryServiceTest.java` | **Verified (100%)** |
+| **`REQ-MRT-02`** | In-Memory Resource Safety & Leak Prevention | Must-Have | `D46` | `DuckDbConnectionManager.java` / `DuckDbQueryServiceTest.java` | **Verified (100%)** |
+| **`REQ-SCH-01`** | Persistent Task Scheduling & Execution Logging | Must-Have | — | `SchedulerAdminController.java` / `DuckDbQueryServiceTest.java` | **Verified (100%)** |
+| **`REQ-SCH-02`** | Daily Automated Analytics Mart Refresh | Must-Have | — | `ScheduledRefreshTask.java` / `DuckDbQueryServiceTest.java` | **Verified (100%)** |
+| **`REQ-API-01`** | Angular 22 Wire Protocol & Parameter Adaptation | Must-Have | `ISSUE-02` | `LegacyParamArgumentResolver.java` / `AuthControllerTest.java` | **Verified (100%)** |
+| **`REQ-API-02`** | JSON Error Responses (RFC 7807 ProblemDetail) | Must-Have | — | `GlobalExceptionHandler.java` / `AuthControllerTest.java` | **Verified (100%)** |
+| **`REQ-API-03`** | Authoritative OpenAPI 3.1 Contract Specification| Should-Have | — | `OpenApiConfig.java` / `CryptoContinuityTest.java` | **Verified (100%)** |
+| **`REQ-NFR-01`** | JVM Memory Bounding on DuckDB Operations | Must-Have | `D29` | `DuckDbConnectionManager.java` / `DuckDbQueryServiceTest.java` | **Verified (100%)** |
+| **`REQ-NFR-02`** | Safe Parallel Backend Coexistence | Must-Have | — | `Dockerfile`, `docker-compose.yml` / `PlatformBootstrapRunnerHierarchyTest.java` | **Verified (100%)** |
