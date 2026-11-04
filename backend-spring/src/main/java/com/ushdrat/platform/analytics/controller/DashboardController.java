@@ -59,25 +59,37 @@ public class DashboardController {
         return ResponseEntity.ok(toDto(entity));
     }
 
-    @PostMapping(consumes = {MediaType.MULTIPART_FORM_DATA_VALUE, MediaType.APPLICATION_JSON_VALUE})
+    @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("isAuthenticated()")
-    public ResponseEntity<DashboardDto> create(
+    public ResponseEntity<DashboardDto> createJson(
+            @RequestBody DashboardDto bodyDto,
+            @AuthenticationPrincipal UshdratUserPrincipal principal) throws Exception {
+        return createInternal(bodyDto, null, principal);
+    }
+
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<DashboardDto> createMultipart(
             @RequestParam(value = "dashboard", required = false) String dashJson,
-            @RequestBody(required = false) DashboardDto bodyDto,
             @RequestPart(value = "file", required = false) MultipartFile file,
             @AuthenticationPrincipal UshdratUserPrincipal principal) throws Exception {
+        DashboardDto dto = (dashJson != null && !dashJson.isBlank())
+                ? objectMapper.readValue(dashJson, DashboardDto.class)
+                : new DashboardDto();
+        return createInternal(dto, file, principal);
+    }
 
-        DashboardDto dto = bodyDto;
-        if (dashJson != null && !dashJson.isBlank()) {
-            dto = objectMapper.readValue(dashJson, DashboardDto.class);
-        }
+    private ResponseEntity<DashboardDto> createInternal(
+            DashboardDto dto,
+            MultipartFile file,
+            UshdratUserPrincipal principal) throws Exception {
 
         DashboardEntity entity = new DashboardEntity();
         entity.setName(dto.getName());
         entity.setDescription(dto.getDescription());
-        entity.setCharts(dto.getCharts());
-        entity.setExtra(dto.getExtra());
-        entity.setFilter(dto.getFilter());
+        entity.setCharts(toJsonString(dto.getCharts()));
+        entity.setExtra(toJsonString(dto.getExtra()));
+        entity.setFilter(toJsonString(dto.getFilter()));
         if (principal != null) {
             entity.setUserId(principal.getUserId());
         }
@@ -92,27 +104,39 @@ public class DashboardController {
         return ResponseEntity.status(HttpStatus.CREATED).body(toDto(saved));
     }
 
-    @PutMapping(value = "/{id}", consumes = {MediaType.MULTIPART_FORM_DATA_VALUE, MediaType.APPLICATION_JSON_VALUE})
+    @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("isAuthenticated()")
-    public ResponseEntity<DashboardDto> update(
+    public ResponseEntity<DashboardDto> updateJson(
+            @PathVariable Long id,
+            @RequestBody DashboardDto bodyDto) throws Exception {
+        return updateInternal(id, bodyDto, null);
+    }
+
+    @PutMapping(value = "/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<DashboardDto> updateMultipart(
             @PathVariable Long id,
             @RequestParam(value = "dashboard", required = false) String dashJson,
-            @RequestBody(required = false) DashboardDto bodyDto,
             @RequestPart(value = "file", required = false) MultipartFile file) throws Exception {
+        DashboardDto dto = (dashJson != null && !dashJson.isBlank())
+                ? objectMapper.readValue(dashJson, DashboardDto.class)
+                : new DashboardDto();
+        return updateInternal(id, dto, file);
+    }
+
+    private ResponseEntity<DashboardDto> updateInternal(
+            Long id,
+            DashboardDto dto,
+            MultipartFile file) throws Exception {
 
         DashboardEntity entity = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Dashboard not found with id: " + id));
 
-        DashboardDto dto = bodyDto;
-        if (dashJson != null && !dashJson.isBlank()) {
-            dto = objectMapper.readValue(dashJson, DashboardDto.class);
-        }
-
         if (dto.getName() != null) entity.setName(dto.getName());
         if (dto.getDescription() != null) entity.setDescription(dto.getDescription());
-        if (dto.getCharts() != null) entity.setCharts(dto.getCharts());
-        if (dto.getExtra() != null) entity.setExtra(dto.getExtra());
-        if (dto.getFilter() != null) entity.setFilter(dto.getFilter());
+        if (dto.getCharts() != null) entity.setCharts(toJsonString(dto.getCharts()));
+        if (dto.getExtra() != null) entity.setExtra(toJsonString(dto.getExtra()));
+        if (dto.getFilter() != null) entity.setFilter(toJsonString(dto.getFilter()));
 
         if (file != null && !file.isEmpty()) {
             Path thumbnailPath = fileIngestionService.stageUploadedFile(file);
@@ -138,14 +162,33 @@ public class DashboardController {
         dto.setId(entity.getId());
         dto.setName(entity.getName());
         dto.setDescription(entity.getDescription());
-        dto.setCharts(entity.getCharts());
-        dto.setExtra(entity.getExtra());
-        dto.setFilter(entity.getFilter());
+        dto.setCharts(parseJsonOrRaw(entity.getCharts()));
+        dto.setExtra(parseJsonOrRaw(entity.getExtra()));
+        dto.setFilter(parseJsonOrRaw(entity.getFilter()));
         dto.setFilePath(entity.getFilePath());
         dto.setUserId(entity.getUserId());
         dto.setCreatedAt(entity.getCreatedAt());
         dto.setUpdatedAt(entity.getUpdatedAt());
         return dto;
+    }
+
+    private String toJsonString(Object obj) {
+        if (obj == null) return null;
+        if (obj instanceof String s) return s;
+        try {
+            return objectMapper.writeValueAsString(obj);
+        } catch (Exception e) {
+            return String.valueOf(obj);
+        }
+    }
+
+    private Object parseJsonOrRaw(String json) {
+        if (json == null || json.isBlank()) return null;
+        try {
+            return objectMapper.readTree(json);
+        } catch (Exception e) {
+            return json;
+        }
     }
 }
 

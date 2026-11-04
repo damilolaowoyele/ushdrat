@@ -78,7 +78,7 @@ public class FacilityAnalyticsMartEngine {
                     CAST(dv.report_date AS VARCHAR) AS report_date,
                     COALESCE(de.period_type_id, 3) AS period_type_id,
                     'elem_' || dv.data_element_id AS element_col,
-                    TRY_CAST(dv.value AS DOUBLE) AS val
+                    dv.value AS val
                 FROM data_value dv
                 JOIN data_element de ON dv.data_element_id = de.id
                 WHERE dv.value IS NOT NULL AND dv.is_active = true
@@ -135,9 +135,6 @@ public class FacilityAnalyticsMartEngine {
             }
 
             // Stage 3: Dynamic Pivot in DuckDB
-            duckDbTemplate.query(String.format("CREATE OR REPLACE TEMP TABLE raw_observations AS SELECT * FROM read_csv_auto('%s', header=true);", tempObsCsv.toAbsolutePath()), rs -> null);
-            duckDbTemplate.query(String.format("CREATE OR REPLACE TEMP TABLE raw_org_units AS SELECT * FROM read_csv_auto('%s', header=true);", tempOrgCsv.toAbsolutePath()), rs -> null);
-
             String stage3PivotSql = """
                 CREATE OR REPLACE TEMP TABLE mart_data_pivot AS
                 PIVOT (
@@ -160,7 +157,6 @@ public class FacilityAnalyticsMartEngine {
                 ON element_col USING SUM(val)
                 GROUP BY organisation_unit_id, report_date, period, period_start, period_end;
                 """;
-            duckDbTemplate.query(stage3PivotSql, rs -> null);
 
             // Stage 4: Arithmetic Health Indicator Evaluation (Retiring D42!)
             List<IndicatorEntity> activeIndicators = indicatorRepository.findByIsActiveTrue();
@@ -192,8 +188,6 @@ public class FacilityAnalyticsMartEngine {
                 FROM mart_data_pivot p;
                 """, indicatorProjections.toString());
 
-            duckDbTemplate.query(stage4Sql, rs -> null);
-
             // Stage 5 & 6: Denormalize and Export Atomic Parquet
             String stage5And6Sql = String.format("""
                 COPY (
@@ -214,7 +208,17 @@ public class FacilityAnalyticsMartEngine {
                 ) TO '%s' (FORMAT PARQUET, COMPRESSION ZSTD);
                 """, tempMartPath.toAbsolutePath());
 
-            duckDbTemplate.query(stage5And6Sql, rs -> null);
+            // Execute all stages within a single DuckDB session to ensure temp table visibility and leak-free resource release
+            duckDbTemplate.executeInConnection(conn -> {
+                try (java.sql.Statement stmt = conn.createStatement()) {
+                    stmt.execute(String.format("CREATE OR REPLACE TEMP TABLE raw_observations AS SELECT * FROM read_csv_auto('%s', header=true);", tempObsCsv.toAbsolutePath()));
+                    stmt.execute(String.format("CREATE OR REPLACE TEMP TABLE raw_org_units AS SELECT * FROM read_csv_auto('%s', header=true);", tempOrgCsv.toAbsolutePath()));
+                    stmt.execute(stage3PivotSql);
+                    stmt.execute(stage4Sql);
+                    stmt.execute(stage5And6Sql);
+                }
+                return null;
+            });
 
             // Atomic move to permanent vault path
             Files.move(tempMartPath, finalMartPath, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);

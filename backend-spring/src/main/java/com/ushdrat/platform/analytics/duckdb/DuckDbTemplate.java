@@ -22,6 +22,19 @@ public class DuckDbTemplate {
         T extractData(ResultSet rs) throws SQLException;
     }
 
+    @FunctionalInterface
+    public interface ConnectionCallback<T> {
+        T doInConnection(Connection conn) throws SQLException;
+    }
+
+    public <T> T executeInConnection(ConnectionCallback<T> callback) {
+        try (Connection conn = connectionManager.createQueryConnection()) {
+            return callback.doInConnection(conn);
+        } catch (SQLException e) {
+            throw new DuckDbExecutionException("Failed executing DuckDB connection callback", e);
+        }
+    }
+
     public <T> T query(String sql, ResultSetExtractor<T> extractor) {
         try (Connection conn = connectionManager.createQueryConnection();
              Statement stmt = conn.createStatement();

@@ -25,19 +25,19 @@ public class ChartEntity {
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private Object dimensions;
+    private String dimensions;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private Object metrics;
+    private String metrics;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private Object filters;
+    private String filters;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private Object options;
+    private String options;
 
     @Column(name = "dataset_id")
     private Long datasetId;
@@ -65,17 +65,17 @@ public class ChartEntity {
     public String getChartType() { return chartType; }
     public void setChartType(String chartType) { this.chartType = chartType; }
 
-    public Object getDimensions() { return dimensions; }
-    public void setDimensions(Object dimensions) { this.dimensions = dimensions; }
+    public String getDimensions() { return dimensions; }
+    public void setDimensions(String dimensions) { this.dimensions = dimensions; }
 
-    public Object getMetrics() { return metrics; }
-    public void setMetrics(Object metrics) { this.metrics = metrics; }
+    public String getMetrics() { return metrics; }
+    public void setMetrics(String metrics) { this.metrics = metrics; }
 
-    public Object getFilters() { return filters; }
-    public void setFilters(Object filters) { this.filters = filters; }
+    public String getFilters() { return filters; }
+    public void setFilters(String filters) { this.filters = filters; }
 
-    public Object getOptions() { return options; }
-    public void setOptions(Object options) { this.options = options; }
+    public String getOptions() { return options; }
+    public void setOptions(String options) { this.options = options; }
 
     public Long getDatasetId() { return datasetId; }
     public void setDatasetId(Long datasetId) { this.datasetId = datasetId; }

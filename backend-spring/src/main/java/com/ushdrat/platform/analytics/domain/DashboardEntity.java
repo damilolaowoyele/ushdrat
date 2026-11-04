@@ -22,15 +22,15 @@ public class DashboardEntity {
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private Object charts;
+    private String charts;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private Object extra;
+    private String extra;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private Object filter;
+    private String filter;
 
     @Column(name = "file_path", length = 500)
     private String filePath;
@@ -55,14 +55,14 @@ public class DashboardEntity {
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
 
-    public Object getCharts() { return charts; }
-    public void setCharts(Object charts) { this.charts = charts; }
+    public String getCharts() { return charts; }
+    public void setCharts(String charts) { this.charts = charts; }
 
-    public Object getExtra() { return extra; }
-    public void setExtra(Object extra) { this.extra = extra; }
+    public String getExtra() { return extra; }
+    public void setExtra(String extra) { this.extra = extra; }
 
-    public Object getFilter() { return filter; }
-    public void setFilter(Object filter) { this.filter = filter; }
+    public String getFilter() { return filter; }
+    public void setFilter(String filter) { this.filter = filter; }
 
     public String getFilePath() { return filePath; }
     public void setFilePath(String filePath) { this.filePath = filePath; }

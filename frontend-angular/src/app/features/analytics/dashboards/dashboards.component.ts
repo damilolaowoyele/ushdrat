@@ -14,7 +14,7 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { NzTagModule } from 'ng-zorro-antd/tag';
 import { NzTooltipModule } from 'ng-zorro-antd/tooltip';
-import { ChartDataRequestMetric, Dashboard, SavedChart } from '../../../core/api/models';
+import { ChartDataRequestMetric, Dashboard, FilterOption, SavedChart } from '../../../core/api/models';
 import { AnalyticsApiService } from '../../../core/services/analytics-api-service/analytics-api.service';
 import { EchartsCardComponent } from '../../../shared/echarts-card/echarts-card.component';
 import { mapChartDataToEChartsOption } from '../../../shared/echarts-mapper/echarts-mapper.util';
@@ -81,6 +81,13 @@ export class DashboardsComponent implements OnInit {
   readonly selectedChartIdToAdd = new FormControl<number | null>(null, {
     validators: [Validators.required],
   });
+
+  // Global Dashboard Filtering (REQ-DSH-02)
+  readonly globalFilters = signal<FilterOption[]>([]);
+  readonly addFilterModalVisible = signal<boolean>(false);
+  readonly newFilterColumn = new FormControl<string>('state_name', { nonNullable: true });
+  readonly newFilterOperator = new FormControl<string>('=', { nonNullable: true });
+  readonly newFilterValue = new FormControl<string>('Bauchi', { nonNullable: true });
 
   readonly totalChartsCount = computed(() => this.dashboardWidgets().length);
 
@@ -196,6 +203,18 @@ export class DashboardsComponent implements OnInit {
     this.analyticsApi.getDashboardById(id).subscribe({
       next: (dashboard) => {
         this.currentDashboard.set(dashboard);
+        if (Array.isArray(dashboard.filter)) {
+          this.globalFilters.set(dashboard.filter as FilterOption[]);
+        } else if (dashboard.filter && typeof dashboard.filter === 'object') {
+          const parsed = Object.entries(dashboard.filter).map(([k, v]) => ({
+            column: k,
+            operator: '=',
+            value: v,
+          }));
+          this.globalFilters.set(parsed);
+        } else {
+          this.globalFilters.set([]);
+        }
         this.initializeWidgets(dashboard);
         this.loading.set(false);
       },
@@ -254,12 +273,17 @@ export class DashboardsComponent implements OnInit {
       label: m.label || `${m.aggregation || 'sum'}(${m.column || m.value || ''})`
     }));
 
+    const mergedFilters: FilterOption[] = [
+      ...(chart.filters || []),
+      ...this.globalFilters(),
+    ];
+
     this.analyticsApi
       .queryChartData({
         dataset_id: chart.dataset_id,
         columns: chart.dimensions || [],
         metrics: requestMetrics,
-        filters: chart.filters || [],
+        filters: mergedFilters.length > 0 ? mergedFilters : undefined,
       })
       .subscribe({
         next: (res) => {
@@ -328,8 +352,39 @@ export class DashboardsComponent implements OnInit {
     this.message.success(`Added "${chart.name}" to dashboard.`);
   }
 
+  openAddFilterModal(): void {
+    this.addFilterModalVisible.set(true);
+  }
+
+  closeAddFilterModal(): void {
+    this.addFilterModalVisible.set(false);
+  }
+
+  submitAddFilter(): void {
+    const col = this.newFilterColumn.value.trim();
+    const op = this.newFilterOperator.value.trim();
+    const val = this.newFilterValue.value.trim();
+    if (!col || !val) {
+      this.message.warning('Filter column and value are required.');
+      return;
+    }
+
+    this.globalFilters.update((list) => [
+      ...list,
+      { column: col, operator: op, value: val },
+    ]);
+    this.addFilterModalVisible.set(false);
+    this.refreshAllWidgets();
+    this.message.success(`Applied global filter: ${col} ${op} "${val}"`);
+  }
+
+  removeGlobalFilter(index: number): void {
+    this.globalFilters.update((list) => list.filter((_, i) => i !== index));
+    this.refreshAllWidgets();
+    this.message.info('Global filter removed.');
+  }
+
   removeWidget(chartId: number | undefined): void {
-    if (!chartId) return;
     this.dashboardWidgets.update((list) =>
       list.filter((w) => w.chart.id !== chartId)
     );
@@ -357,6 +412,7 @@ export class DashboardsComponent implements OnInit {
     const updatedPayload: Dashboard = {
       ...current,
       charts,
+      filter: this.globalFilters(),
       extra: {
         ...(current.extra || {}),
         colSpans,

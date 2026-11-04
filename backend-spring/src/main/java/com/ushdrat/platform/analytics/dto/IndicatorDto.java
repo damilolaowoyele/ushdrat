@@ -22,7 +22,7 @@ public class IndicatorDto {
     private Long categoryId;
 
     @JsonProperty("is_active")
-    @JsonAlias({"isActive", "is_active"})
+    @JsonAlias({"isActive", "is_active", "status"})
     private Boolean isActive = true;
 
     @JsonProperty("created_by")
@@ -61,6 +61,14 @@ public class IndicatorDto {
 
     public Boolean getIsActive() { return isActive; }
     public void setIsActive(Boolean isActive) { this.isActive = isActive; }
+
+    public void setStatus(Object status) {
+        if (status instanceof Boolean b) {
+            this.isActive = b;
+        } else if (status instanceof String s) {
+            this.isActive = "Active".equalsIgnoreCase(s) || "true".equalsIgnoreCase(s);
+        }
+    }
 
     public Long getCreatedBy() { return createdBy; }
     public void setCreatedBy(Long createdBy) { this.createdBy = createdBy; }

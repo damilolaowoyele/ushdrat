@@ -378,8 +378,8 @@ export class ChartStudioComponent implements OnInit {
     const dims = this.dimensionControl.value;
     const activeMetrics = this.metrics();
 
-    if (activeMetrics.length === 0) {
-      this.message.warning('Please add at least one metric');
+    if (dims.length === 0 && activeMetrics.length === 0) {
+      this.message.warning('Please select at least one dimension or metric');
       return;
     }
 

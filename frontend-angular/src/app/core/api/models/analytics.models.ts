@@ -73,6 +73,7 @@ export interface Dashboard {
   charts?: unknown[];
   uid?: string;
   extra?: Record<string, unknown>;
+  filter?: FilterOption[] | Record<string, unknown>;
   created_at?: string;
   updated_at?: string;
   created_by?: number;

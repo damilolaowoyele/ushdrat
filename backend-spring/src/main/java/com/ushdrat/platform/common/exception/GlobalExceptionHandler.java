@@ -63,8 +63,11 @@ public class GlobalExceptionHandler {
                 .body(new ErrorResponse("BAD_REQUEST", e.getMessage(), 400));
     }
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGeneral(Exception e) {
+        log.error("Internal server error: ", e);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(new ErrorResponse("INTERNAL_SERVER_ERROR", e.getMessage(), 500));
     }

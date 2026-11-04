@@ -23,9 +23,11 @@ import java.util.List;
 public class IndicatorController {
 
     private final IndicatorRepository repository;
+    private final com.fasterxml.jackson.databind.ObjectMapper objectMapper;
 
-    public IndicatorController(IndicatorRepository repository) {
+    public IndicatorController(IndicatorRepository repository, com.fasterxml.jackson.databind.ObjectMapper objectMapper) {
         this.repository = repository;
+        this.objectMapper = objectMapper;
     }
 
     @GetMapping
@@ -55,10 +57,10 @@ public class IndicatorController {
         IndicatorEntity entity = new IndicatorEntity();
         entity.setName(dto.getName());
         entity.setDescription(dto.getDescription());
-        entity.setNumerator(dto.getNumerator());
-        entity.setDenominator(dto.getDenominator());
+        entity.setNumerator(toJsonString(dto.getNumerator()));
+        entity.setDenominator(toJsonString(dto.getDenominator()));
         entity.setFactor(dto.getFactor() != null ? dto.getFactor() : 100.0);
-        entity.setThresholds(dto.getThresholds());
+        entity.setThresholds(toJsonString(dto.getThresholds()));
         entity.setCategoryId(dto.getCategoryId());
         entity.setIsActive(dto.getIsActive() != null ? dto.getIsActive() : true);
         if (principal != null) {
@@ -77,10 +79,10 @@ public class IndicatorController {
 
         if (dto.getName() != null) entity.setName(dto.getName());
         if (dto.getDescription() != null) entity.setDescription(dto.getDescription());
-        if (dto.getNumerator() != null) entity.setNumerator(dto.getNumerator());
-        if (dto.getDenominator() != null) entity.setDenominator(dto.getDenominator());
+        if (dto.getNumerator() != null) entity.setNumerator(toJsonString(dto.getNumerator()));
+        if (dto.getDenominator() != null) entity.setDenominator(toJsonString(dto.getDenominator()));
         if (dto.getFactor() != null) entity.setFactor(dto.getFactor());
-        if (dto.getThresholds() != null) entity.setThresholds(dto.getThresholds());
+        if (dto.getThresholds() != null) entity.setThresholds(toJsonString(dto.getThresholds()));
         if (dto.getCategoryId() != null) entity.setCategoryId(dto.getCategoryId());
         if (dto.getIsActive() != null) entity.setIsActive(dto.getIsActive());
 
@@ -103,15 +105,34 @@ public class IndicatorController {
         dto.setId(entity.getId());
         dto.setName(entity.getName());
         dto.setDescription(entity.getDescription());
-        dto.setNumerator(entity.getNumerator());
-        dto.setDenominator(entity.getDenominator());
+        dto.setNumerator(parseJsonOrRaw(entity.getNumerator()));
+        dto.setDenominator(parseJsonOrRaw(entity.getDenominator()));
         dto.setFactor(entity.getFactor());
-        dto.setThresholds(entity.getThresholds());
+        dto.setThresholds(parseJsonOrRaw(entity.getThresholds()));
         dto.setCategoryId(entity.getCategoryId());
         dto.setIsActive(entity.getIsActive());
         dto.setCreatedBy(entity.getCreatedBy());
         dto.setCreatedAt(entity.getCreatedAt());
         return dto;
+    }
+
+    private String toJsonString(Object obj) {
+        if (obj == null) return null;
+        if (obj instanceof String s) return s;
+        try {
+            return objectMapper.writeValueAsString(obj);
+        } catch (Exception e) {
+            return String.valueOf(obj);
+        }
+    }
+
+    private Object parseJsonOrRaw(String json) {
+        if (json == null || json.isBlank()) return null;
+        try {
+            return objectMapper.readTree(json);
+        } catch (Exception e) {
+            return json;
+        }
     }
 }
 

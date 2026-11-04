@@ -181,6 +181,38 @@
       </div>
     </div>
 
+    <!-- Global Filters Bar (REQ-DSH-02) -->
+    <div class="mb-4 p-3 bg-white border border-slate-200 rounded-lg flex items-center justify-between flex-wrap gap-2 shadow-sm">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+          <span nz-icon nzType="filter"></span>
+          <span>Global Filters:</span>
+        </span>
+        @if (globalFilters().length === 0) {
+          <span class="text-xs text-slate-400 italic">No active global filters</span>
+        } @else {
+          @for (gf of globalFilters(); track $index) {
+            <nz-tag
+              nzMode="closeable"
+              (nzOnClose)="removeGlobalFilter($index)"
+              class="text-xs py-0.5 px-2 bg-indigo-50 border-indigo-200 text-indigo-700">
+              <span class="font-semibold">{{ gf.column }}</span> {{ gf.operator }} <span class="font-mono">"{{ gf.value }}"</span>
+            </nz-tag>
+          }
+        }
+      </div>
+      <div>
+        <button
+          nz-button
+          nzSize="small"
+          (click)="openAddFilterModal()"
+          class="wb-btn-secondary text-xs flex items-center gap-1">
+          <span nz-icon nzType="plus"></span>
+          <span>Add Global Filter</span>
+        </button>
+      </div>
+    </div>
+
     @if (loading()) {
       <div class="wb-panel p-16 flex flex-col items-center justify-center text-center">
         <nz-spin nzSimple></nz-spin>
@@ -346,6 +378,60 @@
             </nz-option>
           }
         </nz-select>
+      </div>
+    </div>
+  </ng-container>
+</nz-modal>
+
+<!-- ======================================================================= -->
+<!-- ADD GLOBAL FILTER MODAL (REQ-DSH-02)                                    -->
+<!-- ======================================================================= -->
+<nz-modal
+  [nzVisible]="addFilterModalVisible()"
+  nzTitle="Add Global Dashboard Filter"
+  (nzOnCancel)="closeAddFilterModal()"
+  (nzOnOk)="submitAddFilter()"
+  nzOkText="Apply Filter">
+  <ng-container *nzModalContent>
+    <div class="space-y-4 py-2">
+      <p class="text-xs text-slate-500">
+        Global filters are applied dynamically across all chart queries within this dashboard.
+      </p>
+
+      <div>
+        <label class="wb-label mb-1">
+          Column Name <span class="text-rose-500">*</span>
+        </label>
+        <input
+          nz-input
+          [formControl]="newFilterColumn"
+          placeholder="e.g. state_name or lga_name"
+          class="rounded-md h-9 text-xs" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="wb-label mb-1">Operator</label>
+          <nz-select [formControl]="newFilterOperator" class="w-full text-xs">
+            <nz-option nzValue="=" nzLabel="Equals (=)"></nz-option>
+            <nz-option nzValue="!=" nzLabel="Not Equals (!=)"></nz-option>
+            <nz-option nzValue=">" nzLabel="Greater Than (>)"></nz-option>
+            <nz-option nzValue=">=" nzLabel="Greater or Equal (>=)"></nz-option>
+            <nz-option nzValue="<" nzLabel="Less Than (<)"></nz-option>
+            <nz-option nzValue="<=" nzLabel="Less or Equal (<=)"></nz-option>
+            <nz-option nzValue="LIKE" nzLabel="Contains (LIKE)"></nz-option>
+          </nz-select>
+        </div>
+        <div>
+          <label class="wb-label mb-1">
+            Filter Value <span class="text-rose-500">*</span>
+          </label>
+          <input
+            nz-input
+            [formControl]="newFilterValue"
+            placeholder="e.g. Bauchi"
+            class="rounded-md h-9 text-xs" />
+        </div>
       </div>
     </div>
   </ng-container>

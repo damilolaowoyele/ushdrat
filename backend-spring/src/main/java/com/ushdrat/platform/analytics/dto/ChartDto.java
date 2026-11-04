@@ -22,6 +22,10 @@ public class ChartDto {
     private Object filters;
     private Object options;
 
+    @JsonProperty("file_path")
+    @JsonAlias({"filePath", "file_path"})
+    private String filePath;
+
     @JsonProperty("dataset_id")
     @JsonAlias({"datasetId", "dataset_id"})
     private Long datasetId;
@@ -63,6 +67,9 @@ public class ChartDto {
 
     public Object getOptions() { return options; }
     public void setOptions(Object options) { this.options = options; }
+
+    public String getFilePath() { return filePath; }
+    public void setFilePath(String filePath) { this.filePath = filePath; }
 
     public Long getDatasetId() { return datasetId; }
     public void setDatasetId(Long datasetId) { this.datasetId = datasetId; }

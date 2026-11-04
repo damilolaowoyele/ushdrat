@@ -22,17 +22,17 @@ public class IndicatorEntity {
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private Object numerator;
+    private String numerator;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private Object denominator;
+    private String denominator;
 
     private Double factor = 100.0;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private Object thresholds;
+    private String thresholds;
 
     @Column(name = "category_id")
     private Long categoryId;
@@ -63,17 +63,17 @@ public class IndicatorEntity {
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
 
-    public Object getNumerator() { return numerator; }
-    public void setNumerator(Object numerator) { this.numerator = numerator; }
+    public String getNumerator() { return numerator; }
+    public void setNumerator(String numerator) { this.numerator = numerator; }
 
-    public Object getDenominator() { return denominator; }
-    public void setDenominator(Object denominator) { this.denominator = denominator; }
+    public String getDenominator() { return denominator; }
+    public void setDenominator(String denominator) { this.denominator = denominator; }
 
     public Double getFactor() { return factor; }
     public void setFactor(Double factor) { this.factor = factor; }
 
-    public Object getThresholds() { return thresholds; }
-    public void setThresholds(Object thresholds) { this.thresholds = thresholds; }
+    public String getThresholds() { return thresholds; }
+    public void setThresholds(String thresholds) { this.thresholds = thresholds; }
 
     public Long getCategoryId() { return categoryId; }
     public void setCategoryId(Long categoryId) { this.categoryId = categoryId; }
