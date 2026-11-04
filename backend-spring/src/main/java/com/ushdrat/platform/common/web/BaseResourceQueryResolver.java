@@ -31,7 +31,14 @@ public class BaseResourceQueryResolver implements HandlerMethodArgumentResolver 
         boolean paging = !"false".equalsIgnoreCase(webRequest.getParameter("paging"));
 
         Map<String, String> filters = parseKeyValuePairs(webRequest.getParameter("filter"));
-        Map<String, String> searches = parseKeyValuePairs(webRequest.getParameter("search"));
+        String searchParam = webRequest.getParameter("search");
+        if (searchParam == null || searchParam.isBlank()) {
+            searchParam = webRequest.getParameter("q");
+        }
+        Map<String, String> searches = parseKeyValuePairs(searchParam);
+        if (searches.isEmpty() && searchParam != null && !searchParam.isBlank()) {
+            searches = Map.of("all", searchParam.trim());
+        }
 
         Sort sort = Sort.unsorted();
         String sortParam = webRequest.getParameter("sort");
@@ -56,6 +63,8 @@ public class BaseResourceQueryResolver implements HandlerMethodArgumentResolver 
             String[] kv = pair.split(":", 2);
             if (kv.length == 2) {
                 map.put(kv[0].trim(), kv[1].trim());
+            } else if (kv.length == 1 && !kv[0].trim().isBlank()) {
+                map.put("all", kv[0].trim());
             }
         }
         return map;

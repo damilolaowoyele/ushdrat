@@ -35,6 +35,21 @@ public class ResourceAccessEvaluator {
     }
 
     public boolean canAccess(Authentication auth, Long resourceId, String resourceType, String requiredRole) {
+        int minRoleLevel = switch (requiredRole.toUpperCase()) {
+            case "READ", "VIEW" -> 1;
+            case "WRITE", "EDIT" -> 2;
+            case "ADMIN", "DELETE" -> 3;
+            default -> 1;
+        };
+
+        // Public dataset read access (accessible even when unauthenticated)
+        if ("dataset".equalsIgnoreCase(resourceType) && resourceId != null && minRoleLevel <= 1) {
+            Optional<DatasetEntity> datasetOpt = datasetRepository.findById(resourceId);
+            if (datasetOpt.isPresent() && Boolean.TRUE.equals(datasetOpt.get().getIsPublic())) {
+                return true;
+            }
+        }
+
         if (auth == null || !auth.isAuthenticated()) {
             return false;
         }
@@ -50,13 +65,6 @@ public class ResourceAccessEvaluator {
                 return true;
             }
         }
-
-        int minRoleLevel = switch (requiredRole.toUpperCase()) {
-            case "READ", "VIEW" -> 1;
-            case "WRITE", "EDIT" -> 2;
-            case "ADMIN", "DELETE" -> 3;
-            default -> 1;
-        };
 
         // 2. Resource ownership & public status
         if ("dataset".equalsIgnoreCase(resourceType) && resourceId != null) {

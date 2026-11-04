@@ -32,8 +32,8 @@ class DuckDbQueryServiceTest {
     }
 
     @Test
-    @DisplayName("USING SAMPLE clause must be placed strictly in FROM clause before WHERE (REQ-CAT-03, REQ-CAT-06)")
-    void usingSamplePositionedBeforeWhereClause() throws IOException {
+    @DisplayName("USING SAMPLE clause must be placed after WHERE and before LIMIT (REQ-CAT-03, REQ-CAT-06, Defect D20)")
+    void usingSamplePositionedAfterWhereClause() throws IOException {
         Path tempFile = Files.createTempFile("test_sample_", ".parquet");
         try {
             when(duckDbTemplate.queryForList(anyString())).thenReturn(Collections.emptyList());
@@ -52,18 +52,18 @@ class DuckDbQueryServiceTest {
 
             // Assertions for exact clause ordering
             assertTrue(capturedSql.contains("FROM read_parquet("));
-            assertTrue(capturedSql.contains("USING SAMPLE 20 ROWS"));
             assertTrue(capturedSql.contains("WHERE"));
+            assertTrue(capturedSql.contains("USING SAMPLE 20 ROWS"));
             assertTrue(capturedSql.contains("LIMIT 20 OFFSET 0;"));
 
             int fromIdx = capturedSql.indexOf("FROM read_parquet(");
-            int sampleIdx = capturedSql.indexOf("USING SAMPLE");
             int whereIdx = capturedSql.indexOf("WHERE");
+            int sampleIdx = capturedSql.indexOf("USING SAMPLE");
             int limitIdx = capturedSql.indexOf("LIMIT");
 
-            assertTrue(fromIdx < sampleIdx, "FROM must precede USING SAMPLE");
-            assertTrue(sampleIdx < whereIdx, "USING SAMPLE must precede WHERE clause");
-            assertTrue(whereIdx < limitIdx, "WHERE clause must precede LIMIT/OFFSET");
+            assertTrue(fromIdx < whereIdx, "FROM must precede WHERE");
+            assertTrue(whereIdx < sampleIdx, "WHERE clause must precede USING SAMPLE");
+            assertTrue(sampleIdx < limitIdx, "USING SAMPLE must precede LIMIT/OFFSET");
         } finally {
             Files.deleteIfExists(tempFile);
         }

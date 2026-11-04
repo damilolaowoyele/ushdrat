@@ -58,9 +58,25 @@ public class DatasetCatalogService {
     }
 
     public PaginatedResponseDto<DatasetDto> listDatasets(BaseQueryRequest query, UshdratUserPrincipal principal) {
+        boolean isAdmin = principal != null && principal.getAuthorities().stream()
+                .anyMatch(a -> "ROLE_ADMIN".equalsIgnoreCase(a.getAuthority()));
+
         Specification<DatasetEntity> spec = (root, q, cb) -> {
             List<jakarta.persistence.criteria.Predicate> predicates = new ArrayList<>();
             predicates.add(cb.or(cb.isNull(root.get("deleted")), cb.isFalse(root.get("deleted"))));
+
+            // Visibility / Multi-tenancy access control
+            if (!isAdmin) {
+                if (principal == null) {
+                    predicates.add(cb.isTrue(root.get("isPublic")));
+                } else {
+                    predicates.add(cb.or(
+                            cb.isTrue(root.get("isPublic")),
+                            cb.equal(root.get("userId"), principal.userId()),
+                            cb.equal(root.get("createdBy"), principal.userId())
+                    ));
+                }
+            }
 
             // Filtering
             if (query.filters() != null) {
@@ -85,6 +101,9 @@ public class DatasetCatalogService {
                         searchPredicates.add(cb.like(cb.lower(root.get("name")), pattern));
                     } else if ("description".equalsIgnoreCase(entry.getKey())) {
                         searchPredicates.add(cb.like(cb.lower(root.get("description")), pattern));
+                    } else if ("all".equalsIgnoreCase(entry.getKey()) || "q".equalsIgnoreCase(entry.getKey())) {
+                        searchPredicates.add(cb.like(cb.lower(root.get("name")), pattern));
+                        searchPredicates.add(cb.like(cb.lower(root.get("description")), pattern));
                     }
                 }
                 if (!searchPredicates.isEmpty()) {
@@ -97,10 +116,6 @@ public class DatasetCatalogService {
 
         Pageable pageable = query.pageable();
         Page<DatasetEntity> page = datasetRepository.findAll(spec, pageable);
-
-        // Filter by security / accessibility if not admin
-        boolean isAdmin = principal != null && principal.getAuthorities().stream()
-                .anyMatch(a -> "ROLE_ADMIN".equalsIgnoreCase(a.getAuthority()));
 
         List<DatasetDto> dtos = new ArrayList<>();
         for (DatasetEntity entity : page.getContent()) {

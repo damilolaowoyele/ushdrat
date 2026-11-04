@@ -315,20 +315,24 @@ public class HubController {
     @PostMapping("/{slug}/data")
     public ResponseEntity<DataPageResponseDto> queryData(
             @PathVariable String slug,
+            @RequestParam(required = false) String version,
             @RequestBody DataPageRequestDto request,
             @AuthenticationPrincipal UshdratUserPrincipal principal) {
 
         DatasetEntity dataset = datasetCatalogService.getEntityBySlug(slug);
         validateAccess(dataset, principal);
 
-        Path parquetPath = resolveParquetPath(dataset, request.version());
+        String effectiveVersion = (version != null && !version.isBlank()) ? version : request.version();
+        Path parquetPath = resolveParquetPath(dataset, effectiveVersion);
         DataPageResponseDto response = duckDbQueryService.queryData(
                 parquetPath.toString(),
                 request.resolvedPage(),
                 request.resolvedPageSize(),
                 request.resolvedShuffle(),
                 request.filters(),
-                dataset.getRows()
+                dataset.getRows(),
+                request.resolvedSortColumn(),
+                request.resolvedSortDirection()
         );
 
         return ResponseEntity.ok(response);
@@ -341,6 +345,8 @@ public class HubController {
             @RequestParam(name = "page_size", defaultValue = "20") int pageSize,
             @RequestParam(defaultValue = "false") boolean shuffle,
             @RequestParam(required = false) String version,
+            @RequestParam(required = false) String sort,
+            @RequestParam(name = "sort_order", defaultValue = "ASC") String sortOrder,
             @AuthenticationPrincipal UshdratUserPrincipal principal) {
 
         DatasetEntity dataset = datasetCatalogService.getEntityBySlug(slug);
@@ -353,7 +359,9 @@ public class HubController {
                 pageSize,
                 shuffle,
                 Collections.emptyList(),
-                dataset.getRows()
+                dataset.getRows(),
+                sort,
+                sortOrder
         );
 
         return ResponseEntity.ok(response);

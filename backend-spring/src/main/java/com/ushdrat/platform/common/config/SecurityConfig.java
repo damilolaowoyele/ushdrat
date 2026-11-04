@@ -44,8 +44,9 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // Public auth endpoints
                 .requestMatchers(HttpMethod.POST, "/login", "/signUp", "/forgot-password", "/reset-password").permitAll()
-                // Public system metadata, tags, and public hub dataset exploration (REQ-CAT-01 to REQ-CAT-06)
-                .requestMatchers(HttpMethod.GET, "/api/app-info", "/api/v1/tags", "/api/v1/tags/**", "/hub_api/**").permitAll()
+                // Public system metadata, tags, categories, datasets, and public hub dataset exploration (REQ-CAT-01 to REQ-CAT-06)
+                .requestMatchers(HttpMethod.GET, "/api/app-info", "/api/v1/tags", "/api/v1/tags/**", "/api/v1/categories", "/api/v1/categories/**", "/api/v1/datasets", "/api/v1/datasets/**", "/hub_api/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/hub_api/*/data", "/hub_api/**/data").permitAll()
                 // Public thumbnails for charts and dashboards
                 .requestMatchers(HttpMethod.GET, "/charts/thumbnail/**", "/dashboards/thumbnail/**", "/api/v1/charts/thumbnail/**", "/api/v1/dashboards/thumbnail/**").permitAll()
                 // Telemetry & Documentation

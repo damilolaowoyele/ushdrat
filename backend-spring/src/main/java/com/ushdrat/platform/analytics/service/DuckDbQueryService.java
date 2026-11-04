@@ -50,6 +50,18 @@ public class DuckDbQueryService {
             boolean shuffle,
             List<FilterConditionDto> filters,
             Long totalRecords) {
+        return queryData(parquetFilePath, page, pageSize, shuffle, filters, totalRecords, null, null);
+    }
+
+    public DataPageResponseDto queryData(
+            String parquetFilePath,
+            int page,
+            int pageSize,
+            boolean shuffle,
+            List<FilterConditionDto> filters,
+            Long totalRecords,
+            String sortColumn,
+            String sortDirection) {
 
         if (!fileExists(parquetFilePath)) {
             return new DataPageResponseDto("error", Collections.emptyList(), 0L, 0L, 0, page, pageSize, Collections.emptyList());
@@ -59,14 +71,21 @@ public class DuckDbQueryService {
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT * FROM read_parquet('").append(escapedPath).append("')");
 
-        // REQ-CAT-03, REQ-CAT-06: In DuckDB, USING SAMPLE must strictly appear in the FROM clause before WHERE
+        // WHERE Clause
+        String whereClause = buildWhereClause(filters);
+        sql.append(" WHERE ").append(whereClause);
+
+        // REQ-CAT-03, REQ-CAT-06, Defect D20: In DuckDB SQL, USING SAMPLE must be placed AFTER WHERE and BEFORE ORDER BY / LIMIT
         if (shuffle && pageSize > 0) {
             sql.append(" USING SAMPLE ").append(pageSize).append(" ROWS");
         }
 
-        // WHERE Clause
-        String whereClause = buildWhereClause(filters);
-        sql.append(" WHERE ").append(whereClause);
+        // ORDER BY Clause
+        if (sortColumn != null && !sortColumn.isBlank()) {
+            String safeCol = sanitizeIdentifier(sortColumn);
+            String dir = ("DESC".equalsIgnoreCase(sortDirection)) ? "DESC" : "ASC";
+            sql.append(" ORDER BY ").append(safeCol).append(" ").append(dir);
+        }
 
         // Pagination: LIMIT and OFFSET
         int offset = Math.max(0, (page - 1) * pageSize);

@@ -19,6 +19,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -95,6 +96,13 @@ public class TransactionalIngestionManager {
         eventPublisher.publishEvent(new IngestionRollbackEvent(scratchParquetPath));
 
         DatasetFileEntity savedFile = datasetFileRepository.save(datasetFile);
+
+        datasetRepository.findById(datasetFile.getDatasetId()).ifPresent(ds -> {
+            ds.setVersionCode(datasetFile.getVersionCode());
+            ds.setRows(datasetFile.getRows());
+            ds.setUpdatedAt(LocalDateTime.now());
+            datasetRepository.save(ds);
+        });
 
         if (columns != null && !columns.isEmpty()) {
             List<ColumnEntity> columnEntities = columns.stream()
