@@ -84,10 +84,10 @@ public class StreamingJdbcExtractor {
                     targetParquetPath.toAbsolutePath()
             );
 
-            duckDbTemplate.query(copySql, rs -> null);
+            duckDbTemplate.execute(copySql);
 
             // Get exact row count from Parquet metadata
-            String countSql = String.format("SELECT COUNT(*) AS total FROM parquet_file_metadata('%s');", targetParquetPath.toAbsolutePath());
+            String countSql = String.format("SELECT COALESCE(SUM(num_rows), 0)::BIGINT AS total FROM parquet_file_metadata('%s');", targetParquetPath.toAbsolutePath());
             Long rowCount = duckDbTemplate.query(countSql, rs -> rs.next() ? rs.getLong("total") : 0L);
 
             log.info("Successfully extracted JDBC dataset to Parquet: {} rows at {}", rowCount, targetParquetPath);

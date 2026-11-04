@@ -249,6 +249,7 @@ public class DhisSyncService {
             dataset.setVersionCode("v1");
             dataset.setRows(matResult.rowCount());
             dataset.setFilePath(finalParquetPath.toString());
+            dataset.setExtras(payload.toString());
             DatasetEntity saved = datasetRepository.save(dataset);
 
             DatasetFileEntity fileEntity = new DatasetFileEntity();
@@ -275,7 +276,7 @@ public class DhisSyncService {
                     saved.getTableName(),
                     saved.getDataSourceTypeId(),
                     null,
-                    null,
+                    saved.getExtras(),
                     "v1",
                     matResult.rowCount()
             );
