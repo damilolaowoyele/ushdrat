@@ -22,7 +22,9 @@ import com.ushdrat.platform.ingestion.repository.DatabaseConnectionRepository;
 import com.ushdrat.platform.ingestion.service.DhisSyncService;
 import com.ushdrat.platform.ingestion.service.FileIngestionService;
 import com.ushdrat.platform.ingestion.service.TransactionalIngestionManager;
+import com.ushdrat.platform.workspace.domain.FolderCategoryEntity;
 import com.ushdrat.platform.workspace.domain.FolderItemEntity;
+import com.ushdrat.platform.workspace.repository.FolderCategoryRepository;
 import com.ushdrat.platform.workspace.repository.FolderItemRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -54,6 +56,7 @@ public class HubController {
     private final UserRepository userRepository;
     private final AuthService authService;
     private final FolderItemRepository folderItemRepository;
+    private final FolderCategoryRepository folderCategoryRepository;
     private final ResourceAccessEvaluator accessEvaluator;
     private final ObjectMapper objectMapper;
     private final StreamingJdbcExtractor streamingJdbcExtractor;
@@ -75,6 +78,7 @@ public class HubController {
             UserRepository userRepository,
             AuthService authService,
             FolderItemRepository folderItemRepository,
+            FolderCategoryRepository folderCategoryRepository,
             ResourceAccessEvaluator accessEvaluator,
             ObjectMapper objectMapper,
             StreamingJdbcExtractor streamingJdbcExtractor,
@@ -94,6 +98,7 @@ public class HubController {
         this.userRepository = userRepository;
         this.authService = authService;
         this.folderItemRepository = folderItemRepository;
+        this.folderCategoryRepository = folderCategoryRepository;
         this.accessEvaluator = accessEvaluator;
         this.objectMapper = objectMapper;
         this.streamingJdbcExtractor = streamingJdbcExtractor;
@@ -157,6 +162,9 @@ public class HubController {
         dataset.setUid(UUID.randomUUID().toString());
         dataset.setFilePath(parquetFileName);
         dataset.setRows(totalRows);
+        if (columns != null && !columns.isEmpty()) {
+            dataset.setColumns(objectMapper.writeValueAsString(columns));
+        }
 
         String versionCode = (payload.versionCode() != null && !payload.versionCode().isBlank())
                 ? payload.versionCode()
@@ -173,8 +181,14 @@ public class HubController {
                 finalVaultPath
         );
 
-        if (payload.folderId() != null) {
-            folderItemRepository.save(new FolderItemEntity(payload.folderId(), currentUserId, savedDataset.getId(), "dataset"));
+        Long targetFolderId = payload.folderId();
+        if (targetFolderId == null && currentUserId != null) {
+            targetFolderId = folderCategoryRepository.findByUserIdAndName(currentUserId, "Default")
+                    .map(FolderCategoryEntity::getId)
+                    .orElseGet(() -> folderCategoryRepository.save(new FolderCategoryEntity("Default", currentUserId)).getId());
+        }
+        if (targetFolderId != null) {
+            folderItemRepository.save(new FolderItemEntity(targetFolderId, currentUserId, savedDataset.getId(), "dataset"));
         }
 
         return ResponseEntity.status(HttpStatus.CREATED).body(datasetCatalogService.toDatasetDto(savedDataset));

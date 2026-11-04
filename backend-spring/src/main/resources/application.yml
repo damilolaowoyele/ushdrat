@@ -55,6 +55,9 @@ ushdrat:
     path: ${VAULTS_PATH:./vaults}
   uploads:
     path: ${UPLOADS_PATH:./uploads}
+  storage:
+    vaults-dir: ${VAULTS_DIR:${ushdrat.vaults.path}/default}
+    uploads-dir: ${UPLOADS_DIR:${ushdrat.uploads.path}}
   duckdb:
     memory-limit: 2GB
     threads: 4

@@ -1,9 +1,12 @@
 package com.ushdrat.platform.identity.security;
 
+import com.ushdrat.platform.catalog.domain.DatasetEntity;
+import com.ushdrat.platform.catalog.repository.DatasetRepository;
 import com.ushdrat.platform.identity.domain.TeamShareEntity;
 import com.ushdrat.platform.identity.domain.UserShareEntity;
 import com.ushdrat.platform.identity.repository.TeamShareRepository;
 import com.ushdrat.platform.identity.repository.UserShareRepository;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -16,10 +19,15 @@ public class ResourceAccessEvaluator {
 
     private final UserShareRepository userShareRepository;
     private final TeamShareRepository teamShareRepository;
+    private final DatasetRepository datasetRepository;
 
-    public ResourceAccessEvaluator(UserShareRepository userShareRepository, TeamShareRepository teamShareRepository) {
+    public ResourceAccessEvaluator(
+            UserShareRepository userShareRepository,
+            TeamShareRepository teamShareRepository,
+            @Lazy DatasetRepository datasetRepository) {
         this.userShareRepository = userShareRepository;
         this.teamShareRepository = teamShareRepository;
+        this.datasetRepository = datasetRepository;
     }
 
     public boolean canAccess(Long resourceId, String resourceType, String requiredRole) {
@@ -50,7 +58,22 @@ public class ResourceAccessEvaluator {
             default -> 1;
         };
 
-        // 2. Direct User Share evaluation
+        // 2. Resource ownership & public status
+        if ("dataset".equalsIgnoreCase(resourceType) && resourceId != null) {
+            Optional<DatasetEntity> datasetOpt = datasetRepository.findById(resourceId);
+            if (datasetOpt.isPresent()) {
+                DatasetEntity dataset = datasetOpt.get();
+                Long ownerId = dataset.getUserId() != null ? dataset.getUserId() : dataset.getCreatedBy();
+                if (ownerId != null && ownerId.equals(principal.userId())) {
+                    return true;
+                }
+                if (minRoleLevel <= 1 && Boolean.TRUE.equals(dataset.getIsPublic())) {
+                    return true;
+                }
+            }
+        }
+
+        // 3. Direct User Share evaluation
         Optional<UserShareEntity> userShare = userShareRepository.findByItemIdAndItemTypeAndUserId(
                 resourceId, resourceType, principal.userId()
         );
@@ -58,7 +81,7 @@ public class ResourceAccessEvaluator {
             return true;
         }
 
-        // 3. Team Share evaluation
+        // 4. Team Share evaluation
         if (principal.teamIds() != null && !principal.teamIds().isEmpty()) {
             for (Long teamId : principal.teamIds()) {
                 Optional<TeamShareEntity> teamShare = teamShareRepository.findByItemIdAndItemTypeAndTeamId(

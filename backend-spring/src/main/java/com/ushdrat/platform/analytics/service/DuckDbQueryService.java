@@ -39,7 +39,7 @@ public class DuckDbQueryService {
         if (!fileExists(parquetFilePath)) {
             return Collections.emptyList();
         }
-        String sql = String.format("SELECT * FROM (SUMMARIZE read_parquet('%s'));", escapeSqlPath(parquetFilePath));
+        String sql = String.format("SUMMARIZE SELECT * FROM read_parquet('%s');", escapeSqlPath(parquetFilePath));
         return duckDbTemplate.queryForList(sql);
     }
 

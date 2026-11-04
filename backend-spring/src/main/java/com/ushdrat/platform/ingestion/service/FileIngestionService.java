@@ -14,6 +14,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 @Service
@@ -21,10 +22,14 @@ public class FileIngestionService {
 
     private static final Logger log = LoggerFactory.getLogger(FileIngestionService.class);
 
-    @Value("${ushdrat.storage.uploads-dir:./uploads}")
+    private static final Set<String> ALLOWED_EXTENSIONS = Set.of(
+            ".csv", ".tsv", ".txt", ".xlsx", ".xls", ".parquet", ".json", ".dta", ".sav", ".sas7bdat"
+    );
+
+    @Value("${ushdrat.storage.uploads-dir:${ushdrat.uploads.path:./uploads}}")
     private String uploadsDir;
 
-    @Value("${ushdrat.storage.vaults-dir:./vaults/default}")
+    @Value("${ushdrat.storage.vaults-dir:${ushdrat.vaults.path:./vaults}/default}")
     private String vaultsDir;
 
     private final ParquetMaterializer parquetMaterializer;
@@ -61,6 +66,13 @@ public class FileIngestionService {
         String originalFilename = file.getOriginalFilename();
         if (originalFilename == null || originalFilename.isBlank()) {
             originalFilename = "upload_" + System.currentTimeMillis();
+        }
+
+        String lowerName = originalFilename.toLowerCase();
+        int dotIdx = lowerName.lastIndexOf('.');
+        String ext = (dotIdx >= 0) ? lowerName.substring(dotIdx) : "";
+        if (!ALLOWED_EXTENSIONS.contains(ext)) {
+            throw new IllegalArgumentException("Unsupported file format: '" + ext + "'. Supported formats: " + String.join(", ", ALLOWED_EXTENSIONS));
         }
 
         // Sanitize filename to prevent directory traversal

@@ -1,5 +1,7 @@
 package com.ushdrat.platform.identity.security;
 
+import com.ushdrat.platform.catalog.domain.DatasetEntity;
+import com.ushdrat.platform.catalog.repository.DatasetRepository;
 import com.ushdrat.platform.identity.domain.TeamShareEntity;
 import com.ushdrat.platform.identity.domain.UserShareEntity;
 import com.ushdrat.platform.identity.repository.TeamShareRepository;
@@ -24,13 +26,15 @@ class ResourceAccessEvaluatorTest {
 
     private UserShareRepository userShareRepository;
     private TeamShareRepository teamShareRepository;
+    private DatasetRepository datasetRepository;
     private ResourceAccessEvaluator evaluator;
 
     @BeforeEach
     void setUp() {
         userShareRepository = Mockito.mock(UserShareRepository.class);
         teamShareRepository = Mockito.mock(TeamShareRepository.class);
-        evaluator = new ResourceAccessEvaluator(userShareRepository, teamShareRepository);
+        datasetRepository = Mockito.mock(DatasetRepository.class);
+        evaluator = new ResourceAccessEvaluator(userShareRepository, teamShareRepository, datasetRepository);
     }
 
     @Test
@@ -103,5 +107,43 @@ class ResourceAccessEvaluatorTest {
                 .thenReturn(Optional.empty());
 
         assertFalse(evaluator.canAccess(auth, 50L, "dataset", "READ"));
+    }
+
+    @Test
+    @DisplayName("Dataset owner has full READ/WRITE/ADMIN access to their own dataset")
+    void datasetOwnerHasFullAccess() {
+        UshdratUserPrincipal ownerPrincipal = new UshdratUserPrincipal(
+                12L, "owner@ushdrat.org", "owner12", "pass", true,
+                Set.of(new SimpleGrantedAuthority("ROLE_USER")),
+                Set.of(1L), Collections.emptySet()
+        );
+        Authentication auth = new UsernamePasswordAuthenticationToken(ownerPrincipal, null, ownerPrincipal.getAuthorities());
+
+        DatasetEntity dataset = new DatasetEntity("My Dataset", "desc", 1L, 12L, "my-dataset");
+        dataset.setId(100L);
+        when(datasetRepository.findById(100L)).thenReturn(Optional.of(dataset));
+
+        assertTrue(evaluator.canAccess(auth, 100L, "dataset", "READ"));
+        assertTrue(evaluator.canAccess(auth, 100L, "dataset", "WRITE"));
+        assertTrue(evaluator.canAccess(auth, 100L, "dataset", "ADMIN"));
+    }
+
+    @Test
+    @DisplayName("Public dataset allows READ access to standard non-admin users")
+    void publicDatasetAllowsReadAccess() {
+        UshdratUserPrincipal otherPrincipal = new UshdratUserPrincipal(
+                99L, "other@ushdrat.org", "other99", "pass", true,
+                Set.of(new SimpleGrantedAuthority("ROLE_USER")),
+                Set.of(1L), Collections.emptySet()
+        );
+        Authentication auth = new UsernamePasswordAuthenticationToken(otherPrincipal, null, otherPrincipal.getAuthorities());
+
+        DatasetEntity dataset = new DatasetEntity("Public Dataset", "desc", 1L, 12L, "public-dataset");
+        dataset.setId(200L);
+        dataset.setIsPublic(true);
+        when(datasetRepository.findById(200L)).thenReturn(Optional.of(dataset));
+
+        assertTrue(evaluator.canAccess(auth, 200L, "dataset", "READ"));
+        assertFalse(evaluator.canAccess(auth, 200L, "dataset", "WRITE"));
     }
 }

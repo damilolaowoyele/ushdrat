@@ -1,6 +1,8 @@
 package com.ushdrat.platform.catalog.domain;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import java.time.LocalDateTime;
 
 @Entity
@@ -22,6 +24,7 @@ public class DatasetFileEntity {
 
     private Long rows = 0L;
 
+    @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "meta_data", columnDefinition = "JSONB")
     private String metaData;
 
