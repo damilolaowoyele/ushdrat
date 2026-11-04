@@ -12,9 +12,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/organisation-units")
@@ -28,7 +32,34 @@ public class OrganisationUnitController {
 
     @GetMapping
     @PreAuthorize("isAuthenticated()")
-    public ResponseEntity<PaginatedResponseDto<OrganisationUnitDto>> list(BaseQueryRequest query) {
+    public ResponseEntity<PaginatedResponseDto<OrganisationUnitDto>> list(
+            @RequestParam(name = "tree", defaultValue = "true") boolean tree,
+            BaseQueryRequest query) {
+
+        if (tree && (query.filters() == null || query.filters().isEmpty())) {
+            List<OrganisationUnitEntity> allUnits = repository.findAll(Sort.by(Sort.Direction.ASC, "level", "name"));
+            Map<Long, OrganisationUnitDto> dtoMap = new LinkedHashMap<>();
+            List<OrganisationUnitDto> rootNodes = new ArrayList<>();
+
+            for (OrganisationUnitEntity entity : allUnits) {
+                OrganisationUnitDto dto = toDto(entity);
+                dto.setChildren(new ArrayList<>());
+                dtoMap.put(dto.getId(), dto);
+            }
+
+            for (OrganisationUnitEntity entity : allUnits) {
+                OrganisationUnitDto dto = dtoMap.get(entity.getId());
+                Long parentId = entity.getParentId();
+                if (parentId != null && dtoMap.containsKey(parentId)) {
+                    dtoMap.get(parentId).addChild(dto);
+                } else {
+                    rootNodes.add(dto);
+                }
+            }
+
+            return ResponseEntity.ok(PaginatedResponseDto.of(rootNodes, (long) allUnits.size(), 1, rootNodes.size()));
+        }
+
         int page = Math.max(0, query.page() - 1);
         int size = Math.max(1, query.pageSize());
         Sort sort = Sort.by(Sort.Direction.ASC, "name");

@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.List;
+
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class OrganisationUnitDto {
 
@@ -25,6 +27,9 @@ public class OrganisationUnitDto {
     @JsonProperty("level_of_care")
     @JsonAlias({"levelOfCare", "level_of_care"})
     private String levelOfCare;
+
+    @JsonProperty("children")
+    private List<OrganisationUnitDto> children;
 
     public OrganisationUnitDto() {}
 
@@ -48,5 +53,15 @@ public class OrganisationUnitDto {
 
     public String getLevelOfCare() { return levelOfCare; }
     public void setLevelOfCare(String levelOfCare) { this.levelOfCare = levelOfCare; }
+
+    public List<OrganisationUnitDto> getChildren() { return children; }
+    public void setChildren(List<OrganisationUnitDto> children) { this.children = children; }
+
+    public void addChild(OrganisationUnitDto child) {
+        if (this.children == null) {
+            this.children = new java.util.ArrayList<>();
+        }
+        this.children.add(child);
+    }
 }
 
