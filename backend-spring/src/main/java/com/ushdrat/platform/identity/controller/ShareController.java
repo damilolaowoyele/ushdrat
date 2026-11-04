@@ -37,15 +37,19 @@ public class ShareController {
 
     @DeleteMapping
     @PreAuthorize("isAuthenticated()")
-    public ResponseEntity<Map<String, String>> deleteShare(@RequestParam(name = "id", required = false) Long id) {
-        shareService.deleteShare(id);
+    public ResponseEntity<Map<String, String>> deleteShare(
+            @RequestParam(name = "id", required = false) Long id,
+            @RequestParam(name = "type", required = false) String type) {
+        shareService.deleteShare(id, type);
         return ResponseEntity.ok(Map.of("message", "Dataset share " + id + " deleted"));
     }
 
     @DeleteMapping("/{id}")
     @PreAuthorize("isAuthenticated()")
-    public ResponseEntity<Map<String, String>> deleteShareById(@PathVariable Long id) {
-        shareService.deleteShare(id);
+    public ResponseEntity<Map<String, String>> deleteShareById(
+            @PathVariable Long id,
+            @RequestParam(name = "type", required = false) String type) {
+        shareService.deleteShare(id, type);
         return ResponseEntity.ok(Map.of("message", "Dataset share " + id + " deleted"));
     }
 }

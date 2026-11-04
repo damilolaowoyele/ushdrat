@@ -7,6 +7,8 @@ import com.ushdrat.platform.identity.repository.*;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -25,6 +27,8 @@ import java.util.*;
 
 @Service
 public class AuthService {
+
+    private static final Logger log = LoggerFactory.getLogger(AuthService.class);
 
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
@@ -162,7 +166,8 @@ public class AuthService {
                     .signWith(jwtSecretKey)
                     .compact();
 
-            // In production, an email with the link is dispatched. Return success message.
+            // In production, an email with the link is dispatched. Log token for verification.
+            log.info("Password reset token generated for user [{}]: {}", user.getEmail(), resetToken);
         }
         return new ApiResponseDto("If the email exists, a password reset link has been dispatched");
     }

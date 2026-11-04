@@ -147,6 +147,49 @@ public class TeamService {
         );
     }
 
+    @Transactional
+    public TeamUserDto acceptTeamInvite(String token, Long currentUserId) {
+        TeamUserInviteEntity invite = teamUserInviteRepository.findByInviteCode(token)
+                .orElseThrow(() -> new ResourceNotFoundException("Invitation token not found or invalid"));
+
+        if (invite.getExpiresAt() != null && invite.getExpiresAt().isBefore(LocalDateTime.now())) {
+            invite.setStatus("EXPIRED");
+            teamUserInviteRepository.save(invite);
+            throw new IllegalArgumentException("Invitation has expired");
+        }
+
+        Long userId = currentUserId;
+        if (userId == null) {
+            UserEntity user = userRepository.findByEmail(invite.getEmail())
+                    .orElseThrow(() -> new ResourceNotFoundException("User for invited email " + invite.getEmail() + " not found"));
+            userId = user.getId();
+        }
+
+        if (!teamUserRepository.existsByTeamIdAndUserId(invite.getTeamId(), userId)) {
+            TeamUserEntity member = new TeamUserEntity(invite.getTeamId(), userId, invite.getUserRole());
+            teamUserRepository.save(member);
+        }
+
+        invite.setStatus("ACCEPTED");
+        invite.setUpdatedAt(LocalDateTime.now());
+        teamUserInviteRepository.save(invite);
+
+        UserDto uDto = userRepository.findById(userId)
+                .map(authService::toUserDto)
+                .orElse(null);
+
+        return new TeamUserDto(
+                invite.getId(),
+                invite.getTeamId(),
+                userId,
+                invite.getUserRole(),
+                true,
+                uDto,
+                invite.getCreatedAt().toString(),
+                LocalDateTime.now().toString()
+        );
+    }
+
     private TeamDto toDto(TeamEntity entity) {
         return new TeamDto(
                 entity.getId(),

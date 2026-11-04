@@ -99,11 +99,23 @@ public class ShareService {
 
     @Transactional
     public void deleteShare(Long id) {
+        deleteShare(id, null);
+    }
+
+    @Transactional
+    public void deleteShare(Long id, String type) {
         if (id == null) return;
-        if (userShareRepository.existsById(id)) {
-            userShareRepository.deleteById(id);
-        } else if (teamShareRepository.existsById(id)) {
+        if ("team".equalsIgnoreCase(type)) {
             teamShareRepository.deleteById(id);
+        } else if ("user".equalsIgnoreCase(type)) {
+            userShareRepository.deleteById(id);
+        } else {
+            if (userShareRepository.existsById(id)) {
+                userShareRepository.deleteById(id);
+            }
+            if (teamShareRepository.existsById(id)) {
+                teamShareRepository.deleteById(id);
+            }
         }
     }
 

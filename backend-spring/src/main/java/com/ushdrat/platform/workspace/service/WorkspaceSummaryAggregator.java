@@ -25,7 +25,7 @@ public class WorkspaceSummaryAggregator {
         if (userId != null) {
             try {
                 List<Map<String, Object>> chartRows = jdbcTemplate.queryForList(
-                        "SELECT id, name, created_at, updated_at FROM chart WHERE created_by = ? ORDER BY created_at DESC LIMIT 6",
+                        "SELECT id, name, created_at, updated_at FROM chart WHERE user_id = ? ORDER BY created_at DESC LIMIT 6",
                         userId
                 );
                 charts.addAll(chartRows);
@@ -33,7 +33,7 @@ public class WorkspaceSummaryAggregator {
 
             try {
                 List<Map<String, Object>> dashRows = jdbcTemplate.queryForList(
-                        "SELECT id, name, created_at, updated_at FROM dashboards WHERE created_by = ? ORDER BY created_at DESC LIMIT 6",
+                        "SELECT id, name, created_at, updated_at FROM dashboards WHERE user_id = ? ORDER BY created_at DESC LIMIT 6",
                         userId
                 );
                 dashboards.addAll(dashRows);
@@ -41,8 +41,8 @@ public class WorkspaceSummaryAggregator {
 
             try {
                 List<Map<String, Object>> datasetRows = jdbcTemplate.queryForList(
-                        "SELECT id, name, description, is_public, slug, created_at, updated_at FROM dataset WHERE user_id = ? ORDER BY created_at DESC LIMIT 6",
-                        userId
+                        "SELECT id, name, description, is_public, slug, created_at, updated_at FROM dataset WHERE (user_id = ? OR created_by = ?) AND (deleted IS FALSE OR deleted IS NULL) ORDER BY created_at DESC LIMIT 6",
+                        userId, userId
                 );
                 datasets.addAll(datasetRows);
             } catch (Exception ignored) {}
