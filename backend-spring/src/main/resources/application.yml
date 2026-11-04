@@ -50,7 +50,7 @@ security:
 
 ushdrat:
   scheduler:
-    enabled: ${SCHEDULER_ENABLED:false}
+    enabled: ${SCHEDULER_ENABLED:true}
   vaults:
     path: ${VAULTS_PATH:./vaults}
   uploads:

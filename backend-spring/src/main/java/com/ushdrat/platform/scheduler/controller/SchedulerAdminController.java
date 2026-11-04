@@ -28,6 +28,7 @@ public class SchedulerAdminController {
     private final ScheduledJobRepository jobRepository;
     private final JobExecutionRepository executionRepository;
     private final SpringTaskSchedulerManager schedulerManager;
+    private final com.ushdrat.platform.scheduler.engine.JobExecutionOrchestrator orchestrator;
     private final ObjectMapper objectMapper;
 
     private static final List<String> AVAILABLE_TASKS = List.of(
@@ -40,10 +41,12 @@ public class SchedulerAdminController {
             ScheduledJobRepository jobRepository,
             JobExecutionRepository executionRepository,
             SpringTaskSchedulerManager schedulerManager,
+            com.ushdrat.platform.scheduler.engine.JobExecutionOrchestrator orchestrator,
             ObjectMapper objectMapper) {
         this.jobRepository = jobRepository;
         this.executionRepository = executionRepository;
         this.schedulerManager = schedulerManager;
+        this.orchestrator = orchestrator;
         this.objectMapper = objectMapper;
     }
 
@@ -76,19 +79,56 @@ public class SchedulerAdminController {
         entity.setRunAtDate(dto.getRunAtDate());
 
         if (dto.getScheduleConfig() != null) {
+            String configStr;
             if (dto.getScheduleConfig() instanceof String s) {
-                entity.setScheduleConfig(s);
+                configStr = s;
             } else {
                 try {
-                    entity.setScheduleConfig(objectMapper.writeValueAsString(dto.getScheduleConfig()));
+                    configStr = objectMapper.writeValueAsString(dto.getScheduleConfig());
                 } catch (Exception e) {
-                    entity.setScheduleConfig(dto.getScheduleConfig().toString());
+                    configStr = dto.getScheduleConfig().toString();
                 }
+            }
+            entity.setScheduleConfig(configStr);
+
+            if (entity.getIntervalSeconds() == null) {
+                try {
+                    com.fasterxml.jackson.databind.JsonNode node = objectMapper.readTree(configStr);
+                    if (node.hasNonNull("seconds")) entity.setIntervalSeconds(node.get("seconds").asInt());
+                    else if (node.hasNonNull("interval_seconds")) entity.setIntervalSeconds(node.get("interval_seconds").asInt());
+                    else if (node.hasNonNull("interval")) entity.setIntervalSeconds(node.get("interval").asInt());
+                } catch (Exception ignored) {}
+            }
+            if (entity.getCronExpression() == null) {
+                try {
+                    com.fasterxml.jackson.databind.JsonNode node = objectMapper.readTree(configStr);
+                    if (node.hasNonNull("cron")) entity.setCronExpression(node.get("cron").asText());
+                    else if (node.hasNonNull("cron_expression")) entity.setCronExpression(node.get("cron_expression").asText());
+                } catch (Exception ignored) {}
+            }
+        }
+
+        // Validate cron grammar when trigger type is cron
+        if ("cron".equalsIgnoreCase(entity.getTriggerType())) {
+            String cron = entity.getCronExpression();
+            if (cron == null || cron.isBlank()) {
+                throw new IllegalArgumentException("Cron expression is required for cron trigger type");
+            }
+            try {
+                new org.springframework.scheduling.support.CronTrigger(cron);
+            } catch (IllegalArgumentException ex) {
+                throw new IllegalArgumentException("Invalid cron expression: " + cron);
             }
         }
 
         entity.setTimezone(dto.getTimezone() != null ? dto.getTimezone() : "UTC");
-        entity.setArguments(dto.getArguments());
+        if (dto.getArguments() != null) {
+            try {
+                entity.setArguments(objectMapper.writeValueAsString(dto.getArguments()));
+            } catch (Exception e) {
+                entity.setArguments(dto.getArguments().toString());
+            }
+        }
         entity.setIsActive(dto.getEnabled() != null ? dto.getEnabled() : true);
         if (principal != null) {
             entity.setCreatedBy(principal.getUserId());
@@ -101,6 +141,16 @@ public class SchedulerAdminController {
         response.put("message", "Job created and registered successfully");
         response.put("job", toJobDto(saved));
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @PostMapping("/jobs/{id}/run")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Map<String, String>> runJobNow(@PathVariable Long id) {
+        if (!jobRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Scheduled job not found with id: " + id);
+        }
+        new Thread(() -> orchestrator.executeJob(id)).start();
+        return ResponseEntity.ok(Map.of("message", "Job execution triggered successfully"));
     }
 
     @PostMapping("/jobs/{id}/pause")
@@ -166,7 +216,13 @@ public class SchedulerAdminController {
         dto.setEnabled(entity.getIsActive());
         dto.setIsActive(entity.getIsActive());
         dto.setTimezone(entity.getTimezone() != null ? entity.getTimezone() : "UTC");
-        dto.setArguments(entity.getArguments());
+        if (entity.getArguments() != null && !entity.getArguments().isBlank()) {
+            try {
+                dto.setArguments(objectMapper.readTree(entity.getArguments()));
+            } catch (Exception e) {
+                dto.setArguments(entity.getArguments());
+            }
+        }
         dto.setCreatedAt(entity.getCreatedAt());
         return dto;
     }
@@ -179,7 +235,13 @@ public class SchedulerAdminController {
         dto.setFinishedAt(entity.getFinishedAt());
         dto.setStatus(entity.getStatus());
         dto.setDurationMs(entity.getDurationMs());
-        dto.setResult(entity.getResult());
+        if (entity.getResult() != null && !entity.getResult().isBlank()) {
+            try {
+                dto.setResult(objectMapper.readTree(entity.getResult()));
+            } catch (Exception e) {
+                dto.setResult(entity.getResult());
+            }
+        }
         dto.setStackTrace(entity.getStackTrace());
         dto.setCreatedAt(entity.getCreatedAt());
         return dto;

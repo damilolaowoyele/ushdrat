@@ -128,11 +128,25 @@ public class TeamService {
 
     @Transactional
     public TeamUserInviteDto createTeamInvite(CreateTeamInviteDto dto) {
+        if (dto.teamId() == null) {
+            throw new IllegalArgumentException("Team ID is required");
+        }
+        if (dto.email() == null || dto.email().isBlank()) {
+            throw new IllegalArgumentException("Email is required");
+        }
+
+        // Check if user already exists and is already a member of this team
+        userRepository.findByEmail(dto.email().trim()).ifPresent(user -> {
+            if (teamUserRepository.existsByTeamIdAndUserId(dto.teamId(), user.getId())) {
+                throw new IllegalArgumentException("User " + dto.email() + " is already a member of this team");
+            }
+        });
+
         String code = UUID.randomUUID().toString();
         LocalDateTime expiresAt = LocalDateTime.now().plus(7, ChronoUnit.DAYS);
         int role = (dto.userRole() != null) ? dto.userRole() : 2;
 
-        TeamUserInviteEntity invite = new TeamUserInviteEntity(dto.teamId(), dto.email(), role, code, expiresAt);
+        TeamUserInviteEntity invite = new TeamUserInviteEntity(dto.teamId(), dto.email().trim(), role, code, expiresAt);
         TeamUserInviteEntity saved = teamUserInviteRepository.save(invite);
 
         return new TeamUserInviteDto(

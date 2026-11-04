@@ -86,20 +86,16 @@ public class JobExecutionOrchestrator {
             execution.setFinishedAt(LocalDateTime.now());
             execution.setDurationMs(Duration.between(startInstant, finishInstant).toMillis());
             execution.setStatus("SUCCESS");
-            execution.setResult(result);
+            if (result != null) {
+                try {
+                    execution.setResult(objectMapper.writeValueAsString(result));
+                } catch (Exception e) {
+                    execution.setResult(result.toString());
+                }
+            }
             executionRepository.save(execution);
 
             log.info("Job {} completed successfully in {} ms", jobId, execution.getDurationMs());
-
-            // 3. Automated Pipeline Chaining: Refresh facility mart after DHIS2 sync
-            if ("sync_dhis2_data".equalsIgnoreCase(job.getTaskName())) {
-                log.info("Triggering chained downstream Facility Analytics Mart refresh");
-                try {
-                    martEngine.generateFacilityMart(job.getCreatedBy());
-                } catch (Exception e) {
-                    log.error("Chained mart refresh failed: {}", e.getMessage(), e);
-                }
-            }
 
         } catch (Throwable t) {
             Instant finishInstant = Instant.now();
@@ -116,6 +112,16 @@ public class JobExecutionOrchestrator {
 
         } finally {
             runningJobs.remove(jobId);
+
+            // 3. Automated Pipeline Chaining: Refresh facility mart after DHIS2 sync (success or failure)
+            if ("sync_dhis2_data".equalsIgnoreCase(job.getTaskName())) {
+                log.info("Triggering chained downstream Facility Analytics Mart refresh");
+                try {
+                    martEngine.generateFacilityMart(job.getCreatedBy());
+                } catch (Exception e) {
+                    log.error("Chained mart refresh failed: {}", e.getMessage(), e);
+                }
+            }
         }
     }
 

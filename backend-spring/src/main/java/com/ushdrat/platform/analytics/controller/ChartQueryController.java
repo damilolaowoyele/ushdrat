@@ -152,12 +152,19 @@ public class ChartQueryController {
         if (version != null && !version.isBlank()) {
             Optional<DatasetFileEntity> fileOpt = datasetFileRepository.findByDatasetIdAndVersionCode(datasetId, version);
             if (fileOpt.isPresent() && fileOpt.get().getFilePath() != null) {
-                return Paths.get(fileOpt.get().getFilePath());
+                Path p = Paths.get(fileOpt.get().getFilePath());
+                if (java.nio.file.Files.exists(p)) return p;
+                Path vaultP = Paths.get(vaultsBasePath, "default", p.getFileName().toString());
+                if (java.nio.file.Files.exists(vaultP)) return vaultP;
+                return p;
             }
         }
 
         if (dataset.getFilePath() != null && !dataset.getFilePath().isBlank()) {
-            return Paths.get(dataset.getFilePath());
+            Path p = Paths.get(dataset.getFilePath());
+            if (java.nio.file.Files.exists(p)) return p;
+            Path vaultP = Paths.get(vaultsBasePath, "default", p.getFileName().toString());
+            if (java.nio.file.Files.exists(vaultP)) return vaultP;
         }
 
         return Paths.get(vaultsBasePath, "default", dataset.getSlug() + ".parquet");

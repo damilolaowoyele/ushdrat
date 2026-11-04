@@ -31,7 +31,7 @@ public class JobExecutionEntity {
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private Object result;
+    private String result;
 
     @Column(name = "stack_trace", columnDefinition = "text")
     private String stackTrace;
@@ -59,8 +59,8 @@ public class JobExecutionEntity {
     public Long getDurationMs() { return durationMs; }
     public void setDurationMs(Long durationMs) { this.durationMs = durationMs; }
 
-    public Object getResult() { return result; }
-    public void setResult(Object result) { this.result = result; }
+    public String getResult() { return result; }
+    public void setResult(String result) { this.result = result; }
 
     public String getStackTrace() { return stackTrace; }
     public void setStackTrace(String stackTrace) { this.stackTrace = stackTrace; }

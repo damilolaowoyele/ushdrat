@@ -40,7 +40,7 @@ public class ScheduledJobEntity {
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private Object arguments;
+    private String arguments;
 
     @Column(name = "is_active")
     private Boolean isActive = true;
@@ -90,8 +90,8 @@ public class ScheduledJobEntity {
     public String getTimezone() { return timezone != null ? timezone : "UTC"; }
     public void setTimezone(String timezone) { this.timezone = timezone; }
 
-    public Object getArguments() { return arguments; }
-    public void setArguments(Object arguments) { this.arguments = arguments; }
+    public String getArguments() { return arguments; }
+    public void setArguments(String arguments) { this.arguments = arguments; }
 
     public Boolean getIsActive() { return isActive; }
     public void setIsActive(Boolean isActive) { this.isActive = isActive; }

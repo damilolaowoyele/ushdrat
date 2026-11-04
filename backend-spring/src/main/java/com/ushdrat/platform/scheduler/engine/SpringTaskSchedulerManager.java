@@ -56,6 +56,11 @@ public class SpringTaskSchedulerManager {
     public synchronized void registerJob(ScheduledJobEntity job) {
         cancelJob(job.getId());
 
+        if (!schedulerEnabled) {
+            log.info("Task scheduler is disabled via configuration");
+            return;
+        }
+
         if (!Boolean.TRUE.equals(job.getIsActive()))
             return;
 
@@ -73,8 +78,8 @@ public class SpringTaskSchedulerManager {
                 case "interval" -> {
                     int sec = (job.getIntervalSeconds() != null && job.getIntervalSeconds() > 0)
                             ? job.getIntervalSeconds()
-                            : 3600;
-                    yield taskScheduler.scheduleWithFixedDelay(task, Duration.ofSeconds(sec));
+                            : extractIntervalFromConfig(job.getScheduleConfig());
+                    yield taskScheduler.scheduleWithFixedDelay(task, java.time.Instant.now().plus(Duration.ofSeconds(1)), Duration.ofSeconds(sec));
                 }
                 case "date" -> {
                     if (job.getRunAtDate() != null) {
@@ -133,5 +138,17 @@ public class SpringTaskSchedulerManager {
             } catch (Exception ignored) {}
         }
         return "0 0 8 * * ?";
+    }
+
+    private int extractIntervalFromConfig(String configJson) {
+        if (configJson != null && !configJson.isBlank()) {
+            try {
+                com.fasterxml.jackson.databind.JsonNode node = new com.fasterxml.jackson.databind.ObjectMapper().readTree(configJson);
+                if (node.hasNonNull("seconds")) return node.get("seconds").asInt();
+                if (node.hasNonNull("interval_seconds")) return node.get("interval_seconds").asInt();
+                if (node.hasNonNull("interval")) return node.get("interval").asInt();
+            } catch (Exception ignored) {}
+        }
+        return 3600;
     }
 }
