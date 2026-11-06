@@ -69,11 +69,10 @@ The handbook is divided into 10 comprehensive parts, progressing systematically 
 | **Part III** | [`03-part-3-step-by-step-user-guide.md`](./03-part-3-step-by-step-user-guide.md) | **Step-by-Step User & Operational Guide:** The practical SOP manual covering all 17 end-to-end workflows (account, catalog, file upload wizard, database import, MFL crosswalks, harmonised upload, DHIS2 sync, indicator builder, facility mart, Chart Studio, dashboards, and background scheduler). |
 | **Part IV** | [`04-part-4-data-management-and-ingestion.md`](./04-part-4-data-management-and-ingestion.md) | **Data Management & Ingestion Explained:** Dataset lifecycle, 3-step file upload wizard, non-destructive column type conversion (the 95% date rule), DuckDB Parquet storage, and safe sampling. |
 | **Part V** | [`05-part-5-external-integration-harmonisation.md`](./05-part-5-external-integration-harmonisation.md) | **External Data Integration & Health-Data Harmonisation:** External database connectors, Master Facility List crosswalks, DHIS2 interoperability, and the dynamic DuckDB wide-to-long unpivoting ETL engine. |
-| **Part VI** | `06-part-6-dhis2-interoperability.md` | **DHIS2 Interoperability & Sync:** National aggregate HMIS integration, metadata mapping, automated data pull, and error recovery. |
-| **Part VII** | `07-part-7-health-indicators-and-bi.md` | **Health Indicators & Business Intelligence:** Arithmetic indicator formula builder, interactive Chart Studio (ECharts), and composable executive dashboards. |
-| **Part VIII** | `08-part-8-operations-scheduling-and-governance.md` | **Operations, Automation & Governance:** Background job scheduling, execution history monitoring, teams management, and personal API tokens. |
-| **Part IX** | `09-part-9-architecture-and-internals.md` | **System Architecture & Internals:** Spring Boot modular monolith, Angular 22 Signals engine, DuckDB JNI bridge, and PostgreSQL schemas. |
-| **Part X** | `10-part-10-glossary-and-visual-workflows.md` | **Glossary, Visual Workflows & Runbooks:** Complete health-informatics and technical glossary, visual swimlane workflows, and administrative troubleshooting runbooks. |
+| **Part VI** | [`06-part-6-analytics-indicators-reporting.md`](./06-part-6-analytics-indicators-reporting.md) | **Analytics, Indicators and Reporting:** Health indicators & formulas, the 6-stage DuckDB Facility Analytics Mart (`data_full.parquet`), AST dynamic chart querying (jOOQ & DuckDB), and composable executive dashboards. |
+| **Part VII** | [`07-part-7-scheduling-jobs-administration.md`](./07-part-7-scheduling-jobs-administration.md) | **Scheduling, Jobs and Administration:** Background automation & job orchestration (`ThreadPoolTaskScheduler`, single-instance lock, `SKIPPED_OVERLAP`), team governance, 7-day invitation tokens, granular sharing, and personal access tokens. |
+| **Part VIII** | `08-part-8-architecture-and-internals.md` | **System Architecture & Internals:** Spring Boot modular monolith, Angular 22 Signals engine, DuckDB JNI bridge, and PostgreSQL schemas. |
+| **Part IX** | `09-part-9-glossary-and-visual-workflows.md` | **Glossary, Visual Workflows & Runbooks:** Complete health-informatics and technical glossary, visual swimlane workflows, and administrative troubleshooting runbooks. |
 
 ---
 
@@ -85,10 +84,10 @@ Depending on your role and objectives, we recommend following one of four struct
 flowchart TD
     START(["Start Reading USHDRAT Handbook"]) --> CHOOSE{"What Is Your Primary Role?"}
 
-    CHOOSE -->|Public Health Analyst / New User| P1["Path 1: Health Analyst Path\nRead: Part I -> Part II -> Part VII -> Part X"]
+    CHOOSE -->|Public Health Analyst / New User| P1["Path 1: Health Analyst Path\nRead: Part I -> Part II -> Part VI"]
     CHOOSE -->|Data Manager / Health Info Officer| P2["Path 2: Data Manager Path\nRead: Part I -> Part II -> Part IV -> Part V -> Part VI"]
-    CHOOSE -->|System Administrator| P3["Path 3: System Administrator Path\nRead: Part II -> Part VIII -> Part IX -> Part X"]
-    CHOOSE -->|Software Engineer / Architect| P4["Path 4: Technical Architect Path\nRead: Part I -> Part II (Level 2) -> Part IX -> All Chapters"]
+    CHOOSE -->|System Administrator| P3["Path 3: System Administrator Path\nRead: Part II -> Part VII -> Part VIII"]
+    CHOOSE -->|Software Engineer / Architect| P4["Path 4: Technical Architect Path\nRead: Part I -> Part II (Level 2) -> Part VIII -> All Chapters"]
 ```
 
 ### Path 1: Public Health Analysts & New Users
@@ -96,33 +95,33 @@ flowchart TD
 * **Recommended Sequence:**
   1. [`Part I: Understanding USHDRAT`](./01-part-1-understanding-ushdrat.md) — Essential reading to understand the 4-tier hierarchy, MFL concepts, and indicator logic.
   2. [`Part II: Application Orientation`](./02-part-2-orientation-and-functional-map.md) — Master the workbench layout, navigation groups, and workspace overview.
-  3. `Part VII: Health Indicators & BI` — Learn how to construct maternal/child health rates and design executive dashboards.
-  4. `Part X: Glossary & Visual Workflows` — Quick reference for acronyms and terms (MFL, LGA, ANC, Parquet).
+  3. [`Part VI: Analytics, Indicators & Reporting`](./06-part-6-analytics-indicators-reporting.md) — Learn how to construct maternal/child health rates, query the Facility Mart, and design executive dashboards.
+  4. [`Part III: Step-by-Step User Guide`](./03-part-3-step-by-step-user-guide.md) (Workflows 8–14) — Practical SOPs for indicators, marts, charts, and dashboards.
 
 ### Path 2: Data Managers & Health Information Officers
 * **Goal:** Master routine data ingestion, upload wide clinic spreadsheets, map unlinked facilities to the Master Facility List, synchronize DHIS2 data, and compile the consolidated Facility Analytics Mart.
 * **Recommended Sequence:**
   1. [`Part I: Understanding USHDRAT`](./01-part-1-understanding-ushdrat.md) — Master the difference between Wide and Long formats and Journey B.
   2. [`Part II: Application Orientation`](./02-part-2-orientation-and-functional-map.md) — Understand access roles and the Ingestion pipeline group.
-  3. `Part IV: Data Ingestion & Harmonisation` — Detailed guide to the File Wizard, Database Import, and Facility Crosswalks.
-  4. `Part V: Facility Surveillance & Analytics Mart` — Master wide-to-long transformation and the DuckDB `data_full` mart.
-  5. `Part VI: DHIS2 Interoperability` — Connect to live DHIS2 instances and automate surveillance syncs.
+  3. [`Part IV: Data Management & Ingestion`](./04-part-4-data-management-and-ingestion.md) — Detailed guide to the File Wizard, Database Import, and Parquet storage.
+  4. [`Part V: External Data Integration & Harmonisation`](./05-part-5-external-integration-harmonisation.md) — Master MFL crosswalks, DHIS2 sync, and DuckDB wide-to-long unpivoting.
+  5. [`Part VI: Analytics, Indicators & Reporting`](./06-part-6-analytics-indicators-reporting.md) — Explore the 6-stage Facility Analytics Mart compilation pipeline.
 
 ### Path 3: System Administrators
 * **Goal:** Manage enterprise security, provision user accounts, invite team collaborators, configure recurring cron scheduler jobs, monitor execution logs, and audit API access tokens.
 * **Recommended Sequence:**
   1. [`Part II: Application Orientation`](./02-part-2-orientation-and-functional-map.md) (Sections 1–3) — Understand authentication, default bootstrap accounts, and RBAC matrix.
-  2. `Part VIII: Operations, Scheduling & Governance` — Complete operational guide to Job Scheduler, Teams, and Profile/Token management.
-  3. `Part IX: Architecture & Internals` — Service deployment, PostgreSQL volumes, and storage directories.
-  4. `Part X: Runbooks & Troubleshooting` — Operational recovery guides for database reconnection and sync failures.
+  2. [`Part VII: Scheduling, Jobs & Administration`](./07-part-7-scheduling-jobs-administration.md) — Complete operational guide to Job Scheduler, Teams, and Profile/Token management.
+  3. [`Part III: Step-by-Step User Guide`](./03-part-3-step-by-step-user-guide.md) (Workflows 15–17) — Practical SOPs for scheduler, teams, and token generation.
+  4. `Part VIII: System Architecture & Internals` — Service deployment, PostgreSQL volumes, and storage directories.
 
 ### Path 4: Software Engineers & Technical Architects
 * **Goal:** Understand the dual-state consistency model, virtual threads concurrency, Spring Boot modular architecture, DuckDB in-process JNI queries, and Angular 22 Signals data flow.
 * **Recommended Sequence:**
   1. [`Part I: Understanding USHDRAT`](./01-part-1-understanding-ushdrat.md) (Sections 2 & 4) — High-level data journeys and storage rationale.
   2. [`Part II: Application Orientation`](./02-part-2-orientation-and-functional-map.md) — Read all **Level 2 (Behind-the-Scenes)** sections for the 16 application modules.
-  3. `Part IX: Architecture & Internals` — In-depth architectural analysis of the Spring Boot 3.4+ modular monolith, Flyway schemas, and DuckDB integration.
-  4. Consult individual feature chapters for specific REST endpoints, TypeScript services, and JPA repositories.
+  3. [`Part VI: Analytics, Indicators & Reporting`](./06-part-6-analytics-indicators-reporting.md) — Inspect AST query compilation and DuckDB vectorized execution.
+  4. [`Part VII: Scheduling, Jobs & Administration`](./07-part-7-scheduling-jobs-administration.md) — Review job concurrency locking and the runtime RBAC evaluation tree.
 
 ---
 
