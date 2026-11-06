@@ -71,8 +71,8 @@ The handbook is divided into 10 comprehensive parts, progressing systematically 
 | **Part V** | [`05-part-5-external-integration-harmonisation.md`](./05-part-5-external-integration-harmonisation.md) | **External Data Integration & Health-Data Harmonisation:** External database connectors, Master Facility List crosswalks, DHIS2 interoperability, and the dynamic DuckDB wide-to-long unpivoting ETL engine. |
 | **Part VI** | [`06-part-6-analytics-indicators-reporting.md`](./06-part-6-analytics-indicators-reporting.md) | **Analytics, Indicators and Reporting:** Health indicators & formulas, the 6-stage DuckDB Facility Analytics Mart (`data_full.parquet`), AST dynamic chart querying (jOOQ & DuckDB), and composable executive dashboards. |
 | **Part VII** | [`07-part-7-scheduling-jobs-administration.md`](./07-part-7-scheduling-jobs-administration.md) | **Scheduling, Jobs and Administration:** Background automation & job orchestration (`ThreadPoolTaskScheduler`, single-instance lock, `SKIPPED_OVERLAP`), team governance, 7-day invitation tokens, granular sharing, and personal access tokens. |
-| **Part VIII** | `08-part-8-architecture-and-internals.md` | **System Architecture & Internals:** Spring Boot modular monolith, Angular 22 Signals engine, DuckDB JNI bridge, and PostgreSQL schemas. |
-| **Part IX** | `09-part-9-glossary-and-visual-workflows.md` | **Glossary, Visual Workflows & Runbooks:** Complete health-informatics and technical glossary, visual swimlane workflows, and administrative troubleshooting runbooks. |
+| **Part VIII** | [`08-part-8-technical-architecture-explained.md`](./08-part-8-technical-architecture-explained.md) | **Technical Architecture Explained:** System topology, Angular 22 Signals, Spring Boot 3.4 modular monolith, Dual Data Engine (PostgreSQL + DuckDB/Parquet), and cryptographic continuity. |
+| **Part IX** | [`09-part-9-troubleshooting-and-reference.md`](./09-part-9-troubleshooting-and-reference.md) | **Troubleshooting and Practical Reference:** RFC 7807 problem details, standard HTTP status codes, symptom-to-solution matrix, and known system boundaries & limitations. |
 
 ---
 
@@ -113,7 +113,8 @@ flowchart TD
   1. [`Part II: Application Orientation`](./02-part-2-orientation-and-functional-map.md) (Sections 1–3) — Understand authentication, default bootstrap accounts, and RBAC matrix.
   2. [`Part VII: Scheduling, Jobs & Administration`](./07-part-7-scheduling-jobs-administration.md) — Complete operational guide to Job Scheduler, Teams, and Profile/Token management.
   3. [`Part III: Step-by-Step User Guide`](./03-part-3-step-by-step-user-guide.md) (Workflows 15–17) — Practical SOPs for scheduler, teams, and token generation.
-  4. `Part VIII: System Architecture & Internals` — Service deployment, PostgreSQL volumes, and storage directories.
+  4. [`Part VIII: Technical Architecture Explained`](./08-part-8-technical-architecture-explained.md) — Service deployment, Docker runtime, and memory ergonomics.
+  5. [`Part IX: Troubleshooting & Practical Reference`](./09-part-9-troubleshooting-and-reference.md) — Operational recovery guides for database reconnection, scheduler locks, and sync failures.
 
 ### Path 4: Software Engineers & Technical Architects
 * **Goal:** Understand the dual-state consistency model, virtual threads concurrency, Spring Boot modular architecture, DuckDB in-process JNI queries, and Angular 22 Signals data flow.
@@ -122,6 +123,8 @@ flowchart TD
   2. [`Part II: Application Orientation`](./02-part-2-orientation-and-functional-map.md) — Read all **Level 2 (Behind-the-Scenes)** sections for the 16 application modules.
   3. [`Part VI: Analytics, Indicators & Reporting`](./06-part-6-analytics-indicators-reporting.md) — Inspect AST query compilation and DuckDB vectorized execution.
   4. [`Part VII: Scheduling, Jobs & Administration`](./07-part-7-scheduling-jobs-administration.md) — Review job concurrency locking and the runtime RBAC evaluation tree.
+  5. [`Part VIII: Technical Architecture Explained`](./08-part-8-technical-architecture-explained.md) — Deep architectural dive into the Modular Monolith, Dual Data Engine, and Memory Ergonomics.
+  6. [`Part IX: Troubleshooting & Practical Reference`](./09-part-9-troubleshooting-and-reference.md) — System boundaries, memory budgets, and error diagnostics.
 
 ---
 
