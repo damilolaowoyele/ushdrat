@@ -73,6 +73,7 @@ The handbook is divided into 10 comprehensive parts, progressing systematically 
 | **Part VII** | [`07-part-7-scheduling-jobs-administration.md`](./07-part-7-scheduling-jobs-administration.md) | **Scheduling, Jobs and Administration:** Background automation & job orchestration (`ThreadPoolTaskScheduler`, single-instance lock, `SKIPPED_OVERLAP`), team governance, 7-day invitation tokens, granular sharing, and personal access tokens. |
 | **Part VIII** | [`08-part-8-technical-architecture-explained.md`](./08-part-8-technical-architecture-explained.md) | **Technical Architecture Explained:** System topology, Angular 22 Signals, Spring Boot 3.4 modular monolith, Dual Data Engine (PostgreSQL + DuckDB/Parquet), and cryptographic continuity. |
 | **Part IX** | [`09-part-9-troubleshooting-and-reference.md`](./09-part-9-troubleshooting-and-reference.md) | **Troubleshooting and Practical Reference:** RFC 7807 problem details, standard HTTP status codes, symptom-to-solution matrix, and known system boundaries & limitations. |
+| **Part X** | [`10-part-10-glossary-and-visual-workflows.md`](./10-part-10-glossary-and-visual-workflows.md) | **Glossary and Visual Workflow References:** Comprehensive three-tier glossary (Health Informatics, Data & Analytics, Technical Platform) and 7 authoritative Mermaid architecture and pipeline diagrams. |
 
 ---
 
@@ -84,10 +85,10 @@ Depending on your role and objectives, we recommend following one of four struct
 flowchart TD
     START(["Start Reading USHDRAT Handbook"]) --> CHOOSE{"What Is Your Primary Role?"}
 
-    CHOOSE -->|Public Health Analyst / New User| P1["Path 1: Health Analyst Path\nRead: Part I -> Part II -> Part VI"]
-    CHOOSE -->|Data Manager / Health Info Officer| P2["Path 2: Data Manager Path\nRead: Part I -> Part II -> Part IV -> Part V -> Part VI"]
-    CHOOSE -->|System Administrator| P3["Path 3: System Administrator Path\nRead: Part II -> Part VII -> Part VIII"]
-    CHOOSE -->|Software Engineer / Architect| P4["Path 4: Technical Architect Path\nRead: Part I -> Part II (Level 2) -> Part VIII -> All Chapters"]
+    CHOOSE -->|Public Health Analyst / New User| P1["Path 1: Health Analyst Path\nRead: Part I -> Part II -> Part VI -> Part X"]
+    CHOOSE -->|Data Manager / Health Info Officer| P2["Path 2: Data Manager Path\nRead: Part I -> Part II -> Part IV -> Part V -> Part VI -> Part X"]
+    CHOOSE -->|System Administrator| P3["Path 3: System Administrator Path\nRead: Part II -> Part VII -> Part VIII -> Part IX -> Part X"]
+    CHOOSE -->|Software Engineer / Architect| P4["Path 4: Technical Architect Path\nRead: Part I -> Part II (Level 2) -> Part VIII -> Part X -> All Chapters"]
 ```
 
 ### Path 1: Public Health Analysts & New Users
@@ -97,6 +98,7 @@ flowchart TD
   2. [`Part II: Application Orientation`](./02-part-2-orientation-and-functional-map.md) — Master the workbench layout, navigation groups, and workspace overview.
   3. [`Part VI: Analytics, Indicators & Reporting`](./06-part-6-analytics-indicators-reporting.md) — Learn how to construct maternal/child health rates, query the Facility Mart, and design executive dashboards.
   4. [`Part III: Step-by-Step User Guide`](./03-part-3-step-by-step-user-guide.md) (Workflows 8–14) — Practical SOPs for indicators, marts, charts, and dashboards.
+  5. [`Part X: Glossary & Visual Workflows`](./10-part-10-glossary-and-visual-workflows.md) — Health-informatics and technical definitions reference.
 
 ### Path 2: Data Managers & Health Information Officers
 * **Goal:** Master routine data ingestion, upload wide clinic spreadsheets, map unlinked facilities to the Master Facility List, synchronize DHIS2 data, and compile the consolidated Facility Analytics Mart.
@@ -106,6 +108,7 @@ flowchart TD
   3. [`Part IV: Data Management & Ingestion`](./04-part-4-data-management-and-ingestion.md) — Detailed guide to the File Wizard, Database Import, and Parquet storage.
   4. [`Part V: External Data Integration & Harmonisation`](./05-part-5-external-integration-harmonisation.md) — Master MFL crosswalks, DHIS2 sync, and DuckDB wide-to-long unpivoting.
   5. [`Part VI: Analytics, Indicators & Reporting`](./06-part-6-analytics-indicators-reporting.md) — Explore the 6-stage Facility Analytics Mart compilation pipeline.
+  6. [`Part X: Glossary & Visual Workflows`](./10-part-10-glossary-and-visual-workflows.md) — Reference for MFL, unpivot ETL, and data element concepts.
 
 ### Path 3: System Administrators
 * **Goal:** Manage enterprise security, provision user accounts, invite team collaborators, configure recurring cron scheduler jobs, monitor execution logs, and audit API access tokens.
@@ -115,6 +118,7 @@ flowchart TD
   3. [`Part III: Step-by-Step User Guide`](./03-part-3-step-by-step-user-guide.md) (Workflows 15–17) — Practical SOPs for scheduler, teams, and token generation.
   4. [`Part VIII: Technical Architecture Explained`](./08-part-8-technical-architecture-explained.md) — Service deployment, Docker runtime, and memory ergonomics.
   5. [`Part IX: Troubleshooting & Practical Reference`](./09-part-9-troubleshooting-and-reference.md) — Operational recovery guides for database reconnection, scheduler locks, and sync failures.
+  6. [`Part X: Glossary & Visual Workflows`](./10-part-10-glossary-and-visual-workflows.md) — Macro architecture and container runtime topology diagrams.
 
 ### Path 4: Software Engineers & Technical Architects
 * **Goal:** Understand the dual-state consistency model, virtual threads concurrency, Spring Boot modular architecture, DuckDB in-process JNI queries, and Angular 22 Signals data flow.
@@ -125,6 +129,7 @@ flowchart TD
   4. [`Part VII: Scheduling, Jobs & Administration`](./07-part-7-scheduling-jobs-administration.md) — Review job concurrency locking and the runtime RBAC evaluation tree.
   5. [`Part VIII: Technical Architecture Explained`](./08-part-8-technical-architecture-explained.md) — Deep architectural dive into the Modular Monolith, Dual Data Engine, and Memory Ergonomics.
   6. [`Part IX: Troubleshooting & Practical Reference`](./09-part-9-troubleshooting-and-reference.md) — System boundaries, memory budgets, and error diagnostics.
+  7. [`Part X: Glossary & Visual Workflows`](./10-part-10-glossary-and-visual-workflows.md) — Complete visual state machines, ETL sequences, and system topologies.
 
 ---
 
