@@ -175,6 +175,25 @@ When an administrator triggers a DHIS2 sync (or when the background scheduler ex
 
 The heart of USHDRAT's routine surveillance capability is its **Dynamic Wide-to-Long Harmonisation Engine** (`DuckDbUnpivotEtlService` and `BulkFacilityResolver`).
 
+![Harmonized Upload Screen](./assets/screenshots/03-ingestion/harmonized-upload-screen.png)
+*Figure 4.1: Harmonised Wide-to-Long Facility Data Upload Studio (`/ingestion/harmonized-upload`) at 1440×900 desktop viewport.*
+
+### Visual Walkthrough: Harmonised Upload Screen
+Figure 4.1 illustrates the routine health surveillance ingestion workbench:
+* **The Upload & Crosswalk Configuration Bar (Top):** Allows monitoring and evaluation officers to select the applicable Master Facility List translation crosswalk dictionary, specify the reporting cadence, and pick the target reporting period (e.g., `2026-10`).
+* **The File Dropzone & Schema Inspector (Center):** Accepts standard wide-format monthly Excel workbooks (`.xlsx`) or CSV files, scans column headers against known health data elements, and displays candidate observation counts.
+* **The Harmonisation Status & Warnings Panel (Bottom):** Provides real-time unpivoting metrics, reporting the number of recognized facility codes, successfully resolved canonical health facilities, and any unmapped clinic aliases flagged for crosswalk remediation.
+
+### Key Interface Elements Callout Table (Figure 4.1)
+
+| Callout ID | Interface Element | Location / Component | Functional Behavior & Purpose |
+| :---: | :--- | :--- | :--- |
+| **(1)** | **Facility Mapping Crosswalk Selector** | Top Bar, Left (`nz-select`) | Selects canonical crosswalk dictionary (e.g., `NHMIS Routine Facility Crosswalk`). |
+| **(2)** | **Reporting Period Picker** | Top Bar, Center (`nz-date-picker`)| Establishes normalized reporting period (e.g., `2026-10` for October 2026). |
+| **(3)** | **Wide File Dropzone** | Center Canvas (`nz-upload`) | Drag-and-drop target accepting multi-column clinic summary spreadsheets. |
+| **(4)** | **Harmonise & Ingest Action** | Top Bar, Right Button | Triggers DuckDB in-memory unpivoting and bulk facility resolution. |
+| **(5)** | **Unmapped Facility Diagnostics** | Bottom Alert Container | Highlights unrecognized clinic strings requiring addition to the MFL crosswalk. |
+
 ```mermaid
 flowchart TD
     subgraph INPUT["Wide Routine Spreadsheet (Excel / CSV)"]
