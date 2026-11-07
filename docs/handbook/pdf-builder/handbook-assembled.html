@@ -13,14 +13,14 @@
 
 @page {
   size: A4 portrait;
-  margin-top: 20mm;
-  margin-bottom: 20mm;
+  margin-top: 24mm;
+  margin-bottom: 24mm;
   margin-left: 16mm;
   margin-right: 16mm;
 }
 
 @page :first {
-  margin: 0;
+  margin: 0 !important;
 }
 
 /* Base Document Reset & Typography */
@@ -249,41 +249,77 @@ hr {
    ========================================================================== */
 .toc-container, .lof-container {
   margin: 20px 0 35px 0;
-  background: #F8FAFC;
+  background: #FFFFFF;
   border: 1px solid #E2E8F0;
   border-radius: 8px;
   padding: 18px 22px;
-  break-inside: avoid;
 }
 
 .toc-title, .lof-title {
-  font-size: 13pt;
+  font-size: 14pt;
   font-weight: 800;
   color: #0F172A;
   margin-top: 0;
   margin-bottom: 12px;
-  border-bottom: 2px solid #CBD5E1;
-  padding-bottom: 4px;
+  border-bottom: 2px solid #0F172A;
+  padding-bottom: 5px;
 }
 
 .toc-entry {
+  margin-bottom: 4px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.toc-link {
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 6px;
-  font-size: 9pt;
+  text-decoration: none;
+  color: #0F172A;
+}
+
+.toc-link:hover {
+  text-decoration: none;
 }
 
 .toc-part {
   font-weight: 700;
-  color: #1E293B;
-  margin-top: 8px;
+  color: #0F172A;
+  margin-top: 10px;
+  font-size: 9.5pt;
 }
 
 .toc-section {
-  padding-left: 16px;
+  padding-left: 14px;
   font-size: 8.5pt;
+  color: #334155;
+}
+
+.toc-workflow {
+  padding-left: 28px;
+  font-size: 8pt;
   color: #475569;
+}
+
+.toc-title-text {
+  flex-shrink: 0;
+  max-width: 82%;
+}
+
+.toc-leader {
+  flex-grow: 1;
+  border-bottom: 1px dotted #CBD5E1;
+  margin: 0 8px;
+  position: relative;
+  top: -3px;
+}
+
+.toc-page-num {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: #0F172A;
+  font-variant-numeric: tabular-nums;
+  font-size: 8.5pt;
 }
 
 /* ==========================================================================
@@ -463,6 +499,7 @@ blockquote {
   border-radius: 0 4px 4px 0;
 }
 
+
   </style>
 </head>
 <body>
@@ -502,8 +539,8 @@ blockquote {
 </section>
 
   
-      <section class="front-matter" id="front-matter">
-        <h1>USHDRAT Application Handbook &amp; Technical Reference Manual</h1>
+        <section class="front-matter" id="front-matter">
+          <h1>USHDRAT Application Handbook &amp; Technical Reference Manual</h1>
 <p><strong>Unified State Health Data Repository and Analytics Tool (USHDRAT)</strong><br><em>The Comprehensive Operational Guide, Functional Architecture &amp; Technical Explainer</em></p>
 <hr>
 <h2>1. Welcome to the USHDRAT Application Handbook</h2>
@@ -562,7 +599,7 @@ blockquote {
 <hr>
 <h2>4. Recommended Reading Paths</h2>
 <p>Depending on your role and objectives, we recommend following one of four structured reading paths:</p>
-<div class="mermaid-container"><div class="mermaid">flowchart TD
+<div class="mermaid-container" id="diag-container-0"><div class="mermaid">flowchart TD
     START(["Start Reading USHDRAT Handbook"]) --> CHOOSE{"What Is Your Primary Role?"}
 
     CHOOSE -->|Public Health Analyst / New User| P1["Path 1: Health Analyst Path\nRead: Part I -> Part II -> Part VI -> Part X"]
@@ -777,14 +814,1078 @@ blockquote {
 <hr>
 <p><em>Proceed to <a href="#part-01-understanding-ushdrat.md">Part I: Understanding USHDRAT</a> to explore the health-informatics foundations and core data journeys of the platform.</em></p>
 
-        <div class="toc-container" id="master-toc"><div class="toc-title">Master Table of Contents</div><div class="toc-entry toc-part"><a href="#ushdrat-application-handbook-technical-reference-manual">USHDRAT Application Handbook & Technical Reference Manual</a></div><div class="toc-entry toc-section"><a href="#2-how-this-handbook-is-organised-the-two-level-learning-model">2. How This Handbook Is Organised: The Two-Level Learning Model</a></div><div class="toc-entry toc-section"><a href="#4-recommended-reading-paths">4. Recommended Reading Paths</a></div><div class="toc-entry toc-part"><a href="#part-i-understanding-ushdrat">Part I: Understanding USHDRAT</a></div><div class="toc-entry toc-section"><a href="#1-what-ushdrat-is-the-problem-it-solves">1. What USHDRAT Is & The Problem It Solves</a></div><div class="toc-entry toc-section"><a href="#2-plain-english-primer-on-health-informatics-data-concepts">2. Plain-English Primer on Health-Informatics & Data Concepts</a></div><div class="toc-entry toc-section"><a href="#3-who-uses-ushdrat-user-personas-their-goals">3. Who Uses USHDRAT: User Personas & Their Goals</a></div><div class="toc-entry toc-section"><a href="#4-the-two-end-to-end-data-journeys-in-ushdrat">4. The Two End-to-End Data Journeys in USHDRAT</a></div><div class="toc-entry toc-section"><a href="#5-how-the-platforms-modules-fit-together">5. How the Platform's Modules Fit Together</a></div><div class="toc-entry toc-part"><a href="#part-ii-application-orientation-functional-overview">Part II: Application Orientation & Functional Overview</a></div><div class="toc-entry toc-section"><a href="#1-signing-in-creating-an-account-understanding-access">1. Signing In, Creating an Account & Understanding Access</a></div><div class="toc-entry toc-section"><a href="#2-navigating-the-workbench-layout-interface-anatomy">2. Navigating the Workbench (Layout & Interface Anatomy)</a></div><div class="toc-entry toc-section"><a href="#3-user-roles-resource-sharing-what-each-role-can-do">3. User Roles, Resource Sharing & What Each Role Can Do</a></div><div class="toc-entry toc-section"><a href="#4-complete-module-feature-inventory">4. Complete Module & Feature Inventory</a></div><div class="toc-entry toc-part"><a href="#part-iii-step-by-step-user-operational-guide">Part III: Step-by-Step User & Operational Guide</a></div><div class="toc-entry toc-section"><a href="#1-introduction-to-the-operational-guide">1. Introduction to the Operational Guide</a></div><div class="toc-entry toc-section"><a href="#section-1-account-profile-team-workflows">Section 1: Account, Profile & Team Workflows</a></div><div class="toc-entry toc-section"><a href="#section-2-data-catalog-exploration-workflows">Section 2: Data Catalog & Exploration Workflows</a></div><div class="toc-entry toc-section"><a href="#section-3-data-ingestion-integration-workflows">Section 3: Data Ingestion & Integration Workflows</a></div><div class="toc-entry toc-section"><a href="#section-4-analytics-visualisation-reporting-workflows">Section 4: Analytics, Visualisation & Reporting Workflows</a></div><div class="toc-entry toc-section"><a href="#section-5-administration-automation">Section 5: Administration & Automation</a></div><div class="toc-entry toc-part"><a href="#part-iv-data-management-ingestion-explained">Part IV: Data Management & Ingestion Explained</a></div><div class="toc-entry toc-section"><a href="#1-the-dataset-lifecycle-explained">1. The Dataset Lifecycle Explained</a></div><div class="toc-entry toc-section"><a href="#2-tabular-file-ingestion-the-3-step-wizard">2. Tabular File Ingestion: The 3-Step Wizard</a></div><div class="toc-entry toc-section"><a href="#3-dataset-cataloguing-search-organisation">3. Dataset Cataloguing, Search & Organisation</a></div><div class="toc-entry toc-section"><a href="#4-data-exploration-vectorized-duckdb-querying">4. Data Exploration & Vectorized DuckDB Querying</a></div><div class="toc-entry toc-part"><a href="#part-v-external-data-integration-health-data-harmonisation">Part V: External Data Integration & Health-Data Harmonisation</a></div><div class="toc-entry toc-section"><a href="#1-external-relational-database-integration">1. External Relational Database Integration</a></div><div class="toc-entry toc-section"><a href="#2-understanding-master-facility-lists-mfl-crosswalks">2. Understanding Master Facility Lists (MFL) & Crosswalks</a></div><div class="toc-entry toc-section"><a href="#3-dhis2-integration-automated-synchronisation">3. DHIS2 Integration & Automated Synchronisation</a></div><div class="toc-entry toc-section"><a href="#4-harmonised-wide-to-long-etl-the-magic-of-unpivoting">4. Harmonised Wide-to-Long ETL: The Magic of Unpivoting</a></div><div class="toc-entry toc-part"><a href="#part-vi-analytics-indicators-and-reporting">Part VI: Analytics, Indicators and Reporting</a></div><div class="toc-entry toc-section"><a href="#1-understanding-the-analytical-stack">1. Understanding the Analytical Stack</a></div><div class="toc-entry toc-section"><a href="#2-health-indicators-arithmetic-formulas">2. Health Indicators & Arithmetic Formulas</a></div><div class="toc-entry toc-section"><a href="#3-the-facility-analytics-mart-data-fullparquet">3. The Facility Analytics Mart (`data_full.parquet`)</a></div><div class="toc-entry toc-section"><a href="#4-interactive-chart-studio-dynamic-querying">4. Interactive Chart Studio & Dynamic Querying</a></div><div class="toc-entry toc-section"><a href="#5-composing-dashboards-executive-reporting">5. Composing Dashboards & Executive Reporting</a></div><div class="toc-entry toc-part"><a href="#part-vii-scheduling-jobs-and-administration">Part VII: Scheduling, Jobs and Administration</a></div><div class="toc-entry toc-section"><a href="#1-background-automation-the-job-scheduler">1. Background Automation & The Job Scheduler</a></div><div class="toc-entry toc-section"><a href="#2-teams-collaboration-granular-sharing">2. Teams, Collaboration & Granular Sharing</a></div><div class="toc-entry toc-section"><a href="#3-user-profile-preferences-personal-access-tokens">3. User Profile, Preferences & Personal Access Tokens</a></div><div class="toc-entry toc-part"><a href="#part-viii-technical-architecture-explained-in-plain-english">Part VIII: Technical Architecture Explained in Plain English</a></div><div class="toc-entry toc-section"><a href="#1-the-big-picture-system-topology">1. The Big Picture: System Topology</a></div><div class="toc-entry toc-section"><a href="#2-the-angular-22-frontend-standalone-components-signals">2. The Angular 22 Frontend: Standalone Components & Signals</a></div><div class="toc-entry toc-section"><a href="#3-the-spring-boot-34-backend-the-modular-monolith">3. The Spring Boot 3.4 Backend: The Modular Monolith</a></div><div class="toc-entry toc-section"><a href="#4-the-dual-data-engine-postgresql-duckdb-parquet">4. The Dual Data Engine: PostgreSQL + DuckDB & Parquet</a></div><div class="toc-entry toc-section"><a href="#5-security-authentication-cryptographic-continuity">5. Security, Authentication & Cryptographic Continuity</a></div><div class="toc-entry toc-section"><a href="#6-infrastructure-docker-runtime-memory-ergonomics">6. Infrastructure, Docker Runtime & Memory Ergonomics</a></div><div class="toc-entry toc-part"><a href="#part-ix-troubleshooting-and-practical-reference">Part IX: Troubleshooting and Practical Reference</a></div><div class="toc-entry toc-section"><a href="#1-understanding-system-errors-rfc-7807">1. Understanding System Errors (RFC 7807)</a></div><div class="toc-entry toc-section"><a href="#2-common-operational-errors-resolution-guide">2. Common Operational Errors & Resolution Guide</a></div><div class="toc-entry toc-section"><a href="#3-known-system-boundaries-architectural-limitations">3. Known System Boundaries & Architectural Limitations</a></div><div class="toc-entry toc-part"><a href="#part-x-glossary-and-visual-workflow-references">Part X: Glossary and Visual Workflow References</a></div><div class="toc-entry toc-section"><a href="#1-comprehensive-three-tier-glossary">1. Comprehensive Three-Tier Glossary</a></div><div class="toc-entry toc-section"><a href="#2-authoritative-mermaid-visual-workflows">2. Authoritative Mermaid Visual Workflows</a></div></div>
-        <div class="lof-container" id="list-of-figures"><div class="lof-title">List of Figures & Architectural Diagrams</div><div style="font-weight: 700; color: #1e293b; margin-bottom: 6px;">Illustrated Interface Figures (38 Total)</div><div class="toc-entry toc-section"><span>Figure 1.1: The USHDRAT Enterprise Sign-In Screen (`/auth/login`) rendered at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 2</span></div><div class="toc-entry toc-section"><span>Figure 1.2: The USHDRAT Institutional Account Registration Screen (`/auth/register`) rendered at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 2</span></div><div class="toc-entry toc-section"><span>Figure 2.1: The USHDRAT Workspace Intelligence Overview (`/workspace`) rendered at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 2</span></div><div class="toc-entry toc-section"><span>Figure 2.2: The USHDRAT Obsidian Navigation Rail adapted as a responsive mobile drawer (390×844 mobile viewport).</span><span style="color:#64748B;">Part 2</span></div><div class="toc-entry toc-section"><span>Figure 1.3: Personal Profile, Password Management & API Tokens Studio (`/settings/profile`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 3</span></div><div class="toc-entry toc-section"><span>Figure 1.4: Departmental Teams Governance & Member Invitations (`/settings/teams`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 3</span></div><div class="toc-entry toc-section"><span>Figure 2.1: The USHDRAT Dataset Catalog & Search Interface (`/datasets`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 3</span></div><div class="toc-entry toc-section"><span>Figure 2.2: Dataset Detail Explorer — Data Preview Tab (`/datasets/health-facility-indicators-v4`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 3</span></div><div class="toc-entry toc-section"><span>Figure 2.3: Dataset Detail Explorer — Schema Dictionary Tab (`/datasets/health-facility-indicators-v4`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 3</span></div><div class="toc-entry toc-section"><span>Figure 3.1: File Ingest Wizard — Step 1: Upload Source File (`/ingestion/file-upload`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 3</span></div><div class="toc-entry toc-section"><span>Figure 3.2: File Ingest Wizard — Step 2: Verify Column Schema (`/ingestion/file-upload`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 3</span></div><div class="toc-entry toc-section"><span>Figure 3.3: File Ingest Wizard — Step 3: Metadata & Publish (`/ingestion/file-upload`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 3</span></div><div class="toc-entry toc-section"><span>Figure 3.4: External Relational Database Import Studio (`/ingestion/database`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 3</span></div><div class="toc-entry toc-section"><span>Figure 3.5: Master Facility List Crosswalk Mapping Studio (`/ingestion/facility-mapping`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 3</span></div><div class="toc-entry toc-section"><span>Figure 3.6: Harmonised Wide-to-Long Facility Data Upload Studio (`/ingestion/harmonized-upload`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 3</span></div><div class="toc-entry toc-section"><span>Figure 3.7: DHIS2 Interoperability & Automated Synchronisation Studio (`/ingestion/dhis2`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 3</span></div><div class="toc-entry toc-section"><span>Figure 4.1: Arithmetic Health Indicator Builder & Catalog (`/analytics/indicators`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 3</span></div><div class="toc-entry toc-section"><span>Figure 4.2: Facility Analytics Mart & Administrative Hierarchy Explorer (`/analytics/facility-mart`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 3</span></div><div class="toc-entry toc-section"><span>Figure 4.3: Interactive Chart Studio & Live ECharts Canvas (`/analytics/charts/1`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 3</span></div><div class="toc-entry toc-section"><span>Figure 4.4: Executive Multi-Chart Dashboard & Grid Layout Studio (`/analytics/dashboards/1`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 3</span></div><div class="toc-entry toc-section"><span>Figure 5.1: Automated Background Job Scheduler & Execution History Drawer (`/operations/scheduler`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 3</span></div><div class="toc-entry toc-section"><span>Figure 2.1: File Ingest Wizard — Step 1: Upload Source File (`/ingestion/file-upload`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 4</span></div><div class="toc-entry toc-section"><span>Figure 2.2: File Ingest Wizard — Step 2: Verify Column Schema (`/ingestion/file-upload`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 4</span></div><div class="toc-entry toc-section"><span>Figure 2.3: File Ingest Wizard — Step 3: Metadata & Publish (`/ingestion/file-upload`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 4</span></div><div class="toc-entry toc-section"><span>Figure 3.1: The USHDRAT Dataset Catalog & Search Interface (`/datasets`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 4</span></div><div class="toc-entry toc-section"><span>Figure 4.1: Dataset Detail Explorer — Data Preview Tab (`/datasets/health-facility-indicators-v4`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 4</span></div><div class="toc-entry toc-section"><span>Figure 4.2: Dataset Detail Explorer — Schema Dictionary Tab (`/datasets/health-facility-indicators-v4`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 4</span></div><div class="toc-entry toc-section"><span>Figure 1.1: External Relational Database Import Studio (`/ingestion/database`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 5</span></div><div class="toc-entry toc-section"><span>Figure 2.1: Master Facility List Crosswalk Mapping Studio (`/ingestion/facility-mapping`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 5</span></div><div class="toc-entry toc-section"><span>Figure 3.1: DHIS2 Interoperability & Automated Synchronisation Studio (`/ingestion/dhis2`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 5</span></div><div class="toc-entry toc-section"><span>Figure 4.1: Harmonised Wide-to-Long Facility Data Upload Studio (`/ingestion/harmonized-upload`) at 1440×900 desktop viewport.</span><span style="color:#64748B;">Part 5</span></div><div class="toc-entry toc-section"><span>Figure 6.1: The Health Indicator Builder screen showing the formula composition canvas, token selection drawer, and live KaTeX preview.</span><span style="color:#64748B;">Part 6</span></div><div class="toc-entry toc-section"><span>Figure 6.2: The Facility Analytics Mart screen displaying the administrative hierarchy tree, LGA summaries, and the consolidated facility table.</span><span style="color:#64748B;">Part 6</span></div><div class="toc-entry toc-section"><span>Figure 6.3: The Interactive Chart Studio showing dataset selection, dimension and metric builders, filter controls, and the live Apache ECharts canvas.</span><span style="color:#64748B;">Part 6</span></div><div class="toc-entry toc-section"><span>Figure 6.4: The Composable Dashboard screen displaying a multi-chart grid, KPI summary cards, and the global filter bar.</span><span style="color:#64748B;">Part 6</span></div><div class="toc-entry toc-section"><span>Figure 7.1: The Background Job Scheduler screen showing the active task registry, trigger controls, and the detailed execution history monitor.</span><span style="color:#64748B;">Part 7</span></div><div class="toc-entry toc-section"><span>Figure 7.2: The Teams Governance screen showing active team workspaces, member rosters, and the invite collaborator modal.</span><span style="color:#64748B;">Part 7</span></div><div class="toc-entry toc-section"><span>Figure 7.3: The User Profile & API Tokens screen showing account preferences, password change controls, and the personal access token generator.</span><span style="color:#64748B;">Part 7</span></div><div style="font-weight: 700; color: #1e293b; margin-top: 12px; margin-bottom: 6px;">Authoritative Mermaid Diagrams (23 Total)</div><div class="toc-entry toc-section"><span>Architectural Workflow Diagram</span><span style="color:#64748B;">Front Matter</span></div><div class="toc-entry toc-section"><span>Architectural Workflow Diagram</span><span style="color:#64748B;">Part 1</span></div><div class="toc-entry toc-section"><span>Architectural Workflow Diagram</span><span style="color:#64748B;">Part 1</span></div><div class="toc-entry toc-section"><span>Architectural Workflow Diagram</span><span style="color:#64748B;">Part 1</span></div><div class="toc-entry toc-section"><span>Architectural Workflow Diagram</span><span style="color:#64748B;">Part 4</span></div><div class="toc-entry toc-section"><span>Architectural Workflow Diagram</span><span style="color:#64748B;">Part 4</span></div><div class="toc-entry toc-section"><span>Architectural Workflow Diagram</span><span style="color:#64748B;">Part 5</span></div><div class="toc-entry toc-section"><span>Architectural Workflow Diagram</span><span style="color:#64748B;">Part 6</span></div><div class="toc-entry toc-section"><span>Architectural Workflow Diagram</span><span style="color:#64748B;">Part 6</span></div><div class="toc-entry toc-section"><span>Architectural Workflow Diagram</span><span style="color:#64748B;">Part 6</span></div><div class="toc-entry toc-section"><span>Architectural Workflow Diagram</span><span style="color:#64748B;">Part 7</span></div><div class="toc-entry toc-section"><span>Architectural Workflow Diagram</span><span style="color:#64748B;">Part 7</span></div><div class="toc-entry toc-section"><span>Architectural Workflow Diagram</span><span style="color:#64748B;">Part 8</span></div><div class="toc-entry toc-section"><span>Architectural Workflow Diagram</span><span style="color:#64748B;">Part 8</span></div><div class="toc-entry toc-section"><span>Architectural Workflow Diagram</span><span style="color:#64748B;">Part 8</span></div><div class="toc-entry toc-section"><span>Architectural Workflow Diagram</span><span style="color:#64748B;">Part 9</span></div><div class="toc-entry toc-section"><span>Figure 10.1: Macro System & Container Architecture Topology showing the presentation, gateway, application, and dual storage tiers.</span><span style="color:#64748B;">Part 10</span></div><div class="toc-entry toc-section"><span>Figure 10.2: Module Dependency & Data Flow Map illustrating the parallel lifecycles of Track A (general tabular files) and Track B (routine harmonized surveillance).</span><span style="color:#64748B;">Part 10</span></div><div class="toc-entry toc-section"><span>Figure 10.3: 3-Step File Ingestion & Transactional Parquet Materialization Sequence Diagram.</span><span style="color:#64748B;">Part 10</span></div><div class="toc-entry toc-section"><span>Figure 10.4: Harmonised Wide-to-Long Unpivot ETL & Bulk Facility Resolution Flowchart.</span><span style="color:#64748B;">Part 10</span></div><div class="toc-entry toc-section"><span>Figure 10.5: 6-Stage Facility Analytics Mart & Arithmetic Indicator Compilation Pipeline Sequence Diagram.</span><span style="color:#64748B;">Part 10</span></div><div class="toc-entry toc-section"><span>Figure 10.6: Chart Studio AST Query & Dashboard Global Filter Execution Flowchart.</span><span style="color:#64748B;">Part 10</span></div><div class="toc-entry toc-section"><span>Figure 10.7: Scheduled Job Execution, Overlap Lock & Chained Pipeline State Machine Diagram.</span><span style="color:#64748B;">Part 10</span></div></div>
-      </section>
+          <div class="toc-container" id="master-toc"><div class="toc-title">Master Table of Contents</div>
+      <div class="toc-entry toc-part">
+        <a href="#ushdrat-application-handbook-technical-reference-manual" class="toc-link">
+          <span class="toc-title-text">USHDRAT Application Handbook & Technical Reference Manual</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">2</span>
+        </a>
+      </div>
     
+      <div class="toc-entry toc-section">
+        <a href="#2-how-this-handbook-is-organised-the-two-level-learning-model" class="toc-link">
+          <span class="toc-title-text">2. How This Handbook Is Organised: The Two-Level Learning Model</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">2</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#4-recommended-reading-paths" class="toc-link">
+          <span class="toc-title-text">4. Recommended Reading Paths</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">3</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-part">
+        <a href="#part-i-understanding-ushdrat" class="toc-link">
+          <span class="toc-title-text">Part I: Understanding USHDRAT</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">10</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#1-what-ushdrat-is-the-problem-it-solves" class="toc-link">
+          <span class="toc-title-text">1. What USHDRAT Is & The Problem It Solves</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">10</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#2-plain-english-primer-on-health-informatics-data-concepts" class="toc-link">
+          <span class="toc-title-text">2. Plain-English Primer on Health-Informatics & Data Concepts</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">11</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#3-who-uses-ushdrat-user-personas-their-goals" class="toc-link">
+          <span class="toc-title-text">3. Who Uses USHDRAT: User Personas & Their Goals</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">14</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#4-the-two-end-to-end-data-journeys-in-ushdrat" class="toc-link">
+          <span class="toc-title-text">4. The Two End-to-End Data Journeys in USHDRAT</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">15</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#5-how-the-platforms-modules-fit-together" class="toc-link">
+          <span class="toc-title-text">5. How the Platform's Modules Fit Together</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">16</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-part">
+        <a href="#part-ii-application-orientation-functional-overview" class="toc-link">
+          <span class="toc-title-text">Part II: Application Orientation & Functional Overview</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">18</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#1-signing-in-creating-an-account-understanding-access" class="toc-link">
+          <span class="toc-title-text">1. Signing In, Creating an Account & Understanding Access</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">18</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#2-navigating-the-workbench-layout-interface-anatomy" class="toc-link">
+          <span class="toc-title-text">2. Navigating the Workbench (Layout & Interface Anatomy)</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">22</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#3-user-roles-resource-sharing-what-each-role-can-do" class="toc-link">
+          <span class="toc-title-text">3. User Roles, Resource Sharing & What Each Role Can Do</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">25</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#4-complete-module-feature-inventory" class="toc-link">
+          <span class="toc-title-text">4. Complete Module & Feature Inventory</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">26</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-part">
+        <a href="#part-iii-step-by-step-user-operational-guide" class="toc-link">
+          <span class="toc-title-text">Part III: Step-by-Step User & Operational Guide</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">40</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#1-introduction-to-the-operational-guide" class="toc-link">
+          <span class="toc-title-text">1. Introduction to the Operational Guide</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">40</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#section-1-account-profile-team-workflows" class="toc-link">
+          <span class="toc-title-text">Section 1: Account, Profile & Team Workflows</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">40</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-workflow">
+        <a href="#wf-01-registering-an-account-logging-in-and-navigating-the-workspace" class="toc-link">
+          <span class="toc-title-text">WF-01: Registering an Account, Logging In, and Navigating the Workspace</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">40</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-workflow">
+        <a href="#wf-02-recovering-and-resetting-a-forgotten-password" class="toc-link">
+          <span class="toc-title-text">WF-02: Recovering and Resetting a Forgotten Password</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">41</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-workflow">
+        <a href="#wf-03-managing-personal-profile-rotating-passwords-and-issuing-api-tokens" class="toc-link">
+          <span class="toc-title-text">WF-03: Managing Personal Profile, Rotating Passwords, and Issuing API Tokens</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">42</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-workflow">
+        <a href="#wf-04-creating-teams-managing-members-and-sendingaccepting-email-invitations" class="toc-link">
+          <span class="toc-title-text">WF-04: Creating Teams, Managing Members, and Sending/Accepting Email Invitations</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">44</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#section-2-data-catalog-exploration-workflows" class="toc-link">
+          <span class="toc-title-text">Section 2: Data Catalog & Exploration Workflows</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">45</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-workflow">
+        <a href="#wf-05-browsing-searching-filtering-and-inspecting-datasets-in-the-catalog" class="toc-link">
+          <span class="toc-title-text">WF-05: Browsing, Searching, Filtering, and Inspecting Datasets in the Catalog</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">45</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-workflow">
+        <a href="#wf-06-organizing-datasets-into-workspace-folders-and-sharing-with-usersteams" class="toc-link">
+          <span class="toc-title-text">WF-06: Organizing Datasets into Workspace Folders and Sharing with Users/Teams</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">48</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#section-3-data-ingestion-integration-workflows" class="toc-link">
+          <span class="toc-title-text">Section 3: Data Ingestion & Integration Workflows</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">49</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-workflow">
+        <a href="#wf-07-uploading-a-raw-tabular-file-via-the-3-step-ingestion-wizard" class="toc-link">
+          <span class="toc-title-text">WF-07: Uploading a Raw Tabular File via the 3-Step Ingestion Wizard</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">49</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-workflow">
+        <a href="#wf-08-appending-a-new-version-eg-v2-to-an-existing-dataset" class="toc-link">
+          <span class="toc-title-text">WF-08: Appending a New Version (e.g., v2) to an Existing Dataset</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">51</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-workflow">
+        <a href="#wf-09-connecting-an-external-sql-database-introspecting-schemas-and-importing-a-table" class="toc-link">
+          <span class="toc-title-text">WF-09: Connecting an External SQL Database, Introspecting Schemas, and Importing a Table</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">52</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-workflow">
+        <a href="#wf-10-uploading-a-master-facility-list-mfl-crosswalk-mapping" class="toc-link">
+          <span class="toc-title-text">WF-10: Uploading a Master Facility List (MFL) Crosswalk Mapping</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">54</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-workflow">
+        <a href="#wf-11-running-a-harmonised-wide-to-long-facility-data-upload-routine-surveillance" class="toc-link">
+          <span class="toc-title-text">WF-11: Running a Harmonised Wide-to-Long Facility Data Upload (Routine Surveillance)</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">55</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-workflow">
+        <a href="#wf-12-connecting-to-dhis2-discovering-metadata-extracting-datasets-and-triggering-background-sync" class="toc-link">
+          <span class="toc-title-text">WF-12: Connecting to DHIS2, Discovering Metadata, Extracting Datasets, and Triggering Background Sync</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">57</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#section-4-analytics-visualisation-reporting-workflows" class="toc-link">
+          <span class="toc-title-text">Section 4: Analytics, Visualisation & Reporting Workflows</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">58</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-workflow">
+        <a href="#wf-13-building-an-arithmetic-health-indicator-formula-with-thresholds" class="toc-link">
+          <span class="toc-title-text">WF-13: Building an Arithmetic Health Indicator Formula with Thresholds</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">58</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-workflow">
+        <a href="#wf-14-generating-and-exploring-the-consolidated-facility-analytics-mart" class="toc-link">
+          <span class="toc-title-text">WF-14: Generating and Exploring the Consolidated Facility Analytics Mart</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">60</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-workflow">
+        <a href="#wf-15-designing-filtering-previewing-and-saving-visualizations-in-chart-studio" class="toc-link">
+          <span class="toc-title-text">WF-15: Designing, Filtering, Previewing, and Saving Visualizations in Chart Studio</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">62</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-workflow">
+        <a href="#wf-16-composing-multi-chart-dashboards-adjusting-layouts-and-applying-global-filters" class="toc-link">
+          <span class="toc-title-text">WF-16: Composing Multi-Chart Dashboards, Adjusting Layouts, and Applying Global Filters</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">63</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#section-5-administration-automation" class="toc-link">
+          <span class="toc-title-text">Section 5: Administration & Automation</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">65</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-workflow">
+        <a href="#wf-17-creating-running-pausing-resuming-and-auditing-background-jobs" class="toc-link">
+          <span class="toc-title-text">WF-17: Creating, Running, Pausing, Resuming, and Auditing Background Jobs</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">65</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-part">
+        <a href="#part-iv-data-management-ingestion-explained" class="toc-link">
+          <span class="toc-title-text">Part IV: Data Management & Ingestion Explained</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">68</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#1-the-dataset-lifecycle-explained" class="toc-link">
+          <span class="toc-title-text">1. The Dataset Lifecycle Explained</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">68</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#2-tabular-file-ingestion-the-3-step-wizard" class="toc-link">
+          <span class="toc-title-text">2. Tabular File Ingestion: The 3-Step Wizard</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">68</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#3-dataset-cataloguing-search-organisation" class="toc-link">
+          <span class="toc-title-text">3. Dataset Cataloguing, Search & Organisation</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">72</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#4-data-exploration-vectorized-duckdb-querying" class="toc-link">
+          <span class="toc-title-text">4. Data Exploration & Vectorized DuckDB Querying</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">73</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-part">
+        <a href="#part-v-external-data-integration-health-data-harmonisation" class="toc-link">
+          <span class="toc-title-text">Part V: External Data Integration & Health-Data Harmonisation</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">76</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#1-external-relational-database-integration" class="toc-link">
+          <span class="toc-title-text">1. External Relational Database Integration</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">76</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#2-understanding-master-facility-lists-mfl-crosswalks" class="toc-link">
+          <span class="toc-title-text">2. Understanding Master Facility Lists (MFL) & Crosswalks</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">78</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#3-dhis2-integration-automated-synchronisation" class="toc-link">
+          <span class="toc-title-text">3. DHIS2 Integration & Automated Synchronisation</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">79</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#4-harmonised-wide-to-long-etl-the-magic-of-unpivoting" class="toc-link">
+          <span class="toc-title-text">4. Harmonised Wide-to-Long ETL: The Magic of Unpivoting</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">81</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-part">
+        <a href="#part-vi-analytics-indicators-and-reporting" class="toc-link">
+          <span class="toc-title-text">Part VI: Analytics, Indicators and Reporting</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">85</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#1-understanding-the-analytical-stack" class="toc-link">
+          <span class="toc-title-text">1. Understanding the Analytical Stack</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">85</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#2-health-indicators-arithmetic-formulas" class="toc-link">
+          <span class="toc-title-text">2. Health Indicators & Arithmetic Formulas</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">85</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#3-the-facility-analytics-mart-data-fullparquet" class="toc-link">
+          <span class="toc-title-text">3. The Facility Analytics Mart (`data_full.parquet`)</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">88</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#4-interactive-chart-studio-dynamic-querying" class="toc-link">
+          <span class="toc-title-text">4. Interactive Chart Studio & Dynamic Querying</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">90</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#5-composing-dashboards-executive-reporting" class="toc-link">
+          <span class="toc-title-text">5. Composing Dashboards & Executive Reporting</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">92</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-part">
+        <a href="#part-vii-scheduling-jobs-and-administration" class="toc-link">
+          <span class="toc-title-text">Part VII: Scheduling, Jobs and Administration</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">95</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#1-background-automation-the-job-scheduler" class="toc-link">
+          <span class="toc-title-text">1. Background Automation & The Job Scheduler</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">95</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#2-teams-collaboration-granular-sharing" class="toc-link">
+          <span class="toc-title-text">2. Teams, Collaboration & Granular Sharing</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">97</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#3-user-profile-preferences-personal-access-tokens" class="toc-link">
+          <span class="toc-title-text">3. User Profile, Preferences & Personal Access Tokens</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">99</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-part">
+        <a href="#part-viii-technical-architecture-explained-in-plain-english" class="toc-link">
+          <span class="toc-title-text">Part VIII: Technical Architecture Explained in Plain English</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">102</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#1-the-big-picture-system-topology" class="toc-link">
+          <span class="toc-title-text">1. The Big Picture: System Topology</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">102</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#2-the-angular-22-frontend-standalone-components-signals" class="toc-link">
+          <span class="toc-title-text">2. The Angular 22 Frontend: Standalone Components & Signals</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">102</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#3-the-spring-boot-34-backend-the-modular-monolith" class="toc-link">
+          <span class="toc-title-text">3. The Spring Boot 3.4 Backend: The Modular Monolith</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">103</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#4-the-dual-data-engine-postgresql-duckdb-parquet" class="toc-link">
+          <span class="toc-title-text">4. The Dual Data Engine: PostgreSQL + DuckDB & Parquet</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">104</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#5-security-authentication-cryptographic-continuity" class="toc-link">
+          <span class="toc-title-text">5. Security, Authentication & Cryptographic Continuity</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">105</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#6-infrastructure-docker-runtime-memory-ergonomics" class="toc-link">
+          <span class="toc-title-text">6. Infrastructure, Docker Runtime & Memory Ergonomics</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">106</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-part">
+        <a href="#part-ix-troubleshooting-and-practical-reference" class="toc-link">
+          <span class="toc-title-text">Part IX: Troubleshooting and Practical Reference</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">107</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#1-understanding-system-errors-rfc-7807" class="toc-link">
+          <span class="toc-title-text">1. Understanding System Errors (RFC 7807)</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">107</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#2-common-operational-errors-resolution-guide" class="toc-link">
+          <span class="toc-title-text">2. Common Operational Errors & Resolution Guide</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">108</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#3-known-system-boundaries-architectural-limitations" class="toc-link">
+          <span class="toc-title-text">3. Known System Boundaries & Architectural Limitations</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">111</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-part">
+        <a href="#part-x-glossary-and-visual-workflow-references" class="toc-link">
+          <span class="toc-title-text">Part X: Glossary and Visual Workflow References</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">112</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#1-comprehensive-three-tier-glossary" class="toc-link">
+          <span class="toc-title-text">1. Comprehensive Three-Tier Glossary</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">112</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#2-authoritative-mermaid-visual-workflows" class="toc-link">
+          <span class="toc-title-text">2. Authoritative Mermaid Visual Workflows</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">117</span>
+        </a>
+      </div>
+    </div>
+          <div class="lof-container" id="list-of-figures"><div class="lof-title">List of Figures & Architectural Diagrams</div><div style="font-weight: 700; color: #0F172A; margin-bottom: 8px; font-size: 10pt;">Illustrated Interface Figures (38 Total)</div>
+      <div class="toc-entry toc-section">
+        <a href="#figure-11-the-ushdrat-enterprise-sign-in-screen-authlogin-rendered-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 1.1: The USHDRAT Enterprise Sign-In Screen (`/auth/login`) rendered at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">18</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-12-the-ushdrat-institutional-account-registration-screen-authregister-rendered-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 1.2: The USHDRAT Institutional Account Registration Screen (`/auth/register`) rendered at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">19</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-21-the-ushdrat-workspace-intelligence-overview-workspace-rendered-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 2.1: The USHDRAT Workspace Intelligence Overview (`/workspace`) rendered at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">22</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-22-the-ushdrat-obsidian-navigation-rail-adapted-as-a-responsive-mobile-drawer-390844-mobile-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 2.2: The USHDRAT Obsidian Navigation Rail adapted as a responsive mobile drawer (390×844 mobile viewport).</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">23</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-13-personal-profile-password-management-api-tokens-studio-settingsprofile-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 1.3: Personal Profile, Password Management & API Tokens Studio (`/settings/profile`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">42</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-14-departmental-teams-governance-member-invitations-settingsteams-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 1.4: Departmental Teams Governance & Member Invitations (`/settings/teams`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">44</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-21-the-ushdrat-dataset-catalog-search-interface-datasets-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 2.1: The USHDRAT Dataset Catalog & Search Interface (`/datasets`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">45</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-22-dataset-detail-explorer-data-preview-tab-datasetshealth-facility-indicators-v4-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 2.2: Dataset Detail Explorer — Data Preview Tab (`/datasets/health-facility-indicators-v4`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">46</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-23-dataset-detail-explorer-schema-dictionary-tab-datasetshealth-facility-indicators-v4-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 2.3: Dataset Detail Explorer — Schema Dictionary Tab (`/datasets/health-facility-indicators-v4`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">47</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-31-file-ingest-wizard-step-1-upload-source-file-ingestionfile-upload-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 3.1: File Ingest Wizard — Step 1: Upload Source File (`/ingestion/file-upload`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">49</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-32-file-ingest-wizard-step-2-verify-column-schema-ingestionfile-upload-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 3.2: File Ingest Wizard — Step 2: Verify Column Schema (`/ingestion/file-upload`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">50</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-33-file-ingest-wizard-step-3-metadata-publish-ingestionfile-upload-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 3.3: File Ingest Wizard — Step 3: Metadata & Publish (`/ingestion/file-upload`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">50</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-34-external-relational-database-import-studio-ingestiondatabase-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 3.4: External Relational Database Import Studio (`/ingestion/database`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">52</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-35-master-facility-list-crosswalk-mapping-studio-ingestionfacility-mapping-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 3.5: Master Facility List Crosswalk Mapping Studio (`/ingestion/facility-mapping`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">54</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-36-harmonised-wide-to-long-facility-data-upload-studio-ingestionharmonized-upload-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 3.6: Harmonised Wide-to-Long Facility Data Upload Studio (`/ingestion/harmonized-upload`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">55</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-37-dhis2-interoperability-automated-synchronisation-studio-ingestiondhis2-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 3.7: DHIS2 Interoperability & Automated Synchronisation Studio (`/ingestion/dhis2`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">57</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-41-arithmetic-health-indicator-builder-catalog-analyticsindicators-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 4.1: Arithmetic Health Indicator Builder & Catalog (`/analytics/indicators`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">58</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-42-facility-analytics-mart-administrative-hierarchy-explorer-analyticsfacility-mart-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 4.2: Facility Analytics Mart & Administrative Hierarchy Explorer (`/analytics/facility-mart`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">60</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-43-interactive-chart-studio-live-echarts-canvas-analyticscharts1-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 4.3: Interactive Chart Studio & Live ECharts Canvas (`/analytics/charts/1`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">62</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-44-executive-multi-chart-dashboard-grid-layout-studio-analyticsdashboards1-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 4.4: Executive Multi-Chart Dashboard & Grid Layout Studio (`/analytics/dashboards/1`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">63</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-51-automated-background-job-scheduler-execution-history-drawer-operationsscheduler-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 5.1: Automated Background Job Scheduler & Execution History Drawer (`/operations/scheduler`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">65</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-21-file-ingest-wizard-step-1-upload-source-file-ingestionfile-upload-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 2.1: File Ingest Wizard — Step 1: Upload Source File (`/ingestion/file-upload`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">69</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-22-file-ingest-wizard-step-2-verify-column-schema-ingestionfile-upload-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 2.2: File Ingest Wizard — Step 2: Verify Column Schema (`/ingestion/file-upload`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">70</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-23-file-ingest-wizard-step-3-metadata-publish-ingestionfile-upload-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 2.3: File Ingest Wizard — Step 3: Metadata & Publish (`/ingestion/file-upload`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">71</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-31-the-ushdrat-dataset-catalog-search-interface-datasets-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 3.1: The USHDRAT Dataset Catalog & Search Interface (`/datasets`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">72</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-41-dataset-detail-explorer-data-preview-tab-datasetshealth-facility-indicators-v4-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 4.1: Dataset Detail Explorer — Data Preview Tab (`/datasets/health-facility-indicators-v4`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">73</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-42-dataset-detail-explorer-schema-dictionary-tab-datasetshealth-facility-indicators-v4-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 4.2: Dataset Detail Explorer — Schema Dictionary Tab (`/datasets/health-facility-indicators-v4`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">74</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-11-external-relational-database-import-studio-ingestiondatabase-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 1.1: External Relational Database Import Studio (`/ingestion/database`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">76</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-21-master-facility-list-crosswalk-mapping-studio-ingestionfacility-mapping-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 2.1: Master Facility List Crosswalk Mapping Studio (`/ingestion/facility-mapping`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">79</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-31-dhis2-interoperability-automated-synchronisation-studio-ingestiondhis2-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 3.1: DHIS2 Interoperability & Automated Synchronisation Studio (`/ingestion/dhis2`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">79</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-41-harmonised-wide-to-long-facility-data-upload-studio-ingestionharmonized-upload-at-1440900-desktop-viewport" class="toc-link">
+          <span class="toc-title-text">Figure 4.1: Harmonised Wide-to-Long Facility Data Upload Studio (`/ingestion/harmonized-upload`) at 1440×900 desktop viewport.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">81</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-61-the-health-indicator-builder-screen-showing-the-formula-composition-canvas-token-selection-drawer-and-live-katex-preview" class="toc-link">
+          <span class="toc-title-text">Figure 6.1: The Health Indicator Builder screen showing the formula composition canvas, token selection drawer, and live KaTeX preview.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">99</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-62-the-facility-analytics-mart-screen-displaying-the-administrative-hierarchy-tree-lga-summaries-and-the-consolidated-facility-table" class="toc-link">
+          <span class="toc-title-text">Figure 6.2: The Facility Analytics Mart screen displaying the administrative hierarchy tree, LGA summaries, and the consolidated facility table.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">99</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-63-the-interactive-chart-studio-showing-dataset-selection-dimension-and-metric-builders-filter-controls-and-the-live-apache-echarts-canvas" class="toc-link">
+          <span class="toc-title-text">Figure 6.3: The Interactive Chart Studio showing dataset selection, dimension and metric builders, filter controls, and the live Apache ECharts canvas.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">99</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-64-the-composable-dashboard-screen-displaying-a-multi-chart-grid-kpi-summary-cards-and-the-global-filter-bar" class="toc-link">
+          <span class="toc-title-text">Figure 6.4: The Composable Dashboard screen displaying a multi-chart grid, KPI summary cards, and the global filter bar.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">99</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-71-the-background-job-scheduler-screen-showing-the-active-task-registry-trigger-controls-and-the-detailed-execution-history-monitor" class="toc-link">
+          <span class="toc-title-text">Figure 7.1: The Background Job Scheduler screen showing the active task registry, trigger controls, and the detailed execution history monitor.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">99</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-72-the-teams-governance-screen-showing-active-team-workspaces-member-rosters-and-the-invite-collaborator-modal" class="toc-link">
+          <span class="toc-title-text">Figure 7.2: The Teams Governance screen showing active team workspaces, member rosters, and the invite collaborator modal.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">99</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-73-the-user-profile-api-tokens-screen-showing-account-preferences-password-change-controls-and-the-personal-access-token-generator" class="toc-link">
+          <span class="toc-title-text">Figure 7.3: The User Profile & API Tokens screen showing account preferences, password change controls, and the personal access token generator.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">99</span>
+        </a>
+      </div>
+    <div style="font-weight: 700; color: #0F172A; margin-top: 16px; margin-bottom: 8px; font-size: 10pt;">Authoritative Architectural Diagrams (23 Total)</div>
+      <div class="toc-entry toc-section">
+        <a href="#architectural-workflow-diagram-0" class="toc-link">
+          <span class="toc-title-text">Architectural Workflow Diagram</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">3</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#architectural-workflow-diagram-1" class="toc-link">
+          <span class="toc-title-text">Architectural Workflow Diagram</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">10</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#architectural-workflow-diagram-2" class="toc-link">
+          <span class="toc-title-text">Architectural Workflow Diagram</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">14</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#architectural-workflow-diagram-3" class="toc-link">
+          <span class="toc-title-text">Architectural Workflow Diagram</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">15</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#architectural-workflow-diagram-4" class="toc-link">
+          <span class="toc-title-text">Architectural Workflow Diagram</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">68</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#architectural-workflow-diagram-5" class="toc-link">
+          <span class="toc-title-text">Architectural Workflow Diagram</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">68</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#architectural-workflow-diagram-6" class="toc-link">
+          <span class="toc-title-text">Architectural Workflow Diagram</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">82</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#architectural-workflow-diagram-7" class="toc-link">
+          <span class="toc-title-text">Architectural Workflow Diagram</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">85</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#architectural-workflow-diagram-8" class="toc-link">
+          <span class="toc-title-text">Architectural Workflow Diagram</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">99</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#architectural-workflow-diagram-9" class="toc-link">
+          <span class="toc-title-text">Architectural Workflow Diagram</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">97</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#architectural-workflow-diagram-10" class="toc-link">
+          <span class="toc-title-text">Architectural Workflow Diagram</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">100</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#architectural-workflow-diagram-11" class="toc-link">
+          <span class="toc-title-text">Architectural Workflow Diagram</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">99</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#architectural-workflow-diagram-12" class="toc-link">
+          <span class="toc-title-text">Architectural Workflow Diagram</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">102</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#architectural-workflow-diagram-13" class="toc-link">
+          <span class="toc-title-text">Architectural Workflow Diagram</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">105</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#architectural-workflow-diagram-14" class="toc-link">
+          <span class="toc-title-text">Architectural Workflow Diagram</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">106</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#architectural-workflow-diagram-15" class="toc-link">
+          <span class="toc-title-text">Architectural Workflow Diagram</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">108</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-101-macro-system-container-architecture-topology-showing-the-presentation-gateway-application-and-dual-storage-tiers-16" class="toc-link">
+          <span class="toc-title-text">Figure 10.1: Macro System & Container Architecture Topology showing the presentation, gateway, application, and dual storage tiers.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">117</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-102-module-dependency-data-flow-map-illustrating-the-parallel-lifecycles-of-track-a-general-tabular-files-and-track-b-routine-harmonized-surveillance-17" class="toc-link">
+          <span class="toc-title-text">Figure 10.2: Module Dependency & Data Flow Map illustrating the parallel lifecycles of Track A (general tabular files) and Track B (routine harmonized surveillance).</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">117</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-103-3-step-file-ingestion-transactional-parquet-materialization-sequence-diagram-18" class="toc-link">
+          <span class="toc-title-text">Figure 10.3: 3-Step File Ingestion & Transactional Parquet Materialization Sequence Diagram.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">118</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-104-harmonised-wide-to-long-unpivot-etl-bulk-facility-resolution-flowchart-19" class="toc-link">
+          <span class="toc-title-text">Figure 10.4: Harmonised Wide-to-Long Unpivot ETL & Bulk Facility Resolution Flowchart.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">118</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-105-6-stage-facility-analytics-mart-arithmetic-indicator-compilation-pipeline-sequence-diagram-20" class="toc-link">
+          <span class="toc-title-text">Figure 10.5: 6-Stage Facility Analytics Mart & Arithmetic Indicator Compilation Pipeline Sequence Diagram.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">119</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-106-chart-studio-ast-query-dashboard-global-filter-execution-flowchart-21" class="toc-link">
+          <span class="toc-title-text">Figure 10.6: Chart Studio AST Query & Dashboard Global Filter Execution Flowchart.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">119</span>
+        </a>
+      </div>
+    
+      <div class="toc-entry toc-section">
+        <a href="#figure-107-scheduled-job-execution-overlap-lock-chained-pipeline-state-machine-diagram-22" class="toc-link">
+          <span class="toc-title-text">Figure 10.7: Scheduled Job Execution, Overlap Lock & Chained Pipeline State Machine Diagram.</span>
+          <span class="toc-leader"></span>
+          <span class="toc-page-num">120</span>
+        </a>
+      </div>
+    </div>
+        </section>
+      
 
-      <section class="handbook-part" id="part-01">
-        <div class="part-eyebrow">PART I OF X — SYSTEM VISION & HEALTH-INFORMATICS PRIMER</div>
-        <h1>Part I: Understanding USHDRAT</h1>
+        <section class="handbook-part" id="part-01">
+          <div class="part-eyebrow">PART I OF X — SYSTEM VISION & HEALTH-INFORMATICS PRIMER</div>
+          <h1>Part I: Understanding USHDRAT</h1>
 <p><strong>Unified State Health Data Repository and Analytics Tool (USHDRAT)</strong><br><em>Foundational Concepts, Public Health Context, Data Lifecycles, and Stakeholder Architecture</em></p>
 <hr>
 <h2>1. What USHDRAT Is &amp; The Problem It Solves</h2>
@@ -792,7 +1893,7 @@ blockquote {
 <p>It was engineered specifically to solve one of the most persistent and damaging structural challenges in public health administration: <strong>the severe fragmentation of health data across disparate, uncoordinated systems at the sub-national (state and district) level</strong>.</p>
 <h3>1.1 The Real-World Public Health Problem: Fragmentation in State Health Systems</h3>
 <p>In developing health ecosystems—modeled concretely in USHDRAT around the operational context of <strong>Bauchi State, Nigeria</strong> and its <strong>State Health Commission</strong>—vital health information does not live in a single centralized system. Instead, it is scattered across dozens of disconnected programs, vertical disease initiatives, external funding partners, paper ledgers, and ad-hoc spreadsheets.</p>
-<div class="mermaid-container"><div class="mermaid">flowchart TD
+<div class="mermaid-container" id="diag-container-1"><div class="mermaid">flowchart TD
     subgraph SILOS["The Fragmented Sub-National Health Information Landscape"]
         direction TB
         S1["Maternal & Child Health\n(Monthly Excel Spreadsheets / NHMIS)"]
@@ -1147,7 +2248,7 @@ blockquote {
 <hr>
 <h2>3. Who Uses USHDRAT: User Personas &amp; Their Goals</h2>
 <p>USHDRAT is designed to support six distinct stakeholder personas across the health ecosystem:</p>
-<div class="mermaid-container"><div class="mermaid">flowchart TD
+<div class="mermaid-container" id="diag-container-2"><div class="mermaid">flowchart TD
     P1["1. Public Visitors\n(Citizens, Researchers, Journalists)"] --- GOAL1["Browse Public Datasets & View Published Dashboards"]
     P2["2. Standard Users / Health Analysts\n(M&E Officers, Epidemiologists)"] --- GOAL2["Explore Data, Compose Indicators, Build Visual Charts"]
     P3["3. Team & Organisation Members\n(Departmental Program Teams)"] --- GOAL3["Collaborate on Shared Health Registers & Category Vaults"]
@@ -1196,7 +2297,7 @@ blockquote {
 <hr>
 <h2>4. The Two End-to-End Data Journeys in USHDRAT</h2>
 <p>To use USHDRAT effectively, you must understand that data travels through the application along <strong>two distinct, complementary tracks</strong>:</p>
-<div class="mermaid-container"><div class="mermaid">flowchart TD
+<div class="mermaid-container" id="diag-container-3"><div class="mermaid">flowchart TD
     subgraph JOURNEY_A["Journey A: The General Tabular Dataset Catalog Track"]
         direction TB
         JA_IN["Input: Any Tabular File (CSV, Excel, Parquet)\nor External Database Table (PostgreSQL, MySQL, SQLite)\nor Standalone DHIS2 Dataset"]
@@ -1283,18 +2384,18 @@ blockquote {
 <hr>
 <p><em>Proceed to <a href="#part-02-orientation-and-functional-map.md">Part II: Application Orientation &amp; Functional Map</a> for a screen-by-screen walkthrough of the application interface, including genuine live screenshots, layout anatomy, and the complete 16-module functional inventory.</em></p>
 
-      </section>
-    
+        </section>
+      
 
-      <section class="handbook-part" id="part-02">
-        <div class="part-eyebrow">PART II OF X — APPLICATION ORIENTATION & FUNCTIONAL INVENTORY</div>
-        <h1>Part II: Application Orientation &amp; Functional Overview</h1>
+        <section class="handbook-part" id="part-02">
+          <div class="part-eyebrow">PART II OF X — APPLICATION ORIENTATION & FUNCTIONAL INVENTORY</div>
+          <h1>Part II: Application Orientation &amp; Functional Overview</h1>
 <p><strong>Unified State Health Data Repository and Analytics Tool (USHDRAT)</strong><br><em>Interface Anatomy, Visual Navigation Tour, Role Permissions, and Complete 16-Module Functional Inventory</em></p>
 <hr>
 <h2>1. Signing In, Creating an Account &amp; Understanding Access</h2>
 <p>Access to USHDRAT is governed by institutional authentication and granular role-based security. The platform provides a secure, modern authentication portal designed for public health practitioners, data managers, and state administrators.</p>
 <h3>1.1 The Sign-In Experience</h3>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/01-orientation/auth-login.png" class="screenshot-desktop" alt="USHDRAT Sign In Portal" /><figcaption class="screenshot-caption">USHDRAT Sign In Portal</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-0"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/01-orientation/auth-login.png" class="screenshot-desktop" alt="USHDRAT Sign In Portal" /><figcaption class="screenshot-caption">USHDRAT Sign In Portal</figcaption></figure>
 <em>Figure 1.1: The USHDRAT Enterprise Sign-In Screen (<code>/auth/login</code>) rendered at 1440×900 desktop viewport.</em></p>
 <h4>Visual Walkthrough: What You See on the Sign-In Screen</h4>
 <p>The sign-in page features a split-panel architectural layout designed to convey institutional stability while providing an uncluttered user authentication form:</p>
@@ -1372,7 +2473,7 @@ blockquote {
 </tbody></table>
 <hr>
 <h3>1.2 Self-Service Institutional Account Registration</h3>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/01-orientation/auth-register.png" class="screenshot-desktop" alt="USHDRAT Institutional Registration" /><figcaption class="screenshot-caption">USHDRAT Institutional Registration</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-1"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/01-orientation/auth-register.png" class="screenshot-desktop" alt="USHDRAT Institutional Registration" /><figcaption class="screenshot-caption">USHDRAT Institutional Registration</figcaption></figure>
 <em>Figure 1.2: The USHDRAT Institutional Account Registration Screen (<code>/auth/register</code>) rendered at 1440×900 desktop viewport.</em></p>
 <h4>Visual Walkthrough: What You See on the Registration Screen</h4>
 <p>The registration view retains the same institutional left branding panel while presenting a multi-field onboarding form on the right canvas:</p>
@@ -1506,7 +2607,7 @@ blockquote {
 <h2>2. Navigating the Workbench (Layout &amp; Interface Anatomy)</h2>
 <p>The USHDRAT interface is built upon the <strong>Obsidian &amp; Alabaster Daylight Workbench</strong> design system (<code>AppShellComponent</code>), engineered to maximize data visibility, minimize eye fatigue during prolonged analysis, and provide clear mental separation between system navigation and analytical canvases.</p>
 <h3>2.1 The Full Desktop Workbench</h3>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/01-orientation/workspace-overview-full.png" class="screenshot-desktop" alt="USHDRAT Workspace Overview" /><figcaption class="screenshot-caption">USHDRAT Workspace Overview</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-2"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/01-orientation/workspace-overview-full.png" class="screenshot-desktop" alt="USHDRAT Workspace Overview" /><figcaption class="screenshot-caption">USHDRAT Workspace Overview</figcaption></figure>
 <em>Figure 2.1: The USHDRAT Workspace Intelligence Overview (<code>/workspace</code>) rendered at 1440×900 desktop viewport.</em></p>
 <h4>Visual Walkthrough: What You See on the Workspace Screen</h4>
 <p>Figure 2.1 displays the core landing workbench of USHDRAT after signing in as Administrator:</p>
@@ -1626,7 +2727,7 @@ blockquote {
 </tbody></table>
 <hr>
 <h3>2.2 The Responsive Mobile Navigation Drawer</h3>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/01-orientation/workspace-mobile-drawer.png" class="screenshot-mobile" alt="USHDRAT Mobile Drawer" /><figcaption class="screenshot-caption">USHDRAT Mobile Drawer</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-3"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/01-orientation/workspace-mobile-drawer.png" class="screenshot-mobile" alt="USHDRAT Mobile Drawer" /><figcaption class="screenshot-caption">USHDRAT Mobile Drawer</figcaption></figure>
 <em>Figure 2.2: The USHDRAT Obsidian Navigation Rail adapted as a responsive mobile drawer (390×844 mobile viewport).</em></p>
 <h4>Visual Walkthrough: How Navigation Adapts on Mobile Devices</h4>
 <p>On tablets, mobile inspection devices, or resized browser windows (&lt;1024px width), USHDRAT automatically shifts into a <strong>responsive drawer layout</strong>:</p>
@@ -2381,12 +3482,12 @@ blockquote {
 <hr>
 <p><em>This concludes Part II of the USHDRAT Application Handbook. Proceed to Part III for detailed exploration of the Dataset Catalog and Parquet data dictionaries.</em></p>
 
-      </section>
-    
+        </section>
+      
 
-      <section class="handbook-part" id="part-03">
-        <div class="part-eyebrow">PART III OF X — STEP-BY-STEP USER & OPERATIONAL GUIDE (17 WORKFLOWS)</div>
-        <h1>Part III: Step-by-Step User &amp; Operational Guide</h1>
+        <section class="handbook-part" id="part-03">
+          <div class="part-eyebrow">PART III OF X — STEP-BY-STEP USER & OPERATIONAL GUIDE (17 WORKFLOWS)</div>
+          <h1>Part III: Step-by-Step User &amp; Operational Guide</h1>
 <p><strong>Unified State Health Data Repository and Analytics Tool (USHDRAT)</strong><br><em>The Practical Standard Operating Procedure (SOP) &amp; End-to-End Workflow Manual</em></p>
 <hr>
 <h2>1. Introduction to the Operational Guide</h2>
@@ -2503,7 +3604,7 @@ blockquote {
 <li><strong>Path:</strong> Left Navigation Rail $\rightarrow$ <em>Operations &amp; Governance</em> $\rightarrow$ <strong>Profile &amp; API Tokens</strong> (<code>/settings/profile</code>).</li>
 </ul>
 <h4>4. Step-by-Step Operational Instructions</h4>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/05-operations/profile-and-tokens-screen.png" class="screenshot-desktop" alt="Profile and Tokens Screen" /><figcaption class="screenshot-caption">Profile and Tokens Screen</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-4"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/05-operations/profile-and-tokens-screen.png" class="screenshot-desktop" alt="Profile and Tokens Screen" /><figcaption class="screenshot-caption">Profile and Tokens Screen</figcaption></figure>
 <em>Figure 1.3: Personal Profile, Password Management &amp; API Tokens Studio (<code>/settings/profile</code>) at 1440×900 desktop viewport.</em></p>
 <h5>Visual Walkthrough: Profile &amp; API Tokens Studio</h5>
 <p>Figure 1.3 displays the complete security control center for individual users:</p>
@@ -2617,7 +3718,7 @@ blockquote {
 <li><strong>Path:</strong> Left Navigation Rail $\rightarrow$ <em>Operations &amp; Governance</em> $\rightarrow$ <strong>Teams &amp; Access</strong> (<code>/settings/teams</code>).</li>
 </ul>
 <h4>4. Step-by-Step Operational Instructions</h4>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/05-operations/teams-governance-screen.png" class="screenshot-desktop" alt="Teams Governance Screen" /><figcaption class="screenshot-caption">Teams Governance Screen</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-5"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/05-operations/teams-governance-screen.png" class="screenshot-desktop" alt="Teams Governance Screen" /><figcaption class="screenshot-caption">Teams Governance Screen</figcaption></figure>
 <em>Figure 1.4: Departmental Teams Governance &amp; Member Invitations (<code>/settings/teams</code>) at 1440×900 desktop viewport.</em></p>
 <h5>Visual Walkthrough: Teams Governance Studio</h5>
 <p>Figure 1.4 shows the master-detail collaboration management view:</p>
@@ -2723,7 +3824,7 @@ blockquote {
 <li><strong>Path:</strong> Left Navigation Rail $\rightarrow$ <em>Overview &amp; Catalog</em> $\rightarrow$ <strong>Dataset Catalog</strong> (<code>/datasets</code>).</li>
 </ul>
 <h4>4. Step-by-Step Operational Instructions</h4>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/02-catalog/dataset-catalog-grid.png" class="screenshot-desktop" alt="Dataset Catalog Grid" /><figcaption class="screenshot-caption">Dataset Catalog Grid</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-6"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/02-catalog/dataset-catalog-grid.png" class="screenshot-desktop" alt="Dataset Catalog Grid" /><figcaption class="screenshot-caption">Dataset Catalog Grid</figcaption></figure>
 <em>Figure 2.1: The USHDRAT Dataset Catalog &amp; Search Interface (<code>/datasets</code>) at 1440×900 desktop viewport.</em></p>
 <h5>Visual Walkthrough: Dataset Catalog Grid</h5>
 <p>Figure 2.1 shows the primary data discovery catalog:</p>
@@ -2798,13 +3899,13 @@ blockquote {
 <li>Click <strong>Explore Data</strong> on the <code>Health Facility Indicators v4 Updated</code> card.</li>
 <li>The <strong>Dataset Detail Explorer</strong> opens (<code>/datasets/health-facility-indicators-v4</code>).</li>
 </ol>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/02-catalog/dataset-detail-preview.png" class="screenshot-desktop" alt="Dataset Detail Data Preview" /><figcaption class="screenshot-caption">Dataset Detail Data Preview</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-7"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/02-catalog/dataset-detail-preview.png" class="screenshot-desktop" alt="Dataset Detail Data Preview" /><figcaption class="screenshot-caption">Dataset Detail Data Preview</figcaption></figure>
 <em>Figure 2.2: Dataset Detail Explorer — Data Preview Tab (<code>/datasets/health-facility-indicators-v4</code>) at 1440×900 desktop viewport.</em></p>
 <ol start="6">
 <li>Inspect the first tab, <strong>Data Preview (Parquet Grid)</strong>, reviewing the first 100 rows of data in the interactive table.</li>
 <li>Click the second tab, <strong>Schema Dictionary</strong>.</li>
 </ol>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/02-catalog/dataset-detail-schema.png" class="screenshot-desktop" alt="Dataset Detail Schema Dictionary" /><figcaption class="screenshot-caption">Dataset Detail Schema Dictionary</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-8"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/02-catalog/dataset-detail-schema.png" class="screenshot-desktop" alt="Dataset Detail Schema Dictionary" /><figcaption class="screenshot-caption">Dataset Detail Schema Dictionary</figcaption></figure>
 <em>Figure 2.3: Dataset Detail Explorer — Schema Dictionary Tab (<code>/datasets/health-facility-indicators-v4</code>) at 1440×900 desktop viewport.</em></p>
 <ol start="8">
 <li>Review the column names, inferred data types (<code>VARCHAR</code>, <code>BIGINT</code>, <code>DOUBLE</code>), and metric vs dimension classifications.</li>
@@ -2895,7 +3996,7 @@ blockquote {
 </ul>
 <h4>4. Step-by-Step Operational Instructions</h4>
 <h5>Step 1: Upload Source File</h5>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/file-upload-step1-dropzone.png" class="screenshot-desktop" alt="File Upload Step 1 Dropzone" /><figcaption class="screenshot-caption">File Upload Step 1 Dropzone</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-9"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/file-upload-step1-dropzone.png" class="screenshot-desktop" alt="File Upload Step 1 Dropzone" /><figcaption class="screenshot-caption">File Upload Step 1 Dropzone</figcaption></figure>
 <em>Figure 3.1: File Ingest Wizard — Step 1: Upload Source File (<code>/ingestion/file-upload</code>) at 1440×900 desktop viewport.</em></p>
 <ol>
 <li>Navigate to <code>/ingestion/file-upload</code>. The wizard opens on <strong>Step 1: Upload Source File</strong>.</li>
@@ -2904,7 +4005,7 @@ blockquote {
 <li>Click <strong>Stage &amp; Inspect Schema</strong>. USHDRAT uploads the file to the staging cache and advances to Step 2.</li>
 </ol>
 <h5>Step 2: Verify &amp; Adjust Inferred Column Schema</h5>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/file-upload-step2-schema.png" class="screenshot-desktop" alt="File Upload Step 2 Schema" /><figcaption class="screenshot-caption">File Upload Step 2 Schema</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-10"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/file-upload-step2-schema.png" class="screenshot-desktop" alt="File Upload Step 2 Schema" /><figcaption class="screenshot-caption">File Upload Step 2 Schema</figcaption></figure>
 <em>Figure 3.2: File Ingest Wizard — Step 2: Verify Column Schema (<code>/ingestion/file-upload</code>) at 1440×900 desktop viewport.</em></p>
 <ol start="5">
 <li>USHDRAT displays a table of all columns detected in the file.</li>
@@ -2917,7 +4018,7 @@ blockquote {
 <li>Click <strong>Next: Metadata &amp; Publish</strong> to advance to Step 3.</li>
 </ol>
 <h5>Step 3: Configure Metadata &amp; Publish</h5>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/file-upload-step3-metadata.png" class="screenshot-desktop" alt="File Upload Step 3 Metadata" /><figcaption class="screenshot-caption">File Upload Step 3 Metadata</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-11"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/file-upload-step3-metadata.png" class="screenshot-desktop" alt="File Upload Step 3 Metadata" /><figcaption class="screenshot-caption">File Upload Step 3 Metadata</figcaption></figure>
 <em>Figure 3.3: File Ingest Wizard — Step 3: Metadata &amp; Publish (<code>/ingestion/file-upload</code>) at 1440×900 desktop viewport.</em></p>
 <ol start="9">
 <li>Enter a descriptive <strong>Dataset Name</strong> (e.g., <code>Routine Health Facility Surveillance October 2026</code>).</li>
@@ -2995,7 +4096,7 @@ blockquote {
 <li><strong>Path:</strong> Left Navigation Rail $\rightarrow$ <em>Ingestion Pipelines</em> $\rightarrow$ <strong>Database Import</strong> (<code>/ingestion/database</code>).</li>
 </ul>
 <h4>4. Step-by-Step Operational Instructions</h4>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/database-import-screen.png" class="screenshot-desktop" alt="Database Import Screen" /><figcaption class="screenshot-caption">Database Import Screen</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-12"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/database-import-screen.png" class="screenshot-desktop" alt="Database Import Screen" /><figcaption class="screenshot-caption">Database Import Screen</figcaption></figure>
 <em>Figure 3.4: External Relational Database Import Studio (<code>/ingestion/database</code>) at 1440×900 desktop viewport.</em></p>
 <h5>Visual Walkthrough: Database Import Screen</h5>
 <p>Figure 3.4 shows the dual-panel database extraction studio:</p>
@@ -3091,7 +4192,7 @@ blockquote {
 <li><strong>Path:</strong> Left Navigation Rail $\rightarrow$ <em>Ingestion Pipelines</em> $\rightarrow$ <strong>Facility Mapping</strong> (<code>/ingestion/facility-mapping</code>).</li>
 </ul>
 <h4>4. Step-by-Step Operational Instructions</h4>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/facility-mapping-screen.png" class="screenshot-desktop" alt="Facility Mapping Screen" /><figcaption class="screenshot-caption">Facility Mapping Screen</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-13"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/facility-mapping-screen.png" class="screenshot-desktop" alt="Facility Mapping Screen" /><figcaption class="screenshot-caption">Facility Mapping Screen</figcaption></figure>
 <em>Figure 3.5: Master Facility List Crosswalk Mapping Studio (<code>/ingestion/facility-mapping</code>) at 1440×900 desktop viewport.</em></p>
 <h5>Visual Walkthrough: Facility Mapping Screen</h5>
 <p>Figure 3.5 shows the active crosswalk management portal:</p>
@@ -3173,7 +4274,7 @@ blockquote {
 <li><strong>Path:</strong> Left Navigation Rail $\rightarrow$ <em>Ingestion Pipelines</em> $\rightarrow$ <strong>Harmonized Upload</strong> (<code>/ingestion/harmonized-upload</code>).</li>
 </ul>
 <h4>4. Step-by-Step Operational Instructions</h4>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/harmonized-upload-screen.png" class="screenshot-desktop" alt="Harmonized Upload Screen" /><figcaption class="screenshot-caption">Harmonized Upload Screen</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-14"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/harmonized-upload-screen.png" class="screenshot-desktop" alt="Harmonized Upload Screen" /><figcaption class="screenshot-caption">Harmonized Upload Screen</figcaption></figure>
 <em>Figure 3.6: Harmonised Wide-to-Long Facility Data Upload Studio (<code>/ingestion/harmonized-upload</code>) at 1440×900 desktop viewport.</em></p>
 <h5>Visual Walkthrough: Harmonised Upload Screen</h5>
 <p>Figure 3.6 displays the clinical routine ingestion studio:</p>
@@ -3267,7 +4368,7 @@ blockquote {
 <li><strong>Path:</strong> Left Navigation Rail $\rightarrow$ <em>Ingestion Pipelines</em> $\rightarrow$ <strong>DHIS2 &amp; Health Sync</strong> (<code>/ingestion/dhis2</code>).</li>
 </ul>
 <h4>4. Step-by-Step Operational Instructions</h4>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/dhis2-sync-screen.png" class="screenshot-desktop" alt="DHIS2 Sync Screen" /><figcaption class="screenshot-caption">DHIS2 Sync Screen</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-15"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/dhis2-sync-screen.png" class="screenshot-desktop" alt="DHIS2 Sync Screen" /><figcaption class="screenshot-caption">DHIS2 Sync Screen</figcaption></figure>
 <em>Figure 3.7: DHIS2 Interoperability &amp; Automated Synchronisation Studio (<code>/ingestion/dhis2</code>) at 1440×900 desktop viewport.</em></p>
 <h5>Visual Walkthrough: DHIS2 Sync Screen</h5>
 <p>Figure 3.7 shows the national aggregate sync portal:</p>
@@ -3367,7 +4468,7 @@ blockquote {
 <li><strong>Path:</strong> Left Navigation Rail $\rightarrow$ <em>Analytics &amp; BI</em> $\rightarrow$ <strong>Health Indicators</strong> (<code>/analytics/indicators</code>).</li>
 </ul>
 <h4>4. Step-by-Step Operational Instructions</h4>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/04-analytics/indicators-builder-screen.png" class="screenshot-desktop" alt="Indicators Builder Screen" /><figcaption class="screenshot-caption">Indicators Builder Screen</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-16"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/04-analytics/indicators-builder-screen.png" class="screenshot-desktop" alt="Indicators Builder Screen" /><figcaption class="screenshot-caption">Indicators Builder Screen</figcaption></figure>
 <em>Figure 4.1: Arithmetic Health Indicator Builder &amp; Catalog (<code>/analytics/indicators</code>) at 1440×900 desktop viewport.</em></p>
 <h5>Visual Walkthrough: Health Indicator Builder</h5>
 <p>Figure 4.1 shows the visual mathematical designer:</p>
@@ -3477,7 +4578,7 @@ blockquote {
 <li><strong>Path:</strong> Left Navigation Rail $\rightarrow$ <em>Analytics &amp; BI</em> $\rightarrow$ <strong>Facility Analytics Mart</strong> (<code>/analytics/facility-mart</code>).</li>
 </ul>
 <h4>4. Step-by-Step Operational Instructions</h4>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/04-analytics/facility-mart-table-and-tree.png" class="screenshot-desktop" alt="Facility Mart Table and Tree" /><figcaption class="screenshot-caption">Facility Mart Table and Tree</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-17"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/04-analytics/facility-mart-table-and-tree.png" class="screenshot-desktop" alt="Facility Mart Table and Tree" /><figcaption class="screenshot-caption">Facility Mart Table and Tree</figcaption></figure>
 <em>Figure 4.2: Facility Analytics Mart &amp; Administrative Hierarchy Explorer (<code>/analytics/facility-mart</code>) at 1440×900 desktop viewport.</em></p>
 <h5>Visual Walkthrough: Facility Analytics Mart &amp; Hierarchy Explorer</h5>
 <p>Figure 4.2 shows the consolidated state lakehouse mart:</p>
@@ -3579,7 +4680,7 @@ blockquote {
 <li><strong>Path:</strong> Left Navigation Rail $\rightarrow$ <em>Analytics &amp; BI</em> $\rightarrow$ <strong>Chart Studio</strong> (<code>/analytics/charts/new</code> or select a chart at <code>/analytics/charts</code>).</li>
 </ul>
 <h4>4. Step-by-Step Operational Instructions</h4>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/04-analytics/chart-studio-canvas.png" class="screenshot-desktop" alt="Chart Studio Canvas" /><figcaption class="screenshot-caption">Chart Studio Canvas</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-18"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/04-analytics/chart-studio-canvas.png" class="screenshot-desktop" alt="Chart Studio Canvas" /><figcaption class="screenshot-caption">Chart Studio Canvas</figcaption></figure>
 <em>Figure 4.3: Interactive Chart Studio &amp; Live ECharts Canvas (<code>/analytics/charts/1</code>) at 1440×900 desktop viewport.</em></p>
 <h5>Visual Walkthrough: Chart Studio Canvas</h5>
 <p>Figure 4.3 shows the interactive visual analytics studio:</p>
@@ -3688,7 +4789,7 @@ blockquote {
 <li><strong>Path:</strong> Left Navigation Rail $\rightarrow$ <em>Analytics &amp; BI</em> $\rightarrow$ <strong>Dashboards</strong> (<code>/analytics/dashboards</code>).</li>
 </ul>
 <h4>4. Step-by-Step Operational Instructions</h4>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/04-analytics/dashboard-grid-and-global-filter.png" class="screenshot-desktop" alt="Dashboard Grid and Global Filter" /><figcaption class="screenshot-caption">Dashboard Grid and Global Filter</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-19"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/04-analytics/dashboard-grid-and-global-filter.png" class="screenshot-desktop" alt="Dashboard Grid and Global Filter" /><figcaption class="screenshot-caption">Dashboard Grid and Global Filter</figcaption></figure>
 <em>Figure 4.4: Executive Multi-Chart Dashboard &amp; Grid Layout Studio (<code>/analytics/dashboards/1</code>) at 1440×900 desktop viewport.</em></p>
 <h5>Visual Walkthrough: Dashboard Grid View</h5>
 <p>Figure 4.4 shows the executive dashboard control room:</p>
@@ -3795,7 +4896,7 @@ blockquote {
 <li><strong>Path:</strong> Left Navigation Rail $\rightarrow$ <em>Operations &amp; Governance</em> $\rightarrow$ <strong>Job Scheduler</strong> (<code>/operations/scheduler</code>).</li>
 </ul>
 <h4>4. Step-by-Step Operational Instructions</h4>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/05-operations/scheduler-jobs-and-history.png" class="screenshot-desktop" alt="Scheduler Jobs and History" /><figcaption class="screenshot-caption">Scheduler Jobs and History</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-20"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/05-operations/scheduler-jobs-and-history.png" class="screenshot-desktop" alt="Scheduler Jobs and History" /><figcaption class="screenshot-caption">Scheduler Jobs and History</figcaption></figure>
 <em>Figure 5.1: Automated Background Job Scheduler &amp; Execution History Drawer (<code>/operations/scheduler</code>) at 1440×900 desktop viewport.</em></p>
 <h5>Visual Walkthrough: Background Job Scheduler</h5>
 <p>Figure 5.1 shows the automated daemon control room:</p>
@@ -3901,17 +5002,17 @@ blockquote {
 <hr>
 <p><em>This concludes Part III of the USHDRAT Application Handbook. Proceed to Part IV for comprehensive deep-dives into Data Ingestion and Harmonisation internals.</em></p>
 
-      </section>
-    
+        </section>
+      
 
-      <section class="handbook-part" id="part-04">
-        <div class="part-eyebrow">PART IV OF X — DATA MANAGEMENT & COLUMNAR INGESTION EXPLAINED</div>
-        <h1>Part IV: Data Management &amp; Ingestion Explained</h1>
+        <section class="handbook-part" id="part-04">
+          <div class="part-eyebrow">PART IV OF X — DATA MANAGEMENT & COLUMNAR INGESTION EXPLAINED</div>
+          <h1>Part IV: Data Management &amp; Ingestion Explained</h1>
 <p><strong>Unified State Health Data Repository and Analytics Tool (USHDRAT)</strong><br><em>The Tabular Ingestion Engine, Columnar Storage Lifecycle, Schema Discovery, and Vectorized Exploration</em></p>
 <hr>
 <h2>1. The Dataset Lifecycle Explained</h2>
 <p>To manage public health data reliably at state scale, USHDRAT strictly separates the lifecycle of an uploaded file into <strong>six distinct architectural states</strong>. Understanding these states eliminates confusion between a temporary file sitting in an upload directory and an immutable, optimized analytical dataset.</p>
-<div class="mermaid-container"><div class="mermaid">flowchart TD
+<div class="mermaid-container" id="diag-container-4"><div class="mermaid">flowchart TD
     RAW["1. Raw Uploaded File\n(Client-side CSV, Excel .xlsx, or Parquet)"]
     -->|Multipart POST /hub_api/upload| STAGED["2. Staged File\n(/uploads/UUID_filename.ext)"]
     
@@ -3937,7 +5038,7 @@ blockquote {
 <hr>
 <h2>2. Tabular File Ingestion: The 3-Step Wizard</h2>
 <p>The <strong>File Ingest Wizard</strong> (<code>/ingestion/file-upload</code>) guides non-technical public health staff through a reliable, multi-step pipeline.</p>
-<div class="mermaid-container"><div class="mermaid">sequenceDiagram
+<div class="mermaid-container" id="diag-container-5"><div class="mermaid">sequenceDiagram
     autonumber
     actor User as Health Data Officer
     participant UI as Angular 22 Wizard (/ingestion/file-upload)
@@ -3977,7 +5078,7 @@ blockquote {
     TxMgr-->>Ctrl: Saved DatasetEntity
     Ctrl-->>UI: 201 Created (dataset slug)
     UI->>User: Redirect to /datasets/:slug</div></div><h3>Step 1: Upload &amp; File Staging</h3>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/file-upload-step1-dropzone.png" class="screenshot-desktop" alt="File Upload Step 1 Dropzone" /><figcaption class="screenshot-caption">File Upload Step 1 Dropzone</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-21"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/file-upload-step1-dropzone.png" class="screenshot-desktop" alt="File Upload Step 1 Dropzone" /><figcaption class="screenshot-caption">File Upload Step 1 Dropzone</figcaption></figure>
 <em>Figure 2.1: File Ingest Wizard — Step 1: Upload Source File (<code>/ingestion/file-upload</code>) at 1440×900 desktop viewport.</em></p>
 <h4>Visual Walkthrough: Step 1 Dropzone</h4>
 <p>Figure 2.1 displays the initial stage of the upload wizard:</p>
@@ -4023,7 +5124,7 @@ blockquote {
 </tbody></table>
 <hr>
 <h3>Step 2: Verify &amp; Adjust Inferred Column Schema</h3>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/file-upload-step2-schema.png" class="screenshot-desktop" alt="File Upload Step 2 Schema" /><figcaption class="screenshot-caption">File Upload Step 2 Schema</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-22"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/file-upload-step2-schema.png" class="screenshot-desktop" alt="File Upload Step 2 Schema" /><figcaption class="screenshot-caption">File Upload Step 2 Schema</figcaption></figure>
 <em>Figure 2.2: File Ingest Wizard — Step 2: Verify Column Schema (<code>/ingestion/file-upload</code>) at 1440×900 desktop viewport.</em></p>
 <h4>Visual Walkthrough: Step 2 Schema Verification</h4>
 <p>Figure 2.2 shows the schema discovery and type coercion interface:</p>
@@ -4080,7 +5181,7 @@ blockquote {
 </tbody></table>
 <hr>
 <h3>Step 3: Configure Metadata &amp; Publish</h3>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/file-upload-step3-metadata.png" class="screenshot-desktop" alt="File Upload Step 3 Metadata" /><figcaption class="screenshot-caption">File Upload Step 3 Metadata</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-23"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/file-upload-step3-metadata.png" class="screenshot-desktop" alt="File Upload Step 3 Metadata" /><figcaption class="screenshot-caption">File Upload Step 3 Metadata</figcaption></figure>
 <em>Figure 2.3: File Ingest Wizard — Step 3: Metadata &amp; Publish (<code>/ingestion/file-upload</code>) at 1440×900 desktop viewport.</em></p>
 <h4>Visual Walkthrough: Step 3 Metadata &amp; Publication</h4>
 <p>Figure 2.3 illustrates the catalog publication form:</p>
@@ -4151,7 +5252,7 @@ FROM parquet_file_metadata('/vaults/default/{slug}.parquet');</code></pre><p>Thi
 <hr>
 <h2>3. Dataset Cataloguing, Search &amp; Organisation</h2>
 <p>Once ingested, datasets are indexed and governed within the <strong>Dataset Catalog</strong> (<code>/datasets</code>).</p>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/02-catalog/dataset-catalog-grid.png" class="screenshot-desktop" alt="Dataset Catalog Grid" /><figcaption class="screenshot-caption">Dataset Catalog Grid</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-24"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/02-catalog/dataset-catalog-grid.png" class="screenshot-desktop" alt="Dataset Catalog Grid" /><figcaption class="screenshot-caption">Dataset Catalog Grid</figcaption></figure>
 <em>Figure 3.1: The USHDRAT Dataset Catalog &amp; Search Interface (<code>/datasets</code>) at 1440×900 desktop viewport.</em></p>
 <h3>3.1 Categorization, Tags &amp; Search Mechanics</h3>
 <ul>
@@ -4167,14 +5268,14 @@ FROM parquet_file_metadata('/vaults/default/{slug}.parquet');</code></pre><p>Thi
 <hr>
 <h2>4. Data Exploration &amp; Vectorized DuckDB Querying</h2>
 <p>Clicking on any dataset in the catalog opens the <strong>Dataset Detail Explorer</strong> (<code>/datasets/:slug</code>).</p>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/02-catalog/dataset-detail-preview.png" class="screenshot-desktop" alt="Dataset Detail Data Preview" /><figcaption class="screenshot-caption">Dataset Detail Data Preview</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-25"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/02-catalog/dataset-detail-preview.png" class="screenshot-desktop" alt="Dataset Detail Data Preview" /><figcaption class="screenshot-caption">Dataset Detail Data Preview</figcaption></figure>
 <em>Figure 4.1: Dataset Detail Explorer — Data Preview Tab (<code>/datasets/health-facility-indicators-v4</code>) at 1440×900 desktop viewport.</em></p>
 <h3>4.1 The Parquet Preview Tab</h3>
 <p>The <strong>Data Preview</strong> tab renders an interactive, virtualized data grid. Rather than executing slow relational table joins in PostgreSQL, the Angular client communicates with <code>DuckDbQueryService</code> (<code>backend-spring/src/main/java/com/ushdrat/platform/analytics/service/DuckDbQueryService.java</code>).</p>
 <pre><code class="language-sql">SELECT * FROM read_parquet('/vaults/default/health-facility-indicators-v4.parquet')
 WHERE 1=1
 LIMIT 100 OFFSET 0;</code></pre><p>DuckDB executes this query directly against the physical Parquet file on disk using vectorized memory buffers, returning the first 100 rows in single-digit milliseconds.</p>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/02-catalog/dataset-detail-schema.png" class="screenshot-desktop" alt="Dataset Detail Schema Dictionary" /><figcaption class="screenshot-caption">Dataset Detail Schema Dictionary</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-26"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/02-catalog/dataset-detail-schema.png" class="screenshot-desktop" alt="Dataset Detail Schema Dictionary" /><figcaption class="screenshot-caption">Dataset Detail Schema Dictionary</figcaption></figure>
 <em>Figure 4.2: Dataset Detail Explorer — Schema Dictionary Tab (<code>/datasets/health-facility-indicators-v4</code>) at 1440×900 desktop viewport.</em></p>
 <h3>4.2 The Schema Dictionary Tab</h3>
 <p>The <strong>Schema Dictionary</strong> tab (Figure 4.2) exposes the complete structural contract of the dataset. For each column, it details:</p>
@@ -4199,18 +5300,18 @@ sql.append(" LIMIT ").append(pageSize).append(" OFFSET ").append(offset).append(
 <hr>
 <p><em>Proceed to <a href="#part-05-external-integration-harmonisation.md">Part V: External Integration &amp; Harmonisation</a> to explore relational database extraction, Master Facility List crosswalks, DHIS2 synchronization, and the dynamic DuckDB wide-to-long unpivoting ETL engine.</em></p>
 
-      </section>
-    
+        </section>
+      
 
-      <section class="handbook-part" id="part-05">
-        <div class="part-eyebrow">PART V OF X — EXTERNAL DATA INTEGRATION & HEALTH-DATA HARMONISATION</div>
-        <h1>Part V: External Data Integration &amp; Health-Data Harmonisation</h1>
+        <section class="handbook-part" id="part-05">
+          <div class="part-eyebrow">PART V OF X — EXTERNAL DATA INTEGRATION & HEALTH-DATA HARMONISATION</div>
+          <h1>Part V: External Data Integration &amp; Health-Data Harmonisation</h1>
 <p><strong>Unified State Health Data Repository and Analytics Tool (USHDRAT)</strong><br><em>External Database Connectors, Master Facility Crosswalks, DHIS2 Interoperability, and the Dynamic DuckDB Wide-to-Long ETL Engine</em></p>
 <hr>
 <h2>1. External Relational Database Integration</h2>
 <p>Many hospital electronic medical record (EMR) systems, laboratory databases, and historical program repositories store their data in traditional relational database management systems (RDBMS) such as PostgreSQL, MySQL, Microsoft SQL Server, or SQLite. </p>
 <p>USHDRAT provides an enterprise <strong>External Database Connector</strong> (<code>/ingestion/database</code>) that allows health informatics teams to connect directly to these external databases, introspect their tables, and extract records into compressed columnar Parquet datasets without requiring manual SQL dumps or unencrypted CSV exports.</p>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/database-import-screen.png" class="screenshot-desktop" alt="Database Import Screen" /><figcaption class="screenshot-caption">Database Import Screen</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-27"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/database-import-screen.png" class="screenshot-desktop" alt="Database Import Screen" /><figcaption class="screenshot-caption">Database Import Screen</figcaption></figure>
 <em>Figure 1.1: External Relational Database Import Studio (<code>/ingestion/database</code>) at 1440×900 desktop viewport.</em></p>
 <h3>Visual Walkthrough: Database Import Screen</h3>
 <p>Figure 1.1 displays the two-column database integration workbench:</p>
@@ -4333,7 +5434,7 @@ duckDbTemplate.execute(String.format("COPY (SELECT * FROM read_csv_auto('%s')) T
 <li><strong>Level 4 (Health Facilities):</strong> Primary Health Centers (PHCs), maternal child health clinics, dispensaries, and general hospitals.</li>
 </ul>
 <h3>2.3 How Crosswalk Dictionaries Translate External Codes</h3>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/facility-mapping-screen.png" class="screenshot-desktop" alt="Facility Mapping Screen" /><figcaption class="screenshot-caption">Facility Mapping Screen</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-28"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/facility-mapping-screen.png" class="screenshot-desktop" alt="Facility Mapping Screen" /><figcaption class="screenshot-caption">Facility Mapping Screen</figcaption></figure>
 <em>Figure 2.1: Master Facility List Crosswalk Mapping Studio (<code>/ingestion/facility-mapping</code>) at 1440×900 desktop viewport.</em></p>
 <p>To bridge disparate program codes, USHDRAT maintains <strong>Facility Mapping Crosswalks</strong> (<code>OrganisationMappingEntity</code> in PostgreSQL). Each crosswalk is stored as an optimized Parquet table that links external identifiers directly to the master primary key:</p>
 <table>
@@ -4380,7 +5481,7 @@ duckDbTemplate.execute(String.format("COPY (SELECT * FROM read_csv_auto('%s')) T
 <hr>
 <h2>3. DHIS2 Integration &amp; Automated Synchronisation</h2>
 <p>USHDRAT features a bidirectional connector for the <strong>District Health Information Software 2 (DHIS2)</strong>, the global standard aggregate health management information system.</p>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/dhis2-sync-screen.png" class="screenshot-desktop" alt="DHIS2 Sync Screen" /><figcaption class="screenshot-caption">DHIS2 Sync Screen</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-29"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/dhis2-sync-screen.png" class="screenshot-desktop" alt="DHIS2 Sync Screen" /><figcaption class="screenshot-caption">DHIS2 Sync Screen</figcaption></figure>
 <em>Figure 3.1: DHIS2 Interoperability &amp; Automated Synchronisation Studio (<code>/ingestion/dhis2</code>) at 1440×900 desktop viewport.</em></p>
 <h3>3.1 Interactive Metadata Discovery (<code>DhisRestClient</code>)</h3>
 <p>When connecting to DHIS2, USHDRAT does not require users to manually type complex UIDs. The backend <code>DhisRestClient</code> (<code>backend-spring/src/main/java/com/ushdrat/platform/ingestion/dhis/DhisRestClient.java</code>) communicates directly with standard DHIS2 Web API endpoints:</p>
@@ -4455,7 +5556,7 @@ duckDbTemplate.execute(String.format("COPY (SELECT * FROM read_csv_auto('%s')) T
 <hr>
 <h2>4. Harmonised Wide-to-Long ETL: The Magic of Unpivoting</h2>
 <p>The heart of USHDRAT&#39;s routine surveillance capability is its <strong>Dynamic Wide-to-Long Harmonisation Engine</strong> (<code>DuckDbUnpivotEtlService</code> and <code>BulkFacilityResolver</code>).</p>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/harmonized-upload-screen.png" class="screenshot-desktop" alt="Harmonized Upload Screen" /><figcaption class="screenshot-caption">Harmonized Upload Screen</figcaption></figure>
+<p><figure class="screenshot-figure" id="fig-container-30"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/03-ingestion/harmonized-upload-screen.png" class="screenshot-desktop" alt="Harmonized Upload Screen" /><figcaption class="screenshot-caption">Harmonized Upload Screen</figcaption></figure>
 <em>Figure 4.1: Harmonised Wide-to-Long Facility Data Upload Studio (<code>/ingestion/harmonized-upload</code>) at 1440×900 desktop viewport.</em></p>
 <h3>Visual Walkthrough: Harmonised Upload Screen</h3>
 <p>Figure 4.1 illustrates the routine health surveillance ingestion workbench:</p>
@@ -4505,7 +5606,7 @@ duckDbTemplate.execute(String.format("COPY (SELECT * FROM read_csv_auto('%s')) T
 <td align="left">Highlights unrecognized clinic strings requiring addition to the MFL crosswalk.</td>
 </tr>
 </tbody></table>
-<div class="mermaid-container"><div class="mermaid">flowchart TD
+<div class="mermaid-container" id="diag-container-6"><div class="mermaid">flowchart TD
     subgraph INPUT["Wide Routine Spreadsheet (Excel / CSV)"]
         W1["Facility: Gorondo PHC | Month: 2026-10\nANC 1: 310 | ANC 4: 208 | Deliveries: 95 | Live Births: 92"]
     end
@@ -4673,17 +5774,17 @@ DO UPDATE SET
 <hr>
 <p><em>This concludes Part V of the USHDRAT Application Handbook. Proceed to Part VI for comprehensive coverage of Health Indicators, Facility Analytics Mart compilation, and Executive Business Intelligence.</em></p>
 
-      </section>
-    
+        </section>
+      
 
-      <section class="handbook-part" id="part-06">
-        <div class="part-eyebrow">PART VI OF X — ANALYTICS, INDICATORS & EXECUTIVE REPORTING</div>
-        <h1>Part VI: Analytics, Indicators and Reporting</h1>
+        <section class="handbook-part" id="part-06">
+          <div class="part-eyebrow">PART VI OF X — ANALYTICS, INDICATORS & EXECUTIVE REPORTING</div>
+          <h1>Part VI: Analytics, Indicators and Reporting</h1>
 <p><strong>Unified State Health Data Repository and Analytics Tool (USHDRAT)</strong><br><em>Health Indicator Formulas, The Facility Analytics Mart, AST Chart Compilation, and Composable Dashboards</em></p>
 <hr>
 <h2>1. Understanding the Analytical Stack</h2>
 <p>In health informatics, raw numbers rarely tell the whole story. A rural health facility reporting &quot;450 antenatal care visits&quot; may represent an outstanding clinical outreach success in a small community—or an alarming drop in coverage in a densely populated urban district. To transform disconnected monthly tallies into actionable health intelligence, USHDRAT provides a unified, end-to-end analytical pipeline.</p>
-<div class="mermaid-container"><div class="mermaid">flowchart TD
+<div class="mermaid-container" id="diag-container-7"><div class="mermaid">flowchart TD
     subgraph INGESTION["1. Tabular & Routine Ingestion"]
         DS_PARQUET["Ingested Datasets\n(/vaults/default/{slug}.parquet)"]
         ROUTINE_OBS["Routine Facility Observations\n(PostgreSQL data_value table)"]
@@ -4742,7 +5843,7 @@ $$\text{Institutional Delivery Rate} = \frac{\text{Deliveries Conducted in Healt
 <li><strong>Arithmetic Operators:</strong> Standard mathematical symbols (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>(</code>, <code>)</code>).</li>
 <li><strong>Numeric Multipliers / Constants:</strong> Multiplier factors used to scale the result (e.g., <code>100</code> for percentages, <code>1,000</code> or <code>100,000</code> for epidemiological incidence rates).</li>
 </ol>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/04-analytics/indicators-builder-screen.png" class="screenshot-desktop" alt="Indicator Builder Screen" /><figcaption class="screenshot-caption">Indicator Builder Screen</figcaption></figure><br><em>Figure 6.1: The Health Indicator Builder screen showing the formula composition canvas, token selection drawer, and live KaTeX preview.</em></p>
+<p><figure class="screenshot-figure" id="fig-container-31"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/04-analytics/indicators-builder-screen.png" class="screenshot-desktop" alt="Indicator Builder Screen" /><figcaption class="screenshot-caption">Indicator Builder Screen</figcaption></figure><br><em>Figure 6.1: The Health Indicator Builder screen showing the formula composition canvas, token selection drawer, and live KaTeX preview.</em></p>
 <h4>Visual Walkthrough &amp; Key Controls</h4>
 <table>
 <thead>
@@ -4820,7 +5921,7 @@ $$\text{Institutional Delivery Rate} = \frac{\text{Deliveries Conducted in Healt
 <li><strong>All Pre-Computed Health Indicators:</strong> Computed coverage rates (ANC4 coverage, Penta-3 coverage, Institutional delivery rate) directly available as queryable columns.</li>
 </ul>
 <p>The <strong>Facility Mart Explorer</strong> (<code>/analytics/facility-mart</code>) enables health directors and analysts to browse the geographic hierarchy and inspect pre-computed facility metrics without running complex database queries.</p>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/04-analytics/facility-mart-table-and-tree.png" class="screenshot-desktop" alt="Facility Mart Table and Tree" /><figcaption class="screenshot-caption">Facility Mart Table and Tree</figcaption></figure><br><em>Figure 6.2: The Facility Analytics Mart screen displaying the administrative hierarchy tree, LGA summaries, and the consolidated facility table.</em></p>
+<p><figure class="screenshot-figure" id="fig-container-32"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/04-analytics/facility-mart-table-and-tree.png" class="screenshot-desktop" alt="Facility Mart Table and Tree" /><figcaption class="screenshot-caption">Facility Mart Table and Tree</figcaption></figure><br><em>Figure 6.2: The Facility Analytics Mart screen displaying the administrative hierarchy tree, LGA summaries, and the consolidated facility table.</em></p>
 <h4>Visual Walkthrough &amp; Key Controls</h4>
 <table>
 <thead>
@@ -4855,7 +5956,7 @@ $$\text{Institutional Delivery Rate} = \frac{\text{Deliveries Conducted in Healt
 <h3><span class="level-badge-l2">Level 2: Technical Architecture</span></h3>
 <h4>The 6-Stage DuckDB Compilation Pipeline</h4>
 <p>The compilation of <code>data_full.parquet</code> is orchestrated by <code>FacilityAnalyticsMartEngine.java</code>. The engine executes a multi-stage vectorized transformation inside a single DuckDB session to ensure zero data leaks and optimal memory efficiency.</p>
-<div class="mermaid-container"><div class="mermaid">sequenceDiagram
+<div class="mermaid-container" id="diag-container-8"><div class="mermaid">sequenceDiagram
     autonumber
     participant Engine as FacilityAnalyticsMartEngine
     participant PG as PostgreSQL (data_value, org_unit)
@@ -4942,7 +6043,7 @@ The temporary file is atomically moved to <code>/vaults/default/data_full.parque
 </li>
 <li><strong>Data Filtering &amp; Limits:</strong> Add dynamic filter conditions (e.g., <code>state_name = &#39;Bauchi&#39;</code>, <code>ownership = &#39;Public&#39;</code>) and row display limits.</li>
 </ol>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/04-analytics/chart-studio-canvas.png" class="screenshot-desktop" alt="Chart Studio Canvas" /><figcaption class="screenshot-caption">Chart Studio Canvas</figcaption></figure><br><em>Figure 6.3: The Interactive Chart Studio showing dataset selection, dimension and metric builders, filter controls, and the live Apache ECharts canvas.</em></p>
+<p><figure class="screenshot-figure" id="fig-container-33"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/04-analytics/chart-studio-canvas.png" class="screenshot-desktop" alt="Chart Studio Canvas" /><figcaption class="screenshot-caption">Chart Studio Canvas</figcaption></figure><br><em>Figure 6.3: The Interactive Chart Studio showing dataset selection, dimension and metric builders, filter controls, and the live Apache ECharts canvas.</em></p>
 <h4>Visual Walkthrough &amp; Key Controls</h4>
 <table>
 <thead>
@@ -4998,7 +6099,7 @@ The temporary file is atomically moved to <code>/vaults/default/data_full.parque
   ],
   "limit": 50
 }</code></pre><p>The Spring Boot backend uses <code>JooqChartAstQueryBuilder.java</code> to construct a typesafe SQL Abstract Syntax Tree (AST) targeted at the DuckDB engine:</p>
-<div class="mermaid-container"><div class="mermaid">flowchart LR
+<div class="mermaid-container" id="diag-container-9"><div class="mermaid">flowchart LR
     REQ["ChartQueryRequest\n(Dimensions, Metrics, Filters)"]
     --> AST["JooqChartAstQueryBuilder\n(jOOQ DSL AST Builder)"]
     
@@ -5031,7 +6132,7 @@ Vault paths are safely sanitized and escaped before being injected into <code>re
 <li><strong>Global Filter Synchronization:</strong> Apply a single date range or LGA filter at the top of the dashboard, and every chart on the screen instantly recalculates its data in unison.</li>
 <li><strong>Visual Thumbnails:</strong> Dashboard preview cards in the catalog display live visual thumbnails, allowing directors to identify the report they need at a glance.</li>
 </ul>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/04-analytics/dashboard-grid-and-global-filter.png" class="screenshot-desktop" alt="Dashboard Grid and Global Filter" /><figcaption class="screenshot-caption">Dashboard Grid and Global Filter</figcaption></figure><br><em>Figure 6.4: The Composable Dashboard screen displaying a multi-chart grid, KPI summary cards, and the global filter bar.</em></p>
+<p><figure class="screenshot-figure" id="fig-container-34"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/04-analytics/dashboard-grid-and-global-filter.png" class="screenshot-desktop" alt="Dashboard Grid and Global Filter" /><figcaption class="screenshot-caption">Dashboard Grid and Global Filter</figcaption></figure><br><em>Figure 6.4: The Composable Dashboard screen displaying a multi-chart grid, KPI summary cards, and the global filter bar.</em></p>
 <h4>Visual Walkthrough &amp; Key Controls</h4>
 <table>
 <thead>
@@ -5107,12 +6208,12 @@ Vault paths are safely sanitized and escaped before being injected into <code>re
     entity.setFilePath(thumbnailPath.toString());
 }</code></pre><p>The thumbnail is staged safely in the upload vault, and its path is persisted in <code>dashboard.file_path</code>, ensuring reliable visual previews across the entire system.</p>
 
-      </section>
-    
+        </section>
+      
 
-      <section class="handbook-part" id="part-07">
-        <div class="part-eyebrow">PART VII OF X — SCHEDULING, JOBS & PLATFORM ADMINISTRATION</div>
-        <h1>Part VII: Scheduling, Jobs and Administration</h1>
+        <section class="handbook-part" id="part-07">
+          <div class="part-eyebrow">PART VII OF X — SCHEDULING, JOBS & PLATFORM ADMINISTRATION</div>
+          <h1>Part VII: Scheduling, Jobs and Administration</h1>
 <p><strong>Unified State Health Data Repository and Analytics Tool (USHDRAT)</strong><br><em>Background Automation, Job Orchestration, Team Governance, Granular Sharing, and Personal Access Tokens</em></p>
 <hr>
 <h2>1. Background Automation &amp; The Job Scheduler</h2>
@@ -5135,7 +6236,7 @@ Vault paths are safely sanitized and escaped before being injected into <code>re
 <li><strong>Control Execution:</strong> Pause or resume scheduled jobs with a single click, or trigger an immediate on-demand execution run (&quot;Run Now&quot;).</li>
 <li><strong>Audit Execution History:</strong> Inspect the chronological log of every job execution, including start timestamps, run durations in milliseconds, completion statuses (<code>SUCCESS</code>, <code>FAILED</code>, <code>SKIPPED_OVERLAP</code>), and full diagnostic error logs.</li>
 </ol>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/05-operations/scheduler-jobs-and-history.png" class="screenshot-desktop" alt="Scheduler Jobs and History Screen" /><figcaption class="screenshot-caption">Scheduler Jobs and History Screen</figcaption></figure><br><em>Figure 7.1: The Background Job Scheduler screen showing the active task registry, trigger controls, and the detailed execution history monitor.</em></p>
+<p><figure class="screenshot-figure" id="fig-container-35"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/05-operations/scheduler-jobs-and-history.png" class="screenshot-desktop" alt="Scheduler Jobs and History Screen" /><figcaption class="screenshot-caption">Scheduler Jobs and History Screen</figcaption></figure><br><em>Figure 7.1: The Background Job Scheduler screen showing the active task registry, trigger controls, and the detailed execution history monitor.</em></p>
 <h4>Visual Walkthrough &amp; Key Controls</h4>
 <table>
 <thead>
@@ -5180,7 +6281,7 @@ Vault paths are safely sanitized and escaped before being injected into <code>re
 <h3><span class="level-badge-l2">Level 2: Technical Architecture</span></h3>
 <h4>Scheduler Engine Architecture</h4>
 <p>USHDRAT&#39;s background automation engine is composed of two coordinated Spring Boot services: <code>SpringTaskSchedulerManager</code> and <code>JobExecutionOrchestrator</code>.</p>
-<div class="mermaid-container"><div class="mermaid">flowchart TD
+<div class="mermaid-container" id="diag-container-10"><div class="mermaid">flowchart TD
     subgraph MANAGER["1. Spring Task Scheduler Manager"]
         STARTUP["ApplicationReadyEvent\n(Bootstrap Active Jobs)"]
         TASK_POOL["ThreadPoolTaskScheduler\n(Pool Size: 5, Prefix: 'ushdrat-sched-')"]
@@ -5251,7 +6352,7 @@ The orchestrator implements event-driven pipeline chaining. Whenever a <code>syn
 <li><strong>Invite Team Members:</strong> Send secure email invitations containing expiring verification tokens.</li>
 <li><strong>Assign Team Roles:</strong> Designate team members as Team Admins, Editors, or Viewers.</li>
 </ul>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/05-operations/teams-governance-screen.png" class="screenshot-desktop" alt="Teams Governance Screen" /><figcaption class="screenshot-caption">Teams Governance Screen</figcaption></figure><br><em>Figure 7.2: The Teams Governance screen showing active team workspaces, member rosters, and the invite collaborator modal.</em></p>
+<p><figure class="screenshot-figure" id="fig-container-36"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/05-operations/teams-governance-screen.png" class="screenshot-desktop" alt="Teams Governance Screen" /><figcaption class="screenshot-caption">Teams Governance Screen</figcaption></figure><br><em>Figure 7.2: The Teams Governance screen showing active team workspaces, member rosters, and the invite collaborator modal.</em></p>
 <h4>Granular Resource Sharing Model</h4>
 <p>Any dataset, chart, or dashboard in USHDRAT can be shared with specific individual users or with entire teams. When sharing a resource, the owner assigns one of three explicit permission levels:</p>
 <table>
@@ -5293,7 +6394,7 @@ VALUES (4, 'analyst@statehealth.gov.ng', 2, 'd7a9b1c2-8e34-4f21-9a7b-e5c1d2e3f4a
 <h4>Runtime Authorization Engine: <code>ResourceAccessEvaluator.java</code></h4>
 <p>Security in USHDRAT is enforced dynamically at runtime using the Spring Security <code>@PreAuthorize</code> annotation linked to the custom bean <code>@accessEvaluator</code>:</p>
 <pre><code class="language-java">@PreAuthorize("@accessEvaluator.canAccess(#id, 'dataset', 'READ')")</code></pre><p>The <code>ResourceAccessEvaluator</code> executes a 5-tier evaluation hierarchy:</p>
-<div class="mermaid-container"><div class="mermaid">flowchart TD
+<div class="mermaid-container" id="diag-container-11"><div class="mermaid">flowchart TD
     START(["User Requests Access to Resource"]) --> SUPER{"1. Is User ROLE_ADMIN?"}
     
     SUPER -->|Yes| ALLOW(["GRANT ACCESS (Superuser Bypass)"])
@@ -5328,7 +6429,7 @@ VALUES (4, 'analyst@statehealth.gov.ng', 2, 'd7a9b1c2-8e34-4f21-9a7b-e5c1d2e3f4a
 <li><strong>Change Account Password:</strong> Update account credentials with enforced password complexity rules.</li>
 <li><strong>Generate Personal Access Tokens (PATs):</strong> Create secure, long-lived API tokens to connect external data science tools (Python, R, Jupyter notebooks, PowerBI, or Excel) directly to USHDRAT&#39;s REST API without exposing their personal login passwords.</li>
 </ul>
-<p><figure class="screenshot-figure"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/05-operations/profile-and-tokens-screen.png" class="screenshot-desktop" alt="Profile and Tokens Screen" /><figcaption class="screenshot-caption">Profile and Tokens Screen</figcaption></figure><br><em>Figure 7.3: The User Profile &amp; API Tokens screen showing account preferences, password change controls, and the personal access token generator.</em></p>
+<p><figure class="screenshot-figure" id="fig-container-37"><img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/05-operations/profile-and-tokens-screen.png" class="screenshot-desktop" alt="Profile and Tokens Screen" /><figcaption class="screenshot-caption">Profile and Tokens Screen</figcaption></figure><br><em>Figure 7.3: The User Profile &amp; API Tokens screen showing account preferences, password change controls, and the personal access token generator.</em></p>
 <h4>Visual Walkthrough &amp; Key Controls</h4>
 <table>
 <thead>
@@ -5385,17 +6486,17 @@ When an external Python script or PowerBI report sends <code>Authorization: Bear
 Clicking <strong>Revoke</strong> deletes the token record from the database. Any subsequent API request using that token is immediately rejected with <code>401 Unauthorized</code>.</li>
 </ol>
 
-      </section>
-    
+        </section>
+      
 
-      <section class="handbook-part" id="part-08">
-        <div class="part-eyebrow">PART VIII OF X — TECHNICAL ARCHITECTURE EXPLAINED IN PLAIN ENGLISH</div>
-        <h1>Part VIII: Technical Architecture Explained in Plain English</h1>
+        <section class="handbook-part" id="part-08">
+          <div class="part-eyebrow">PART VIII OF X — TECHNICAL ARCHITECTURE EXPLAINED IN PLAIN ENGLISH</div>
+          <h1>Part VIII: Technical Architecture Explained in Plain English</h1>
 <p><strong>Unified State Health Data Repository and Analytics Tool (USHDRAT)</strong><br><em>System Topology, Frontend Signals, Modular Monolith Design, Dual Data Engines, and Cryptographic Continuity</em></p>
 <hr>
 <h2>1. The Big Picture: System Topology</h2>
 <p>To understand how USHDRAT operates, imagine a busy state public health agency. When a health information officer in a remote local government area uploads an immunization spreadsheet, or when the State Health Commissioner opens an executive dashboard to review child mortality rates, a sequence of coordinated digital handoffs occurs across multiple specialized components.</p>
-<div class="mermaid-container"><div class="mermaid">flowchart TD
+<div class="mermaid-container" id="diag-container-12"><div class="mermaid">flowchart TD
     subgraph CLIENT["1. Presentation Tier (Browser Client)"]
         BROWSER["Web Browser\n(Desktop, Laptop, or Tablet)"]
         ANGULAR["Angular 22 Standalone Application\n(Port :4200 / Production Nginx :80)\n- Fine-Grained Reactive Signals\n- NG-ZORRO Obsidian & Alabaster UI\n- Apache ECharts Visualization"]
@@ -5530,7 +6631,7 @@ Traditionally, servers required complex reactive programming frameworks (like We
 <hr>
 <h2>5. Security, Authentication &amp; Cryptographic Continuity</h2>
 <p>Public health repositories house sensitive epidemiologic and operational data. USHDRAT implements defense-in-depth security while ensuring seamless continuity for existing user accounts.</p>
-<div class="mermaid-container"><div class="mermaid">flowchart TD
+<div class="mermaid-container" id="diag-container-13"><div class="mermaid">flowchart TD
     REQ["Incoming HTTP Request"] --> FILTER["UnifiedAuthenticationFilter\n(OncePerRequestFilter)"]
     
     FILTER --> HAS_BEARER{"Has 'Authorization: Bearer <token>'?"}
@@ -5561,7 +6662,7 @@ Traditionally, servers required complex reactive programming frameworks (like We
 <hr>
 <h2>6. Infrastructure, Docker Runtime &amp; Memory Ergonomics</h2>
 <p>USHDRAT is designed for reliable containerized deployment on Linux server infrastructure.</p>
-<div class="mermaid-container"><div class="mermaid">flowchart LR
+<div class="mermaid-container" id="diag-container-14"><div class="mermaid">flowchart LR
     subgraph DOCKER["Docker Compose Runtime Topology"]
         NGINX["frontend-angular\n(Nginx Alpine - Port :80 / :4200)\nStatic Assets & Reverse Proxy"]
         SPRING["backend-spring\n(Ubuntu LTS Minimal - Port :8080)\nJava 21 LTS + Embedded DuckDB JNI"]
@@ -5589,12 +6690,12 @@ Traditionally, servers required complex reactive programming frameworks (like We
 |  - FastCSV / FastExcel streaming parsers        |  - Native C++ SIMD vector processing buffers    |
 +---------------------------------------------------------------------------------------------------+</code></pre><p>By capping the JVM heap to <strong>60%</strong> of total container RAM, the remaining <strong>40%</strong> is permanently reserved for DuckDB&#39;s off-heap native memory allocations, completely preventing Out-Of-Memory (OOM) container termination during large health mart recompilations.</p>
 
-      </section>
-    
+        </section>
+      
 
-      <section class="handbook-part" id="part-09">
-        <div class="part-eyebrow">PART IX OF X — TROUBLESHOOTING & PRACTICAL OPERATIONAL REFERENCE</div>
-        <h1>Part IX: Troubleshooting and Practical Reference</h1>
+        <section class="handbook-part" id="part-09">
+          <div class="part-eyebrow">PART IX OF X — TROUBLESHOOTING & PRACTICAL OPERATIONAL REFERENCE</div>
+          <h1>Part IX: Troubleshooting and Practical Reference</h1>
 <p><strong>Unified State Health Data Repository and Analytics Tool (USHDRAT)</strong><br><em>Error Diagnostics, Problem Details (RFC 7807), Symptom-to-Solution Matrix, and Known System Boundaries</em></p>
 <hr>
 <h2>1. Understanding System Errors (RFC 7807)</h2>
@@ -5669,7 +6770,7 @@ Traditionally, servers required complex reactive programming frameworks (like We
 <hr>
 <h2>2. Common Operational Errors &amp; Resolution Guide</h2>
 <p>This section provides a symptom-to-solution reference for the most frequent operational challenges encountered by public health officers and system administrators.</p>
-<div class="mermaid-container"><div class="mermaid">flowchart TD
+<div class="mermaid-container" id="diag-container-15"><div class="mermaid">flowchart TD
     SYMPTOM{"What Symptom Are You Experiencing?"}
 
     SYMPTOM -->|File Upload Fails| ERR_UPLOAD["1. File Upload Issues\n- Size limit exceeded\n- Unsupported extension"]
@@ -5840,12 +6941,12 @@ Traditionally, servers required complex reactive programming frameworks (like We
 <li><strong>Abandoned Billing Modules:</strong> Legacy prototype screens referencing commercial billing and invoicing were discarded as they are irrelevant to public health epidemiological monitoring.</li>
 </ul>
 
-      </section>
-    
+        </section>
+      
 
-      <section class="handbook-part" id="part-10">
-        <div class="part-eyebrow">PART X OF X — GLOSSARY & END-TO-END VISUAL WORKFLOW REFERENCES</div>
-        <h1>Part X: Glossary and Visual Workflow References</h1>
+        <section class="handbook-part" id="part-10">
+          <div class="part-eyebrow">PART X OF X — GLOSSARY & END-TO-END VISUAL WORKFLOW REFERENCES</div>
+          <h1>Part X: Glossary and Visual Workflow References</h1>
 <p><strong>Unified State Health Data Repository and Analytics Tool (USHDRAT)</strong><br><em>Comprehensive Three-Tier Glossary, Authoritative Architecture Maps, and End-to-End Visual Workflows</em></p>
 <hr>
 <h2>1. Comprehensive Three-Tier Glossary</h2>
@@ -6067,7 +7168,7 @@ Traditionally, servers required complex reactive programming frameworks (like We
 <h2>2. Authoritative Mermaid Visual Workflows</h2>
 <h3>Workflow 1: Macro System &amp; Container Architecture Topology</h3>
 <p>This diagram depicts the end-to-end containerized runtime topology of USHDRAT, illustrating how client requests traverse the reverse proxy into the Spring Boot Modular Monolith, which coordinates transactional metadata in PostgreSQL, embedded columnar analytics in DuckDB, and persistent storage in local Parquet vaults.</p>
-<div class="mermaid-container"><div class="mermaid">flowchart TD
+<div class="mermaid-container" id="diag-container-16"><div class="mermaid">flowchart TD
     subgraph CLIENT_TIER["Presentation Tier (Browser Client)"]
         BROWSER["Web Browser\n(Angular 22 Standalone Application)\n- Signals Engine & NG-ZORRO Theme\n- Apache ECharts Interactive Graphics"]
     end
@@ -6114,7 +7215,7 @@ Traditionally, servers required complex reactive programming frameworks (like We
 <hr>
 <h3>Workflow 2: Module Dependency &amp; Data Flow Map (Track A vs. Track B)</h3>
 <p>USHDRAT processes data through two distinct architectural tracks: <strong>Track A</strong> handles general ad-hoc tabular files (datasets published directly to the catalog), while <strong>Track B</strong> handles routine harmonized health surveillance (wide facility spreadsheets unpivoted and merged into the Master Facility List and consolidated mart).</p>
-<div class="mermaid-container"><div class="mermaid">flowchart TD
+<div class="mermaid-container" id="diag-container-17"><div class="mermaid">flowchart TD
     subgraph SOURCES["Data Sources"]
         SRC_TABULAR["General Tabular Files\n(CSV, Excel, Parquet)\ne.g., Survey, Population"]
         SRC_ROUTINE["Routine Surveillance Sheets\n(Monthly Wide Clinic Excel/CSV)\ne.g., Immunization MSF 001"]
@@ -6161,7 +7262,7 @@ Traditionally, servers required complex reactive programming frameworks (like We
 <hr>
 <h3>Workflow 3: 3-Step File Ingestion &amp; Transactional Parquet Materialization Sequence</h3>
 <p>This sequence diagram illustrates the exact execution lifecycle of the <strong>File Ingest Wizard</strong>, detailing client-side staging, automated schema inference, user type review, and the atomic dual-state database/filesystem commit.</p>
-<div class="mermaid-container"><div class="mermaid">sequenceDiagram
+<div class="mermaid-container" id="diag-container-18"><div class="mermaid">sequenceDiagram
     autonumber
     actor Officer as Health Data Officer
     participant UI as Angular 22 Wizard (/ingestion/file-upload)
@@ -6200,7 +7301,7 @@ Traditionally, servers required complex reactive programming frameworks (like We
 <hr>
 <h3>Workflow 4: Harmonised Wide-to-Long Unpivot ETL &amp; Bulk Facility Resolution Flow</h3>
 <p>This diagram charts the automated ingestion pipeline for routine wide clinic spreadsheets, showing how DuckDB dynamically unpivots columns and uses <code>BulkFacilityResolver</code> to prevent N+1 database queries when mapping clinic aliases to the Master Facility List.</p>
-<div class="mermaid-container"><div class="mermaid">flowchart TD
+<div class="mermaid-container" id="diag-container-19"><div class="mermaid">flowchart TD
     RAW_EXCEL["Raw Monthly Facility Spreadsheet\n(Wide format: Clinic Name, Period, ANC1, ANC4, Penta3...)"]
     --> STAGED["Stage Raw File\n(/uploads/staging_uuid.parquet)"]
 
@@ -6225,7 +7326,7 @@ Traditionally, servers required complex reactive programming frameworks (like We
 <hr>
 <h3>Workflow 5: 6-Stage Facility Analytics Mart &amp; Arithmetic Indicator Compilation Pipeline</h3>
 <p>This sequence demonstrates how <code>FacilityAnalyticsMartEngine.java</code> compiles the Master Facility Mart (<code>data_full.parquet</code>), coordinating relational observation extracts, DuckDB dynamic period pivoting, and formula evaluation.</p>
-<div class="mermaid-container"><div class="mermaid">sequenceDiagram
+<div class="mermaid-container" id="diag-container-20"><div class="mermaid">sequenceDiagram
     autonumber
     participant Admin as System Administrator / Sched Task
     participant Engine as FacilityAnalyticsMartEngine
@@ -6262,7 +7363,7 @@ Traditionally, servers required complex reactive programming frameworks (like We
 <hr>
 <h3>Workflow 6: Chart Studio AST Query &amp; Dashboard Global Filter Execution Flow</h3>
 <p>This diagram illustrates how interactive chart and dashboard interactions are transformed into typesafe SQL Abstract Syntax Trees (ASTs), executed against Parquet files in DuckDB, and rendered in Apache ECharts.</p>
-<div class="mermaid-container"><div class="mermaid">flowchart TD
+<div class="mermaid-container" id="diag-container-21"><div class="mermaid">flowchart TD
     subgraph UI_LAYER["User Interface Layer (Angular 22)"]
         USER_ACTION["User Selects LGA Filter: 'Alkaleri'\nAdjusts Date Range: Oct 2026\nOpens Executive Dashboard"]
         MERGE_FILTERS["Dashboard Component Merges Global Filters\nInto Each Child Chart Query Payload"]
@@ -6300,7 +7401,7 @@ Traditionally, servers required complex reactive programming frameworks (like We
 <hr>
 <h3>Workflow 7: Scheduled Job Execution, Overlap Lock &amp; Chained Pipeline State Machine</h3>
 <p>This state machine diagram details how USHDRAT manages background automation, illustrating single-instance concurrency locking (<code>SKIPPED_OVERLAP</code>), execution logging, error capture, and automated downstream pipeline chaining.</p>
-<div class="mermaid-container"><div class="mermaid">stateDiagram-v2
+<div class="mermaid-container" id="diag-container-22"><div class="mermaid">stateDiagram-v2
     [*] --> Scheduled: Trigger Registered (Cron, Interval, or Date)
     
     Scheduled --> TriggerFired: Timer Interval Reached / Admin Clicks 'Run Now'
@@ -6342,8 +7443,8 @@ Traditionally, servers required complex reactive programming frameworks (like We
 
     ReleaseLock --> [*]: Remove jobId from runningJobs Set</div></div><p><em>Figure 10.7: Scheduled Job Execution, Overlap Lock &amp; Chained Pipeline State Machine Diagram.</em></p>
 
-      </section>
-    
+        </section>
+      
 
   <!-- Inlined Local Vendor Scripts -->
   <script>
@@ -8390,7 +9491,6 @@ Expecting `+Qe.join(", ")+", got '"+(this.terminals_[Ne]||Ne)+"'":Dt="Parse erro
     window.__RENDER_COMPLETE = false;
     
     async function initPage() {
-      console.log("Initializing KaTeX math rendering...");
       if (window.renderMathInElement) {
         renderMathInElement(document.body, {
           delimiters: [
@@ -8401,7 +9501,6 @@ Expecting `+Qe.join(", ")+", got '"+(this.terminals_[Ne]||Ne)+"'":Dt="Parse erro
         });
       }
 
-      console.log("Initializing Mermaid diagram rendering...");
       if (window.mermaid) {
         mermaid.initialize({
           startOnLoad: false,
@@ -8417,7 +9516,6 @@ Expecting `+Qe.join(", ")+", got '"+(this.terminals_[Ne]||Ne)+"'":Dt="Parse erro
         });
 
         const diagrams = document.querySelectorAll('.mermaid');
-        console.log("Found Mermaid blocks:", diagrams.length);
         for (let i = 0; i < diagrams.length; i++) {
           const el = diagrams[i];
           const code = el.innerText.trim();
@@ -8430,7 +9528,6 @@ Expecting `+Qe.join(", ")+", got '"+(this.terminals_[Ne]||Ne)+"'":Dt="Parse erro
         }
       }
 
-      // Ensure all images are loaded
       const images = Array.from(document.querySelectorAll('img'));
       await Promise.all(images.map(img => {
         if (img.complete) return Promise.resolve();
@@ -8440,7 +9537,6 @@ Expecting `+Qe.join(", ")+", got '"+(this.terminals_[Ne]||Ne)+"'":Dt="Parse erro
         });
       }));
 
-      console.log("All fonts, images, diagrams and math rendered!");
       window.__RENDER_COMPLETE = true;
     }
 

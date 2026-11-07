@@ -5,14 +5,14 @@
 
 @page {
   size: A4 portrait;
-  margin-top: 20mm;
-  margin-bottom: 20mm;
+  margin-top: 24mm;
+  margin-bottom: 24mm;
   margin-left: 16mm;
   margin-right: 16mm;
 }
 
 @page :first {
-  margin: 0;
+  margin: 0 !important;
 }
 
 /* Base Document Reset & Typography */
@@ -241,41 +241,77 @@ hr {
    ========================================================================== */
 .toc-container, .lof-container {
   margin: 20px 0 35px 0;
-  background: #F8FAFC;
+  background: #FFFFFF;
   border: 1px solid #E2E8F0;
   border-radius: 8px;
   padding: 18px 22px;
-  break-inside: avoid;
 }
 
 .toc-title, .lof-title {
-  font-size: 13pt;
+  font-size: 14pt;
   font-weight: 800;
   color: #0F172A;
   margin-top: 0;
   margin-bottom: 12px;
-  border-bottom: 2px solid #CBD5E1;
-  padding-bottom: 4px;
+  border-bottom: 2px solid #0F172A;
+  padding-bottom: 5px;
 }
 
 .toc-entry {
+  margin-bottom: 4px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.toc-link {
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 6px;
-  font-size: 9pt;
+  text-decoration: none;
+  color: #0F172A;
+}
+
+.toc-link:hover {
+  text-decoration: none;
 }
 
 .toc-part {
   font-weight: 700;
-  color: #1E293B;
-  margin-top: 8px;
+  color: #0F172A;
+  margin-top: 10px;
+  font-size: 9.5pt;
 }
 
 .toc-section {
-  padding-left: 16px;
+  padding-left: 14px;
   font-size: 8.5pt;
+  color: #334155;
+}
+
+.toc-workflow {
+  padding-left: 28px;
+  font-size: 8pt;
   color: #475569;
+}
+
+.toc-title-text {
+  flex-shrink: 0;
+  max-width: 82%;
+}
+
+.toc-leader {
+  flex-grow: 1;
+  border-bottom: 1px dotted #CBD5E1;
+  margin: 0 8px;
+  position: relative;
+  top: -3px;
+}
+
+.toc-page-num {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: #0F172A;
+  font-variant-numeric: tabular-nums;
+  font-size: 8.5pt;
 }
 
 /* ==========================================================================
