@@ -50,7 +50,7 @@ To understand why this happens, consider the everyday operational reality of a S
 USHDRAT eliminates this manual chaos by acting as an automated digital clearinghouse and high-speed lakehouse:
 * **Master Facility Crosswalks:** Automatically maps messy clinic names and external partner codes to an authoritative Master Facility List (MFL) using deterministic matching algorithms.
 * **Automated Wide-to-Long Harmonisation:** Ingests wide monthly facility spreadsheets, validates reporting periods, and unpivots them into standardized longitudinal observations stored in PostgreSQL.
-* **Dual Columnar Storage & Vectorized Querying:** Employs Apache Parquet files and an embedded, in-process DuckDB engine to execute complex aggregations across hundreds of thousands of records in single-digit milliseconds.
+* **Dual Columnar Storage & Vectorized Querying:** Employs Apache Parquet files and an embedded, in-process DuckDB engine to execute complex aggregations across hundreds of thousands of records typically in low-millisecond to sub-second runtimes (hardware- and query-dependent benchmark).
 * **Dynamic Health Indicator Compilation:** Enables health statisticians to define standard mathematical indicators (such as *ANC 4 Retention Rate = (ANC 4 ÷ ANC 1) × 100*) using an intuitive visual formula builder, automatically calculating these rates during analytical mart builds.
 * **Democratic Business Intelligence (BI):** Empowers public health staff to generate interactive charts (Bar, Line, Area, Pie, Scatter) and assemble multi-chart dashboards without requiring expensive third-party licensing or specialized software engineering skills.
 

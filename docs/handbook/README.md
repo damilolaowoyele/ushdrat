@@ -97,7 +97,7 @@ flowchart TD
   1. [`Part I: Understanding USHDRAT`](./01-part-1-understanding-ushdrat.md) — Essential reading to understand the 4-tier hierarchy, MFL concepts, and indicator logic.
   2. [`Part II: Application Orientation`](./02-part-2-orientation-and-functional-map.md) — Master the workbench layout, navigation groups, and workspace overview.
   3. [`Part VI: Analytics, Indicators & Reporting`](./06-part-6-analytics-indicators-reporting.md) — Learn how to construct maternal/child health rates, query the Facility Mart, and design executive dashboards.
-  4. [`Part III: Step-by-Step User Guide`](./03-part-3-step-by-step-user-guide.md) (Workflows 8–14) — Practical SOPs for indicators, marts, charts, and dashboards.
+  4. [`Part III: Step-by-Step User Guide`](./03-part-3-step-by-step-user-guide.md) (Workflows 5–6 and 13–16) — Practical SOPs for dataset exploration, indicators, marts, charts, and dashboards.
   5. [`Part X: Glossary & Visual Workflows`](./10-part-10-glossary-and-visual-workflows.md) — Health-informatics and technical definitions reference.
 
 ### Path 2: Data Managers & Health Information Officers
@@ -115,7 +115,7 @@ flowchart TD
 * **Recommended Sequence:**
   1. [`Part II: Application Orientation`](./02-part-2-orientation-and-functional-map.md) (Sections 1–3) — Understand authentication, default bootstrap accounts, and RBAC matrix.
   2. [`Part VII: Scheduling, Jobs & Administration`](./07-part-7-scheduling-jobs-administration.md) — Complete operational guide to Job Scheduler, Teams, and Profile/Token management.
-  3. [`Part III: Step-by-Step User Guide`](./03-part-3-step-by-step-user-guide.md) (Workflows 15–17) — Practical SOPs for scheduler, teams, and token generation.
+  3. [`Part III: Step-by-Step User Guide`](./03-part-3-step-by-step-user-guide.md) (Workflows 3, 4, and 17) — Practical SOPs for API tokens, team governance, and background job scheduling.
   4. [`Part VIII: Technical Architecture Explained`](./08-part-8-technical-architecture-explained.md) — Service deployment, Docker runtime, and memory ergonomics.
   5. [`Part IX: Troubleshooting & Practical Reference`](./09-part-9-troubleshooting-and-reference.md) — Operational recovery guides for database reconnection, scheduler locks, and sync failures.
   6. [`Part X: Glossary & Visual Workflows`](./10-part-10-glossary-and-visual-workflows.md) — Macro architecture and container runtime topology diagrams.

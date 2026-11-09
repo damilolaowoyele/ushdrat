@@ -36,7 +36,7 @@ flowchart TD
 5. **The Dataset Metadata Entity:** When the user clicks **Publish**, USHDRAT inserts a parent record into the PostgreSQL `dataset` table. This record stores the human title, URL slug, markdown description, public health category ID, ownership attribution (`user_id`), and privacy flag (`is_public = true/false`).
 6. **The Dataset Version (`v1`, `v2`) & Physical Parquet Vault:** USHDRAT creates a version tracking record in `dataset_files` (marking it `v1`), registers every column in `columns`, and moves the materialised Parquet file into the permanent storage vault:  
    `/vaults/default/{slug}.parquet`  
-   The resulting Parquet file is compressed with **Zstandard (ZSTD)**, reducing disk consumption by up to 90% while enabling sub-second analytical scans.
+   The resulting Parquet file is compressed with **Zstandard (ZSTD)**, typically reducing disk consumption by 70%–90% relative to uncompressed CSV while enabling low-millisecond to sub-second analytical scans (hardware- and cardinality-dependent benchmark).
 
 ---
 
@@ -150,7 +150,7 @@ Figure 2.3 illustrates the catalog publication form:
 * **Public Health Category Dropdown:** Links the dataset to standard health domains (*Health & Demographics*, *Maternal & Child Health*, *Infectious Diseases*).
 * **Privacy Switch:** Toggles between *Public* (open access across all users) and *Private* (restricted to owner and explicit team shares).
 * **Classification Tags:** Allows tagging keywords (e.g., `Surveillance`, `MNCH`, `Bauchi-State`) for full-text catalog search.
-* **Publish Dataset Action:** The primary submission button that triggers the atomic PostgreSQL commit and final Parquet file relocation.
+* **Publish Dataset Action:** The primary submission button that initiates the coordinated two-phase transaction (PostgreSQL metadata commit and atomic Parquet file relocation with compensating rollback).
 
 #### Key Interface Elements Callout Table (Figure 2.3)
 
@@ -225,7 +225,7 @@ SELECT * FROM read_parquet('/vaults/default/health-facility-indicators-v4.parque
 WHERE 1=1
 LIMIT 100 OFFSET 0;
 ```
-DuckDB executes this query directly against the physical Parquet file on disk using vectorized memory buffers, returning the first 100 rows in single-digit milliseconds.
+DuckDB executes this query directly against the physical Parquet file on disk using vectorized memory buffers, returning the first 100 rows in single-digit milliseconds under benchmark local NVMe/SSD storage conditions.
 
 ![Dataset Detail Schema Dictionary](./assets/screenshots/02-catalog/dataset-detail-schema.png)
 *Figure 4.2: Dataset Detail Explorer — Schema Dictionary Tab (`/datasets/health-facility-indicators-v4`) at 1440×900 desktop viewport.*

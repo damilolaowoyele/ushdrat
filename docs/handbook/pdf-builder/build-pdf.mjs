@@ -33,7 +33,7 @@ const canonicalFiles = [
 const DIAGRAM_TITLES = [
   'Diagram 0.1: Recommended Role-Based Reading Paths Flowchart',
   'Diagram 1.1: State Health Data Fragmentation & Siloed Information Streams',
-  'Diagram 1.2: Four Primary User Personas & Organizational Interaction Model',
+  'Diagram 1.2: Six Primary User Personas & Organizational Interaction Model',
   'Diagram 1.3: Track A (General Tabular) vs. Track B (Surveillance) Dual Lifecycle Map',
   'Diagram 4.1: End-to-End Dataset Lifecycle & Storage State Transitions',
   'Diagram 4.2: 3-Step Wizard Ingestion & Columnar Parquet Materialization Pipeline',
@@ -41,10 +41,10 @@ const DIAGRAM_TITLES = [
   'Diagram 6.1: Dual Analytical Architecture: DuckDB Analytics Mart vs. PostgreSQL Metadata',
   'Diagram 6.2: 6-Stage Indicator Mart Compilation & Materialization Pipeline',
   'Diagram 6.3: Chart Studio AST Query Compilation & Dynamic SQL Execution',
-  'Diagram 7.1: Spring TaskScheduler Engine Architecture & Distributed Job Locking',
+  'Diagram 7.1: Spring TaskScheduler Engine Architecture & Single-JVM Concurrency Locking',
   'Diagram 7.2: RBAC & ABAC Runtime Authorization Evaluation Sequence',
   'Diagram 8.1: Macro System Topology & Multi-Tier Container Architecture',
-  'Diagram 8.2: Stateless JWT Authentication, Token Refresh & Cryptographic Verification',
+  'Diagram 8.2: Dual-Channel Authentication (Opaque Bearer Token + HTTP Session) & Scrypt Verification',
   'Diagram 8.3: Infrastructure, Docker Runtime & Memory Allocations Topology',
   'Diagram 9.1: System Diagnostic Triage & Incident Resolution Decision Tree',
   'Figure 10.1: Macro System & Container Architecture Topology',
@@ -116,6 +116,8 @@ for (const item of canonicalFiles) {
 console.log(`Initial Inventory: ${tocEntries.length} TOC entries, ${figuresList.length} Figures, and ${diagramsList.length} Diagrams.`);
 
 // Configure marked renderer
+let isPass1Mode = false;
+let currentCanonicalItem = null;
 let diagramRenderIndex = 0;
 let figureRenderIndex = 0;
 
@@ -124,7 +126,9 @@ const renderer = new marked.Renderer();
 // Headings with explicit ID generation for clickable PDF links (DEF-NAV-03)
 // Minor headings (depth >= 4) render as styled divs so outline bookmarks remain clean ~150-190 (DEF-NAV-05)
 renderer.heading = function({ text, depth, raw }) {
-  const id = slugify(raw || text);
+  const cleanTitle = (raw || text).replace(/^#+\s*/, '').trim();
+  const id = slugify(cleanTitle);
+
   if (depth <= 3) {
     return `<h${depth} id="${id}">${text}</h${depth}>`;
   }
@@ -135,10 +139,11 @@ renderer.code = function({ text, lang }) {
   if (lang === 'mermaid') {
     const dIdx = diagramRenderIndex++;
     const caption = DIAGRAM_TITLES[dIdx] || 'Architectural Diagram';
+    const probeHtml = isPass1Mode ? `<h4 class="page-probe" style="position:absolute;width:1px;height:1px;margin:0;padding:0;font-size:1px;color:#fff;">PROBE_DIAG_${dIdx}</h4>` : '';
     return `
       <div class="mermaid-container" id="diag-container-${dIdx}">
         <div class="mermaid">${text}</div>
-        <div class="diagram-caption"><em>${caption}</em></div>
+        <div class="diagram-caption"><em>${caption}</em>${probeHtml}</div>
       </div>
     `;
   }
@@ -156,11 +161,12 @@ renderer.image = function({ href, title, text }) {
   const imgClass = isMobile ? 'screenshot-mobile' : 'screenshot-desktop';
   const fileUrl = 'file://' + absoluteImgPath;
   const fIdx = figureRenderIndex++;
+  const probeHtml = isPass1Mode ? `<h4 class="page-probe" style="position:absolute;width:1px;height:1px;margin:0;padding:0;font-size:1px;color:#fff;">PROBE_FIG_${fIdx}</h4>` : '';
 
   return `
     <figure class="screenshot-figure" id="fig-container-${fIdx}">
       <img src="${fileUrl}" class="${imgClass}" alt="${text || ''}" />
-      ${text ? `<figcaption class="screenshot-caption">${text}</figcaption>` : ''}
+      ${text ? `<figcaption class="screenshot-caption">${text}${probeHtml}</figcaption>` : ''}
     </figure>
   `;
 };
@@ -216,7 +222,8 @@ const coverHtml = `
 `;
 
 // Function to assemble the standalone HTML document
-function generateAssembledHtml(tocList, figsList, diagsList) {
+function generateAssembledHtml(tocList, figsList, diagsList, isPass1 = false) {
+  isPass1Mode = isPass1;
   diagramRenderIndex = 0;
   figureRenderIndex = 0;
 
@@ -273,6 +280,7 @@ function generateAssembledHtml(tocList, figsList, diagsList) {
   lofHtml += `</div>`;
 
   for (const item of canonicalFiles) {
+    currentCanonicalItem = item;
     const filePath = path.join(handbookDir, item.file);
     let content = fs.readFileSync(filePath, 'utf-8');
 
@@ -509,11 +517,11 @@ async function runPipeline() {
     // PASS 1: Generate initial layout with probes to extract true physical page numbers
     // =========================================================================
     console.log('\n--- PASS 1: Pagination Discovery & Heading/Figure Coordinate Mapping ---');
-    const pass1Html = generateAssembledHtml(tocEntries, figuresList, diagramsList);
+    const pass1Html = generateAssembledHtml(tocEntries, figuresList, diagramsList, true);
     fs.writeFileSync(intermediateHtmlPath, pass1Html, 'utf-8');
 
     const fileUrl = 'file://' + intermediateHtmlPath;
-    console.log('Navigating Chrome to intermediate assembled HTML...');
+    console.log('Navigating Chrome to intermediate assembled HTML with probes...');
     await sendCdp('Page.navigate', { url: fileUrl }, sessionId);
 
     console.log('Waiting for client-side math, vector diagrams, and fonts to render...');
@@ -549,7 +557,7 @@ async function runPipeline() {
     }
     console.log(`Discovered ${pageObjToNum.size} physical pages in Pass 1 PDF.`);
 
-    // Extract outline bookmarks & probe destinations
+    // Extract exact ground truth probe destinations and heading bookmarks
     const bookmarkMap = new Map();
     let bPos = 0;
     while ((bPos = pass1PdfStr.indexOf('/Title (', bPos)) !== -1) {
@@ -565,95 +573,33 @@ async function runPipeline() {
         const destObj = pass1PdfStr.substring(dPos + 7, dPos + 30).split(' ')[0];
         const pageNum = pageObjToNum.get(destObj);
         if (pageNum) {
-          bookmarkMap.set(rawTitle.toLowerCase().trim(), pageNum);
+          if (rawTitle.startsWith('PROBE_FIG_')) {
+            const idx = parseInt(rawTitle.split('_')[2], 10);
+            if (figuresList[idx]) figuresList[idx].page = pageNum;
+          } else if (rawTitle.startsWith('PROBE_DIAG_')) {
+            const idx = parseInt(rawTitle.split('_')[2], 10);
+            if (diagramsList[idx]) diagramsList[idx].page = pageNum;
+          } else {
+            bookmarkMap.set(rawTitle.toLowerCase().trim(), pageNum);
+          }
         }
       }
       bPos = tEnd;
     }
 
-    // Map exact ground-truth pages to TOC entries
+    // Map exact ground-truth pages to TOC entries from heading bookmarks
     for (const entry of tocEntries) {
       const cleanTitle = entry.title.toLowerCase().trim();
       let pNum = bookmarkMap.get(cleanTitle);
       if (!pNum) {
         for (const [k, v] of bookmarkMap.entries()) {
-          if (k.startsWith(cleanTitle.slice(0, 30)) || cleanTitle.startsWith(k.slice(0, 30))) {
+          if (k.startsWith(cleanTitle.slice(0, 25)) || cleanTitle.startsWith(k.slice(0, 25))) {
             pNum = v;
             break;
           }
         }
       }
       if (pNum) entry.page = pNum;
-    }
-
-    // Query DOM element coordinates to interpolate exact ground-truth pages for Figures & Diagrams (DEF-NAV-04)
-    const domInfo = await sendCdp('Runtime.evaluate', {
-      expression: `
-        (() => {
-          const all = [];
-          const headings = document.querySelectorAll('h1, h2, h3');
-          for (const h of headings) {
-            all.push({ type: 'heading', title: h.innerText.trim(), top: Math.round(h.getBoundingClientRect().top + window.scrollY) });
-          }
-          const figs = document.querySelectorAll('figure.screenshot-figure');
-          for (const f of figs) {
-            const cap = f.querySelector('figcaption') ? f.querySelector('figcaption').innerText.trim() : '';
-            all.push({ type: 'figure', title: cap, top: Math.round(f.getBoundingClientRect().top + window.scrollY) });
-          }
-          const diags = document.querySelectorAll('.mermaid-container');
-          for (const d of diags) {
-            const cap = d.querySelector('.diagram-caption') ? d.querySelector('.diagram-caption').innerText.trim() : '';
-            all.push({ type: 'diagram', title: cap, top: Math.round(d.getBoundingClientRect().top + window.scrollY) });
-          }
-          all.sort((a, b) => a.top - b.top);
-          return all;
-        })()
-      `,
-      returnByValue: true
-    }, sessionId);
-
-    const domItems = domInfo.result.value || [];
-    const headingAnchors = [];
-    for (const item of domItems) {
-      if (item.type === 'heading') {
-        const cTitle = item.title.toLowerCase().trim();
-        let pNum = bookmarkMap.get(cTitle);
-        if (!pNum) {
-          for (const [k, v] of bookmarkMap.entries()) {
-            if (k.startsWith(cTitle.slice(0, 30)) || cTitle.startsWith(k.slice(0, 30))) {
-              pNum = v;
-              break;
-            }
-          }
-        }
-        if (pNum) {
-          item.page = pNum;
-          headingAnchors.push(item);
-        }
-      }
-    }
-
-    function interpolatePage(top, partNum) {
-      if (headingAnchors.length === 0) return 1;
-      let prev = headingAnchors[0];
-      let next = headingAnchors[headingAnchors.length - 1];
-      for (let i = 0; i < headingAnchors.length; i++) {
-        if (headingAnchors[i].top <= top) prev = headingAnchors[i];
-        if (headingAnchors[i].top > top) { next = headingAnchors[i]; break; }
-      }
-      if (prev.page === next.page || prev.top === next.top) return prev.page;
-      const ratio = (top - prev.top) / (next.top - prev.top);
-      return Math.round(prev.page + ratio * (next.page - prev.page));
-    }
-
-    const domFigures = domItems.filter(i => i.type === 'figure');
-    for (let i = 0; i < figuresList.length && i < domFigures.length; i++) {
-      figuresList[i].page = interpolatePage(domFigures[i].top);
-    }
-
-    const domDiagrams = domItems.filter(i => i.type === 'diagram');
-    for (let i = 0; i < diagramsList.length && i < domDiagrams.length; i++) {
-      diagramsList[i].page = interpolatePage(domDiagrams[i].top);
     }
 
     console.log(`Pagination Ground-Truth Successfully Mapped:`);
@@ -665,7 +611,7 @@ async function runPipeline() {
     // PASS 2: Generate final publication PDF with headers, footers & numbers
     // =========================================================================
     console.log('\n--- PASS 2: Publication PDF Generation with Custom Running Headers & Footers ---');
-    const finalHtml = generateAssembledHtml(tocEntries, figuresList, diagramsList);
+    const finalHtml = generateAssembledHtml(tocEntries, figuresList, diagramsList, false);
     fs.writeFileSync(intermediateHtmlPath, finalHtml, 'utf-8');
 
     console.log('Reloading page in Chrome with fully paginated TOC & LOF (probes removed)...');
@@ -683,7 +629,7 @@ async function runPipeline() {
 
     const footerTemplate = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 7.5pt; color: #64748B; width: 100%; display: flex; justify-content: space-between; margin: 0 16mm; border-top: 1px solid #CBD5E1; padding-top: 4px; -webkit-print-color-adjust: exact;">
-        <span style="font-weight: 500;">Confidential &amp; Authoritative Operational Guide</span>
+        <span style="font-weight: 500;">USHDRAT Application Handbook — Operational Guide &amp; Technical Reference</span>
         <span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span>
       </div>
     `;
@@ -737,6 +683,13 @@ async function runPipeline() {
     if (outlinesRef) {
       fullDoc.catalog.set(PDFName.of('Outlines'), outlinesRef);
     }
+
+    // Set official institutional publication metadata
+    fullDoc.setTitle('USHDRAT Comprehensive Application Handbook');
+    fullDoc.setAuthor('USHDRAT Platform Architecture & Documentation Team');
+    fullDoc.setSubject('Unified State Health Data Repository and Analytics Tool — Functional Guide & Technical Reference (Edition 2.0)');
+    fullDoc.setProducer('USHDRAT PDF Publication Engine');
+    fullDoc.setCreator('USHDRAT Documentation Build Pipeline (Edition 2.0)');
 
     const finalPdfBuf = Buffer.from(await fullDoc.save({ useObjectStreams: false }));
 

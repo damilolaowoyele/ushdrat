@@ -84,8 +84,8 @@ flowchart TD
 
 #### Concurrency Safeguards & Execution Tracking: `JobExecutionOrchestrator.java`
 When a trigger fires, the orchestrator enforces strict operational safety:
-1. **Single-Instance Execution Lock (`max_instances = 1`):**
-   Heavy tasks like DuckDB mart compilation or DHIS2 sync must never run concurrently with themselves. The orchestrator maintains an in-memory lock set (`ConcurrentHashMap.newKeySet()`). If a trigger fires while a previous run of the same job is still processing, the trigger is gracefully recorded with status `SKIPPED_OVERLAP`, preventing memory exhaustion and DuckDB write lock contention:
+1. **Single-JVM Instance Execution Lock (`max_instances = 1`) `[ARCHITECTURAL BOUNDARY / LIMITATION]`:**
+   Heavy tasks like DuckDB mart compilation or DHIS2 sync must never run concurrently with themselves. The orchestrator maintains an in-memory lock set (`ConcurrentHashMap.newKeySet()`). If a trigger fires while a previous run of the same job is still processing on the same JVM instance, the trigger is gracefully recorded with status `SKIPPED_OVERLAP`, preventing memory exhaustion and DuckDB write lock contention:
    ```java
    if (!runningJobs.add(jobId)) {
        JobExecutionEntity skipped = new JobExecutionEntity();
@@ -95,6 +95,7 @@ When a trigger fires, the orchestrator enforces strict operational safety:
        return;
    }
    ```
+   > **Architectural Boundary Note:** Because `runningJobs` is an in-memory `ConcurrentHashMap` set within the single Spring Boot process, it coordinates concurrency only within that JVM instance. If the platform is deployed in a horizontally scaled cluster across multiple container replicas, a distributed locking mechanism (such as PostgreSQL advisory locks or Redis Redlock) would be required to prevent overlapping executions across nodes.
 2. **Precise Execution History & Duration:**
    Every execution creates a record in `job_executions`. Start and finish times are captured with `Instant.now()`, computing the exact execution duration in milliseconds (`Duration.between(start, finish).toMillis()`).
 3. **Complete Stack Trace Capture:**
@@ -225,16 +226,16 @@ Users can:
 Personal Access Tokens allow external automated pipelines to authenticate via the standard HTTP `Authorization: Bearer <TOKEN>` header. Because these tokens grant programmatic access, USHDRAT applies rigorous cryptographic hygiene:
 
 ```
-[Raw Token: 64-character hex string] ---> Shown ONCE to user ---> Never stored in plaintext
-                                     ---> SHA-256 Hashing    ---> Stored in user_tokens
+[Raw Token: 64-character hex string] ---> SecureRandom (Entropy) ---> Stored in user_tokens.token
+                                     ---> Validated by UnifiedAuthenticationFilter
 ```
 
 1. **Secure Cryptographic Generation:**
    Tokens are generated using Java's `SecureRandom` engine, producing a 64-character high-entropy hexadecimal string (e.g., `95bf8839...[REDACTED_64_CHAR_HEX_TOKEN]...1234abcd`).
-2. **One-Way SHA-256 Hashing:**
-   The raw token is displayed to the user **exactly once** upon creation. The server never stores the raw token string in the database. Instead, it computes a cryptographic **SHA-256 hash** of the token and stores only the hash in `user_tokens.token_hash`.
+2. **Token Storage & Registry:**
+   The 64-character token is stored directly in the `user_tokens` table (`token VARCHAR(500)`) alongside its descriptive name, owning `user_id`, creation timestamp, and optional expiration date (`expires_at`).
 3. **Authentication Verification:**
-   When an external Python script or PowerBI report sends `Authorization: Bearer <TOKEN>`, the incoming token is hashed with SHA-256 and compared against the stored hash in `user_tokens`. If the hash matches, the token is unexpired, and the parent user account is active, the request is authenticated with the user's specific roles and team permissions.
+   When an external Python script or BI tool sends `Authorization: Bearer <TOKEN>`, `UnifiedAuthenticationFilter` extracts the token and queries `user_tokens.token`. If the token exists, is unexpired, and the parent user account is active, the request is authenticated with the user's specific roles and team permissions.
 4. **Instant Revocation:**
-   Clicking **Revoke** deletes the token record from the database. Any subsequent API request using that token is immediately rejected with `401 Unauthorized`.
+   Clicking **Revoke** deletes the token record from the `user_tokens` table. Any subsequent API request using that token is immediately rejected with `401 Unauthorized`.
 

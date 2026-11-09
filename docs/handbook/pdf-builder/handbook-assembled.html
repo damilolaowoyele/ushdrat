@@ -76,8 +76,8 @@ h3 {
 h4 {
   font-size: 10pt;
   color: #334155;
-  margin-top: 0.9em;
-  margin-bottom: 0.4em;
+  margin-top: 0.75em;
+  margin-bottom: 0.25em;
   font-weight: 600;
   break-after: avoid;
   page-break-after: avoid;
@@ -86,8 +86,8 @@ h4 {
 .handbook-h4 {
   font-size: 10pt;
   color: #334155;
-  margin-top: 0.9em;
-  margin-bottom: 0.4em;
+  margin-top: 0.75em;
+  margin-bottom: 0.25em;
   font-weight: 600;
   break-after: avoid;
   page-break-after: avoid;
@@ -96,8 +96,8 @@ h4 {
 .handbook-h5 {
   font-size: 9.5pt;
   color: #475569;
-  margin-top: 0.8em;
-  margin-bottom: 0.3em;
+  margin-top: 0.7em;
+  margin-bottom: 0.2em;
   font-weight: 600;
   break-after: avoid;
   page-break-after: avoid;
@@ -105,8 +105,21 @@ h4 {
 
 p {
   margin-top: 0;
-  margin-bottom: 0.8em;
+  margin-bottom: 0.65em;
   text-align: justify;
+}
+
+.step-card {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin-bottom: 12px;
+}
+
+h3 + .screenshot-figure,
+h4 + .screenshot-figure,
+.handbook-h4 + .screenshot-figure {
+  break-before: avoid;
+  page-break-before: avoid;
 }
 
 a {
@@ -350,7 +363,7 @@ hr {
    Screenshot Figures
    ========================================================================== */
 .screenshot-figure {
-  margin: 16px 0 20px 0;
+  margin: 12px 0 14px 0;
   padding: 0;
   text-align: center;
   break-inside: avoid;
@@ -370,7 +383,7 @@ hr {
 /* Desktop 16:9 / 16:10 screenshots */
 .screenshot-desktop {
   width: 100%;
-  max-height: 420px;
+  max-height: 370px;
   object-fit: contain;
 }
 
@@ -394,8 +407,8 @@ hr {
    Mermaid Diagrams & Code Blocks
    ========================================================================== */
 .mermaid-container {
-  margin: 16px 0 20px 0;
-  padding: 12px;
+  margin: 12px 0 16px 0;
+  padding: 8px 12px;
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
   border-radius: 6px;
@@ -406,6 +419,8 @@ hr {
 
 .mermaid-container svg {
   max-width: 100% !important;
+  max-height: 480px !important;
+  width: auto !important;
   height: auto !important;
   display: block;
   margin: 0 auto;
@@ -622,7 +637,7 @@ blockquote {
 <li><a href="#part-01-understanding-ushdrat.md"><code>Part I: Understanding USHDRAT</code></a> — Essential reading to understand the 4-tier hierarchy, MFL concepts, and indicator logic.</li>
 <li><a href="#part-02-orientation-and-functional-map.md"><code>Part II: Application Orientation</code></a> — Master the workbench layout, navigation groups, and workspace overview.</li>
 <li><a href="#part-06-analytics-indicators-reporting.md"><code>Part VI: Analytics, Indicators &amp; Reporting</code></a> — Learn how to construct maternal/child health rates, query the Facility Mart, and design executive dashboards.</li>
-<li><a href="#part-03-step-by-step-user-guide.md"><code>Part III: Step-by-Step User Guide</code></a> (Workflows 8–14) — Practical SOPs for indicators, marts, charts, and dashboards.</li>
+<li><a href="#part-03-step-by-step-user-guide.md"><code>Part III: Step-by-Step User Guide</code></a> (Workflows 5–6 and 13–16) — Practical SOPs for dataset exploration, indicators, marts, charts, and dashboards.</li>
 <li><a href="#part-10-glossary-and-visual-workflows.md"><code>Part X: Glossary &amp; Visual Workflows</code></a> — Health-informatics and technical definitions reference.</li>
 </ol>
 </li>
@@ -644,7 +659,7 @@ blockquote {
 <li><strong>Recommended Sequence:</strong><ol>
 <li><a href="#part-02-orientation-and-functional-map.md"><code>Part II: Application Orientation</code></a> (Sections 1–3) — Understand authentication, default bootstrap accounts, and RBAC matrix.</li>
 <li><a href="#part-07-scheduling-jobs-administration.md"><code>Part VII: Scheduling, Jobs &amp; Administration</code></a> — Complete operational guide to Job Scheduler, Teams, and Profile/Token management.</li>
-<li><a href="#part-03-step-by-step-user-guide.md"><code>Part III: Step-by-Step User Guide</code></a> (Workflows 15–17) — Practical SOPs for scheduler, teams, and token generation.</li>
+<li><a href="#part-03-step-by-step-user-guide.md"><code>Part III: Step-by-Step User Guide</code></a> (Workflows 3, 4, and 17) — Practical SOPs for API tokens, team governance, and background job scheduling.</li>
 <li><a href="#part-08-technical-architecture-explained.md"><code>Part VIII: Technical Architecture Explained</code></a> — Service deployment, Docker runtime, and memory ergonomics.</li>
 <li><a href="#part-09-troubleshooting-and-reference.md"><code>Part IX: Troubleshooting &amp; Practical Reference</code></a> — Operational recovery guides for database reconnection, scheduler locks, and sync failures.</li>
 <li><a href="#part-10-glossary-and-visual-workflows.md"><code>Part X: Glossary &amp; Visual Workflows</code></a> — Macro architecture and container runtime topology diagrams.</li>
@@ -1033,7 +1048,7 @@ blockquote {
         <a href="#wf-08-appending-a-new-version-eg-v2-to-an-existing-dataset" class="toc-link">
           <span class="toc-title-text">WF-08: Appending a New Version (e.g., v2) to an Existing Dataset</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">52</span>
+          <span class="toc-page-num">51</span>
         </a>
       </div>
     
@@ -1041,7 +1056,7 @@ blockquote {
         <a href="#wf-09-connecting-an-external-sql-database-introspecting-schemas-and-importing-a-table" class="toc-link">
           <span class="toc-title-text">WF-09: Connecting an External SQL Database, Introspecting Schemas, and Importing a Table</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">53</span>
+          <span class="toc-page-num">52</span>
         </a>
       </div>
     
@@ -1049,7 +1064,7 @@ blockquote {
         <a href="#wf-10-uploading-a-master-facility-list-mfl-crosswalk-mapping" class="toc-link">
           <span class="toc-title-text">WF-10: Uploading a Master Facility List (MFL) Crosswalk Mapping</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">55</span>
+          <span class="toc-page-num">53</span>
         </a>
       </div>
     
@@ -1057,7 +1072,7 @@ blockquote {
         <a href="#wf-11-running-a-harmonised-wide-to-long-facility-data-upload-routine-surveillance" class="toc-link">
           <span class="toc-title-text">WF-11: Running a Harmonised Wide-to-Long Facility Data Upload (Routine Surveillance)</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">56</span>
+          <span class="toc-page-num">55</span>
         </a>
       </div>
     
@@ -1065,7 +1080,7 @@ blockquote {
         <a href="#wf-12-connecting-to-dhis2-discovering-metadata-extracting-datasets-and-triggering-background-sync" class="toc-link">
           <span class="toc-title-text">WF-12: Connecting to DHIS2, Discovering Metadata, Extracting Datasets, and Triggering Background Sync</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">58</span>
+          <span class="toc-page-num">56</span>
         </a>
       </div>
     
@@ -1073,7 +1088,7 @@ blockquote {
         <a href="#section-4-analytics-visualisation-reporting-workflows" class="toc-link">
           <span class="toc-title-text">Section 4: Analytics, Visualisation & Reporting Workflows</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">60</span>
+          <span class="toc-page-num">58</span>
         </a>
       </div>
     
@@ -1081,7 +1096,7 @@ blockquote {
         <a href="#wf-13-building-an-arithmetic-health-indicator-formula-with-thresholds" class="toc-link">
           <span class="toc-title-text">WF-13: Building an Arithmetic Health Indicator Formula with Thresholds</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">60</span>
+          <span class="toc-page-num">58</span>
         </a>
       </div>
     
@@ -1089,7 +1104,7 @@ blockquote {
         <a href="#wf-14-generating-and-exploring-the-consolidated-facility-analytics-mart" class="toc-link">
           <span class="toc-title-text">WF-14: Generating and Exploring the Consolidated Facility Analytics Mart</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">62</span>
+          <span class="toc-page-num">60</span>
         </a>
       </div>
     
@@ -1097,7 +1112,7 @@ blockquote {
         <a href="#wf-15-designing-filtering-previewing-and-saving-visualizations-in-chart-studio" class="toc-link">
           <span class="toc-title-text">WF-15: Designing, Filtering, Previewing, and Saving Visualizations in Chart Studio</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">64</span>
+          <span class="toc-page-num">61</span>
         </a>
       </div>
     
@@ -1105,7 +1120,7 @@ blockquote {
         <a href="#wf-16-composing-multi-chart-dashboards-adjusting-layouts-and-applying-global-filters" class="toc-link">
           <span class="toc-title-text">WF-16: Composing Multi-Chart Dashboards, Adjusting Layouts, and Applying Global Filters</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">66</span>
+          <span class="toc-page-num">63</span>
         </a>
       </div>
     
@@ -1113,7 +1128,7 @@ blockquote {
         <a href="#section-5-administration-automation" class="toc-link">
           <span class="toc-title-text">Section 5: Administration & Automation</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">68</span>
+          <span class="toc-page-num">64</span>
         </a>
       </div>
     
@@ -1121,7 +1136,7 @@ blockquote {
         <a href="#wf-17-creating-running-pausing-resuming-and-auditing-background-jobs" class="toc-link">
           <span class="toc-title-text">WF-17: Creating, Running, Pausing, Resuming, and Auditing Background Jobs</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">68</span>
+          <span class="toc-page-num">65</span>
         </a>
       </div>
     
@@ -1129,7 +1144,7 @@ blockquote {
         <a href="#part-iv-data-management-ingestion-explained" class="toc-link">
           <span class="toc-title-text">Part IV: Data Management & Ingestion Explained</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">71</span>
+          <span class="toc-page-num">67</span>
         </a>
       </div>
     
@@ -1137,7 +1152,7 @@ blockquote {
         <a href="#1-the-dataset-lifecycle-explained" class="toc-link">
           <span class="toc-title-text">1. The Dataset Lifecycle Explained</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">71</span>
+          <span class="toc-page-num">67</span>
         </a>
       </div>
     
@@ -1145,7 +1160,7 @@ blockquote {
         <a href="#2-tabular-file-ingestion-the-3-step-wizard" class="toc-link">
           <span class="toc-title-text">2. Tabular File Ingestion: The 3-Step Wizard</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">75</span>
+          <span class="toc-page-num">68</span>
         </a>
       </div>
     
@@ -1153,7 +1168,7 @@ blockquote {
         <a href="#3-dataset-cataloguing-search-organisation" class="toc-link">
           <span class="toc-title-text">3. Dataset Cataloguing, Search & Organisation</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">79</span>
+          <span class="toc-page-num">72</span>
         </a>
       </div>
     
@@ -1161,7 +1176,7 @@ blockquote {
         <a href="#4-data-exploration-vectorized-duckdb-querying" class="toc-link">
           <span class="toc-title-text">4. Data Exploration & Vectorized DuckDB Querying</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">80</span>
+          <span class="toc-page-num">73</span>
         </a>
       </div>
     
@@ -1169,7 +1184,7 @@ blockquote {
         <a href="#part-v-external-data-integration-health-data-harmonisation" class="toc-link">
           <span class="toc-title-text">Part V: External Data Integration & Health-Data Harmonisation</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">83</span>
+          <span class="toc-page-num">75</span>
         </a>
       </div>
     
@@ -1177,7 +1192,7 @@ blockquote {
         <a href="#1-external-relational-database-integration" class="toc-link">
           <span class="toc-title-text">1. External Relational Database Integration</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">83</span>
+          <span class="toc-page-num">75</span>
         </a>
       </div>
     
@@ -1185,7 +1200,7 @@ blockquote {
         <a href="#2-understanding-master-facility-lists-mfl-crosswalks" class="toc-link">
           <span class="toc-title-text">2. Understanding Master Facility Lists (MFL) & Crosswalks</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">85</span>
+          <span class="toc-page-num">77</span>
         </a>
       </div>
     
@@ -1193,7 +1208,7 @@ blockquote {
         <a href="#3-dhis2-integration-automated-synchronisation" class="toc-link">
           <span class="toc-title-text">3. DHIS2 Integration & Automated Synchronisation</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">87</span>
+          <span class="toc-page-num">78</span>
         </a>
       </div>
     
@@ -1201,7 +1216,7 @@ blockquote {
         <a href="#4-harmonised-wide-to-long-etl-the-magic-of-unpivoting" class="toc-link">
           <span class="toc-title-text">4. Harmonised Wide-to-Long ETL: The Magic of Unpivoting</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">88</span>
+          <span class="toc-page-num">80</span>
         </a>
       </div>
     
@@ -1209,7 +1224,7 @@ blockquote {
         <a href="#part-vi-analytics-indicators-and-reporting" class="toc-link">
           <span class="toc-title-text">Part VI: Analytics, Indicators and Reporting</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">92</span>
+          <span class="toc-page-num">84</span>
         </a>
       </div>
     
@@ -1217,7 +1232,7 @@ blockquote {
         <a href="#1-understanding-the-analytical-stack" class="toc-link">
           <span class="toc-title-text">1. Understanding the Analytical Stack</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">92</span>
+          <span class="toc-page-num">84</span>
         </a>
       </div>
     
@@ -1225,7 +1240,7 @@ blockquote {
         <a href="#2-health-indicators-arithmetic-formulas" class="toc-link">
           <span class="toc-title-text">2. Health Indicators & Arithmetic Formulas</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">93</span>
+          <span class="toc-page-num">85</span>
         </a>
       </div>
     
@@ -1233,7 +1248,7 @@ blockquote {
         <a href="#3-the-facility-analytics-mart-data-fullparquet" class="toc-link">
           <span class="toc-title-text">3. The Facility Analytics Mart (`data_full.parquet`)</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">95</span>
+          <span class="toc-page-num">87</span>
         </a>
       </div>
     
@@ -1241,7 +1256,7 @@ blockquote {
         <a href="#4-interactive-chart-studio-dynamic-querying" class="toc-link">
           <span class="toc-title-text">4. Interactive Chart Studio & Dynamic Querying</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">98</span>
+          <span class="toc-page-num">89</span>
         </a>
       </div>
     
@@ -1249,7 +1264,7 @@ blockquote {
         <a href="#5-composing-dashboards-executive-reporting" class="toc-link">
           <span class="toc-title-text">5. Composing Dashboards & Executive Reporting</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">100</span>
+          <span class="toc-page-num">91</span>
         </a>
       </div>
     
@@ -1257,7 +1272,7 @@ blockquote {
         <a href="#part-vii-scheduling-jobs-and-administration" class="toc-link">
           <span class="toc-title-text">Part VII: Scheduling, Jobs and Administration</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">103</span>
+          <span class="toc-page-num">94</span>
         </a>
       </div>
     
@@ -1265,7 +1280,7 @@ blockquote {
         <a href="#1-background-automation-the-job-scheduler" class="toc-link">
           <span class="toc-title-text">1. Background Automation & The Job Scheduler</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">103</span>
+          <span class="toc-page-num">94</span>
         </a>
       </div>
     
@@ -1273,7 +1288,7 @@ blockquote {
         <a href="#2-teams-collaboration-granular-sharing" class="toc-link">
           <span class="toc-title-text">2. Teams, Collaboration & Granular Sharing</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">107</span>
+          <span class="toc-page-num">97</span>
         </a>
       </div>
     
@@ -1281,7 +1296,7 @@ blockquote {
         <a href="#3-user-profile-preferences-personal-access-tokens" class="toc-link">
           <span class="toc-title-text">3. User Profile, Preferences & Personal Access Tokens</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">112</span>
+          <span class="toc-page-num">99</span>
         </a>
       </div>
     
@@ -1289,7 +1304,7 @@ blockquote {
         <a href="#part-viii-technical-architecture-explained-in-plain-english" class="toc-link">
           <span class="toc-title-text">Part VIII: Technical Architecture Explained in Plain English</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">115</span>
+          <span class="toc-page-num">102</span>
         </a>
       </div>
     
@@ -1297,7 +1312,7 @@ blockquote {
         <a href="#1-the-big-picture-system-topology" class="toc-link">
           <span class="toc-title-text">1. The Big Picture: System Topology</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">115</span>
+          <span class="toc-page-num">102</span>
         </a>
       </div>
     
@@ -1305,7 +1320,7 @@ blockquote {
         <a href="#2-the-angular-22-frontend-standalone-components-signals" class="toc-link">
           <span class="toc-title-text">2. The Angular 22 Frontend: Standalone Components & Signals</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">116</span>
+          <span class="toc-page-num">103</span>
         </a>
       </div>
     
@@ -1313,7 +1328,7 @@ blockquote {
         <a href="#3-the-spring-boot-34-backend-the-modular-monolith" class="toc-link">
           <span class="toc-title-text">3. The Spring Boot 3.4 Backend: The Modular Monolith</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">117</span>
+          <span class="toc-page-num">103</span>
         </a>
       </div>
     
@@ -1321,7 +1336,7 @@ blockquote {
         <a href="#4-the-dual-data-engine-postgresql-duckdb-parquet" class="toc-link">
           <span class="toc-title-text">4. The Dual Data Engine: PostgreSQL + DuckDB & Parquet</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">117</span>
+          <span class="toc-page-num">104</span>
         </a>
       </div>
     
@@ -1329,7 +1344,7 @@ blockquote {
         <a href="#5-security-authentication-cryptographic-continuity" class="toc-link">
           <span class="toc-title-text">5. Security, Authentication & Cryptographic Continuity</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">118</span>
+          <span class="toc-page-num">105</span>
         </a>
       </div>
     
@@ -1337,7 +1352,7 @@ blockquote {
         <a href="#6-infrastructure-docker-runtime-memory-ergonomics" class="toc-link">
           <span class="toc-title-text">6. Infrastructure, Docker Runtime & Memory Ergonomics</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">121</span>
+          <span class="toc-page-num">107</span>
         </a>
       </div>
     
@@ -1345,7 +1360,7 @@ blockquote {
         <a href="#part-ix-troubleshooting-and-practical-reference" class="toc-link">
           <span class="toc-title-text">Part IX: Troubleshooting and Practical Reference</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">123</span>
+          <span class="toc-page-num">108</span>
         </a>
       </div>
     
@@ -1353,7 +1368,7 @@ blockquote {
         <a href="#1-understanding-system-errors-rfc-7807" class="toc-link">
           <span class="toc-title-text">1. Understanding System Errors (RFC 7807)</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">123</span>
+          <span class="toc-page-num">108</span>
         </a>
       </div>
     
@@ -1361,7 +1376,7 @@ blockquote {
         <a href="#2-common-operational-errors-resolution-guide" class="toc-link">
           <span class="toc-title-text">2. Common Operational Errors & Resolution Guide</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">124</span>
+          <span class="toc-page-num">109</span>
         </a>
       </div>
     
@@ -1369,7 +1384,7 @@ blockquote {
         <a href="#3-known-system-boundaries-architectural-limitations" class="toc-link">
           <span class="toc-title-text">3. Known System Boundaries & Architectural Limitations</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">127</span>
+          <span class="toc-page-num">112</span>
         </a>
       </div>
     
@@ -1377,7 +1392,7 @@ blockquote {
         <a href="#part-x-glossary-and-visual-workflow-references" class="toc-link">
           <span class="toc-title-text">Part X: Glossary and Visual Workflow References</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">129</span>
+          <span class="toc-page-num">114</span>
         </a>
       </div>
     
@@ -1385,7 +1400,7 @@ blockquote {
         <a href="#1-comprehensive-three-tier-glossary" class="toc-link">
           <span class="toc-title-text">1. Comprehensive Three-Tier Glossary</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">129</span>
+          <span class="toc-page-num">114</span>
         </a>
       </div>
     
@@ -1393,7 +1408,7 @@ blockquote {
         <a href="#2-authoritative-mermaid-visual-workflows" class="toc-link">
           <span class="toc-title-text">2. Authoritative Mermaid Visual Workflows</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">134</span>
+          <span class="toc-page-num">119</span>
         </a>
       </div>
     </div>
@@ -1426,7 +1441,7 @@ blockquote {
         <a href="#fig-container-3" class="toc-link">
           <span class="toc-title-text">Figure 2.2: The USHDRAT Obsidian Navigation Rail adapted as a responsive mobile drawer (390×844 mobile viewport).</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">22</span>
+          <span class="toc-page-num">23</span>
         </a>
       </div>
     
@@ -1450,7 +1465,7 @@ blockquote {
         <a href="#fig-container-6" class="toc-link">
           <span class="toc-title-text">Figure 2.1: The USHDRAT Dataset Catalog & Search Interface (`/datasets`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">45</span>
+          <span class="toc-page-num">46</span>
         </a>
       </div>
     
@@ -1458,7 +1473,7 @@ blockquote {
         <a href="#fig-container-7" class="toc-link">
           <span class="toc-title-text">Figure 2.2: Dataset Detail Explorer — Data Preview Tab (`/datasets/health-facility-indicators-v4`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">46</span>
+          <span class="toc-page-num">47</span>
         </a>
       </div>
     
@@ -1490,7 +1505,7 @@ blockquote {
         <a href="#fig-container-11" class="toc-link">
           <span class="toc-title-text">Figure 3.3: File Ingest Wizard — Step 3: Metadata & Publish (`/ingestion/file-upload`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">51</span>
+          <span class="toc-page-num">50</span>
         </a>
       </div>
     
@@ -1498,7 +1513,7 @@ blockquote {
         <a href="#fig-container-12" class="toc-link">
           <span class="toc-title-text">Figure 3.4: External Relational Database Import Studio (`/ingestion/database`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">53</span>
+          <span class="toc-page-num">52</span>
         </a>
       </div>
     
@@ -1506,7 +1521,7 @@ blockquote {
         <a href="#fig-container-13" class="toc-link">
           <span class="toc-title-text">Figure 3.5: Master Facility List Crosswalk Mapping Studio (`/ingestion/facility-mapping`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">55</span>
+          <span class="toc-page-num">54</span>
         </a>
       </div>
     
@@ -1514,7 +1529,7 @@ blockquote {
         <a href="#fig-container-14" class="toc-link">
           <span class="toc-title-text">Figure 3.6: Harmonised Wide-to-Long Facility Data Upload Studio (`/ingestion/harmonized-upload`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">56</span>
+          <span class="toc-page-num">55</span>
         </a>
       </div>
     
@@ -1522,7 +1537,7 @@ blockquote {
         <a href="#fig-container-15" class="toc-link">
           <span class="toc-title-text">Figure 3.7: DHIS2 Interoperability & Automated Synchronisation Studio (`/ingestion/dhis2`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">58</span>
+          <span class="toc-page-num">57</span>
         </a>
       </div>
     
@@ -1530,7 +1545,7 @@ blockquote {
         <a href="#fig-container-16" class="toc-link">
           <span class="toc-title-text">Figure 4.1: Arithmetic Health Indicator Builder & Catalog (`/analytics/indicators`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">60</span>
+          <span class="toc-page-num">58</span>
         </a>
       </div>
     
@@ -1538,7 +1553,7 @@ blockquote {
         <a href="#fig-container-17" class="toc-link">
           <span class="toc-title-text">Figure 4.2: Facility Analytics Mart & Administrative Hierarchy Explorer (`/analytics/facility-mart`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">62</span>
+          <span class="toc-page-num">60</span>
         </a>
       </div>
     
@@ -1546,7 +1561,7 @@ blockquote {
         <a href="#fig-container-18" class="toc-link">
           <span class="toc-title-text">Figure 4.3: Interactive Chart Studio & Live ECharts Canvas (`/analytics/charts/1`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">64</span>
+          <span class="toc-page-num">62</span>
         </a>
       </div>
     
@@ -1554,7 +1569,7 @@ blockquote {
         <a href="#fig-container-19" class="toc-link">
           <span class="toc-title-text">Figure 4.4: Executive Multi-Chart Dashboard & Grid Layout Studio (`/analytics/dashboards/1`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">66</span>
+          <span class="toc-page-num">63</span>
         </a>
       </div>
     
@@ -1562,7 +1577,7 @@ blockquote {
         <a href="#fig-container-20" class="toc-link">
           <span class="toc-title-text">Figure 5.1: Automated Background Job Scheduler & Execution History Drawer (`/operations/scheduler`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">68</span>
+          <span class="toc-page-num">65</span>
         </a>
       </div>
     
@@ -1570,7 +1585,7 @@ blockquote {
         <a href="#fig-container-21" class="toc-link">
           <span class="toc-title-text">Figure 2.1: File Ingest Wizard — Step 1: Upload Source File (`/ingestion/file-upload`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">75</span>
+          <span class="toc-page-num">69</span>
         </a>
       </div>
     
@@ -1578,7 +1593,7 @@ blockquote {
         <a href="#fig-container-22" class="toc-link">
           <span class="toc-title-text">Figure 2.2: File Ingest Wizard — Step 2: Verify Column Schema (`/ingestion/file-upload`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">77</span>
+          <span class="toc-page-num">70</span>
         </a>
       </div>
     
@@ -1586,7 +1601,7 @@ blockquote {
         <a href="#fig-container-23" class="toc-link">
           <span class="toc-title-text">Figure 2.3: File Ingest Wizard — Step 3: Metadata & Publish (`/ingestion/file-upload`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">77</span>
+          <span class="toc-page-num">71</span>
         </a>
       </div>
     
@@ -1594,7 +1609,7 @@ blockquote {
         <a href="#fig-container-24" class="toc-link">
           <span class="toc-title-text">Figure 3.1: The USHDRAT Dataset Catalog & Search Interface (`/datasets`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">79</span>
+          <span class="toc-page-num">72</span>
         </a>
       </div>
     
@@ -1602,7 +1617,7 @@ blockquote {
         <a href="#fig-container-25" class="toc-link">
           <span class="toc-title-text">Figure 4.1: Dataset Detail Explorer — Data Preview Tab (`/datasets/health-facility-indicators-v4`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">80</span>
+          <span class="toc-page-num">73</span>
         </a>
       </div>
     
@@ -1610,7 +1625,7 @@ blockquote {
         <a href="#fig-container-26" class="toc-link">
           <span class="toc-title-text">Figure 4.2: Dataset Detail Explorer — Schema Dictionary Tab (`/datasets/health-facility-indicators-v4`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">81</span>
+          <span class="toc-page-num">74</span>
         </a>
       </div>
     
@@ -1618,7 +1633,7 @@ blockquote {
         <a href="#fig-container-27" class="toc-link">
           <span class="toc-title-text">Figure 1.1: External Relational Database Import Studio (`/ingestion/database`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">83</span>
+          <span class="toc-page-num">75</span>
         </a>
       </div>
     
@@ -1626,7 +1641,7 @@ blockquote {
         <a href="#fig-container-28" class="toc-link">
           <span class="toc-title-text">Figure 2.1: Master Facility List Crosswalk Mapping Studio (`/ingestion/facility-mapping`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">86</span>
+          <span class="toc-page-num">78</span>
         </a>
       </div>
     
@@ -1634,7 +1649,7 @@ blockquote {
         <a href="#fig-container-29" class="toc-link">
           <span class="toc-title-text">Figure 3.1: DHIS2 Interoperability & Automated Synchronisation Studio (`/ingestion/dhis2`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">87</span>
+          <span class="toc-page-num">79</span>
         </a>
       </div>
     
@@ -1642,7 +1657,7 @@ blockquote {
         <a href="#fig-container-30" class="toc-link">
           <span class="toc-title-text">Figure 4.1: Harmonised Wide-to-Long Facility Data Upload Studio (`/ingestion/harmonized-upload`) at 1440×900 desktop viewport.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">88</span>
+          <span class="toc-page-num">80</span>
         </a>
       </div>
     
@@ -1650,7 +1665,7 @@ blockquote {
         <a href="#fig-container-31" class="toc-link">
           <span class="toc-title-text">Figure 6.1: The Health Indicator Builder screen showing the formula composition canvas, token selection drawer, and live KaTeX preview.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">112</span>
+          <span class="toc-page-num">85</span>
         </a>
       </div>
     
@@ -1658,7 +1673,7 @@ blockquote {
         <a href="#fig-container-32" class="toc-link">
           <span class="toc-title-text">Figure 6.2: The Facility Analytics Mart screen displaying the administrative hierarchy tree, LGA summaries, and the consolidated facility table.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">112</span>
+          <span class="toc-page-num">87</span>
         </a>
       </div>
     
@@ -1666,7 +1681,7 @@ blockquote {
         <a href="#fig-container-33" class="toc-link">
           <span class="toc-title-text">Figure 6.3: The Interactive Chart Studio showing dataset selection, dimension and metric builders, filter controls, and the live Apache ECharts canvas.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">112</span>
+          <span class="toc-page-num">90</span>
         </a>
       </div>
     
@@ -1674,7 +1689,7 @@ blockquote {
         <a href="#fig-container-34" class="toc-link">
           <span class="toc-title-text">Figure 6.4: The Composable Dashboard screen displaying a multi-chart grid, KPI summary cards, and the global filter bar.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">112</span>
+          <span class="toc-page-num">92</span>
         </a>
       </div>
     
@@ -1682,7 +1697,7 @@ blockquote {
         <a href="#fig-container-35" class="toc-link">
           <span class="toc-title-text">Figure 7.1: The Background Job Scheduler screen showing the active task registry, trigger controls, and the detailed execution history monitor.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">112</span>
+          <span class="toc-page-num">95</span>
         </a>
       </div>
     
@@ -1690,7 +1705,7 @@ blockquote {
         <a href="#fig-container-36" class="toc-link">
           <span class="toc-title-text">Figure 7.2: The Teams Governance screen showing active team workspaces, member rosters, and the invite collaborator modal.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">112</span>
+          <span class="toc-page-num">98</span>
         </a>
       </div>
     
@@ -1698,7 +1713,7 @@ blockquote {
         <a href="#fig-container-37" class="toc-link">
           <span class="toc-title-text">Figure 7.3: The User Profile & API Tokens screen showing account preferences, password change controls, and the personal access token generator.</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">112</span>
+          <span class="toc-page-num">100</span>
         </a>
       </div>
     <div style="font-weight: 700; color: #0F172A; margin-top: 16px; margin-bottom: 8px; font-size: 10pt;">Authoritative Architectural Diagrams (23 Total)</div>
@@ -1720,7 +1735,7 @@ blockquote {
     
       <div class="toc-entry toc-section">
         <a href="#diag-container-2" class="toc-link">
-          <span class="toc-title-text">Diagram 1.2: Four Primary User Personas & Organizational Interaction Model</span>
+          <span class="toc-title-text">Diagram 1.2: Six Primary User Personas & Organizational Interaction Model</span>
           <span class="toc-leader"></span>
           <span class="toc-page-num">13</span>
         </a>
@@ -1730,7 +1745,7 @@ blockquote {
         <a href="#diag-container-3" class="toc-link">
           <span class="toc-title-text">Diagram 1.3: Track A (General Tabular) vs. Track B (Surveillance) Dual Lifecycle Map</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">14</span>
+          <span class="toc-page-num">15</span>
         </a>
       </div>
     
@@ -1738,7 +1753,7 @@ blockquote {
         <a href="#diag-container-4" class="toc-link">
           <span class="toc-title-text">Diagram 4.1: End-to-End Dataset Lifecycle & Storage State Transitions</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">71</span>
+          <span class="toc-page-num">67</span>
         </a>
       </div>
     
@@ -1746,7 +1761,7 @@ blockquote {
         <a href="#diag-container-5" class="toc-link">
           <span class="toc-title-text">Diagram 4.2: 3-Step Wizard Ingestion & Columnar Parquet Materialization Pipeline</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">75</span>
+          <span class="toc-page-num">68</span>
         </a>
       </div>
     
@@ -1754,7 +1769,7 @@ blockquote {
         <a href="#diag-container-6" class="toc-link">
           <span class="toc-title-text">Diagram 5.1: Surveillance Harmonisation, Unpivot ETL & Facility Reconciliation Flow</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">89</span>
+          <span class="toc-page-num">81</span>
         </a>
       </div>
     
@@ -1762,7 +1777,7 @@ blockquote {
         <a href="#diag-container-7" class="toc-link">
           <span class="toc-title-text">Diagram 6.1: Dual Analytical Architecture: DuckDB Analytics Mart vs. PostgreSQL Metadata</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">92</span>
+          <span class="toc-page-num">84</span>
         </a>
       </div>
     
@@ -1770,7 +1785,7 @@ blockquote {
         <a href="#diag-container-8" class="toc-link">
           <span class="toc-title-text">Diagram 6.2: 6-Stage Indicator Mart Compilation & Materialization Pipeline</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">112</span>
+          <span class="toc-page-num">88</span>
         </a>
       </div>
     
@@ -1778,15 +1793,15 @@ blockquote {
         <a href="#diag-container-9" class="toc-link">
           <span class="toc-title-text">Diagram 6.3: Chart Studio AST Query Compilation & Dynamic SQL Execution</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">107</span>
+          <span class="toc-page-num">91</span>
         </a>
       </div>
     
       <div class="toc-entry toc-section">
         <a href="#diag-container-10" class="toc-link">
-          <span class="toc-title-text">Diagram 7.1: Spring TaskScheduler Engine Architecture & Distributed Job Locking</span>
+          <span class="toc-title-text">Diagram 7.1: Spring TaskScheduler Engine Architecture & Single-JVM Concurrency Locking</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">113</span>
+          <span class="toc-page-num">96</span>
         </a>
       </div>
     
@@ -1794,7 +1809,7 @@ blockquote {
         <a href="#diag-container-11" class="toc-link">
           <span class="toc-title-text">Diagram 7.2: RBAC & ABAC Runtime Authorization Evaluation Sequence</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">113</span>
+          <span class="toc-page-num">99</span>
         </a>
       </div>
     
@@ -1802,15 +1817,15 @@ blockquote {
         <a href="#diag-container-12" class="toc-link">
           <span class="toc-title-text">Diagram 8.1: Macro System Topology & Multi-Tier Container Architecture</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">115</span>
+          <span class="toc-page-num">102</span>
         </a>
       </div>
     
       <div class="toc-entry toc-section">
         <a href="#diag-container-13" class="toc-link">
-          <span class="toc-title-text">Diagram 8.2: Stateless JWT Authentication, Token Refresh & Cryptographic Verification</span>
+          <span class="toc-title-text">Diagram 8.2: Dual-Channel Authentication (Opaque Bearer Token + HTTP Session) & Scrypt Verification</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">118</span>
+          <span class="toc-page-num">106</span>
         </a>
       </div>
     
@@ -1818,7 +1833,7 @@ blockquote {
         <a href="#diag-container-14" class="toc-link">
           <span class="toc-title-text">Diagram 8.3: Infrastructure, Docker Runtime & Memory Allocations Topology</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">121</span>
+          <span class="toc-page-num">107</span>
         </a>
       </div>
     
@@ -1826,7 +1841,7 @@ blockquote {
         <a href="#diag-container-15" class="toc-link">
           <span class="toc-title-text">Diagram 9.1: System Diagnostic Triage & Incident Resolution Decision Tree</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">124</span>
+          <span class="toc-page-num">109</span>
         </a>
       </div>
     
@@ -1834,7 +1849,7 @@ blockquote {
         <a href="#diag-container-16" class="toc-link">
           <span class="toc-title-text">Figure 10.1: Macro System & Container Architecture Topology</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">134</span>
+          <span class="toc-page-num">119</span>
         </a>
       </div>
     
@@ -1842,7 +1857,7 @@ blockquote {
         <a href="#diag-container-17" class="toc-link">
           <span class="toc-title-text">Figure 10.2: Module Dependency & Data Flow Map (Track A vs. Track B)</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">135</span>
+          <span class="toc-page-num">120</span>
         </a>
       </div>
     
@@ -1850,7 +1865,7 @@ blockquote {
         <a href="#diag-container-18" class="toc-link">
           <span class="toc-title-text">Figure 10.3: 3-Step File Ingestion & Transactional Parquet Materialization Sequence Diagram</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">136</span>
+          <span class="toc-page-num">120</span>
         </a>
       </div>
     
@@ -1858,7 +1873,7 @@ blockquote {
         <a href="#diag-container-19" class="toc-link">
           <span class="toc-title-text">Figure 10.4: Harmonised Wide-to-Long Unpivot ETL & Bulk Facility Resolution Flowchart</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">137</span>
+          <span class="toc-page-num">121</span>
         </a>
       </div>
     
@@ -1866,7 +1881,7 @@ blockquote {
         <a href="#diag-container-20" class="toc-link">
           <span class="toc-title-text">Figure 10.5: 6-Stage Facility Analytics Mart & Arithmetic Indicator Compilation Pipeline Sequence Diagram</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">140</span>
+          <span class="toc-page-num">122</span>
         </a>
       </div>
     
@@ -1874,7 +1889,7 @@ blockquote {
         <a href="#diag-container-21" class="toc-link">
           <span class="toc-title-text">Figure 10.6: Chart Studio AST Query & Dashboard Global Filter Execution Flowchart</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">141</span>
+          <span class="toc-page-num">123</span>
         </a>
       </div>
     
@@ -1882,7 +1897,7 @@ blockquote {
         <a href="#diag-container-22" class="toc-link">
           <span class="toc-title-text">Figure 10.7: Scheduled Job Execution, Overlap Lock & Chained Pipeline State Machine Diagram</span>
           <span class="toc-leader"></span>
-          <span class="toc-page-num">142</span>
+          <span class="toc-page-num">124</span>
         </a>
       </div>
     </div>
@@ -1931,7 +1946,7 @@ blockquote {
 <ul>
 <li><strong>Master Facility Crosswalks:</strong> Automatically maps messy clinic names and external partner codes to an authoritative Master Facility List (MFL) using deterministic matching algorithms.</li>
 <li><strong>Automated Wide-to-Long Harmonisation:</strong> Ingests wide monthly facility spreadsheets, validates reporting periods, and unpivots them into standardized longitudinal observations stored in PostgreSQL.</li>
-<li><strong>Dual Columnar Storage &amp; Vectorized Querying:</strong> Employs Apache Parquet files and an embedded, in-process DuckDB engine to execute complex aggregations across hundreds of thousands of records in single-digit milliseconds.</li>
+<li><strong>Dual Columnar Storage &amp; Vectorized Querying:</strong> Employs Apache Parquet files and an embedded, in-process DuckDB engine to execute complex aggregations across hundreds of thousands of records typically in low-millisecond to sub-second runtimes (hardware- and query-dependent benchmark).</li>
 <li><strong>Dynamic Health Indicator Compilation:</strong> Enables health statisticians to define standard mathematical indicators (such as <em>ANC 4 Retention Rate = (ANC 4 ÷ ANC 1) × 100</em>) using an intuitive visual formula builder, automatically calculating these rates during analytical mart builds.</li>
 <li><strong>Democratic Business Intelligence (BI):</strong> Empowers public health staff to generate interactive charts (Bar, Line, Area, Pie, Scatter) and assemble multi-chart dashboards without requiring expensive third-party licensing or specialized software engineering skills.</li>
 </ul>
@@ -2256,7 +2271,7 @@ blockquote {
     P4["4. Resource Collaborators\n(Viewers, Editors, Admins)"] --- GOAL4["Manage Specific Datasets via Granular Access Shares"]
     P5["5. System Administrators\n(Health Commission IT & Admins)"] --- GOAL5["Configure Schedulers, Run Mart Builds, Manage Users"]
     P6["6. External API Consumers\n(DHIS2 Connectors, Automated Pipelines)"] --- GOAL6["Ingest Data & Query Analytics via 64-char API Tokens"]</div>
-        <div class="diagram-caption"><em>Diagram 1.2: Four Primary User Personas & Organizational Interaction Model</em></div>
+        <div class="diagram-caption"><em>Diagram 1.2: Six Primary User Personas & Organizational Interaction Model</em></div>
       </div>
     <h3 id="persona-1-public-visitors">Persona 1: Public Visitors</h3><ul>
 <li><strong>Who they are:</strong> University researchers, healthcare journalists, non-governmental organizations, and citizens interested in state public health performance.</li>
@@ -4864,7 +4879,7 @@ blockquote {
 <li><strong>The Inferred Schema &amp; Row Count:</strong> Before publishing, USHDRAT uses FastCSV and DuckDB&#39;s <code>read_csv_auto()</code> to introspect the staged file. It analyzes the header row, evaluates candidate data types (<code>String</code>, <code>Integer</code>, <code>Decimal</code>, <code>Date</code>), and calculates the exact row count using Parquet file metadata rather than superficial sampling.</li>
 <li><strong>The Coerced Schema Specification:</strong> Frontline users review the inferred schema in Step 2 of the upload wizard. If a numeric facility code was guessed as <code>Integer</code> but should be treated as a categorical <code>String</code>, or if a clinical metric needs to be classified as a <code>Metric</code> rather than a <code>Dimension</code>, the user overrides the inferred type.</li>
 <li><strong>The Dataset Metadata Entity:</strong> When the user clicks <strong>Publish</strong>, USHDRAT inserts a parent record into the PostgreSQL <code>dataset</code> table. This record stores the human title, URL slug, markdown description, public health category ID, ownership attribution (<code>user_id</code>), and privacy flag (<code>is_public = true/false</code>).</li>
-<li><strong>The Dataset Version (<code>v1</code>, <code>v2</code>) &amp; Physical Parquet Vault:</strong> USHDRAT creates a version tracking record in <code>dataset_files</code> (marking it <code>v1</code>), registers every column in <code>columns</code>, and moves the materialised Parquet file into the permanent storage vault:<br><code>/vaults/default/{slug}.parquet</code><br>The resulting Parquet file is compressed with <strong>Zstandard (ZSTD)</strong>, reducing disk consumption by up to 90% while enabling sub-second analytical scans.</li>
+<li><strong>The Dataset Version (<code>v1</code>, <code>v2</code>) &amp; Physical Parquet Vault:</strong> USHDRAT creates a version tracking record in <code>dataset_files</code> (marking it <code>v1</code>), registers every column in <code>columns</code>, and moves the materialised Parquet file into the permanent storage vault:<br><code>/vaults/default/{slug}.parquet</code><br>The resulting Parquet file is compressed with <strong>Zstandard (ZSTD)</strong>, typically reducing disk consumption by 70%–90% relative to uncompressed CSV while enabling low-millisecond to sub-second analytical scans (hardware- and cardinality-dependent benchmark).</li>
 </ol>
 <hr>
 <h2 id="2-tabular-file-ingestion-the-3-step-wizard">2. Tabular File Ingestion: The 3-Step Wizard</h2><p>The <strong>File Ingest Wizard</strong> (<code>/ingestion/file-upload</code>) guides non-technical public health staff through a reliable, multi-step pipeline.</p>
@@ -5036,7 +5051,7 @@ blockquote {
 <li><strong>Public Health Category Dropdown:</strong> Links the dataset to standard health domains (<em>Health &amp; Demographics</em>, <em>Maternal &amp; Child Health</em>, <em>Infectious Diseases</em>).</li>
 <li><strong>Privacy Switch:</strong> Toggles between <em>Public</em> (open access across all users) and <em>Private</em> (restricted to owner and explicit team shares).</li>
 <li><strong>Classification Tags:</strong> Allows tagging keywords (e.g., <code>Surveillance</code>, <code>MNCH</code>, <code>Bauchi-State</code>) for full-text catalog search.</li>
-<li><strong>Publish Dataset Action:</strong> The primary submission button that triggers the atomic PostgreSQL commit and final Parquet file relocation.</li>
+<li><strong>Publish Dataset Action:</strong> The primary submission button that initiates the coordinated two-phase transaction (PostgreSQL metadata commit and atomic Parquet file relocation with compensating rollback).</li>
 </ul>
 <div class="handbook-h4" id="key-interface-elements-callout-table-figure-23">Key Interface Elements Callout Table (Figure 2.3)</div><table>
 <thead>
@@ -5120,7 +5135,7 @@ FROM parquet_file_metadata('/vaults/default/{slug}.parquet');</code></pre><p>Thi
 <h3 id="41-the-parquet-preview-tab">4.1 The Parquet Preview Tab</h3><p>The <strong>Data Preview</strong> tab renders an interactive, virtualized data grid. Rather than executing slow relational table joins in PostgreSQL, the Angular client communicates with <code>DuckDbQueryService</code> (<code>backend-spring/src/main/java/com/ushdrat/platform/analytics/service/DuckDbQueryService.java</code>).</p>
 <pre><code class="language-sql">SELECT * FROM read_parquet('/vaults/default/health-facility-indicators-v4.parquet')
 WHERE 1=1
-LIMIT 100 OFFSET 0;</code></pre><p>DuckDB executes this query directly against the physical Parquet file on disk using vectorized memory buffers, returning the first 100 rows in single-digit milliseconds.</p>
+LIMIT 100 OFFSET 0;</code></pre><p>DuckDB executes this query directly against the physical Parquet file on disk using vectorized memory buffers, returning the first 100 rows in single-digit milliseconds under benchmark local NVMe/SSD storage conditions.</p>
 <p>
     <figure class="screenshot-figure" id="fig-container-26">
       <img src="file:///Users/taofeeqowoyele/Projects/ushdrat-personal/ushdrat/docs/handbook/assets/screenshots/02-catalog/dataset-detail-schema.png" class="screenshot-desktop" alt="Dataset Detail Schema Dictionary" />
@@ -6151,7 +6166,7 @@ Vault paths are safely sanitized and escaped before being injected into <code>re
 
     DISPATCH -->|Execute Task| EXEC_LOG
     EXEC_LOG -->|Success / Finished| CHAIN</div>
-        <div class="diagram-caption"><em>Diagram 7.1: Spring TaskScheduler Engine Architecture & Distributed Job Locking</em></div>
+        <div class="diagram-caption"><em>Diagram 7.1: Spring TaskScheduler Engine Architecture & Single-JVM Concurrency Locking</em></div>
       </div>
     <div class="handbook-h4" id="key-technical-responsibilities-of-the-manager-springtaskschedulermanagerjava">Key Technical Responsibilities of the Manager: `SpringTaskSchedulerManager.java`</div><ul>
 <li><strong>Isolated Thread Pool:</strong> Background tasks run inside a dedicated <code>ThreadPoolTaskScheduler</code> with a pool size of 5 threads (<code>ushdrat-sched-1</code> through <code>ushdrat-sched-5</code>). This ensures heavy analytical transformations never block incoming HTTP REST requests.</li>
@@ -6165,14 +6180,17 @@ Vault paths are safely sanitized and escaped before being injected into <code>re
 </ul>
 <div class="handbook-h4" id="concurrency-safeguards-execution-tracking-jobexecutionorchestratorjava">Concurrency Safeguards & Execution Tracking: `JobExecutionOrchestrator.java`</div><p>When a trigger fires, the orchestrator enforces strict operational safety:</p>
 <ol>
-<li><strong>Single-Instance Execution Lock (<code>max_instances = 1</code>):</strong>
-Heavy tasks like DuckDB mart compilation or DHIS2 sync must never run concurrently with themselves. The orchestrator maintains an in-memory lock set (<code>ConcurrentHashMap.newKeySet()</code>). If a trigger fires while a previous run of the same job is still processing, the trigger is gracefully recorded with status <code>SKIPPED_OVERLAP</code>, preventing memory exhaustion and DuckDB write lock contention:<pre><code class="language-java">if (!runningJobs.add(jobId)) {
+<li><strong>Single-JVM Instance Execution Lock (<code>max_instances = 1</code>) <code>[ARCHITECTURAL BOUNDARY / LIMITATION]</code>:</strong>
+Heavy tasks like DuckDB mart compilation or DHIS2 sync must never run concurrently with themselves. The orchestrator maintains an in-memory lock set (<code>ConcurrentHashMap.newKeySet()</code>). If a trigger fires while a previous run of the same job is still processing on the same JVM instance, the trigger is gracefully recorded with status <code>SKIPPED_OVERLAP</code>, preventing memory exhaustion and DuckDB write lock contention:<pre><code class="language-java">if (!runningJobs.add(jobId)) {
     JobExecutionEntity skipped = new JobExecutionEntity();
     skipped.setScheduledJobId(jobId);
     skipped.setStatus("SKIPPED_OVERLAP");
     executionRepository.save(skipped);
     return;
-}</code></pre></li>
+}</code></pre><blockquote>
+<p><strong>Architectural Boundary Note:</strong> Because <code>runningJobs</code> is an in-memory <code>ConcurrentHashMap</code> set within the single Spring Boot process, it coordinates concurrency only within that JVM instance. If the platform is deployed in a horizontally scaled cluster across multiple container replicas, a distributed locking mechanism (such as PostgreSQL advisory locks or Redis Redlock) would be required to prevent overlapping executions across nodes.</p>
+</blockquote>
+</li>
 <li><strong>Precise Execution History &amp; Duration:</strong>
 Every execution creates a record in <code>job_executions</code>. Start and finish times are captured with <code>Instant.now()</code>, computing the exact execution duration in milliseconds (<code>Duration.between(start, finish).toMillis()</code>).</li>
 <li><strong>Complete Stack Trace Capture:</strong>
@@ -6322,16 +6340,16 @@ VALUES (4, 'analyst@statehealth.gov.ng', 2, 'd7a9b1c2-xxxx-xxxx-xxxx-e5c1d2e3f4a
 </tbody></table>
 <hr>
 <h3 id="level-2-behind-the-scenes-technical-explainer">Level 2: Behind-the-Scenes Technical Explainer</h3><div class="handbook-h4" id="personal-access-token-architecture-storage">Personal Access Token Architecture & Storage</div><p>Personal Access Tokens allow external automated pipelines to authenticate via the standard HTTP <code>Authorization: Bearer &lt;TOKEN&gt;</code> header. Because these tokens grant programmatic access, USHDRAT applies rigorous cryptographic hygiene:</p>
-<pre><code class="language-text">[Raw Token: 64-character hex string] ---&gt; Shown ONCE to user ---&gt; Never stored in plaintext
-                                     ---&gt; SHA-256 Hashing    ---&gt; Stored in user_tokens</code></pre><ol>
+<pre><code class="language-text">[Raw Token: 64-character hex string] ---&gt; SecureRandom (Entropy) ---&gt; Stored in user_tokens.token
+                                     ---&gt; Validated by UnifiedAuthenticationFilter</code></pre><ol>
 <li><strong>Secure Cryptographic Generation:</strong>
 Tokens are generated using Java&#39;s <code>SecureRandom</code> engine, producing a 64-character high-entropy hexadecimal string (e.g., <code>95bf8839...[REDACTED_64_CHAR_HEX_TOKEN]...1234abcd</code>).</li>
-<li><strong>One-Way SHA-256 Hashing:</strong>
-The raw token is displayed to the user <strong>exactly once</strong> upon creation. The server never stores the raw token string in the database. Instead, it computes a cryptographic <strong>SHA-256 hash</strong> of the token and stores only the hash in <code>user_tokens.token_hash</code>.</li>
+<li><strong>Token Storage &amp; Registry:</strong>
+The 64-character token is stored directly in the <code>user_tokens</code> table (<code>token VARCHAR(500)</code>) alongside its descriptive name, owning <code>user_id</code>, creation timestamp, and optional expiration date (<code>expires_at</code>).</li>
 <li><strong>Authentication Verification:</strong>
-When an external Python script or PowerBI report sends <code>Authorization: Bearer &lt;TOKEN&gt;</code>, the incoming token is hashed with SHA-256 and compared against the stored hash in <code>user_tokens</code>. If the hash matches, the token is unexpired, and the parent user account is active, the request is authenticated with the user&#39;s specific roles and team permissions.</li>
+When an external Python script or BI tool sends <code>Authorization: Bearer &lt;TOKEN&gt;</code>, <code>UnifiedAuthenticationFilter</code> extracts the token and queries <code>user_tokens.token</code>. If the token exists, is unexpired, and the parent user account is active, the request is authenticated with the user&#39;s specific roles and team permissions.</li>
 <li><strong>Instant Revocation:</strong>
-Clicking <strong>Revoke</strong> deletes the token record from the database. Any subsequent API request using that token is immediately rejected with <code>401 Unauthorized</code>.</li>
+Clicking <strong>Revoke</strong> deletes the token record from the <code>user_tokens</code> table. Any subsequent API request using that token is immediately rejected with <code>401 Unauthorized</code>.</li>
 </ol>
 
         </section>
@@ -6416,10 +6434,10 @@ Clicking <strong>Revoke</strong> deletes the token record from the database. Any
 <h2 id="3-the-spring-boot-34-backend-the-modular-monolith">3. The Spring Boot 3.4 Backend: The Modular Monolith</h2><h3 id="why-a-modular-monolith-instead-of-microservices">Why a Modular Monolith Instead of Microservices?</h3><p>A common trend in modern software engineering is to divide systems into dozens of independently deployed &quot;microservices&quot; communicating over network connections. For USHDRAT, a distributed microservice architecture was explicitly evaluated and rejected in favor of a <strong>Java 21 Spring Boot 3.4 Modular Monolith</strong>.</p>
 <p>Four fundamental operational requirements drove this decision:</p>
 <ol>
-<li><strong>Atomic Dual-State Consistency (PostgreSQL + Local Filesystem):</strong>
-When an M&amp;E officer uploads a new health dataset, USHDRAT must simultaneously record dataset metadata in PostgreSQL and write the physical Parquet file to the filesystem. In a microservice setup, if the network drops between the &quot;Metadata Service&quot; and the &quot;Storage Service&quot;, files become orphaned or corrupted. In our modular monolith, Spring&#39;s <code>@Transactional</code> boundary and local filesystem operations ensure immediate, atomic consistency.</li>
-<li><strong>High-Throughput In-Memory Analytical Joins:</strong>
-Compiling the state-wide Facility Analytics Mart requires joining millions of PostgreSQL routine observation rows with Master Facility List crosswalks. In a microservice model, moving millions of rows over network sockets would create severe network congestion. Inside a modular monolith, DuckDB accesses PostgreSQL tables and Parquet files directly within the same operating system memory space via native JNI.</li>
+<li><strong>Coordinated Two-Phase Dual-State Consistency (PostgreSQL + Local Filesystem):</strong>
+When an M&amp;E officer uploads a new health dataset, USHDRAT must coordinate relational metadata in PostgreSQL with physical Parquet file storage on disk. Because PostgreSQL transactions and the POSIX filesystem do not participate in a single distributed XA transaction, USHDRAT employs a coordinated two-phase workflow: staging the Parquet file in a scratch directory, registering an <code>IngestionRollbackEvent</code>, committing the database transaction via Spring <code>@Transactional</code>, and executing an atomic filesystem move (<code>StandardCopyOption.ATOMIC_MOVE</code>). If the database transaction rolls back, an <code>@TransactionalEventListener(phase = AFTER_ROLLBACK)</code> immediately purges the staged scratch file, preventing orphaned storage leaks.</li>
+<li><strong>High-Throughput In-Process Data Pipelines:</strong>
+Compiling the state-wide Facility Analytics Mart requires aggregating millions of routine observation records and joining them with Master Facility List hierarchies. In a microservice model, transmitting millions of rows across network boundaries creates prohibitive serialization and network overhead. Inside our modular monolith, <code>FacilityAnalyticsMartEngine</code> orchestrates data flow efficiently: streaming PostgreSQL records to temporary CSV buffers via high-speed <code>FastCSV</code>, loading them into embedded DuckDB via <code>read_csv_auto()</code>, executing dynamic in-memory PIVOT and arithmetic indicator projections, and materializing the final Zstandard-compressed Parquet vault—all within a single JVM container process without inter-service network congestion.</li>
 <li><strong>Zero-Latency Security Context:</strong>
 Every single dataset preview, chart query, and team share requires evaluating user permissions. Passing authentication tokens and validating security contexts across internal network boundaries introduces latency. A modular monolith enforces role-based access control in-process with zero network overhead.</li>
 <li><strong>Java 21 Virtual Threads (Project Loom):</strong>
@@ -6459,8 +6477,8 @@ Traditionally, servers required complex reactive programming frameworks (like We
 [Column 'penta3_doses':  80, 25, 110, 95, 42...]</code></pre><p>When DuckDB calculates total ANC visits:</p>
 <ol>
 <li><strong>Projection Pushdown:</strong> It reads <strong>only</strong> the <code>anc_visits</code> column from disk, completely ignoring all other columns.</li>
-<li><strong>Extreme Compression:</strong> Because all values in a column share the same data type (e.g., all are integers), <strong>Zstandard (ZSTD)</strong> compression reduces disk storage requirements by up to 90%.</li>
-<li><strong>Vectorized SIMD Processing:</strong> DuckDB processes data in memory vectors of 2,048 rows at a time, utilizing modern CPU vector instructions (SIMD) to aggregate millions of records in milliseconds.</li>
+<li><strong>Extreme Compression:</strong> Because all values in a column share the same data type (e.g., all are integers), <strong>Zstandard (ZSTD)</strong> compression typically achieves 70%–90% storage savings relative to raw CSV (dependent on data cardinality and type).</li>
+<li><strong>Vectorized SIMD Processing:</strong> DuckDB processes data in memory vectors of 2,048 rows at a time, utilizing modern CPU vector instructions (SIMD) to aggregate hundreds of thousands of records in single-digit milliseconds under benchmark SSD configurations.</li>
 </ol>
 <h3 id="the-parquet-vault-storage-layout">The Parquet Vault Storage Layout</h3><p>Master Parquet files are stored permanently on local NVMe disk storage at:<br><code>/vaults/default/{slug}.parquet</code>  </p>
 <ul>
@@ -6484,13 +6502,14 @@ Traditionally, servers required complex reactive programming frameworks (like We
     TOKEN_AUTH & COOKIE_AUTH & ANONYMOUS --> PREAUTH{"@PreAuthorize Evaluation\n(ResourceAccessEvaluator)"}
     PREAUTH -->|Authorized| ENDPOINT["Execute Business Logic"]
     PREAUTH -->|Unauthorized| REJECT["Return HTTP 401 / 403 (RFC 7807)"]</div>
-        <div class="diagram-caption"><em>Diagram 8.2: Stateless JWT Authentication, Token Refresh & Cryptographic Verification</em></div>
+        <div class="diagram-caption"><em>Diagram 8.2: Dual-Channel Authentication (Opaque Bearer Token + HTTP Session) & Scrypt Verification</em></div>
       </div>
     <h3 id="the-unified-authentication-filter">The Unified Authentication Filter</h3><p>In enterprise platforms, users access the system in two ways: humans logging in via web browsers, and automated scripts (or external BI tools) communicating via API tokens.</p>
 <p>USHDRAT&#39;s <code>UnifiedAuthenticationFilter</code> handles both seamlessly:</p>
 <ol>
-<li><strong>Priority 1: Bearer Token Header:</strong> If an incoming request includes <code>Authorization: Bearer &lt;token&gt;</code>, the filter inspects the active token registry. This supports both short-lived user login tokens and long-lived 64-character Personal Access Tokens (PATs).</li>
+<li><strong>Priority 1: Bearer Token Header:</strong> If an incoming request includes <code>Authorization: Bearer &lt;token&gt;</code>, the filter queries the <code>user_tokens</code> table in PostgreSQL. Tokens are 64-character hexadecimal opaque strings generated via <code>SecureRandom</code> on login (with a 30-day validity) or provisioned by users as Personal Access Tokens (PATs).</li>
 <li><strong>Priority 2: HTTP Session Cookie:</strong> If no Bearer token is provided, the filter checks for an established server-side session cookie (<code>JSESSIONID</code>).</li>
+<li><strong>Stateless Password Recovery JWT:</strong> Note that JSON Web Tokens (JWT, signed with HS256) are used strictly for time-limited, stateless password recovery flows (<code>/forgot-password</code> and <code>/reset-password</code>), not for interactive session logins or PAT authentication.</li>
 <li><strong>Context Population:</strong> Upon successful validation, the user&#39;s identity, administrative roles, organization memberships, and team affiliations are loaded into the thread&#39;s <code>SecurityContextHolder</code>.</li>
 </ol>
 <h3 id="cryptographic-continuity-werkzeug-scrypt-password-hashing">Cryptographic Continuity: Werkzeug Scrypt Password Hashing</h3><p>When migrating legacy platforms, organizations often face a severe disruption: forcing every user in the state to reset their password because the new backend uses a different password hashing algorithm.</p>
@@ -6628,12 +6647,12 @@ Traditionally, servers required complex reactive programming frameworks (like We
 <div class="handbook-h4" id="root-cause-in-plain-english">Root Cause in Plain English</div><p>USHDRAT enforces strict input boundaries to prevent server resource exhaustion:</p>
 <ol>
 <li>The default multipart file upload ceiling is configured to <strong>500 MB</strong>. Files exceeding this threshold are blocked by the gateway before reaching the ingestion engine.</li>
-<li>The ingestion pipeline supports <strong>CSV (<code>.csv</code>)</strong>, <strong>Excel (<code>.xlsx</code>)</strong>, and <strong>Apache Parquet (<code>.parquet</code>)</strong>. Compressed archive files (<code>.zip</code>, <code>.rar</code>) or legacy binary spreadsheets (<code>.xls</code>) are rejected.</li>
+<li>The ingestion pipeline natively supports delimited text (<strong><code>.csv</code></strong>, <strong><code>.tsv</code></strong>, <strong><code>.txt</code></strong>), Excel workbooks (<strong><code>.xlsx</code></strong>, <strong><code>.xls</code></strong>), and columnar <strong>Apache Parquet (<code>.parquet</code>)</strong>. Compressed archive files (<code>.zip</code>, <code>.rar</code>) or unsupported formats (<code>.pdf</code>, <code>.doc</code>) are rejected.</li>
 </ol>
 <div class="handbook-h4" id="step-by-step-resolution">Step-by-Step Resolution</div><ul>
 <li><strong>For the User:</strong><ol>
-<li>If uploading an Excel file, ensure it is saved in modern <strong><code>.xlsx</code></strong> format (Excel Workbook), not legacy <code>.xls</code> (Excel 97–2003).</li>
-<li>If the file is a massive multi-year dataset exceeding 500 MB, split the file by year or convert it locally to <strong>Apache Parquet</strong> format before uploading. Parquet files are typically 80% to 90% smaller than raw CSVs.</li>
+<li>If uploading an Excel file, ensure the file is not password-protected or corrupted. While both <code>.xlsx</code> and legacy <code>.xls</code> formats are supported, modern <code>.xlsx</code> or compressed <code>.parquet</code> files are recommended for superior throughput.</li>
+<li>If the file is a massive multi-year dataset exceeding 500 MB, split the file by year or convert it locally to <strong>Apache Parquet</strong> format before uploading. Parquet files typically achieve 70% to 90% storage savings relative to raw CSVs (dependent on cardinality).</li>
 </ol>
 </li>
 <li><strong>For the Administrator:</strong><ol>
@@ -6832,8 +6851,8 @@ Traditionally, servers required complex reactive programming frameworks (like We
 <div class="handbook-h4" id="3-apache-parquet">3. Apache Parquet</div><ul>
 <li><strong>Full Name:</strong> Apache Parquet Columnar Storage Format</li>
 <li><strong>Plain-English Definition:</strong> An open-source, highly compressed binary file format that stores tabular data by column rather than by row.</li>
-<li><strong>Context in USHDRAT:</strong> The foundational storage technology for all uploaded datasets and the master Facility Analytics Mart (<code>/vaults/default/{slug}.parquet</code>). Parquet files reduce disk usage by up to 90% via Zstandard compression and enable sub-second analytical scans without taxing the transactional database.</li>
-<li><strong>Concrete Example:</strong> A 250 MB routine surveillance CSV file compresses into a 22 MB <code>.parquet</code> file that DuckDB queries in 85 milliseconds.</li>
+<li><strong>Context in USHDRAT:</strong> The foundational storage technology for all uploaded datasets and the master Facility Analytics Mart (<code>/vaults/default/{slug}.parquet</code>). Parquet files typically reduce disk usage by 70% to 90% relative to uncompressed CSV via Zstandard compression and enable low-millisecond to sub-second analytical scans without taxing the transactional database (hardware- and query-dependent benchmark).</li>
+<li><strong>Concrete Example (Illustrative Benchmark):</strong> An illustrative 250 MB routine surveillance CSV file compresses into an approximately 25 MB <code>.parquet</code> file that DuckDB queries in under 100 milliseconds under benchmark SSD configurations.</li>
 </ul>
 <div class="handbook-h4" id="4-oltp-vs-olap">4. OLTP vs. OLAP</div><ul>
 <li><strong>Full Name:</strong> Online Transaction Processing vs. Online Analytical Processing</li>
@@ -6897,8 +6916,8 @@ Traditionally, servers required complex reactive programming frameworks (like We
 <div class="handbook-h4" id="3-personal-access-token-pat">3. Personal Access Token (PAT)</div><ul>
 <li><strong>Full Name:</strong> Personal API Access Token</li>
 <li><strong>Plain-English Definition:</strong> A long-lived, cryptographically secure 64-character token generated by a user to authenticate external scripts (Python, R, PowerBI) without exposing their account password.</li>
-<li><strong>Context in USHDRAT:</strong> Generated on the <strong>User Profile &amp; Settings</strong> screen (<code>/settings/profile</code>). Stored as a one-way SHA-256 hash in <code>user_tokens.token_hash</code>.</li>
-<li><strong>Concrete Example:</strong> A Python script querying <code>/api/v1/chart-queries/execute</code> using an unhashed token shown once during generation.</li>
+<li><strong>Context in USHDRAT:</strong> Generated on the <strong>User Profile &amp; Settings</strong> screen (<code>/settings/profile</code>). Stored as a 64-character token in <code>user_tokens.token</code> and authenticated via <code>UnifiedAuthenticationFilter</code>.</li>
+<li><strong>Concrete Example:</strong> A Python script querying <code>/api/v1/chart-queries/execute</code> using <code>Authorization: Bearer &lt;64-char-hex-token&gt;</code>.</li>
 </ul>
 <div class="handbook-h4" id="4-duckdb">4. DuckDB</div><ul>
 <li><strong>Full Name:</strong> DuckDB Embedded Analytical Database</li>

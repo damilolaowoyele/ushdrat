@@ -92,10 +92,10 @@ The visual presentation is powered by **NG-ZORRO**, an enterprise-grade componen
 A common trend in modern software engineering is to divide systems into dozens of independently deployed "microservices" communicating over network connections. For USHDRAT, a distributed microservice architecture was explicitly evaluated and rejected in favor of a **Java 21 Spring Boot 3.4 Modular Monolith**.
 
 Four fundamental operational requirements drove this decision:
-1. **Atomic Dual-State Consistency (PostgreSQL + Local Filesystem):**
-   When an M&E officer uploads a new health dataset, USHDRAT must simultaneously record dataset metadata in PostgreSQL and write the physical Parquet file to the filesystem. In a microservice setup, if the network drops between the "Metadata Service" and the "Storage Service", files become orphaned or corrupted. In our modular monolith, Spring's `@Transactional` boundary and local filesystem operations ensure immediate, atomic consistency.
-2. **High-Throughput In-Memory Analytical Joins:**
-   Compiling the state-wide Facility Analytics Mart requires joining millions of PostgreSQL routine observation rows with Master Facility List crosswalks. In a microservice model, moving millions of rows over network sockets would create severe network congestion. Inside a modular monolith, DuckDB accesses PostgreSQL tables and Parquet files directly within the same operating system memory space via native JNI.
+1. **Coordinated Two-Phase Dual-State Consistency (PostgreSQL + Local Filesystem):**
+   When an M&E officer uploads a new health dataset, USHDRAT must coordinate relational metadata in PostgreSQL with physical Parquet file storage on disk. Because PostgreSQL transactions and the POSIX filesystem do not participate in a single distributed XA transaction, USHDRAT employs a coordinated two-phase workflow: staging the Parquet file in a scratch directory, registering an `IngestionRollbackEvent`, committing the database transaction via Spring `@Transactional`, and executing an atomic filesystem move (`StandardCopyOption.ATOMIC_MOVE`). If the database transaction rolls back, an `@TransactionalEventListener(phase = AFTER_ROLLBACK)` immediately purges the staged scratch file, preventing orphaned storage leaks.
+2. **High-Throughput In-Process Data Pipelines:**
+   Compiling the state-wide Facility Analytics Mart requires aggregating millions of routine observation records and joining them with Master Facility List hierarchies. In a microservice model, transmitting millions of rows across network boundaries creates prohibitive serialization and network overhead. Inside our modular monolith, `FacilityAnalyticsMartEngine` orchestrates data flow efficiently: streaming PostgreSQL records to temporary CSV buffers via high-speed `FastCSV`, loading them into embedded DuckDB via `read_csv_auto()`, executing dynamic in-memory PIVOT and arithmetic indicator projections, and materializing the final Zstandard-compressed Parquet vault—all within a single JVM container process without inter-service network congestion.
 3. **Zero-Latency Security Context:**
    Every single dataset preview, chart query, and team share requires evaluating user permissions. Passing authentication tokens and validating security contexts across internal network boundaries introduces latency. A modular monolith enforces role-based access control in-process with zero network overhead.
 4. **Java 21 Virtual Threads (Project Loom):**
@@ -151,8 +151,8 @@ In an **Apache Parquet** file, data is stored column by column:
 ```
 When DuckDB calculates total ANC visits:
 1. **Projection Pushdown:** It reads **only** the `anc_visits` column from disk, completely ignoring all other columns.
-2. **Extreme Compression:** Because all values in a column share the same data type (e.g., all are integers), **Zstandard (ZSTD)** compression reduces disk storage requirements by up to 90%.
-3. **Vectorized SIMD Processing:** DuckDB processes data in memory vectors of 2,048 rows at a time, utilizing modern CPU vector instructions (SIMD) to aggregate millions of records in milliseconds.
+2. **Extreme Compression:** Because all values in a column share the same data type (e.g., all are integers), **Zstandard (ZSTD)** compression typically achieves 70%–90% storage savings relative to raw CSV (dependent on data cardinality and type).
+3. **Vectorized SIMD Processing:** DuckDB processes data in memory vectors of 2,048 rows at a time, utilizing modern CPU vector instructions (SIMD) to aggregate hundreds of thousands of records in single-digit milliseconds under benchmark SSD configurations.
 
 ### The Parquet Vault Storage Layout
 Master Parquet files are stored permanently on local NVMe disk storage at:  
@@ -186,9 +186,10 @@ flowchart TD
 In enterprise platforms, users access the system in two ways: humans logging in via web browsers, and automated scripts (or external BI tools) communicating via API tokens.
 
 USHDRAT's `UnifiedAuthenticationFilter` handles both seamlessly:
-1. **Priority 1: Bearer Token Header:** If an incoming request includes `Authorization: Bearer <token>`, the filter inspects the active token registry. This supports both short-lived user login tokens and long-lived 64-character Personal Access Tokens (PATs).
+1. **Priority 1: Bearer Token Header:** If an incoming request includes `Authorization: Bearer <token>`, the filter queries the `user_tokens` table in PostgreSQL. Tokens are 64-character hexadecimal opaque strings generated via `SecureRandom` on login (with a 30-day validity) or provisioned by users as Personal Access Tokens (PATs).
 2. **Priority 2: HTTP Session Cookie:** If no Bearer token is provided, the filter checks for an established server-side session cookie (`JSESSIONID`).
-3. **Context Population:** Upon successful validation, the user's identity, administrative roles, organization memberships, and team affiliations are loaded into the thread's `SecurityContextHolder`.
+3. **Stateless Password Recovery JWT:** Note that JSON Web Tokens (JWT, signed with HS256) are used strictly for time-limited, stateless password recovery flows (`/forgot-password` and `/reset-password`), not for interactive session logins or PAT authentication.
+4. **Context Population:** Upon successful validation, the user's identity, administrative roles, organization memberships, and team affiliations are loaded into the thread's `SecurityContextHolder`.
 
 ### Cryptographic Continuity: Werkzeug Scrypt Password Hashing
 When migrating legacy platforms, organizations often face a severe disruption: forcing every user in the state to reset their password because the new backend uses a different password hashing algorithm.

@@ -74,12 +74,12 @@ When attempting to upload a monthly clinic spreadsheet or surveillance CSV on th
 #### Root Cause in Plain English
 USHDRAT enforces strict input boundaries to prevent server resource exhaustion:
 1. The default multipart file upload ceiling is configured to **500 MB**. Files exceeding this threshold are blocked by the gateway before reaching the ingestion engine.
-2. The ingestion pipeline supports **CSV (`.csv`)**, **Excel (`.xlsx`)**, and **Apache Parquet (`.parquet`)**. Compressed archive files (`.zip`, `.rar`) or legacy binary spreadsheets (`.xls`) are rejected.
+2. The ingestion pipeline natively supports delimited text (**`.csv`**, **`.tsv`**, **`.txt`**), Excel workbooks (**`.xlsx`**, **`.xls`**), and columnar **Apache Parquet (`.parquet`)**. Compressed archive files (`.zip`, `.rar`) or unsupported formats (`.pdf`, `.doc`) are rejected.
 
 #### Step-by-Step Resolution
 * **For the User:**
-  1. If uploading an Excel file, ensure it is saved in modern **`.xlsx`** format (Excel Workbook), not legacy `.xls` (Excel 97–2003).
-  2. If the file is a massive multi-year dataset exceeding 500 MB, split the file by year or convert it locally to **Apache Parquet** format before uploading. Parquet files are typically 80% to 90% smaller than raw CSVs.
+  1. If uploading an Excel file, ensure the file is not password-protected or corrupted. While both `.xlsx` and legacy `.xls` formats are supported, modern `.xlsx` or compressed `.parquet` files are recommended for superior throughput.
+  2. If the file is a massive multi-year dataset exceeding 500 MB, split the file by year or convert it locally to **Apache Parquet** format before uploading. Parquet files typically achieve 70% to 90% storage savings relative to raw CSVs (dependent on cardinality).
 * **For the Administrator:**
   1. If legitimate surveillance datasets routinely exceed 500 MB, increase the upload threshold in `application.yml` or container environment variables:
      ```yaml
