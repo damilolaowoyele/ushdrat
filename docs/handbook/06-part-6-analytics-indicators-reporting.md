@@ -297,7 +297,7 @@ flowchart LR
     --> AST["JooqChartAstQueryBuilder\n(jOOQ DSL AST Builder)"]
     
     AST -->|Project Dimensions| DIMS["GROUP BY lga_name"]
-    AST -->|Project Metrics| METRICS["SELECT AVG(\"ANC 4th Visit Coverage\")"]
+    AST -->|Project Metrics| METRICS["SELECT AVG('ANC 4th Visit Coverage')"]
     AST -->|Compile Filters| WHERE["WHERE state_name = 'Bauchi'"]
     
     DIMS & METRICS & WHERE --> COMPILED["Compiled DuckDB SQL\nread_parquet('/vaults/default/data_full.parquet')"]
@@ -349,7 +349,7 @@ Key operational benefits:
 ### Level 2: Behind-the-Scenes Technical Explainer
 
 #### Grid Layout Schema & Coordinate Persistence
-Dashboards are stored in the PostgreSQL `dashboard` table via `DashboardEntity.java`. The spatial placement of charts is maintained as a JSON array defining 12-column grid coordinates:
+Dashboards are stored in the PostgreSQL `dashboards` table via `DashboardEntity.java`. The spatial placement of charts is maintained as a JSON array defining 12-column grid coordinates:
 
 ```json
 {

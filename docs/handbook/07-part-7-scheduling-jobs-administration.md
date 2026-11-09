@@ -59,7 +59,7 @@ flowchart TD
     subgraph ORCHESTRATOR["2. Job Execution Orchestrator"]
         LOCK{"Single-Instance Lock\n(ConcurrentHashMap)"}
         DISPATCH["Task Dispatcher\n('sync_dhis2_data' | 'refresh_facility_mart')"]
-        EXEC_LOG["JobExecutionEntity\n(PostgreSQL scheduler_job_executions)"]
+        EXEC_LOG["JobExecutionEntity\n(PostgreSQL job_executions)"]
         CHAIN["Downstream Pipeline Chaining\n(Auto-Trigger Mart Refresh)"]
     end
 
@@ -96,9 +96,9 @@ When a trigger fires, the orchestrator enforces strict operational safety:
    }
    ```
 2. **Precise Execution History & Duration:**
-   Every execution creates a record in `scheduler_job_executions`. Start and finish times are captured with `Instant.now()`, computing the exact execution duration in milliseconds (`Duration.between(start, finish).toMillis()`).
+   Every execution creates a record in `job_executions`. Start and finish times are captured with `Instant.now()`, computing the exact execution duration in milliseconds (`Duration.between(start, finish).toMillis()`).
 3. **Complete Stack Trace Capture:**
-   If a background task encounters an unexpected network disconnection or database exception, the orchestrator catches the `Throwable`, converts the stack trace to a string via `StringWriter`, and persists it in `scheduler_job_executions.stack_trace` for instant administrative diagnosis.
+   If a background task encounters an unexpected network disconnection or database exception, the orchestrator catches the `Throwable`, converts the stack trace to a string via `StringWriter`, and persists it in `job_executions.stack_trace` for instant administrative diagnosis.
 4. **Automated Pipeline Chaining:**
    The orchestrator implements event-driven pipeline chaining. Whenever a `sync_dhis2_data` job completes, the orchestrator automatically invokes `martEngine.generateFacilityMart(...)` in the `finally` block, ensuring that newly synchronized surveillance data is immediately compiled into the Master Facility Mart without requiring human intervention.
 
@@ -146,10 +146,10 @@ When an administrator invites a colleague via `/api/v1/teams/{id}/invites`, the 
 1. **Duplicate Membership Prevention:** Checks whether the recipient's email is already registered and an active member of the target team.
 2. **Cryptographic Token Generation:** Generates a secure, cryptographically random UUID token (`UUID.randomUUID().toString()`).
 3. **7-Day Expiration Policy:** Sets the token expiration timestamp exactly 7 days into the future (`LocalDateTime.now().plus(7, ChronoUnit.DAYS)`).
-4. **Relational Persistence:** Persists the invitation entity in the PostgreSQL `team_user_invites` table:
+4. **Relational Persistence:** Persists the invitation entity in the PostgreSQL `app_team_user_invite` table:
    ```sql
-   INSERT INTO team_user_invites (team_id, email, user_role, code, expires_at)
-   VALUES (4, 'analyst@statehealth.gov.ng', 2, 'd7a9b1c2-8e34-4f21-9a7b-e5c1d2e3f4a5', '2026-11-13 14:00:00');
+   INSERT INTO app_team_user_invite (team_id, email, user_role, invite_code, expires_at)
+   VALUES (4, 'analyst@statehealth.gov.ng', 2, 'd7a9b1c2-xxxx-xxxx-xxxx-e5c1d2e3f4a5', '2026-11-13 14:00:00');
    ```
 
 When the invited user clicks the invitation link, the system validates that the token exists, has not expired, and matches the authenticated user's email before granting membership.
@@ -170,10 +170,10 @@ flowchart TD
     SUPER -->|Yes| ALLOW(["GRANT ACCESS (Superuser Bypass)"])
     SUPER -->|No| OWNER{"2. Is User the Owner?"}
     
-    OWNER -->|Yes (owner_id = user_id)| ALLOW
+    OWNER -->|"Yes (owner_id = user_id)"| ALLOW
     OWNER -->|No| PUBLIC{"3. Is Resource Public & Action = READ?"}
     
-    PUBLIC -->|Yes (is_public = true)| ALLOW
+    PUBLIC -->|"Yes (is_public = true)"| ALLOW
     PUBLIC -->|No| USER_SHARE{"4. Is There a Direct User Share?"}
     
     USER_SHARE -->|Yes & role >= minRole| ALLOW
@@ -187,8 +187,8 @@ flowchart TD
 1. **Superuser Bypass:** Users holding `ROLE_ADMIN` bypass resource-level checks, guaranteeing administrative recovery capability.
 2. **Ownership Check:** The creator (`dataset.user_id` or `created_by`) always possesses full permissions.
 3. **Public Access:** If the resource is marked `is_public = true` and the requested action is `READ`, access is granted even to unauthenticated guests.
-4. **Direct User Share:** Checks the `user_share` table for a record matching `(item_id, item_type, user_id)` where `role >= required_role`.
-5. **Team Share Hierarchy:** Checks the `team_share` table across all active teams that the user belongs to (`principal.teamIds()`). If any team holds sufficient privileges (`role >= required_role`), access is granted.
+4. **Direct User Share:** Checks the `user_shares` table for a record matching `(item_id, item_type, user_id)` where `role >= required_role`.
+5. **Team Share Hierarchy:** Checks the `team_shares` table across all active teams that the user belongs to (`principal.teamIds()`). If any team holds sufficient privileges (`role >= required_role`), access is granted.
 
 ---
 
@@ -226,15 +226,15 @@ Personal Access Tokens allow external automated pipelines to authenticate via th
 
 ```
 [Raw Token: 64-character hex string] ---> Shown ONCE to user ---> Never stored in plaintext
-                                     ---> SHA-256 Hashing    ---> Stored in personal_access_tokens
+                                     ---> SHA-256 Hashing    ---> Stored in user_tokens
 ```
 
 1. **Secure Cryptographic Generation:**
-   Tokens are generated using Java's `SecureRandom` engine, producing a 64-character high-entropy hexadecimal string (e.g., `ush_9f8b2a7d4e5c...`).
+   Tokens are generated using Java's `SecureRandom` engine, producing a 64-character high-entropy hexadecimal string (e.g., `95bf8839...[REDACTED_64_CHAR_HEX_TOKEN]...1234abcd`).
 2. **One-Way SHA-256 Hashing:**
-   The raw token is displayed to the user **exactly once** upon creation. The server never stores the raw token string in the database. Instead, it computes a cryptographic **SHA-256 hash** of the token and stores only the hash in `personal_access_tokens.token_hash`.
+   The raw token is displayed to the user **exactly once** upon creation. The server never stores the raw token string in the database. Instead, it computes a cryptographic **SHA-256 hash** of the token and stores only the hash in `user_tokens.token_hash`.
 3. **Authentication Verification:**
-   When an external Python script or PowerBI report sends `Authorization: Bearer <TOKEN>`, the incoming token is hashed with SHA-256 and compared against the stored hash in `personal_access_tokens`. If the hash matches, the token is unexpired, and the parent user account is active, the request is authenticated with the user's specific roles and team permissions.
+   When an external Python script or PowerBI report sends `Authorization: Bearer <TOKEN>`, the incoming token is hashed with SHA-256 and compared against the stored hash in `user_tokens`. If the hash matches, the token is unexpired, and the parent user account is active, the request is authenticated with the user's specific roles and team permissions.
 4. **Instant Revocation:**
    Clicking **Revoke** deletes the token record from the database. Any subsequent API request using that token is immediately rejected with `401 Unauthorized`.
 

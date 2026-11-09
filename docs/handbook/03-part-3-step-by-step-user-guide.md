@@ -153,7 +153,7 @@ Figure 1.3 displays the complete security control center for individual users:
 6. Select an **Expiration Period** from the dropdown (e.g., `90 Days`).
 7. Click **Generate New Token**.
 8. A modal appears displaying your new 64-character token:  
-   `95bf8839e083c276f6b5b4819d429a1b7e4389104fae8902cba382901234abcd`
+   `95bf8839...[REDACTED_64_CHAR_HEX_TOKEN]...1234abcd`
 9. **Copy this token immediately** and store it securely. USHDRAT will never display this plaintext value again.
 
 #### 5. Interface Elements & Parameter Reference
@@ -1009,10 +1009,10 @@ Figure 5.1 shows the automated daemon control room:
 * **Scheduler APIs:**
   * `GET /api/v1/scheduler/tasks` — Lists registered executable background tasks.
   * `GET /api/v1/scheduler/jobs` — Lists active jobs.
-  * `POST /api/v1/scheduler/jobs` — Created by `SchedulerController.createJob()`.
-  * `POST /api/v1/scheduler/jobs/:id/pause` & `/resume` — Updates `enabled` state in `scheduler_jobs`.
-  * `GET /api/v1/scheduler/jobs/:id/executions` — Queries execution logs from PostgreSQL table `scheduler_job_executions`.
-* **Daemon Execution:** Spring's `ThreadPoolTaskScheduler` or Quartz executes tasks asynchronously on background threads, catching exceptions and logging execution times.
+  * `POST /api/v1/scheduler/jobs` — Created by `SchedulerAdminController.createJob()`.
+  * `POST /api/v1/scheduler/jobs/:id/pause` & `/resume` — Updates `enabled` state in `scheduled_jobs`.
+  * `GET /api/v1/scheduler/jobs/:id/executions` — Queries execution logs from PostgreSQL table `job_executions`.
+* **Daemon Execution:** Spring's native `SpringTaskSchedulerManager`, `JobExecutionOrchestrator`, and `ThreadPoolTaskScheduler` execute tasks asynchronously on background threads, catching exceptions and logging execution times into `job_executions`.
 
 ---
 

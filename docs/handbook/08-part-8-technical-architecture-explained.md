@@ -214,7 +214,7 @@ flowchart LR
     end
 
     NGINX <-->|Proxies /api & /hub_api| SPRING
-    SPRING <-->|JDBC Pool (HikariCP)| POSTGRES
+    SPRING <-->|"JDBC Pool (HikariCP)"| POSTGRES
     SPRING <-->|Local File Volume Mount| VAULT["Persistent Volumes\n/application/vaults\n/application/uploads"]
 ```
 

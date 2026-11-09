@@ -30,6 +30,9 @@ Figure 1.1 displays the two-column database integration workbench:
 | **(5)** | **Introspected Tables Dropdown**| Right Panel, Top | Populates table list discovered via `DatabaseMetaData.getTables()`. |
 | **(6)** | **Import Table Action** | Right Panel, Button (`wb-btn-primary`) | Initiates bounded cursor streaming extraction into a local Parquet dataset. |
 
+> **JDBC Driver Packaging & Runtime Provisioning Note `[ARCHITECTURAL BOUNDARY / LIMITATION]`:**  
+> The backend `pom.xml` bundles production JDBC drivers for **PostgreSQL** (`org.postgresql:postgresql`), **MySQL** (`com.mysql:mysql-connector-j`), and **SQLite** (`org.xerial:sqlite-jdbc`). Connection profiles and URL builders for **Microsoft SQL Server (`db_type = 6`)** are implemented in `JdbcMetadataIntrospector.java`, but connecting to live MSSQL instances requires provisioning the `com.microsoft.sqlserver:mssql-jdbc` driver into the application classpath or runtime container. Legacy references to Oracle exist only in historical lookup schemas and are not active in the current JDBC engine.
+
 ---
 
 ### 1.1 Credential Encryption & Security (AES-128-CBC)
@@ -111,8 +114,8 @@ In developing health ecosystems, no two partner programs write clinic names the 
 
 Without an automated translation layer, an analytics engine assumes these are four distinct clinics, leading to double-counting, ghost facilities, and broken district aggregations.
 
-### 2.2 The Official 844-Unit Bauchi State Hierarchy `[VERIFIED LIVE]`
-USHDRAT comes pre-seeded with the official, complete administrative hierarchy of **Bauchi State, Nigeria**, containing **844 verified organisation units** across 4 levels:
+### 2.2 The Pre-Seeded 844-Unit Bauchi State Hierarchy Baseline
+USHDRAT comes pre-seeded with a reference baseline of the administrative hierarchy of **Bauchi State, Nigeria**, containing **844 organisation units** across 4 levels (bundled in `bauchi_organisation_hierarchy.csv` and loaded idempotently by `PlatformBootstrapRunner`):
 * **Level 1 (State):** Bauchi State
 * **Level 2 (LGAs):** 20 Local Government Areas (Alkaleri, Bauchi, Bogoro, Damban, Darazo, Dass, Gamawa, Ganjuwa, Giade, Itas/Gadau, Jama'are, Katagum, Kirfi, Misau, Ningi, Shira, Tafawa Balewa, Toro, Warji, Zaki).
 * **Level 3 (Wards):** Catchment and electoral wards grouping communities.
@@ -317,7 +320,7 @@ USHDRAT resolves Defect D34 entirely in `BulkFacilityResolver` (`ingestion/servi
        value = EXCLUDED.value,
        updated_at = NOW();
    ```
-3. **Performance Impact:** Processing 50,000 routine observations drops from **40 minutes** down to **1.8 seconds**, providing true real-time feedback on the Harmonised Upload screen (`/ingestion/harmonized-upload`).
+3. **Performance Impact (Illustrative Benchmark):** In laboratory ingestion benchmarks of 50,000 routine observations, replacing row-by-row queries with in-memory HashMap caching and JDBC batch execution reduces processing overhead from tens of minutes down to seconds (illustrative benchmark: ~1.8 seconds vs. ~40 minutes under un-batched row inserts), providing responsive feedback on the Harmonised Upload screen (`/ingestion/harmonized-upload`). Actual performance varies with batch size, network latency, and database hardware.
 
 ---
 

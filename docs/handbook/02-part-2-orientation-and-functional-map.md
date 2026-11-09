@@ -60,17 +60,17 @@ The registration view retains the same institutional left branding panel while p
 
 ---
 
-### 1.3 Pre-Seeded Default Administrator Account `[VERIFIED LIVE]`
+### 1.3 Pre-Seeded Default Administrator Account
 
-To facilitate initial setup, local deployment, and administrative verification, USHDRAT includes a pre-seeded Superuser Administrator account created automatically during database bootstrap:
+To facilitate initial setup, local deployment, and administrative verification, USHDRAT includes a bootstrap Superuser Administrator account created automatically during database bootstrap if no user records exist:
 
 * **Default Admin Email:** `admin@repository.com`
 * **Default Admin Username:** `admin`
-* **Default Local Password:** `admin` `[VERIFIED LIVE]`
+* **Initial Credentials:** Configured via application environment / deployment properties (hashed via Werkzeug-compatible SCrypt). In local development environments, refer to your deployment configuration or orchestrator setup.
 * **System Role:** Superuser Administrator (`ROLE_ADMIN` / User Role ID `1`)
 
-> **Implementation Nuance & Discrepancy Note `[VERIFIED LIVE]`:**  
-> In historical legacy Flask documentation, the initial bootstrap password was referenced as `securepassword`. In the reconstructed Spring Boot 3.4+ architecture, `PlatformBootstrapRunner` initializes the default local administrator password to `admin` using standard Werkzeug-compatible SCrypt hashing (`passwordEncoder.encode("admin")`). Always use `admin` when verifying fresh local environments. In production deployments, administrators must immediately change this password via **Profile & API Tokens** (`/settings/profile`).
+> **Security & Operational Practice Note:**  
+> When the database is uninitialized, `PlatformBootstrapRunner` creates the initial platform administrator account using standard Werkzeug-compatible SCrypt hashing (`WerkzeugScryptPasswordEncoder`). In all staging and production deployments, administrators must retrieve credentials from secure environment configuration or deployment secrets, and immediately rotate the password upon first login via **Profile & API Tokens** (`/settings/profile`).
 
 ---
 
@@ -464,7 +464,7 @@ The **External Database Import** screen lets you link USHDRAT directly to hospit
 4. **Who uses it:** Health information managers, M&E directors, and system administrators.
 5. **When and why to use it:** Whenever a new health program partner joins the state, or when clinic names in Excel sheets change and need to be mapped to the official hierarchy.
 6. **Prerequisites & required inputs:** Administrative privileges (`ROLE_ADMIN`); a mapping file (Excel or CSV) containing master facility IDs alongside partner-specific clinic names and codes.
-7. **What it produces or changes:** Creates or updates `organisation_mappings` records and saves the mapping table as a Parquet crosswalk file in the backend.
+7. **What it produces or changes:** Creates or updates `organisation_mapping` records and saves the mapping table as a Parquet crosswalk file in the backend.
 8. **Downstream features that consume its output:** Essential prerequisite for Harmonised Upload (`/ingestion/harmonized-upload`) and DHIS2 Sync (`/ingestion/dhis2`).
 
 ##### Level 1 — Functional Explanation (From the User's Perspective)
@@ -476,7 +476,7 @@ The **Facility Mapping Crosswalk** screen is where you manage USHDRAT's "transla
   * `GET /api/v1/organisation-mappings` — Lists all registered mapping crosswalks and column definitions.
   * `POST /api/v1/organisation-mappings` — Multipart upload endpoint to create or update an MFL mapping table.
 * **Spring Boot Controller:** `OrganisationMappingController` (`backend-spring/src/main/java/com/ushdrat/platform/ingestion/controller/OrganisationMappingController.java`).
-* **Entity & Storage:** Persisted in PostgreSQL table `organisation_mappings` (`id`, `name`, `file_name`, `column_definitions`). The underlying mapping table is stored as a Parquet file and loaded into memory by `BulkFacilityResolver` during ingestion.
+* **Entity & Storage:** Persisted in PostgreSQL table `organisation_mapping` (`id`, `name`, `file_name`, `column_definitions`). The underlying mapping table is stored as a Parquet file and loaded into memory by `BulkFacilityResolver` during ingestion.
 
 ---
 
@@ -606,7 +606,7 @@ The **Facility Analytics Mart** screen provides an executive view of all health 
 * **API Endpoints:**
   * `GET /api/v1/data-set-creator` — Returns paginated rows from the compiled `data_full` Parquet mart.
   * `POST /api/v1/data-set-creator` — Admin-only endpoint triggering full DuckDB compilation.
-  * `GET /api/v1/organisation-units` — Returns the 844 pre-seeded Bauchi administrative units.
+  * `GET /api/v1/organisation-units` — Returns the 844 pre-seeded Bauchi administrative units loaded from `bauchi_organisation_hierarchy.csv`.
 * **Spring Boot Controller:** `AnalyticsMartController`.
 * **DuckDB JNI Vectorized Compilation:** When triggered, the backend executes an in-process DuckDB analytical query that joins PostgreSQL tables (`data_value`, `data_element`, `organisation_unit`) with the Master Facility List crosswalk, executes PIVOT logic across all reporting periods, evaluates indicator arithmetic formulas, and writes the resulting columnar table to `/vaults/default/data_full.parquet`.
 
@@ -698,7 +698,7 @@ Navigation Group: OPERATIONS & GOVERNANCE
 4. **Who uses it:** System administrators, DevOps engineers, and lead health informatics officers.
 5. **When and why to use it:** Whenever automated recurring pipelines need to be scheduled, monitored, paused for maintenance, or diagnosed after a failure.
 6. **Prerequisites & required inputs:** Administrative privileges (`ROLE_ADMIN`) `[LIMITATION]`; selection of a registered task (`refresh_analytics_mart`, `dhis2_routine_sync`, `cleanup_expired_tokens`); interval or cron trigger expression.
-7. **What it produces or changes:** Creates, pauses, or resumes job schedules in PostgreSQL table `scheduler_jobs`; writes execution logs to `scheduler_job_executions`.
+7. **What it produces or changes:** Creates, pauses, or resumes job schedules in PostgreSQL table `scheduled_jobs`; writes execution logs to `job_executions`.
 8. **Downstream features that consume its output:** Automatically triggers the Facility Analytics Mart (`/analytics/facility-mart`) and DHIS2 Sync pipelines behind the scenes.
 
 ##### Level 1 — Functional Explanation (From the User's Perspective)
@@ -718,8 +718,8 @@ The **Background Job Scheduler** is the automated heartbeat of USHDRAT:
   * `POST /api/v1/scheduler/jobs/:id/resume` — Resumes a paused job.
   * `DELETE /api/v1/scheduler/jobs/:id` — Deletes a job.
   * `GET /api/v1/scheduler/jobs/:id/executions` — Returns past execution logs and error messages.
-* **Spring Boot Controller:** `SchedulerController` (`backend-spring/src/main/java/com/ushdrat/platform/scheduler/controller/SchedulerController.java`).
-* **Scheduling Engine:** Implemented using Spring's `ThreadPoolTaskScheduler` or Quartz Scheduler, backed by PostgreSQL tables `scheduler_jobs` and `scheduler_job_executions`.
+* **Spring Boot Controller:** `SchedulerAdminController` (`backend-spring/src/main/java/com/ushdrat/platform/scheduler/controller/SchedulerAdminController.java`).
+* **Scheduling Engine:** Implemented using Spring's native `SpringTaskSchedulerManager`, `JobExecutionOrchestrator`, and `ThreadPoolTaskScheduler`, backed by PostgreSQL tables `scheduled_jobs` and `job_executions`.
 
 ---
 
@@ -732,7 +732,7 @@ The **Background Job Scheduler** is the automated heartbeat of USHDRAT:
 4. **Who uses it:** Team administrators, departmental directors, and system administrators.
 5. **When and why to use it:** When setting up a new health program unit, onboarding new staff members, or managing departmental dataset sharing.
 6. **Prerequisites & required inputs:** Authenticated user session; team administrator or system administrator privileges to invite members.
-7. **What it produces or changes:** Creates records in PostgreSQL tables `teams`, `team_users`, and `team_user_invites`.
+7. **What it produces or changes:** Creates records in PostgreSQL tables `app_team`, `app_team_user`, and `app_team_user_invite`.
 8. **Downstream features that consume its output:** Drives team-based resource sharing across the Dataset Catalog (`team_shares`).
 
 ##### Level 1 — Functional Explanation (From the User's Perspective)
@@ -751,7 +751,7 @@ The **Teams Governance** screen provides an intuitive master-detail interface fo
   * `GET /api/v1/team_users?team_id=...` — Lists members of a specific team.
   * `POST /api/v1/team_user_invites` — Creates a new email invitation.
 * **Spring Boot Controller:** `TeamController`.
-* **Data Model:** Backed by PostgreSQL tables `teams` (`id`, `name`, `organisation_id`, `created_by`), `team_users` (`id`, `team_id`, `user_id`, `role`), and `team_user_invites` (`id`, `team_id`, `email`, `role`, `status`).
+* **Data Model:** Backed by PostgreSQL tables `app_team` (`id`, `name`, `organisation_id`, `created_by`), `app_team_user` (`id`, `team_id`, `user_id`, `role`), and `app_team_user_invite` (`id`, `team_id`, `email`, `user_role`, `invite_code`, `expires_at`).
 
 ---
 

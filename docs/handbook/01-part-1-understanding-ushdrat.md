@@ -81,8 +81,8 @@ In USHDRAT, this hierarchy consists of **four standardized levels**:
 * **Level 3 — Ward:** The community-level electoral and catchment zone within an LGA (e.g., *Pali*, *Gar*, *Gwaram*). Wards group villages and neighborhoods together for health outreach and vaccine campaigns.
 * **Level 4 — Health Facility:** The actual physical clinic, hospital, dispensary, or health post where healthcare is delivered to citizens (e.g., *Gorondo Primary Health Center*).
 
-> **Pre-Seeded Operational Data `[VERIFIED LIVE]`:**  
-> USHDRAT comes pre-loaded with the complete official administrative hierarchy of **Bauchi State, Nigeria**, comprising **844 verified organisation units** across all 4 levels (State, 20 LGAs, Wards, and Primary Healthcare Facilities), seeded directly via `PlatformBootstrapRunner`.
+> **Pre-Seeded Operational Reference Baseline:**  
+> USHDRAT includes a pre-seeded reference baseline of the administrative hierarchy of **Bauchi State, Nigeria**, comprising **844 organisation units** across all 4 levels (State, 20 LGAs, Wards, and Primary Healthcare Facilities), bundled in `bauchi_organisation_hierarchy.csv` and loaded idempotently by `PlatformBootstrapRunner`.
 
 ---
 
@@ -126,8 +126,9 @@ In public health surveillance, it is critical to distinguish between a **raw cou
 |  CALCULATED HEALTH INDICATOR (Meaningful Performance Measure)                                    |
 |  - Formula:  (ANC 4th Visits / ANC 1st Visits) * 100                                             |
 |  - Calculation: (208 / 310) * 100                                                                |
-|  - Result:    67.10% ANC 4 Retention Rate                                                        |
-|  - Meaning:   Almost one-third of expectant mothers drop out of care before their 4th visit.      |
+|  - Result:    67.10% ANC 4 to ANC 1 Utilization Ratio                                            |
+|  - Interpretation: Illustrative cross-sectional service utilization ratio comparing aggregate   |
+|                   fourth visits against first visits within the reporting period.                |
 +--------------------------------------------------------------------------------------------------+
 ```
 
@@ -185,7 +186,7 @@ During harmonised upload, USHDRAT unpivots this wide table into normalized, long
 #### Step 3: The Analytical Output (Pivoted Facility Analytics Mart: `data_full`)
 When biostatisticians build charts or executive dashboards, long format is slow and difficult to calculate across metrics. USHDRAT's embedded DuckDB engine pivots the long observations back into a high-speed columnar Parquet table (`data_full`), attaching the geographic hierarchy and calculating all indicators dynamically:
 
-| Facility Name | LGA | Ward | Month | ANC 1 | ANC 4 | **ANC 4 Retention Rate (%)** | Deliveries |
+| Facility Name | LGA | Ward | Month | ANC 1 | ANC 4 | **ANC 4 to ANC 1 Ratio (%)** | Deliveries |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | Gorondo PHC | Alkaleri | Pali | 2026-10 | 310 | 208 | **67.10%** | 95 |
 | Pali Clinic | Alkaleri | Pali | 2026-10 | 180 | 145 | **80.56%** | 48 |
@@ -214,7 +215,8 @@ To understand this, use the analogy of a **busy state public health archive**:
 |  2. Apache Parquet (The Compressed Ledger Book)                                                  |
 |     Role: Columnar Storage Vault.                                                                |
 |     Analogy: A specialized book where data is written in columns rather than rows, compressed    |
-|              with Zstandard so it occupies 90% less disk space than raw CSV files.               |
+|              with Zstandard (typically achieving up to 80-90% storage savings over uncompressed  |
+|              CSV in benchmark health datasets).                                                  |
 |     Best at: Ultra-dense compression, portable file vaults, and lightning-fast column reads.     |
 +--------------------------------------------------------------------------------------------------+
                                                 |
@@ -222,9 +224,10 @@ To understand this, use the analogy of a **busy state public health archive**:
 +--------------------------------------------------------------------------------------------------+
 |  3. Embedded DuckDB (The Supersonic In-Memory Calculator)                                        |
 |     Role: Vectorized Analytical Engine (OLAP).                                                   |
-|     Analogy: A mathematical genius sitting in the computer's RAM who scans through the Parquet   |
-|              ledger book, filters 500,000 clinic rows across 20 LGAs, and calculates quarterly   |
-|              immunization rates in 8 milliseconds without touching the PostgreSQL database.      |
+|     Analogy: A mathematical engine running directly inside the application process that scans    |
+|              through Parquet vaults, filters 500,000 clinic rows across 20 LGAs, and calculates  |
+|              quarterly indicator rates in single-digit milliseconds (vectorized scan benchmark)   |
+|              without imposing query load on the operational PostgreSQL database.                 |
 |     Best at: Instant aggregations, GROUP BY queries, cross-tabulations, and live chart updates. |
 +--------------------------------------------------------------------------------------------------+
 ```
@@ -363,7 +366,7 @@ USHDRAT is architected as an integrated ecosystem of five functional application
 |                                     |                                                            |
 |                                     v                                                            |
 |   5. AUTOMATED OPERATIONS & PIPELINE GOVERNANCE DOMAIN                                           |
-|      Quartz/APScheduler Background Engine, Job Monitor, Execution History & Personal API Tokens  |
+|      SpringTaskSchedulerManager Background Engine, Job Monitor, Execution History & Personal API Tokens |
 |      Screens: /operations/scheduler, /settings/profile                                           |
 |                                                                                                  |
 +--------------------------------------------------------------------------------------------------+

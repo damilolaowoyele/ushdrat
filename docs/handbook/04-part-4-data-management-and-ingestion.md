@@ -14,11 +14,11 @@ flowchart TD
     RAW["1. Raw Uploaded File\n(Client-side CSV, Excel .xlsx, or Parquet)"]
     -->|Multipart POST /hub_api/upload| STAGED["2. Staged File\n(/uploads/UUID_filename.ext)"]
     
-    STAGED -->|DuckDB read_csv_auto() / FastCSV| INFERRED["3. Inferred Schema & Row Count\n(Candidate Types, Sample Rows, Exact Count)"]
+    STAGED -->|"DuckDB read_csv_auto() / FastCSV"| INFERRED["3. Inferred Schema & Row Count\n(Candidate Types, Sample Rows, Exact Count)"]
     
     INFERRED -->|User Review & Type Coercion| COERCED["4. Coerced Schema Specification\n(Dimensions, Metrics, Nullability)"]
     
-    COERCED -->|POST /hub_api (Metadata)| ATOMIC_TX{"5. Transactional Ingestion Manager\n(Atomic PostgreSQL + Vault Commit)"}
+    COERCED -->|"POST /hub_api (Metadata)"| ATOMIC_TX{"5. Transactional Ingestion Manager\n(Dual-State DB Commit + Atomic Move)"}
     
     ATOMIC_TX -->|Commit Metadata & Columns| PG_META["PostgreSQL Catalogs\n(dataset, dataset_files, columns)"]
     ATOMIC_TX -->|Atomic Move / ZSTD Compression| PARQUET_VAULT["6. Physical Parquet Vault\n(/vaults/default/{slug}.parquet)"]
@@ -75,11 +75,12 @@ sequenceDiagram
     UI->>Ctrl: POST /hub_api (CreateFileDatasetPayloadDto)
     Ctrl->>TxMgr: publishDataset(dataset, fileEntity, columns, scratchPath, vaultPath)
     
-    critical Atomic Dual-State Transaction
-        TxMgr->>PG: INSERT INTO dataset (...)
-        TxMgr->>PG: INSERT INTO dataset_files (version='v1', ...)
-        TxMgr->>PG: INSERT INTO columns (...)
-        TxMgr->>Disk: Atomic Move scratchParquet -> /vaults/default/{slug}.parquet
+    critical Cooperative Dual-State Coordination
+        TxMgr->>Disk: Register IngestionRollbackEvent(scratchParquetPath)
+        TxMgr->>PG: INSERT INTO dataset, dataset_files, columns (@Transactional)
+        TxMgr->>Disk: Atomic Move (StandardCopyOption.ATOMIC_MOVE) scratchParquet -> /vaults/default/{slug}.parquet
+    option On Database Rollback (@TransactionalEventListener AFTER_ROLLBACK)
+        TxMgr->>Disk: Delete scratchParquetPath
     end
     
     TxMgr-->>Ctrl: Saved DatasetEntity
@@ -97,6 +98,9 @@ Figure 2.1 displays the initial stage of the upload wizard:
 * **The Progress Stepper:** A top-level component (`nz-steps`) showing the 3 phases: *1. Upload Source File* (Active), *2. Verify Column Schema*, and *3. Metadata & Publish*.
 * **The Daylight Technical Dropzone:** A prominent dashed rectangular drop target (`border-slate-300 hover:border-indigo-500`) supporting drag-and-drop file selection or local file browsing via the **Browse Local Files** button.
 * **Supported Flat Formats:** Explicitly lists accepted formats: CSV, Excel (`.xlsx`, `.xls`), Apache Parquet (`.parquet`), TSV, JSON, Stata (`.dta`), SAS (`.sas7bdat`), and SPSS (`.sav`).
+
+> **Architectural Boundary & Ingestion Engine Note `[ARCHITECTURAL BOUNDARY / LIMITATION]`:**  
+> In the current Spring Boot 3.4+ architecture, `ParquetMaterializer.java` natively and fully implements conversion for delimited text (CSV, TSV, TXT via DuckDB `read_csv_auto`), Excel workbooks (`.xlsx`, `.xls` via streaming Excel parser), and native Apache Parquet (`.parquet`). Statistical binary containers (`.dta`, `.sas7bdat`, `.sav`) and `.json` displayed on the dropzone badge list are UI-advertised placeholder extensions requiring conversion to CSV or Parquet prior to upload until dedicated binary parser adapters are wired into the backend pipeline.
 
 #### Key Interface Elements Callout Table (Figure 2.1)
 
