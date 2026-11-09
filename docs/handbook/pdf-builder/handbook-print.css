@@ -69,7 +69,30 @@ h4 {
   font-size: 10pt;
   color: #334155;
   margin-top: 0.9em;
+  margin-bottom: 0.4em;
   font-weight: 600;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.handbook-h4 {
+  font-size: 10pt;
+  color: #334155;
+  margin-top: 0.9em;
+  margin-bottom: 0.4em;
+  font-weight: 600;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.handbook-h5 {
+  font-size: 9.5pt;
+  color: #475569;
+  margin-top: 0.8em;
+  margin-bottom: 0.3em;
+  font-weight: 600;
+  break-after: avoid;
+  page-break-after: avoid;
 }
 
 p {
@@ -240,31 +263,32 @@ hr {
    Table of Contents & Lists of Figures
    ========================================================================== */
 .toc-container, .lof-container {
-  margin: 20px 0 35px 0;
+  margin: 16px 0 24px 0;
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
-  border-radius: 8px;
-  padding: 18px 22px;
+  border-radius: 6px;
+  padding: 14px 18px;
 }
 
 .toc-title, .lof-title {
-  font-size: 14pt;
+  font-size: 13pt;
   font-weight: 800;
   color: #0F172A;
   margin-top: 0;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   border-bottom: 2px solid #0F172A;
-  padding-bottom: 5px;
+  padding-bottom: 4px;
 }
 
 .toc-entry {
-  margin-bottom: 4px;
+  margin-bottom: 3px;
   break-inside: avoid;
   page-break-inside: avoid;
 }
 
 .toc-link {
   display: flex;
+  width: 100%;
   align-items: baseline;
   text-decoration: none;
   color: #0F172A;
@@ -277,18 +301,18 @@ hr {
 .toc-part {
   font-weight: 700;
   color: #0F172A;
-  margin-top: 10px;
-  font-size: 9.5pt;
+  margin-top: 6px;
+  font-size: 9pt;
 }
 
 .toc-section {
-  padding-left: 14px;
+  padding-left: 12px;
   font-size: 8.5pt;
   color: #334155;
 }
 
 .toc-workflow {
-  padding-left: 28px;
+  padding-left: 24px;
   font-size: 8pt;
   color: #475569;
 }

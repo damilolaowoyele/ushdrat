@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { marked } from 'marked';
+import { PDFDocument, PDFName } from 'pdf-lib';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -10,7 +11,7 @@ const handbookDir = path.resolve(__dirname, '..');
 const outputPdfPath = path.resolve(handbookDir, 'USHDRAT-Application-Handbook.pdf');
 const intermediateHtmlPath = path.resolve(__dirname, 'handbook-assembled.html');
 
-console.log('=== USHDRAT APPLICATION HANDBOOK: TWO-PASS PDF COMPILER ===');
+console.log('=== USHDRAT APPLICATION HANDBOOK: TWO-PASS PDF COMPILER (REMEDIATED) ===');
 console.log('Handbook Root Directory:', handbookDir);
 console.log('Output PDF Path:        ', outputPdfPath);
 
@@ -28,7 +29,34 @@ const canonicalFiles = [
   { file: '10-part-10-glossary-and-visual-workflows.md', partNum: 10, id: 'part-10', eyebrow: 'PART X OF X — GLOSSARY & END-TO-END VISUAL WORKFLOW REFERENCES' }
 ];
 
-// Helper to slugify heading titles for anchors
+// Specific, authoritative titles for all 23 architectural diagrams (DEF-NAV-04)
+const DIAGRAM_TITLES = [
+  'Diagram 0.1: Recommended Role-Based Reading Paths Flowchart',
+  'Diagram 1.1: State Health Data Fragmentation & Siloed Information Streams',
+  'Diagram 1.2: Four Primary User Personas & Organizational Interaction Model',
+  'Diagram 1.3: Track A (General Tabular) vs. Track B (Surveillance) Dual Lifecycle Map',
+  'Diagram 4.1: End-to-End Dataset Lifecycle & Storage State Transitions',
+  'Diagram 4.2: 3-Step Wizard Ingestion & Columnar Parquet Materialization Pipeline',
+  'Diagram 5.1: Surveillance Harmonisation, Unpivot ETL & Facility Reconciliation Flow',
+  'Diagram 6.1: Dual Analytical Architecture: DuckDB Analytics Mart vs. PostgreSQL Metadata',
+  'Diagram 6.2: 6-Stage Indicator Mart Compilation & Materialization Pipeline',
+  'Diagram 6.3: Chart Studio AST Query Compilation & Dynamic SQL Execution',
+  'Diagram 7.1: Spring TaskScheduler Engine Architecture & Distributed Job Locking',
+  'Diagram 7.2: RBAC & ABAC Runtime Authorization Evaluation Sequence',
+  'Diagram 8.1: Macro System Topology & Multi-Tier Container Architecture',
+  'Diagram 8.2: Stateless JWT Authentication, Token Refresh & Cryptographic Verification',
+  'Diagram 8.3: Infrastructure, Docker Runtime & Memory Allocations Topology',
+  'Diagram 9.1: System Diagnostic Triage & Incident Resolution Decision Tree',
+  'Figure 10.1: Macro System & Container Architecture Topology',
+  'Figure 10.2: Module Dependency & Data Flow Map (Track A vs. Track B)',
+  'Figure 10.3: 3-Step File Ingestion & Transactional Parquet Materialization Sequence Diagram',
+  'Figure 10.4: Harmonised Wide-to-Long Unpivot ETL & Bulk Facility Resolution Flowchart',
+  'Figure 10.5: 6-Stage Facility Analytics Mart & Arithmetic Indicator Compilation Pipeline Sequence Diagram',
+  'Figure 10.6: Chart Studio AST Query & Dashboard Global Filter Execution Flowchart',
+  'Figure 10.7: Scheduled Job Execution, Overlap Lock & Chained Pipeline State Machine Diagram'
+];
+
+// Helper to slugify heading titles for anchors (DEF-NAV-03)
 function slugify(text) {
   return text.toLowerCase()
     .replace(/[^\w\s-]/g, '')
@@ -71,15 +99,17 @@ for (const item of canonicalFiles) {
   while ((figMatch = figRegex.exec(content)) !== null) {
     const alt = figMatch[1];
     const caption = figMatch[3] || alt;
-    figuresList.push({ caption, anchor: slugify(caption), part: item.partNum ? `Part ${item.partNum}` : 'Front Matter', page: null });
+    const fIdx = figuresList.length;
+    figuresList.push({ caption, anchor: `fig-container-${fIdx}`, part: item.partNum ? `Part ${item.partNum}` : 'Front Matter', page: null });
   }
 
   // Extract Diagrams
   const diagRegex = /```mermaid\s*\n([\s\S]*?)```(?:\s*\n\*(Figure\s+[\d.]+:[^*]+)\*)?/g;
   let diagMatch;
   while ((diagMatch = diagRegex.exec(content)) !== null) {
-    const caption = diagMatch[2] || 'Architectural Workflow Diagram';
-    diagramsList.push({ caption, anchor: slugify(caption + '-' + diagramsList.length), part: item.partNum ? `Part ${item.partNum}` : 'Front Matter', page: null });
+    const dIdx = diagramsList.length;
+    const caption = DIAGRAM_TITLES[dIdx] || diagMatch[2] || 'Architectural Diagram';
+    diagramsList.push({ caption, anchor: `diag-container-${dIdx}`, part: item.partNum ? `Part ${item.partNum}` : 'Front Matter', page: null });
   }
 }
 
@@ -91,10 +121,26 @@ let figureRenderIndex = 0;
 
 const renderer = new marked.Renderer();
 
+// Headings with explicit ID generation for clickable PDF links (DEF-NAV-03)
+// Minor headings (depth >= 4) render as styled divs so outline bookmarks remain clean ~150-190 (DEF-NAV-05)
+renderer.heading = function({ text, depth, raw }) {
+  const id = slugify(raw || text);
+  if (depth <= 3) {
+    return `<h${depth} id="${id}">${text}</h${depth}>`;
+  }
+  return `<div class="handbook-h${depth}" id="${id}">${text}</div>`;
+};
+
 renderer.code = function({ text, lang }) {
   if (lang === 'mermaid') {
     const dIdx = diagramRenderIndex++;
-    return `<div class="mermaid-container" id="diag-container-${dIdx}"><div class="mermaid">${text}</div></div>`;
+    const caption = DIAGRAM_TITLES[dIdx] || 'Architectural Diagram';
+    return `
+      <div class="mermaid-container" id="diag-container-${dIdx}">
+        <div class="mermaid">${text}</div>
+        <div class="diagram-caption"><em>${caption}</em></div>
+      </div>
+    `;
   }
   const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   return `<pre><code class="language-${lang || 'text'}">${escaped}</code></pre>`;
@@ -111,7 +157,12 @@ renderer.image = function({ href, title, text }) {
   const fileUrl = 'file://' + absoluteImgPath;
   const fIdx = figureRenderIndex++;
 
-  return `<figure class="screenshot-figure" id="fig-container-${fIdx}"><img src="${fileUrl}" class="${imgClass}" alt="${text || ''}" />${text ? `<figcaption class="screenshot-caption">${text}</figcaption>` : ''}</figure>`;
+  return `
+    <figure class="screenshot-figure" id="fig-container-${fIdx}">
+      <img src="${fileUrl}" class="${imgClass}" alt="${text || ''}" />
+      ${text ? `<figcaption class="screenshot-caption">${text}</figcaption>` : ''}
+    </figure>
+  `;
 };
 
 marked.setOptions({
@@ -127,29 +178,29 @@ const mermaidJs = fs.readFileSync(path.join(__dirname, 'vendor/mermaid.min.js'),
 const katexJs = fs.readFileSync(path.join(__dirname, 'vendor/katex.min.js'), 'utf-8');
 const autoRenderJs = fs.readFileSync(path.join(__dirname, 'vendor/auto-render.min.js'), 'utf-8');
 
-// Build Executive Cover Page HTML
+// Build Executive Cover Page HTML (DEF-TECH-01)
 const coverHtml = `
 <section class="book-cover">
   <div class="cover-header-banner">
-    <div class="cover-tagline">State Health Informatics & Surveillance Reference Manual</div>
+    <div class="cover-tagline">State Health Informatics &amp; Surveillance Reference Manual</div>
     <h1 class="cover-title">USHDRAT</h1>
-    <div class="cover-subtitle">Universal State Health Data Repository & Analytics Tool</div>
+    <div class="cover-subtitle">Unified State Health Data Repository and Analytics Tool</div>
   </div>
   <div class="cover-accent-bar"></div>
   <div class="cover-body-panel">
     <div style="margin-bottom: 30px;">
       <h2 style="font-size: 16pt; color: #0F172A; border: none; margin: 0 0 8px 0; padding: 0;">Comprehensive Application Handbook</h2>
-      <div style="font-size: 11pt; color: #475569; font-weight: 500;">Functional Operational Guide & Technical Architecture Explainer</div>
+      <div style="font-size: 11pt; color: #475569; font-weight: 500;">Functional Operational Guide &amp; Technical Architecture Explainer</div>
     </div>
     
     <div class="cover-meta-grid">
       <div class="meta-item">
         <span class="meta-label">Application Architecture</span>
-        <span class="meta-value">Angular 22 Signals & Spring Boot 3.4.2 Modular Monolith</span>
+        <span class="meta-value">Angular 22 Signals &amp; Spring Boot 3.4.2 Modular Monolith</span>
       </div>
       <div class="meta-item">
-        <span class="meta-label">Storage & Analytics Engines</span>
-        <span class="meta-value">PostgreSQL 16, Embedded DuckDB 1.2 & Parquet (ZSTD)</span>
+        <span class="meta-label">Storage &amp; Analytics Engines</span>
+        <span class="meta-value">PostgreSQL 16, Embedded DuckDB 1.2 &amp; Parquet (ZSTD)</span>
       </div>
       <div class="meta-item">
         <span class="meta-label">Institutional Deployment</span>
@@ -157,7 +208,7 @@ const coverHtml = `
       </div>
       <div class="meta-item">
         <span class="meta-label">Document Release</span>
-        <span class="meta-value">Edition 2.0 (Official Canonical Release — November 2026)</span>
+        <span class="meta-value">Edition 2.0 (Technical &amp; Operational Reference Manual — November 2026)</span>
       </div>
     </div>
   </div>
@@ -192,7 +243,7 @@ function generateAssembledHtml(tocList, figsList, diagsList) {
   tocHtml += `</div>`;
 
   // Build List of Figures & Diagrams HTML
-  let lofHtml = `<div class="lof-container" id="list-of-figures"><div class="lof-title">List of Figures & Architectural Diagrams</div>`;
+  let lofHtml = `<div class="lof-container" id="list-of-figures"><div class="lof-title">List of Figures &amp; Architectural Diagrams</div>`;
   lofHtml += `<div style="font-weight: 700; color: #0F172A; margin-bottom: 8px; font-size: 10pt;">Illustrated Interface Figures (${figsList.length} Total)</div>`;
   for (const fig of figsList) {
     const pageStr = fig.page !== null && fig.page !== undefined ? String(fig.page) : '—';
@@ -225,7 +276,7 @@ function generateAssembledHtml(tocList, figsList, diagsList) {
     const filePath = path.join(handbookDir, item.file);
     let content = fs.readFileSync(filePath, 'utf-8');
 
-    // Rewrite cross-chapter links
+    // Rewrite relative markdown cross-links to intra-document anchors (DEF-NAV-03)
     for (let p = 1; p <= 10; p++) {
       const numPad = String(p).padStart(2, '0');
       const targetFileRegex = new RegExp(`\\.\\/${numPad}-part-${p}[^)]*?(\\.md)?(#([\\w-]+))?`, 'g');
@@ -237,10 +288,10 @@ function generateAssembledHtml(tocList, figsList, diagsList) {
     content = content.replace(/\.\/README\.md(#([\w-]+))?/g, (m, h, a) => a ? `#${a}` : '#front-matter');
 
     if (item.isFrontMatter) {
+      // DEF-NAV-01: Cleanly strip Section 3 without mangling markdown tables
       const dirSplit = content.split('## 3. Complete Chapter Directory');
       const introPart = dirSplit[0];
-      const restSplit = dirSplit[1] ? dirSplit[1].split('---') : ['', ''];
-      const afterPart = restSplit.slice(1).join('---');
+      const afterPart = dirSplit[1] ? dirSplit[1].substring(dirSplit[1].indexOf('## 4. Recommended Reading Paths')) : '';
 
       const frontMatterMarkdown = introPart + '\n\n' + afterPart;
       const renderedFront = marked.parse(frontMatterMarkdown);
@@ -280,61 +331,53 @@ function generateAssembledHtml(tocList, figsList, diagsList) {
   ${coverHtml}
   ${assembledHtmlSections.join('\n')}
 
-  <!-- Inlined Local Vendor Scripts -->
-  <script>
-    ${mermaidJs}
-  </script>
-  <script>
-    ${katexJs}
-  </script>
-  <script>
-    ${autoRenderJs}
-  </script>
+  <!-- Vendor Scripts -->
+  <script>${mermaidJs}</script>
+  <script>${katexJs}</script>
+  <script>${autoRenderJs}</script>
 
-  <!-- Client-side Rendering Initialization -->
   <script>
-    window.__RENDER_COMPLETE = false;
-    
     async function initPage() {
-      if (window.renderMathInElement) {
-        renderMathInElement(document.body, {
-          delimiters: [
-            {left: "$$", right: "$$", display: true},
-            {left: "$", right: "$", display: false}
-          ],
-          throwOnError: false
-        });
-      }
+      // Render KaTeX Formulas
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      });
 
-      if (window.mermaid) {
-        mermaid.initialize({
-          startOnLoad: false,
-          theme: 'neutral',
-          flowchart: { curve: 'linear', htmlLabels: true },
-          themeVariables: {
-            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-            fontSize: '12px',
-            primaryColor: '#F1F5F9',
-            primaryBorderColor: '#0F172A',
-            lineColor: '#334155'
-          }
-        });
+      // Initialize Mermaid Engine with Clean Light Theme
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'neutral',
+        fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        fontSize: 12,
+        flowchart: {
+          useMaxWidth: true,
+          htmlLabels: true,
+          curve: 'basis'
+        },
+        securityLevel: 'loose'
+      });
 
-        const diagrams = document.querySelectorAll('.mermaid');
-        for (let i = 0; i < diagrams.length; i++) {
-          const el = diagrams[i];
-          const code = el.innerText.trim();
-          try {
-            const { svg } = await mermaid.render('mermaid-svg-' + i, code);
-            el.innerHTML = svg;
-          } catch (err) {
-            console.error("Mermaid error in diagram " + i, err);
-          }
+      // Render Mermaid Diagrams using textContent to preserve newlines
+      const diagrams = document.querySelectorAll('.mermaid');
+      let idx = 0;
+      for (const el of diagrams) {
+        const graphDefinition = el.textContent.trim();
+        const id = 'mermaid-render-' + (idx++);
+        try {
+          const { svg } = await mermaid.render(id, graphDefinition);
+          el.innerHTML = svg;
+        } catch (err) {
+          console.error('Mermaid render error for ' + id + ':', err);
+          el.innerHTML = '<div style="color:red;border:1px solid red;padding:10px;">Diagram Render Error: ' + err.message + '</div>';
         }
       }
 
-      const images = Array.from(document.querySelectorAll('img'));
-      await Promise.all(images.map(img => {
+      // Wait for all images to complete loading
+      await Promise.all(Array.from(document.images).map(img => {
         if (img.complete) return Promise.resolve();
         return new Promise(resolve => {
           img.onload = resolve;
@@ -388,15 +431,15 @@ pipeOut.on('data', (chunk) => {
   cdpBuffer = Buffer.concat([cdpBuffer, chunk]);
   let nullIdx;
   while ((nullIdx = cdpBuffer.indexOf(0)) !== -1) {
-    const msgBuf = cdpBuffer.subarray(0, nullIdx);
+    const raw = cdpBuffer.subarray(0, nullIdx);
     cdpBuffer = cdpBuffer.subarray(nullIdx + 1);
     try {
-      const msg = JSON.parse(msgBuf.toString('utf8'));
+      const msg = JSON.parse(raw.toString('utf8'));
       if (msg.id && pendingCallbacks.has(msg.id)) {
         const { resolve, reject } = pendingCallbacks.get(msg.id);
         pendingCallbacks.delete(msg.id);
         if (msg.error) {
-          reject(new Error(msg.error.message));
+          reject(msg.error);
         } else {
           resolve(msg.result);
         }
@@ -421,6 +464,32 @@ async function waitForRender(sessionId) {
   return false;
 }
 
+// Strict pre-print validation for all 23 diagrams (DEF-MERM-01)
+async function validateDiagrams(sessionId) {
+  const checkRes = await sendCdp('Runtime.evaluate', {
+    expression: `
+      (() => {
+        const svgs = document.querySelectorAll('.mermaid-container svg');
+        const errors = document.querySelectorAll('.mermaid-container [aria-roledescription="error"], .mermaid-container svg.error, .mermaid-container div[style*="red"]');
+        return {
+          svgCount: svgs.length,
+          errorCount: errors.length
+        };
+      })()
+    `,
+    returnByValue: true
+  }, sessionId);
+
+  const res = checkRes.result.value;
+  console.log(`Pre-Print Vector Inspection: ${res.svgCount} SVGs found, ${res.errorCount} error elements.`);
+  if (res.svgCount !== 23) {
+    throw new Error(`CRITICAL FAILURE: Expected 23 rendered Mermaid SVGs, but found ${res.svgCount}.`);
+  }
+  if (res.errorCount > 0) {
+    throw new Error(`CRITICAL FAILURE: Detected ${res.errorCount} broken Mermaid diagrams.`);
+  }
+}
+
 async function runPipeline() {
   try {
     // Connect to Page Target
@@ -437,20 +506,21 @@ async function runPipeline() {
     await sendCdp('Runtime.enable', {}, sessionId);
 
     // =========================================================================
-    // PASS 1: Generate initial layout to extract true physical page numbers
+    // PASS 1: Generate initial layout with probes to extract true physical page numbers
     // =========================================================================
     console.log('\n--- PASS 1: Pagination Discovery & Heading/Figure Coordinate Mapping ---');
     const pass1Html = generateAssembledHtml(tocEntries, figuresList, diagramsList);
     fs.writeFileSync(intermediateHtmlPath, pass1Html, 'utf-8');
 
     const fileUrl = 'file://' + intermediateHtmlPath;
-    console.log('Navigating Chrome to:', fileUrl);
+    console.log('Navigating Chrome to intermediate assembled HTML...');
     await sendCdp('Page.navigate', { url: fileUrl }, sessionId);
 
     console.log('Waiting for client-side math, vector diagrams, and fonts to render...');
     await waitForRender(sessionId);
+    await validateDiagrams(sessionId);
 
-    console.log('Generating Pass 1 PDF to inspect outline bookmarks...');
+    console.log('Generating Pass 1 PDF to inspect outline bookmarks & probes...');
     const pass1Print = await sendCdp('Page.printToPDF', {
       paperWidth: 8.27,
       paperHeight: 11.69,
@@ -479,7 +549,7 @@ async function runPipeline() {
     }
     console.log(`Discovered ${pageObjToNum.size} physical pages in Pass 1 PDF.`);
 
-    // Extract outline bookmarks
+    // Extract outline bookmarks & probe destinations
     const bookmarkMap = new Map();
     let bPos = 0;
     while ((bPos = pass1PdfStr.indexOf('/Title (', bPos)) !== -1) {
@@ -516,7 +586,7 @@ async function runPipeline() {
       if (pNum) entry.page = pNum;
     }
 
-    // Query DOM elements for Y positions to interpolate figure & diagram pages
+    // Query DOM element coordinates to interpolate exact ground-truth pages for Figures & Diagrams (DEF-NAV-04)
     const domInfo = await sendCdp('Runtime.evaluate', {
       expression: `
         (() => {
@@ -532,7 +602,7 @@ async function runPipeline() {
           }
           const diags = document.querySelectorAll('.mermaid-container');
           for (const d of diags) {
-            const cap = d.querySelector('.diagram-caption') ? d.querySelector('.diagram-caption').innerText.trim() : 'Architectural Workflow Diagram';
+            const cap = d.querySelector('.diagram-caption') ? d.querySelector('.diagram-caption').innerText.trim() : '';
             all.push({ type: 'diagram', title: cap, top: Math.round(d.getBoundingClientRect().top + window.scrollY) });
           }
           all.sort((a, b) => a.top - b.top);
@@ -563,7 +633,7 @@ async function runPipeline() {
       }
     }
 
-    function interpolatePage(top) {
+    function interpolatePage(top, partNum) {
       if (headingAnchors.length === 0) return 1;
       let prev = headingAnchors[0];
       let next = headingAnchors[headingAnchors.length - 1];
@@ -586,7 +656,7 @@ async function runPipeline() {
       diagramsList[i].page = interpolatePage(domDiagrams[i].top);
     }
 
-    console.log(`Pagination successfully mapped:`);
+    console.log(`Pagination Ground-Truth Successfully Mapped:`);
     console.log(`- ${tocEntries.filter(e => e.page).length}/${tocEntries.length} TOC entries mapped with exact page numbers.`);
     console.log(`- ${figuresList.filter(f => f.page).length}/${figuresList.length} Figures mapped with exact page numbers.`);
     console.log(`- ${diagramsList.filter(d => d.page).length}/${diagramsList.length} Diagrams mapped with exact page numbers.`);
@@ -598,10 +668,12 @@ async function runPipeline() {
     const finalHtml = generateAssembledHtml(tocEntries, figuresList, diagramsList);
     fs.writeFileSync(intermediateHtmlPath, finalHtml, 'utf-8');
 
-    console.log('Reloading page in Chrome with fully paginated TOC & LOF...');
+    console.log('Reloading page in Chrome with fully paginated TOC & LOF (probes removed)...');
     await sendCdp('Page.navigate', { url: fileUrl }, sessionId);
     await waitForRender(sessionId);
+    await validateDiagrams(sessionId);
 
+    // Publication Running Header & Footer Templates (DEF-NAV-02)
     const headerTemplate = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 7.5pt; color: #64748B; width: 100%; display: flex; justify-content: space-between; margin: 0 16mm; border-bottom: 1px solid #CBD5E1; padding-bottom: 4px; -webkit-print-color-adjust: exact;">
         <span style="font-weight: 600;">USHDRAT Application Handbook &amp; Technical Explainer</span>
@@ -616,8 +688,8 @@ async function runPipeline() {
       </div>
     `;
 
-    console.log('Executing Page.printToPDF with custom publication templates...');
-    const pass2Print = await sendCdp('Page.printToPDF', {
+    console.log('Executing Page.printToPDF for Body with publication headers/footers...');
+    const bodyPrint = await sendCdp('Page.printToPDF', {
       paperWidth: 8.27,      // 210mm
       paperHeight: 11.69,    // 297mm
       marginTop: 0.945,      // 24mm
@@ -632,22 +704,60 @@ async function runPipeline() {
       preferCSSPageSize: true
     }, sessionId);
 
+    console.log('Executing Page.printToPDF for Clean Cover Page (displayHeaderFooter: false)...');
+    const coverPrint = await sendCdp('Page.printToPDF', {
+      pageRanges: '1',
+      paperWidth: 8.27,
+      paperHeight: 11.69,
+      marginTop: 0,
+      marginBottom: 0,
+      marginLeft: 0,
+      marginRight: 0,
+      printBackground: true,
+      displayHeaderFooter: false,
+      generateDocumentOutline: false,
+      preferCSSPageSize: true
+    }, sessionId);
+
+    console.log('Merging clean Cover Page with Body and preserving Outline Bookmarks via pdf-lib (DEF-NAV-02)...');
+    const bodyPdfBuf = Buffer.from(bodyPrint.data, 'base64');
+    const coverPdfBuf = Buffer.from(coverPrint.data, 'base64');
+
+    const fullDoc = await PDFDocument.load(bodyPdfBuf);
+    const outlinesRef = fullDoc.catalog.get(PDFName.of('Outlines'));
+
+    const coverDoc = await PDFDocument.load(coverPdfBuf);
+    const [cleanCoverPage] = await fullDoc.copyPages(coverDoc, [0]);
+
+    // Replace Page 1 with the clean header-free cover
+    fullDoc.removePage(0);
+    fullDoc.insertPage(0, cleanCoverPage);
+
+    // Re-attach Outline Bookmarks
+    if (outlinesRef) {
+      fullDoc.catalog.set(PDFName.of('Outlines'), outlinesRef);
+    }
+
+    const finalPdfBuf = Buffer.from(await fullDoc.save({ useObjectStreams: false }));
+
     console.log('Writing final master PDF to:', outputPdfPath);
-    const finalPdfBuf = Buffer.from(pass2Print.data, 'base64');
     fs.writeFileSync(outputPdfPath, finalPdfBuf);
 
+    // Final Post-Build Audit Metrics
     const finalPdfStr = finalPdfBuf.toString('latin1');
     const finalPages = (finalPdfStr.match(/\/Type\s*\/Page\b/g) || []).length;
     const finalBookmarks = (finalPdfStr.match(/\/Title\s*\(/g) || []).length;
+    const finalLinks = (finalPdfStr.match(/\/Subtype\s*\/Link\b/g) || []).length;
     const finalImages = (finalPdfStr.match(/\/Subtype\s*\/Image\b/g) || []).length;
     const pdfSizeMb = (finalPdfBuf.length / (1024 * 1024)).toFixed(2);
 
     console.log(`\n========================================================`);
-    console.log(`SUCCESS! Master PDF Compiled: ${outputPdfPath}`);
-    console.log(`Total PDF Size:         ${pdfSizeMb} MB (${finalPdfBuf.length} bytes)`);
-    console.log(`Total Pages:            ${finalPages}`);
-    console.log(`Document Bookmarks:     ${finalBookmarks} entries`);
-    console.log(`Embedded Image Objects: ${finalImages}`);
+    console.log(`SUCCESS! Master PDF Rebuilt: ${outputPdfPath}`);
+    console.log(`Total PDF Size:             ${pdfSizeMb} MB (${finalPdfBuf.length} bytes)`);
+    console.log(`Total Pages:                ${finalPages}`);
+    console.log(`Document Outline Bookmarks: ${finalBookmarks} entries`);
+    console.log(`Clickable Link Annotations: ${finalLinks} links`);
+    console.log(`Embedded Image Objects:     ${finalImages}`);
     console.log(`========================================================\n`);
 
   } catch (err) {

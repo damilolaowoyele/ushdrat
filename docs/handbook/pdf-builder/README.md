@@ -1,6 +1,6 @@
 # USHDRAT Application Handbook: PDF Build Pipeline
 
-**Universal State Health Data Repository and Analytics Tool (USHDRAT)**  
+**Unified State Health Data Repository and Analytics Tool (USHDRAT)**  
 *Reproducible PDF Compilation, Vector Graphics Rendering & CSS Paged Media System*
 
 ---
@@ -27,8 +27,8 @@ docs/handbook/pdf-builder/
 ├── build-pdf.mjs             # Node.js master compilation script
 ├── handbook-print.css        # CSS Paged Media stylesheet (A4, typography, colors)
 ├── README.md                 # This pipeline documentation
-├── package.json              # Local npm manifest (marked)
-├── node_modules/             # Local dependencies
+├── package.json              # Local npm manifest (marked, pdf-lib)
+├── node_modules/             # Local dependencies (marked, pdf-lib)
 └── vendor/                   # Inlined client-side runtime engines
     ├── mermaid.min.js        # Mermaid 10.9.1 runtime
     ├── katex.min.js          # KaTeX 0.16.10 math engine
